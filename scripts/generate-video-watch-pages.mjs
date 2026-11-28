@@ -24,7 +24,8 @@ const curated = [
   { id: "bErj1J7rQvc", slug: "canva-graphic-design-services-overview", title: "Canva Graphic Design Services | FJX Studio", description: "An overview of FJX Studio Canva graphic design services for branded marketing graphics, business visuals, promotional designs, and editable Canva assets." },
   { id: "n79G91ZHaaQ", slug: "live-chat-support-services", title: "Live Chat Support Services | FJX Studio", description: "An overview of FJX Studio live chat support, customer service, and eCommerce customer communication services." },
   { id: "Byk9Qkxuk4s", slug: "bookkeeping-and-accounting-services", title: "Bookkeeping and Accounting Services | FJX Studio", description: "An overview of FJX Studio bookkeeping and accounting support for eCommerce businesses, including financial record organization and routine bookkeeping administration." },
-  { id: "kiAg30RYmDs", slug: "inksoft-store-management-overview", title: "InkSoft Store Management | FJX Studio", description: "An overview of FJX Studio InkSoft store setup, product catalog administration and team-store operations." }
+  { id: "kiAg30RYmDs", slug: "inksoft-store-management-overview", title: "InkSoft Store Management | FJX Studio", description: "An overview of FJX Studio InkSoft store setup, product catalog administration and team-store operations." },
+  { id: "pdkPa9gzAVw", slug: "inksoft-store-management-video-guide", title: "InkSoft Store Management Video Guide | FJX Studio", description: "An InkSoft video guide from FJX Studio covering online store administration and product management workflows." }
 ];
 
 function esc(value) {
