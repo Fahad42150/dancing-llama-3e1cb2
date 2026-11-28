@@ -7,17 +7,26 @@ const SITE = "https://www.fjxstudio.com";
 const publicationDates = {
   "2QzCZ3on6aI": "2026-11-25",
   "U_7eHW9nd8w": "2026-11-24",
-  "bErj1J7rQvc": "2026-11-16"
+  "bErj1J7rQvc": "2026-11-16",
+  "n79G91ZHaaQ": "2023-08-28",
+  "Byk9Qkxuk4s": "2023-08-28"
 };
 const MARKER = 'id="fjx-topic-video"';
 
 const categories = [
   {
     key: "bookkeeping",
-    id: "n79G91ZHaaQ",
+    id: "Byk9Qkxuk4s",
     title: "Bookkeeping and Accounting Services",
     description: "A video overview related to FJX Studio bookkeeping and accounting support for eCommerce businesses.",
     test: /bookkeep|accounting|accounts-payable|accounts-receivable|financial-record|reconciliation|ecommerce-finance/i
+  },
+  {
+    key: "live-chat-support",
+    id: "n79G91ZHaaQ",
+    title: "Live Chat Support Services",
+    description: "A video overview related to FJX Studio live chat, customer service and eCommerce customer support.",
+    test: /live[- ]chat|customer[- ]service|customer[- ]support|chat[- ]support/i
   },
   {
     key: "shopify",
