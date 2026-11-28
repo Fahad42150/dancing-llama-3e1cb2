@@ -8,7 +8,9 @@ const WATCH = path.join(PUBLIC, "watch");
 const publicationDates = {
   "2QzCZ3on6aI": "2026-11-25",
   "U_7eHW9nd8w": "2026-11-24",
-  "bErj1J7rQvc": "2026-11-16"
+  "bErj1J7rQvc": "2026-11-16",
+  "n79G91ZHaaQ": "2023-08-28",
+  "Byk9Qkxuk4s": "2023-08-28"
 };
 
 // Keep hand-written metadata where it has already been reviewed.
@@ -20,8 +22,9 @@ const curated = [
   { id: "uSNRXjJ4TN4", slug: "inksoft-product-pricing-guide", title: "InkSoft Product Pricing Guide", description: "An InkSoft tutorial about product pricing setup and pricing-grid workflows for online apparel and merchandise stores." },
   { id: "UNZnBJAXynU", slug: "promotional-products-store-management-overview", title: "Promotional Products Store Management | FJX Studio", description: "An overview of FJX Studio promotional products store management, including branded merchandise catalogs, product uploads, artwork coordination, pricing updates, and store administration." },
   { id: "bErj1J7rQvc", slug: "canva-graphic-design-services-overview", title: "Canva Graphic Design Services | FJX Studio", description: "An overview of FJX Studio Canva graphic design services for branded marketing graphics, business visuals, promotional designs, and editable Canva assets." },
-  { id: "Byk9Qkxuk4s", slug: "email-management-virtual-assistant-overview", title: "Email Management Virtual Assistant | FJX Studio", description: "An overview of FJX Studio email management virtual assistant support, including inbox organization, customer email handling, follow-ups, and routine communication administration." },
-  { id: "kiAg30RYmDs", slug: "fjx-studio-bookkeeping-administrative-support", title: "FJX Studio Bookkeeping Administrative Support", description: "A video overview of FJX Studio bookkeeping administrative support, including receipt organization, invoice administration, record preparation and routine financial workflow assistance for small businesses." }
+  { id: "n79G91ZHaaQ", slug: "live-chat-support-services", title: "Live Chat Support Services | FJX Studio", description: "An overview of FJX Studio live chat support, customer service, and eCommerce customer communication services." },
+  { id: "Byk9Qkxuk4s", slug: "bookkeeping-and-accounting-services", title: "Bookkeeping and Accounting Services | FJX Studio", description: "An overview of FJX Studio bookkeeping and accounting support for eCommerce businesses, including financial record organization and routine bookkeeping administration." },
+  { id: "kiAg30RYmDs", slug: "inksoft-store-management-overview", title: "InkSoft Store Management | FJX Studio", description: "An overview of FJX Studio InkSoft store setup, product catalog administration and team-store operations." }
 ];
 
 function esc(value) {
