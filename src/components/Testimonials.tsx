@@ -3,6 +3,14 @@ import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X } from 'lucide-re
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
+declare global {
+  interface Window {
+    Trustpilot?: {
+      loadFromElement: (element: HTMLElement, forceReload?: boolean) => void;
+    };
+  }
+}
+
 type Review = {
   id: string;
   name: string;
@@ -32,6 +40,27 @@ function getInitials(name: string) {
 
 export default function Testimonials() {
   const { ref, isVisible } = useReveal();
+  const trustpilotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const initializeTrustpilot = () => {
+      if (trustpilotRef.current && window.Trustpilot) {
+        window.Trustpilot.loadFromElement(trustpilotRef.current, true);
+      }
+    };
+
+    const script = document.querySelector<HTMLScriptElement>(
+      'script[src*="tp.widget.bootstrap"]'
+    );
+
+    if (window.Trustpilot) {
+      initializeTrustpilot();
+      return;
+    }
+
+    script?.addEventListener('load', initializeTrustpilot);
+    return () => script?.removeEventListener('load', initializeTrustpilot);
+  }, []);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
@@ -130,6 +159,25 @@ export default function Testimonials() {
             {showForm ? <X size={18} /> : <MessageSquarePlus size={18} />}
             {showForm ? 'Close Review Form' : 'Write a Review'}
           </button>
+          <div className="mx-auto mt-5 flex min-h-[52px] max-w-sm items-center justify-center">
+            <div
+              ref={trustpilotRef}
+              className="trustpilot-widget w-full"
+              data-locale="en-US"
+              data-template-id="56278e9abfbbba0bdcd568bc"
+              data-businessunit-id="6b0b2924e5a3fa106c066f12"
+              data-style-height="52px"
+              data-style-width="100%"
+            >
+              <a
+                href="https://www.trustpilot.com/review/www.fjxstudio.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Trustpilot
+              </a>
+            </div>
+          </div>
         </div>
 
         {showForm && (
