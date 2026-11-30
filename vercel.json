@@ -801,6 +801,14 @@
     {
       "source": "/blog/inksoft-vs-graphicsflow/",
       "destination": "/blog/inksoft-vs-graphicsflow/index.html"
+    },
+    {
+      "source": "/team-store-management",
+      "destination": "/team-store-management/index.html"
+    },
+    {
+      "source": "/team-store-management/",
+      "destination": "/team-store-management/index.html"
     }
   ],
   "redirects": [
@@ -883,16 +891,6 @@
     {
       "source": "/blog/virtual-assistant-freelance-sites/",
       "destination": "/blog/virtual-assistant-freelance-sites-services-usa-canada/",
-      "permanent": true
-    },
-    {
-      "source": "/team-store-management",
-      "destination": "/team-store-management/",
-      "permanent": true
-    },
-    {
-      "source": "/team-store-management/",
-      "destination": "/team-store-management/",
       "permanent": true
     }
   ]
