@@ -106,7 +106,7 @@ function updateFile(file) {
 }
 
 let updated = 0;
-const htmlFiles = [path.join(root, 'index.html'), ...collectHtml(publicDir)];
+const rootHtmlFiles = fs.readdirSync(root, { withFileTypes: true })\n  .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name !== 'index.html' && !/^yandex_|^cd91a0d7e7a6ba0e/i.test(entry.name))\n  .map((entry) => path.join(root, entry.name));\nconst htmlFiles = [path.join(root, 'index.html'), ...rootHtmlFiles, ...collectHtml(publicDir)];
 for (const file of htmlFiles) {
   if (fs.existsSync(file) && updateFile(file)) updated += 1;
 }
