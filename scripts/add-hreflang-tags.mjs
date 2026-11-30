@@ -95,8 +95,7 @@ function updateFile(file) {
   const canonical = canonicalMatch[1];
   const links = desiredLinks(relativePath, canonical)
     .map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" />`)
-    .join('
-');
+    .join('\n');
 
   html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, '');
   const freshCanonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
