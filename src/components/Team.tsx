@@ -14,7 +14,7 @@ const teamMembers = [
     role: 'USA Consultant',
     description:
       'Jill Miles supports FJX Studio as a USA-based consultant, bringing local market perspective and professional guidance to client communication and project coordination.',
-    image: null,
+    image: '/jill-miles-portrait.jpg',
   },
 ];
 
@@ -55,8 +55,8 @@ export default function Team() {
                       const image = event.currentTarget;
                       if (image.src.endsWith('/fahad-team-portrait.webp')) image.src = '/123.webp';
                     }}
-                    alt="Fahad, Owner of FJX Studio"
-                    className="h-full w-full object-contain object-bottom brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-[1.03]"
+                    alt={`${member.name}, ${member.role} at FJX Studio`}
+                    className={`h-full w-full ${index === 0 ? "object-contain object-bottom" : "object-cover object-center"} brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-[1.03]`}
                     loading="lazy"
                     decoding="async"
                   />
