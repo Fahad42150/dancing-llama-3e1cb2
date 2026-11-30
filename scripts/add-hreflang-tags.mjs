@@ -1,0 +1,113 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const publicDir = path.join(root, 'public');
+const homepage = 'https://www.fjxstudio.com/';
+const usaPage = 'https://www.fjxstudio.com/virtual-assistant-usa/';
+const canadaPage = 'https://www.fjxstudio.com/virtual-assistant-canada/';
+
+const canadianRegions = new Set([
+  'alberta', 'british-columbia', 'manitoba', 'new-brunswick',
+  'newfoundland-and-labrador', 'northwest-territories', 'nova-scotia',
+  'nunavut', 'ontario', 'prince-edward-island', 'quebec', 'saskatchewan', 'yukon',
+]);
+const usRegions = new Set([
+  'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado',
+  'connecticut', 'delaware', 'district-of-columbia', 'florida', 'georgia',
+  'hawaii', 'idaho', 'illinois', 'indiana', 'iowa', 'kansas', 'kentucky',
+  'louisiana', 'maine', 'maryland', 'massachusetts', 'michigan', 'minnesota',
+  'mississippi', 'missouri', 'montana', 'nebraska', 'nevada', 'new-hampshire',
+  'new-jersey', 'new-mexico', 'new-york', 'north-carolina', 'north-dakota',
+  'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island',
+  'south-carolina', 'south-dakota', 'tennessee', 'texas', 'utah', 'vermont',
+  'virginia', 'washington', 'west-virginia', 'wisconsin', 'wyoming',
+]);
+
+function collectHtml(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return collectHtml(full);
+    return entry.isFile() && entry.name.toLowerCase().endsWith('.html') ? [full] : [];
+  });
+}
+
+function getMarket(relativePath) {
+  const normalized = relativePath.split(path.sep).join('/').toLowerCase();
+  const parts = normalized.split('/');
+  const serviceAreasIndex = parts.indexOf('service-areas');
+  if (serviceAreasIndex >= 0) {
+    const region = parts[serviceAreasIndex + 1];
+    if (canadianRegions.has(region)) return 'CA';
+    if (usRegions.has(region)) return 'US';
+  }
+
+  if (normalized === 'virtual-assistant-usa/index.html' ||
+      normalized === 'usa-service-areas/index.html' ||
+      /(^|\/)[^/]*(?:-usa|usa-)[^/]*\/index\.html$/.test(normalized) ||
+      normalized.includes('freelancer-in-usa') ||
+      normalized.includes('image-design-services-usa') ||
+      normalized.includes('usa-ecommerce')) return 'US';
+
+  if (normalized === 'virtual-assistant-canada/index.html' ||
+      normalized === 'canada-service-areas/index.html' ||
+      /(^|\/)[^/]*(?:-canada|canada-)[^/]*\/index\.html$/.test(normalized)) return 'CA';
+
+  return 'BOTH';
+}
+
+function desiredLinks(relativePath, canonical) {
+  const normalized = relativePath.split(path.sep).join('/').toLowerCase();
+
+  if (normalized === 'index.html') {
+    return [
+      ['en-US', usaPage],
+      ['en-CA', canadaPage],
+      ['x-default', homepage],
+    ];
+  }
+  if (normalized === 'virtual-assistant-usa/index.html' ||
+      normalized === 'virtual-assistant-canada/index.html') {
+    return [
+      ['en-US', usaPage],
+      ['en-CA', canadaPage],
+      ['x-default', homepage],
+    ];
+  }
+
+  const market = getMarket(relativePath);
+  if (market === 'US') return [['en-US', canonical], ['x-default', canonical]];
+  if (market === 'CA') return [['en-CA', canonical], ['x-default', canonical]];
+  return [
+    ['en-US', canonical],
+    ['en-CA', canonical],
+    ['x-default', canonical],
+  ];
+}
+
+function updateFile(file) {
+  let html = fs.readFileSync(file, 'utf8');
+  const canonicalMatch = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+  if (!canonicalMatch || !/<\/head>/i.test(html)) return false;
+
+  const relativePath = path.relative(publicDir, file);
+  const canonical = canonicalMatch[1];
+  const links = desiredLinks(relativePath, canonical)
+    .map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" />`)
+    .join('\n');
+
+  html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, '');
+  const freshCanonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+  if (!freshCanonical) return false;
+  html = html.replace(freshCanonical[0], `${freshCanonical[0]}\n${links}`);
+  fs.writeFileSync(file, html);
+  return true;
+}
+
+let updated = 0;
+const htmlFiles = [path.join(root, 'index.html'), ...collectHtml(publicDir)];
+for (const file of htmlFiles) {
+  if (fs.existsSync(file) && updateFile(file)) updated += 1;
+}
+console.log(`Added/normalized hreflang tags on ${updated} canonical HTML pages.`);
