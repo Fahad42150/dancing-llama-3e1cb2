@@ -53,7 +53,7 @@ export default function Team() {
                     src={member.image}
                     onError={(event) => {
                       const image = event.currentTarget;
-                      if (image.src.endsWith('/123.webp')) image.src = '/123.jpg';
+                      if (image.src.endsWith('/123.webp')) image.src = '/123.webp';
                     }}
                     alt="Fahad, Owner of FJX Studio"
                     className="h-full w-full object-contain object-bottom brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-[1.03]"
