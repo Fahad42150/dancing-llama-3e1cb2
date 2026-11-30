@@ -815,23 +815,8 @@
       "permanent": true
     },
     {
-      "source": "/blog/virtual-assistant-freelance-sites",
-      "destination": "/best-virtual-assistant-freelance-sites-services-usa-canada/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/virtual-assistant-freelance-sites/",
-      "destination": "/best-virtual-assistant-freelance-sites-services-usa-canada/",
-      "permanent": true
-    },
-    {
       "source": "/custom-apparel-store-management",
       "destination": "/custom-apparel-store-management/",
-      "permanent": true
-    },
-    {
-      "source": "/team-store-management",
-      "destination": "/team-store-management/",
       "permanent": true
     },
     {
@@ -848,6 +833,66 @@
         }
       ],
       "destination": "https://www.fjxstudio.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/watch/fjx-studio-video-v-oql-_u0lo",
+      "destination": "https://www.youtube.com/watch?v=v-oql-_u0lo",
+      "permanent": true
+    },
+    {
+      "source": "/watch/fjx-studio-video-v-oql-_u0lo/",
+      "destination": "https://www.youtube.com/watch?v=v-oql-_u0lo",
+      "permanent": true
+    },
+    {
+      "source": "/watch/fjx-studio-bookkeeping-administrative-support",
+      "destination": "/bookkeeping-administrative-support/",
+      "permanent": true
+    },
+    {
+      "source": "/watch/fjx-studio-bookkeeping-administrative-support/",
+      "destination": "/bookkeeping-administrative-support/",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-product-catalog-management",
+      "destination": "/ecommerce-online-store-product-catalog-management/",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-product-catalog-management/",
+      "destination": "/ecommerce-online-store-product-catalog-management/",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-assistant-services",
+      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-assistant-services/",
+      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virtual-assistant-freelance-sites",
+      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virtual-assistant-freelance-sites/",
+      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "permanent": true
+    },
+    {
+      "source": "/team-store-management",
+      "destination": "/custom-apparel-store-management/",
+      "permanent": true
+    },
+    {
+      "source": "/team-store-management/",
+      "destination": "/custom-apparel-store-management/",
       "permanent": true
     }
   ]
