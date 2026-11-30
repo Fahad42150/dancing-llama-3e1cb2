@@ -7,7 +7,7 @@ const teamMembers = [
     role: 'Owner',
     description:
       'Fahad leads FJX Studio, guiding its day-to-day direction and commitment to dependable eCommerce store support. He works to build practical solutions, strong client relationships and a consistently high standard of service.',
-    image: '/fahad-team-portrait.webp',
+    image: '/fahad-team-portrait.jpg',
   },
   {
     name: 'Jill Miles',
@@ -47,13 +47,13 @@ export default function Team() {
               className="group overflow-hidden rounded-3xl border border-charcoal-100 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-parrot-200 hover:shadow-card sm:p-8"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="mb-7 flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-white via-parrot-50 to-parrot-100">
+              <div className="mb-7 flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#f8fbf5] via-[#eef8e9] to-[#e3f2dc]">
                 {member.image ? (
                   <img
                     src={member.image}
                     onError={(event) => {
                       const image = event.currentTarget;
-                      if (image.src.endsWith('/fahad-team-portrait.webp')) image.src = '/123.webp';
+                      if (image.src.endsWith('/fahad-team-portrait.jpg')) image.src = '/123.webp';
                     }}
                     alt="Fahad, Owner of FJX Studio"
                     className="h-full w-full object-contain object-bottom brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-[1.03]"
