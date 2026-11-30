@@ -14,24 +14,24 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await walk(full);
-    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name.toLowerCase() !== 'index.html' && !entry.name.toLowerCase().startsWith('yandex_')) await update(full);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && full !== path.join(ROOT, 'index.html') && !entry.name.toLowerCase().startsWith('yandex_')) await update(full);
   }
 }
 
 async function update(file) {
   let html = await fs.readFile(file, 'utf8');
-  if (!/<body\\b/i.test(html) || /class=[\"'][^\"']*\\bfjx-home-menu-link\\b/i.test(html)) return;
-  if (!html.includes('.fjx-home-menu-link{')) html = html.replace(/<\\/head>/i, '<style>' + STYLE + '</style></head>');
+  if (!/<body\b/i.test(html) || /class=["'][^"']*\bfjx-home-menu-link\b/i.test(html)) return;
+  if (!html.includes('.fjx-home-menu-link{')) html = html.replace(/<\/head>/i, '<style>' + STYLE + '</style></head>');
   const link = '<a class="fjx-home-menu-link" href="/" aria-label="Home">Home</a>';
-  if (/<header\\b/i.test(html)) {
-    if (/<a\\b[^>]*class=[\"'][^\"']*\\bbrand\\b[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/a>/i.test(html)) {
-      html = html.replace(/(<a\\b[^>]*class=[\"'][^\"']*\\bbrand\\b[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/a>)/i, '$1' + link);
+  if (/<header\b/i.test(html)) {
+    if (/<a\b[^>]*class=["'][^"']*\bbrand\b[^"']*["'][^>]*>[\s\S]*?<\/a>/i.test(html)) {
+      html = html.replace(/(<a\b[^>]*class=["'][^"']*\bbrand\b[^"']*["'][^>]*>[\s\S]*?<\/a>)/i, '$1' + link);
     } else {
-      html = html.replace(/(<header\\b[^>]*>)/i, '$1' + link);
+      html = html.replace(/(<header\b[^>]*>)/i, '$1' + link);
     }
   } else {
     const header = '<header class="top fjx-generated-header"><div class="wrap"><a class="brand" href="/">FJX <span>Studio</span></a>' + link + '</div></header>';
-    html = html.replace(/<body\\b[^>]*>/i, '$&' + header);
+    html = html.replace(/<body\b[^>]*>/i, '$&' + header);
   }
   await fs.writeFile(file, html);
 }
