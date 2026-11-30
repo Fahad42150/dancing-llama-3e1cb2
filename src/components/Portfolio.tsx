@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, FolderGit2, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ExternalLink, FolderGit2, ShoppingBag } from 'lucide-react';
 import { stores } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -33,6 +33,15 @@ export default function Portfolio() {
           {stores.map((store, idx) => (
             <StoreCard key={store.id} store={store} index={idx} />
           ))}
+        </div>
+        <div className="mt-12 flex justify-center">
+          <a
+            href="/portfolio/"
+            className="group inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500"
+          >
+            View More Projects
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
       </div>
     </section>
