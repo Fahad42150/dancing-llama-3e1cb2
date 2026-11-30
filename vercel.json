@@ -877,22 +877,22 @@
     },
     {
       "source": "/blog/virtual-assistant-freelance-sites",
-      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "destination": "/blog/virtual-assistant-freelance-sites-services-usa-canada/",
       "permanent": true
     },
     {
       "source": "/blog/virtual-assistant-freelance-sites/",
-      "destination": "/best-virtual-assistant-services-usa-canada/",
+      "destination": "/blog/virtual-assistant-freelance-sites-services-usa-canada/",
       "permanent": true
     },
     {
       "source": "/team-store-management",
-      "destination": "/custom-apparel-store-management/",
+      "destination": "/team-store-management/",
       "permanent": true
     },
     {
       "source": "/team-store-management/",
-      "destination": "/custom-apparel-store-management/",
+      "destination": "/team-store-management/",
       "permanent": true
     }
   ]
