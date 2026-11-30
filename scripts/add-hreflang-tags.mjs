@@ -95,18 +95,23 @@ function updateFile(file) {
   const canonical = canonicalMatch[1];
   const links = desiredLinks(relativePath, canonical)
     .map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" />`)
-    .join('\n');
+    .join('
+');
 
   html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, '');
   const freshCanonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
   if (!freshCanonical) return false;
-  html = html.replace(freshCanonical[0], `${freshCanonical[0]}\n${links}`);
+  html = html.replace(freshCanonical[0], `${freshCanonical[0]}
+${links}`);
   fs.writeFileSync(file, html);
   return true;
 }
 
 let updated = 0;
-const rootHtmlFiles = fs.readdirSync(root, { withFileTypes: true })\n  .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name !== 'index.html' && !/^yandex_|^cd91a0d7e7a6ba0e/i.test(entry.name))\n  .map((entry) => path.join(root, entry.name));\nconst htmlFiles = [path.join(root, 'index.html'), ...rootHtmlFiles, ...collectHtml(publicDir)];
+const rootHtmlFiles = fs.readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name !== 'index.html' && !/^yandex_|^cd91a0d7e7a6ba0e/i.test(entry.name))
+  .map((entry) => path.join(root, entry.name));
+const htmlFiles = [path.join(root, 'index.html'), ...rootHtmlFiles, ...collectHtml(publicDir)];
 for (const file of htmlFiles) {
   if (fs.existsSync(file) && updateFile(file)) updated += 1;
 }
