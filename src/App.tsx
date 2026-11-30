@@ -5,6 +5,7 @@ import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
+import Team from '@/components/Team';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -19,6 +20,7 @@ export default function App() {
         <Portfolio />
         <Pricing />
         <Testimonials />
+        <Team />
         <Contact />
       </main>
       <Footer />
