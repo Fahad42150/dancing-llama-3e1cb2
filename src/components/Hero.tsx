@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="animate-fade-up">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-parrot-200 bg-parrot-50 px-4 py-2 text-sm font-medium text-charcoal-700">
             <Zap size={16} className="text-parrot-500" />
-            InkSoft-focused eCommerce support for the USA & Canada
+            Remote InkSoft & eCommerce store support for businesses across the USA and Canada
           </div>
 
           <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-charcoal-900 text-balance sm:text-5xl lg:text-6xl">
