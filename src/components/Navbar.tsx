@@ -4,7 +4,6 @@ import { Menu, X } from 'lucide-react';
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const navLinks = [
-  { label: 'Home', href: '/' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '/services/' },
   { label: 'Portfolio', href: '#portfolio' },
