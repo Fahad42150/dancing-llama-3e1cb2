@@ -7,8 +7,20 @@ import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import PortfolioPage from '@/components/PortfolioPage';
 
 export default function App() {
+  const isPortfolioPage = window.location.pathname.replace(/\/+$/, '') === '/portfolio';
+
+  if (isPortfolioPage) {
+    return (
+      <div className="min-h-screen bg-white">
+        <PortfolioPage />
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
