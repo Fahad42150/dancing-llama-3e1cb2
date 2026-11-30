@@ -3,14 +3,6 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/portfolio",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/portfolio/",
-      "destination": "/index.html"
-    },
-    {
       "source": "/service",
       "destination": "/services/index.html"
     },
