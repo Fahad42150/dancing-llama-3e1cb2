@@ -121,5 +121,43 @@ async function update(file) {
   await fs.writeFile(file, html);
 }
 
+async function ensureContactPage() {
+  const dir = path.join(ROOT, 'contact');
+  const file = path.join(dir, 'index.html');
+  await fs.mkdir(dir, { recursive: true });
+  try {
+    await fs.access(file);
+  } catch {
+    const page = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact FJX Studio | eCommerce and InkSoft Store Support</title>
+<meta name="description" content="Contact FJX Studio about InkSoft store management, eCommerce product catalog support and online store operations for businesses in the USA and Canada.">
+<link rel="canonical" href="https://www.fjxstudio.com/contact/">
+<meta name="robots" content="index,follow">
+</head>
+<body>
+<main>
+<section id="contact" class="fjx-global-section">
+<div class="fjx-global-wrap">
+<p class="fjx-global-kicker">Get In Touch</p>
+<h1>Contact FJX Studio</h1>
+<p class="fjx-global-intro">Tell us about your InkSoft store, eCommerce catalog or online store operations requirements. We support businesses serving the United States and Canada.</p>
+<div class="fjx-global-team-grid">
+<div class="fjx-global-team-card"><h2>Email Our Team</h2><p>Send your project details and we will reply by email.</p><p><a href="mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio">sales@fjxstudio.com</a></p></div>
+<div class="fjx-global-team-card"><h2>Book a Consultation</h2><p>Choose a suitable time to discuss your requirements.</p><p><a href="${BOOK_NOW}" target="_blank" rel="noopener noreferrer">Book Now</a></p></div>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>`;
+    await fs.writeFile(file, page, 'utf8');
+  }
+}
+
+await ensureContactPage();
 await walk(ROOT);
 console.log('[sitewide-layout] Standardized headers and footers; added missing Team and Portfolio sections to all static HTML pages.');
