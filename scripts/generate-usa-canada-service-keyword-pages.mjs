@@ -25,9 +25,11 @@ const services = [
     name: "Website Design and Development",
     short: "Custom website design and development for businesses that need a clear, responsive and easy-to-manage online presence.",
     audience: "small businesses, service providers, retailers and growing brands",
+    platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify"],
+    metaDescription: "Website design and development for US and Canadian businesses using WordPress, Webflow, Wix, Squarespace and Shopify. Responsive pages, forms and SEO setup.",
     cards: [
-      ["Responsive website design", "Plan a consistent desktop, tablet and mobile experience with clear navigation, readable content and focused calls to action."],
-      ["Website development", "Build agreed pages and functionality around your business goals, content, brand assets and technical requirements."],
+      ["Responsive website design", "Design responsive WordPress, Webflow, Wix, Squarespace or Shopify pages with clear navigation, mobile layouts, contact forms and conversion-focused calls to action."],
+      ["Website development", "Develop WordPress pages and blocks, Webflow CMS layouts, Wix or Squarespace sections, and Shopify theme sections or storefront features within the agreed platform scope."],
       ["Landing pages and content", "Create service, campaign and information pages with a logical hierarchy and search-friendly page content."],
       ["Quality checks and handover", "Review links, forms, responsive layouts and key page elements, then provide an organized handover."]
     ],
@@ -47,11 +49,13 @@ const services = [
     name: "Online Store Products Upload and Update",
     short: "Accurate online store product uploads and listing updates, including product details, images, categories, variants and approved changes.",
     audience: "eCommerce businesses, online retailers, wholesalers and growing product brands",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce","Wix Stores"],
+    metaDescription: "Upload and update products on Shopify, WooCommerce, Amazon, eBay, Etsy and Walmart. Product titles, images, variants, SKUs, CSV imports and SEO details.",
     cards: [
-      ["Bulk product uploads", "Prepare and upload product records from approved spreadsheets or source files using the agreed store workflow."],
-      ["Product descriptions and attributes", "Enter titles, descriptions, specifications, tags, categories and other supplied product information consistently."],
-      ["Images and product organization", "Upload supplied images, organize product categories and check that listings display the intended assets."],
-      ["Listing corrections and updates", "Revise existing product details, replace images and apply client-approved content or availability changes."]
+      ["Bulk product uploads", "Upload products individually or in bulk to Shopify and WooCommerce; prepare Amazon Seller Central flat files, eBay listings, Etsy listings or Walmart Marketplace catalog data where account/category requirements allow."],
+      ["Product descriptions and attributes", "Enter product titles, SEO descriptions, bullet points, tags, product types, vendor/brand, attributes, weights and category fields using your approved product data."],
+      ["Images and product organization", "Upload and order product photos, add image alt text where supported, assign Shopify collections or WooCommerce categories, and map Amazon/eBay/Etsy listing images to the correct items."],
+      ["Listing corrections and updates", "Edit Shopify and WooCommerce listings, revise Amazon/eBay/Etsy product details, update variants and approved price or stock fields, and correct catalog errors."]
     ],
     steps: [
       ["Review product source files", "Check spreadsheets, image folders, category rules, required fields and any existing product conventions."],
@@ -69,10 +73,12 @@ const services = [
     name: "Online Store SKU Upload, Update and Management",
     short: "Structured SKU entry, product identifier cleanup and catalog maintenance for online stores with changing products and variants.",
     audience: "online retailers, distributors, wholesalers and multi-SKU product catalogs",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Walmart Marketplace","BigCommerce"],
+    metaDescription: "Shopify, WooCommerce, Amazon and eBay SKU upload and catalog management. Update variant SKUs, barcodes, inventory fields and bulk CSV product data.",
     cards: [
       ["SKU creation from your rules", "Apply your approved SKU format and naming rules to product records; confirm any new code conventions before entry."],
-      ["SKU uploads and bulk edits", "Import or update SKU values from validated spreadsheets and map them to the correct products and variants."],
-      ["Variant and inventory references", "Organize SKU relationships for sizes, colors, bundles and other variants using your supplied product data."],
+      ["SKU uploads and bulk edits", "Import SKU, barcode/GTIN/UPC and variant identifiers from Excel or CSV; map values to Shopify variants, WooCommerce variations and marketplace listing records."],
+      ["Variant and inventory references", "Set or correct variant-level SKUs for size, color and pack options; reconcile parent/child relationships and variation attributes in Shopify, WooCommerce and supported marketplace templates."],
       ["Catalog checks and exception lists", "Identify missing, duplicated or inconsistent identifiers and return exceptions for your approval."]
     ],
     steps: [
@@ -91,10 +97,12 @@ const services = [
     name: "Online Shop Store Setup, Design, Development and Build",
     short: "End-to-end online shop setup and build support, from storefront structure and design through product organization and launch checks.",
     audience: "new online sellers, retailers, makers and businesses moving into eCommerce",
+    platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart"],
+    metaDescription: "Build an online store with Shopify, WooCommerce, BigCommerce, Wix or Squarespace. Store design, product setup, collections, payments and launch checks.",
     cards: [
-      ["Store platform and structure", "Set up the agreed store foundation, navigation, collections or categories and essential storefront pages."],
-      ["Theme and storefront design", "Configure the selected theme and align typography, colors, imagery and page sections with your brand."],
-      ["Products and store settings", "Add supplied products and configure agreed shipping, tax, payment and store settings with client authorization."],
+      ["Store platform and structure", "Configure Shopify, WooCommerce, BigCommerce, Wix Stores, Squarespace Commerce or OpenCart foundations, including menus, collections/categories, policy pages and storefront settings."],
+      ["Theme and storefront design", "Customize a Shopify theme, WordPress WooCommerce theme, BigCommerce storefront or Wix/Squarespace store design using your brand assets and approved layout."],
+      ["Products and store settings", "Add sample or supplied catalog items, configure product options and collections, and assist with shipping zones, tax settings and payment-provider setup under your account authorization."],
       ["Pre-launch review", "Check core pages, product presentation, navigation and test workflows before the store is handed over."]
     ],
     steps: [
@@ -113,6 +121,8 @@ const services = [
     name: "Website Update and Redesign",
     short: "Website updates and redesign support to refresh page layouts, improve content clarity, fix presentation issues and keep business information current.",
     audience: "business owners, service companies, online retailers and organizations with existing websites",
+    platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify"],
+    metaDescription: "Update or redesign WordPress, Webflow, Wix, Squarespace and Shopify websites. Refresh layouts, fix pages, improve mobile design and preserve URLs.",
     cards: [
       ["Visual redesign and layout refresh", "Improve page hierarchy, spacing, typography, imagery and calls to action while respecting your brand."],
       ["Content and page updates", "Revise supplied text, service details, images, links, banners and other website content."],
@@ -135,6 +145,8 @@ const services = [
     name: "Online Store Setup, Design, Development and Build",
     short: "Online store setup and development for businesses preparing a new eCommerce storefront or rebuilding an existing shopping experience.",
     audience: "eCommerce startups, established retailers, product brands and wholesale businesses",
+    platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart"],
+    metaDescription: "Set up and build Shopify, WooCommerce, BigCommerce, Wix and OpenCart stores. Theme design, product catalog, collections, shipping and payment setup.",
     cards: [
       ["Store setup and navigation", "Configure the store foundation, menus, collections, product categories and essential customer-facing pages."],
       ["Storefront design and customization", "Apply an approved theme or design direction, with consistent branding and clear shopping paths."],
@@ -157,10 +169,12 @@ const services = [
     name: "Online Shop Pricing, Products and Supplier Updates",
     short: "Online shop administration for approved price changes, product data updates, supplier information and catalog corrections.",
     audience: "online retailers, wholesalers, distributors and businesses working with multiple suppliers",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce"],
+    metaDescription: "Update product prices, supplier details and catalog data on Shopify, WooCommerce, Amazon, eBay and Walmart. Bulk CSV edits, SKU and inventory corrections.",
     cards: [
-      ["Product pricing updates", "Apply client-approved retail, sale or wholesale prices from supplied price lists and effective dates."],
-      ["Supplier and vendor data", "Update supplied supplier names, references, product costs and related catalog fields where supported."],
-      ["Product details and catalog fixes", "Correct titles, descriptions, attributes, images, categories and other agreed listing information."],
+      ["Product pricing updates", "Apply approved regular, sale and wholesale price changes in Shopify, WooCommerce, Amazon Seller Central, eBay and Walmart Marketplace using your dated CSV or spreadsheet."],
+      ["Supplier and vendor data", "Update vendor/brand, supplier SKU, cost and source references in Shopify or WooCommerce fields, product metafields or approved catalog sheets; update marketplace attributes where the platform permits."],
+      ["Product details and catalog fixes", "Fix product titles, descriptions, images, category mappings, variants, SKU/barcode fields, inventory quantities and listing attributes across supported stores and marketplaces."],
       ["Change checks and reporting", "Compare updated records against source files and report missing values, conflicts or items needing approval."]
     ],
     steps: [
@@ -183,7 +197,7 @@ function buildPage(service, country) {
   const otherUrl = baseUrl + "/" + service.slug + "-" + other.code + "/";
   const title = service.name + " in " + country.name;
   const pageTitle = title + " | FJX Studio";
-  const description = service.short + " Remote support for businesses serving customers in " + country.name + ".";
+  const description = service.metaDescription + " Serving businesses in " + country.name + ".";
   const lead = "FJX Studio provides remote " + service.name.toLowerCase() + " support for " + service.audience + " serving customers across " + country.name + ". Work is scoped around your platform, supplied information, approvals and business requirements.";
   const locationCopy = country.locationNote + " " + country.locations + ". These are example search areas, not FJX Studio office addresses; support is delivered remotely.";
   const cards = service.cards.map(([h,p]) => '<article class="item"><h3>' + esc(h) + '</h3><p class="muted">' + esc(p) + '</p></article>').join("");
@@ -196,6 +210,7 @@ function buildPage(service, country) {
     '<section class="hero"><div class="wrap"><div class="eyebrow">' + esc(service.name + " · " + country.label) + '</div><h1>' + esc(title) + '</h1><p class="lead">' + esc(lead) + '</p><a class="cta" href="#contact">Discuss Your Requirements</a>' + media + '</div></section>',
     '<section class="section"><div class="wrap"><h2>' + esc(service.name) + '</h2><p class="lead">' + esc(description) + '</p><div class="grid">' + cards + '</div></div></section>',
     '<section class="section band"><div class="wrap"><h2>How FJX Studio supports your workflow</h2><div class="grid">' + steps + '</div></div></section>',
+    '<section class="section"><div class="wrap"><h2>Platforms and marketplaces supported</h2><p class="lead">FJX Studio can assist with the platforms most relevant to this service, subject to your account access, platform rules and project scope.</p><div class="links">' + service.platforms.map(p => '<span class="service-card">' + esc(p) + '</span>').join('') + '</div><p class="muted">Marketplace category approvals, seller account eligibility, API/import limits and third-party app subscriptions are controlled by each platform and remain subject to its current requirements.</p></div></section>',
     '<section class="section"><div class="wrap"><h2>Location-based service coverage</h2><p class="lead">' + esc(locationCopy) + '</p><p class="muted">City and postal-code references help describe the market areas this remote service can support. They do not imply a local office, physical presence or guaranteed in-person availability.</p></div></section>',
     '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' + faqs + '</div><p class="muted">FJX Studio is an independent service provider. Project scope, platform access, supplied assets and approval responsibilities are agreed before work begins.</p><a class="cta" href="#contact">Request a Consultation</a></div></section>',
     '<section class="section band"><div class="wrap"><h2>Explore related services</h2><div class="links"><a href="' + otherUrl + '">' + esc(service.name + " — " + other.label) + '</a><a href="/services/">All FJX Studio services</a><a href="/inksoft-store-management/">InkSoft Store Management</a></div></div></section>',
