@@ -26,7 +26,7 @@ const services = [
     short: "Custom website design and development for businesses that need a clear, responsive and easy-to-manage online presence.",
     audience: "small businesses, service providers, retailers and growing brands",
     platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify","Custom-built websites","Custom web applications","Business dashboards and portals"],
-    metaDescription: "Website design and development for US and Canadian businesses using WordPress, Webflow, Wix, Squarespace and Shopify. Responsive pages, forms and SEO setup.",
+    metaDescription: "Website design, custom software and web app development for WordPress, Webflow, Wix, Squarespace and Shopify businesses.",
     cards: [
       ["Responsive website design", "Design responsive WordPress, Webflow, Wix, Squarespace or Shopify pages with clear navigation, mobile layouts, contact forms and conversion-focused calls to action."],
       ["Website development", "Develop WordPress pages and blocks, Webflow CMS layouts, Wix or Squarespace sections, and Shopify theme sections or storefront features within the agreed platform scope."],
@@ -51,7 +51,7 @@ const services = [
     short: "Accurate online store product uploads and listing updates, including product details, images, categories, variants and approved changes.",
     audience: "eCommerce businesses, online retailers, wholesalers and growing product brands",
     platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce","Wix Stores","Custom product catalog software","Marketplace integrations","Multichannel listing tools"],
-    metaDescription: "Upload and update products on Shopify, WooCommerce, Amazon, eBay, Etsy and Walmart. Product titles, images, variants, SKUs, CSV imports and SEO details.",
+    metaDescription: "Shopify, WooCommerce, Amazon, eBay and Etsy product uploads, marketplace listings, bulk CSV updates and custom catalog software.",
     cards: [
       ["Bulk product uploads", "Upload products individually or in bulk to Shopify and WooCommerce; prepare Amazon Seller Central flat files, eBay listings, Etsy listings or Walmart Marketplace catalog data where account/category requirements allow."],
       ["Product descriptions and attributes", "Enter product titles, SEO descriptions, bullet points, tags, product types, vendor/brand, attributes, weights and category fields using your approved product data."],
@@ -76,7 +76,7 @@ const services = [
     short: "Structured SKU entry, product identifier cleanup and catalog maintenance for online stores with changing products and variants.",
     audience: "online retailers, distributors, wholesalers and multi-SKU product catalogs",
     platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Walmart Marketplace","BigCommerce","Custom inventory and SKU software","Marketplace integrations","Product information management (PIM) tools"],
-    metaDescription: "Shopify, WooCommerce, Amazon and eBay SKU upload and catalog management. Update variant SKUs, barcodes, inventory fields and bulk CSV product data.",
+    metaDescription: "SKU upload and inventory management for Shopify, WooCommerce, Amazon and eBay, with marketplace syncing and custom catalog software.",
     cards: [
       ["SKU creation from your rules", "Apply your approved SKU format and naming rules to product records; confirm any new code conventions before entry."],
       ["SKU uploads and bulk edits", "Import SKU, barcode/GTIN/UPC and variant identifiers from Excel or CSV; map values to Shopify variants, WooCommerce variations and marketplace listing records."],
@@ -101,7 +101,7 @@ const services = [
     short: "End-to-end online shop setup and build support, from storefront structure and design through product organization and launch checks.",
     audience: "new online sellers, retailers, makers and businesses moving into eCommerce",
     platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart","Custom eCommerce software","Marketplace integrations","Custom storefronts"],
-    metaDescription: "Build an online store with Shopify, WooCommerce, BigCommerce, Wix or Squarespace. Store design, product setup, collections, payments and launch checks.",
+    metaDescription: "Build Shopify, WooCommerce and BigCommerce stores with custom eCommerce software, marketplace integrations and product setup.",
     cards: [
       ["Store platform and structure", "Configure Shopify, WooCommerce, BigCommerce, Wix Stores, Squarespace Commerce or OpenCart foundations, including menus, collections/categories, policy pages and storefront settings."],
       ["Theme and storefront design", "Customize a Shopify theme, WordPress WooCommerce theme, BigCommerce storefront or Wix/Squarespace store design using your brand assets and approved layout."],
@@ -126,7 +126,7 @@ const services = [
     short: "Website updates and redesign support to refresh page layouts, improve content clarity, fix presentation issues and keep business information current.",
     audience: "business owners, service companies, online retailers and organizations with existing websites",
     platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify","Custom-built websites","Custom web applications","Business dashboards and portals"],
-    metaDescription: "Update or redesign WordPress, Webflow, Wix, Squarespace and Shopify websites. Refresh layouts, fix pages, improve mobile design and preserve URLs.",
+    metaDescription: "Website redesign, custom software and web app updates for WordPress, Webflow, Wix, Squarespace and Shopify sites.",
     cards: [
       ["Visual redesign and layout refresh", "Improve page hierarchy, spacing, typography, imagery and calls to action while respecting your brand."],
       ["Content and page updates", "Revise supplied text, service details, images, links, banners and other website content."],
@@ -151,7 +151,7 @@ const services = [
     short: "Online store setup and development for businesses preparing a new eCommerce storefront or rebuilding an existing shopping experience.",
     audience: "eCommerce startups, established retailers, product brands and wholesale businesses",
     platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart","Custom eCommerce software","Marketplace integrations","Custom storefronts"],
-    metaDescription: "Set up and build Shopify, WooCommerce, BigCommerce, Wix and OpenCart stores. Theme design, product catalog, collections, shipping and payment setup.",
+    metaDescription: "Online store setup for Shopify, WooCommerce and BigCommerce with custom software features, product catalogs and marketplace integrations.",
     cards: [
       ["Store setup and navigation", "Configure the store foundation, menus, collections, product categories and essential customer-facing pages."],
       ["Storefront design and customization", "Apply an approved theme or design direction, with consistent branding and clear shopping paths."],
@@ -176,7 +176,7 @@ const services = [
     short: "Online shop administration for approved price changes, product data updates, supplier information and catalog corrections.",
     audience: "online retailers, wholesalers, distributors and businesses working with multiple suppliers",
     platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce","Custom catalog management software","Marketplace integrations","Multichannel inventory tools"],
-    metaDescription: "Update product prices, supplier details and catalog data on Shopify, WooCommerce, Amazon, eBay and Walmart. Bulk CSV edits, SKU and inventory corrections.",
+    metaDescription: "Product pricing, supplier updates and marketplace catalog management for Shopify, WooCommerce, Amazon and eBay, plus custom catalog tools.",
     cards: [
       ["Product pricing updates", "Apply approved regular, sale and wholesale price changes in Shopify, WooCommerce, Amazon Seller Central, eBay and Walmart Marketplace using your dated CSV or spreadsheet."],
       ["Supplier and vendor data", "Update vendor/brand, supplier SKU, cost and source references in Shopify or WooCommerce fields, product metafields or approved catalog sheets; update marketplace attributes where the platform permits."],
