@@ -40,20 +40,26 @@ export default function About() {
               InkSoft-Focused eCommerce Store Support
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-charcoal-500">
-              FJX Studio provides remote eCommerce store setup, product catalog
-              management and ongoing store administration for businesses
-              serving customers in the United States and Canada. Our primary
-              specialty is InkSoft, supporting apparel decorators, screen
-              printers, team dealers, schools, clubs and promotional product
-              businesses.
+              Since 2014, FJX Studio has provided professional eCommerce store
+              management, product catalog management, product listing, data
+              entry and virtual assistant services to businesses across the
+              United States and Canada. We help eCommerce brands, online
+              retailers, apparel companies and growing businesses manage daily
+              operations, maintain accurate product catalogs, streamline order
+              processing and keep their online stores updated.
             </p>
             <p className="mt-4 text-base leading-relaxed text-charcoal-500">
-              Depending on the project, we also assist with Shopify,
-              WooCommerce on WordPress and Chipply workflows. Typical tasks
-              include product uploads, SKU and variant updates, listing
-              maintenance, artwork coordination, approved inventory changes
-              and administrative order support. Work is completed against an
-              agreed task list, access level and approval process.
+              We support a wide range of eCommerce platforms, marketplaces and
+              custom-built systems, including Shopify, WooCommerce, Wix,
+              InkSoft, Chipply and OrderMyGear. Our services include product
+              uploads and catalog updates, product descriptions and variations,
+              order processing and status updates, returns and refunds
+              coordination, inventory and SKU management, website updates,
+              product image editing and design, bookkeeping and accounting
+              assistance, social media management, and general administrative
+              virtual assistant support. From individual tasks to ongoing store
+              operations, we provide flexible support based on each client's
+              requirements and agreed workflows.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
