@@ -1,10 +1,10 @@
 const clientLogos = [
   { src: '/images/client-logos/6971452cbfff2456b5c4248e.webp', alt: 'Client partner logo' },
   { src: '/images/client-logos/854221473_39756464777285055_7813622393921323408_n.jfif', alt: 'Client partner logo' },
-  { src: '/images/client-logos/header-logo.png', alt: 'Client partner logo' },
-  { src: '/images/client-logos/images (1).png', alt: 'Client partner logo' },
+  { src: '/images/client-logos/header-logo.webp', alt: 'Client partner logo' },
+  { src: '/images/client-logos/images (1).webp', alt: 'Client partner logo' },
   { src: '/images/client-logos/images.jfif', alt: 'Client partner logo' },
-  { src: '/images/client-logos/images.png', alt: 'Client partner logo' },
+  { src: '/images/client-logos/images.webp', alt: 'Client partner logo' },
 ];
 
 export default function ClientLogoCarousel() {
