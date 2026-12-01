@@ -53,7 +53,10 @@ export default function Team() {
                     src={member.image}
                     onError={(event) => {
                       const image = event.currentTarget;
-                      if (image.src.endsWith('/fahad-team-portrait.webp')) image.src = '/123.webp';
+                      image.onerror = null;
+                      const initials = member.name === 'Jill Miles' ? 'JM' : 'F';
+                      const avatar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3f8ed"/><stop offset="1" stop-color="#dcebd2"/></linearGradient></defs><rect width="600" height="600" rx="48" fill="url(#bg)"/><circle cx="300" cy="220" r="105" fill="#b7c9aa"/><path d="M105 570c18-125 91-195 195-195s177 70 195 195" fill="#8ba77b"/><text x="300" y="530" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#fff">${initials}</text></svg>`;
+                      image.src = `data:image/svg+xml,${encodeURIComponent(avatar)}`;
                     }}
                     alt={`${member.name}, ${member.role} at FJX Studio`}
                     className={`h-full w-full ${index === 0 ? "object-contain object-bottom" : "object-cover object-center"} brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-[1.03]`}
