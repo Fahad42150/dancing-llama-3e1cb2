@@ -27,13 +27,30 @@ export default function Hero() {
             Operations Support
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-charcoal-500">
-            FJX Studio helps apparel decorators, screen printers, team dealers
-            and promotional product businesses manage InkSoft stores, product
-            catalogs and daily online store tasks. We support product uploads,
-            listing updates, store setup and order administration, with
-            additional project support for Shopify, WooCommerce and Chipply.
-          </p>
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-charcoal-500">
+            <p>
+              FJX Studio provides reliable eCommerce store management and
+              virtual business support to apparel decorators, screen printers,
+              team dealers, promotional product companies, skincare and beauty
+              brands, fashion retailers, startups, online stores, and businesses
+              across a wide range of industries in the USA and Canada.
+            </p>
+            <p>
+              We help businesses streamline their online operations by managing
+              product uploads, product listings, catalog organization, store
+              setup, updates, and order administration—keeping their eCommerce
+              stores organized, accurate, and running smoothly.
+            </p>
+            <p>
+              With expertise in InkSoft, Shopify, and Chipply, along with
+              experience supporting WooCommerce and other popular eCommerce
+              platforms, we offer flexible solutions tailored to your business
+              needs. Whether you're an established company, a growing brand, or
+              a startup launching your first online store, FJX Studio provides
+              dependable support to simplify daily operations and help your
+              business grow.
+            </p>
+          </div>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
