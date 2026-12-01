@@ -2,12 +2,76 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve('public');
-const STYLE = [
-  '.fjx-home-menu-link{display:inline-block;margin-left:24px;padding:8px 0;color:inherit;text-decoration:none;font:600 15px/1.3 Arial,sans-serif;white-space:nowrap}',
-  '.fjx-home-menu-link:hover{color:#63831e}',
-  '.fjx-generated-header{padding:20px 0;border-bottom:1px solid var(--line,#e6e9e2);background:#fff}',
-  '.fjx-generated-header .wrap{width:min(1100px,calc(100% - 40px));margin:auto}'
-].join('');
+const BOOK_NOW = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
+
+const STYLE = `
+.fjx-global-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid #e8ece5;backdrop-filter:blur(14px);font-family:Inter,Arial,sans-serif}
+.fjx-global-header *,.fjx-global-footer *,.fjx-global-section *{box-sizing:border-box}
+.fjx-global-header-inner{width:min(1280px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.fjx-global-brand,.fjx-global-footer-brand{display:inline-flex;align-items:center;gap:9px;color:#202326;text-decoration:none;font-weight:850;font-size:21px;white-space:nowrap}
+.fjx-global-brand img{width:36px;height:36px;object-fit:contain}
+.fjx-global-brand span:last-child,.fjx-global-footer-brand span:last-child{color:#638d2c}
+.fjx-global-nav{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+.fjx-global-nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:9px;color:#50585b;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
+.fjx-global-nav a:hover{background:#f2f8e9;color:#202326}
+.fjx-global-nav .fjx-nav-quote{margin-left:6px;border:1px solid #cbd4c3}
+.fjx-global-nav .fjx-nav-book{margin-left:4px;padding:10px 15px;background:#9fe870;color:#17210f;font-weight:800}
+.fjx-global-menu-toggle{display:none;border:1px solid #e4e9e0;border-radius:10px;background:#fff;padding:9px 12px;color:#202326;font-weight:750}
+.fjx-global-section{padding:68px 0;font-family:Inter,Arial,sans-serif;color:#202326}
+.fjx-global-section .fjx-global-wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.fjx-global-kicker{margin:0 0 10px;color:#638d2c;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.fjx-global-section h2{margin:0 0 12px;color:#202326;font-size:clamp(27px,4vw,38px);line-height:1.2;letter-spacing:-.03em}
+.fjx-global-intro{max-width:760px;margin:0 0 28px;color:#626b70;font-size:16px;line-height:1.7}
+.fjx-global-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:30px auto 0}
+.fjx-global-team-card{overflow:hidden;padding:22px;border:1px solid #e6e9e2;border-radius:22px;background:#fff;box-shadow:0 8px 26px rgba(32,35,38,.06)}
+.fjx-global-team-photo{height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:18px;border-radius:15px;background:linear-gradient(135deg,#f8fbf5,#e3f2dc)}
+.fjx-global-team-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.fjx-global-team-card:nth-child(2) .fjx-global-team-photo img{object-fit:cover;object-position:center}
+.fjx-global-team-role{display:inline-block;margin-bottom:10px;padding:6px 11px;border-radius:99px;background:#eff8e7;color:#4f7628;font-size:12px;font-weight:800}
+.fjx-global-team-card h3,.fjx-global-project-card h3{margin:0 0 8px;color:#202326;font-size:21px;font-weight:800}
+.fjx-global-team-card p,.fjx-global-project-card p{margin:0;color:#626b70;font-size:14px;line-height:1.7}
+.fjx-global-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.fjx-global-project-card{overflow:hidden;display:flex;flex-direction:column;border:1px solid #e6e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 26px rgba(32,35,38,.06)}
+.fjx-global-project-card img{display:block;width:100%;height:190px;object-fit:cover;object-position:top;background:#f2f5ef}
+.fjx-global-project-body{display:flex;flex:1;flex-direction:column;padding:19px}
+.fjx-global-project-category{margin-bottom:7px;color:#638d2c;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.fjx-global-project-card a{display:inline-flex;align-self:flex-start;margin-top:16px;padding:10px 14px;border-radius:9px;background:#202326;color:#fff;text-decoration:none;font-size:13px;font-weight:750}
+.fjx-global-project-card a:hover{background:#9fe870;color:#17210f}
+.fjx-global-footer{border-top:1px solid #e8e9e7;background:#fff;color:#687078;font-family:Inter,Arial,sans-serif}
+.fjx-global-footer-wrap{width:min(1280px,calc(100% - 48px));margin:auto;padding:54px 0 26px}
+.fjx-global-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px}
+.fjx-global-footer-copy{max-width:430px;margin:15px 0 0;color:#687078;font-size:14px;line-height:1.8}
+.fjx-global-footer-heading{margin:0 0 15px;color:#202326;font-size:13px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+.fjx-global-footer-links,.fjx-global-footer-contact{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.fjx-global-footer a:not(.fjx-global-footer-brand){color:#687078;text-decoration:none;font-size:14px}
+.fjx-global-footer a:hover{color:#638d2c!important}
+.fjx-global-footer-social{display:flex;gap:10px;margin-top:20px}
+.fjx-global-footer-social a{display:flex;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid #e6e9e2;border-radius:11px;font-weight:800}
+.fjx-global-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:38px;padding-top:22px;border-top:1px solid #e8e9e7}
+.fjx-global-footer-bottom p{margin:0;font-size:13px}
+.fjx-global-back-top{padding:9px 13px;border:1px solid #e6e9e2;border-radius:10px}
+@media(max-width:1100px){.fjx-global-header-inner{min-height:70px}.fjx-global-menu-toggle{display:inline-flex}.fjx-global-nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;max-height:calc(100vh - 80px);overflow:auto;flex-direction:column;align-items:stretch;padding:12px 22px 18px;border-bottom:1px solid #e8ece5;background:#fff;box-shadow:0 14px 24px rgba(0,0,0,.08)}.fjx-global-nav.is-open{display:flex}.fjx-global-nav a{justify-content:flex-start;padding:11px 13px}.fjx-global-nav .fjx-nav-quote,.fjx-global-nav .fjx-nav-book{margin:4px 0 0;justify-content:center}}
+@media(max-width:700px){.fjx-global-header-inner,.fjx-global-footer-wrap{width:calc(100% - 32px)}.fjx-global-team-grid,.fjx-global-project-grid,.fjx-global-footer-grid{grid-template-columns:1fr}.fjx-global-section{padding:46px 0}.fjx-global-team-photo{height:230px}.fjx-global-project-card img{height:210px}.fjx-global-footer-bottom{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.fjx-global-header *,.fjx-global-section *,.fjx-global-footer *{scroll-behavior:auto!important;transition:none!important}}
+`;
+
+const NAV = '<header class="fjx-global-header"><div class="fjx-global-header-inner"><a class="fjx-global-brand" href="/" aria-label="FJX Studio home"><img src="/favicon.svg" alt="" width="36" height="36"><span>FJX</span><span>Studio</span></a><button class="fjx-global-menu-toggle" type="button" aria-expanded="false" aria-controls="fjx-global-nav">Menu</button><nav class="fjx-global-nav" id="fjx-global-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/services/">Services</a><a href="#portfolio">Portfolio</a><a href="/articles/">Articles</a><a href="/blog/">Blogs</a><a href="/#pricing">Pricing</a><a href="/#testimonials">Reviews</a><a href="#team">Team</a><a href="/#contact">Contact</a><a class="fjx-nav-quote" href="/#contact">Get a Quote</a><a class="fjx-nav-book" href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book Now</a></nav></div></header>';
+
+const TEAM = '<section id="team" class="fjx-global-section" style="background:#f5f9ef"><div class="fjx-global-wrap"><p class="fjx-global-kicker">Meet the People Behind FJX</p><h2>Our Team</h2><p class="fjx-global-intro">A dedicated team focused on practical eCommerce support, clear communication and lasting client relationships.</p><div class="fjx-global-team-grid"><article class="fjx-global-team-card"><div class="fjx-global-team-photo"><img src="/fahad-team-portrait.webp" alt="Fahad, Owner of FJX Studio" loading="lazy" decoding="async"></div><span class="fjx-global-team-role">Owner</span><h3>Fahad</h3><p>Fahad leads FJX Studio, guiding its day-to-day direction and commitment to dependable eCommerce store support. He works to build practical solutions, strong client relationships and a consistently high standard of service.</p></article><article class="fjx-global-team-card"><div class="fjx-global-team-photo"><img src="/jill-miles-portrait.webp" alt="Jill Miles, USA Consultant at FJX Studio" loading="lazy" decoding="async"></div><span class="fjx-global-team-role">USA Consultant</span><h3>Jill Miles</h3><p>Jill Miles supports FJX Studio as a USA-based consultant, bringing local market perspective and professional guidance to client communication and project coordination.</p></article></div></div></section>';
+
+const projects = [
+  ['WU SOFTBALL','InkSoft · Sports team','/portfolio/wu-softball.webp','https://stores.inksoft.com/wusoftball/shop/home'],
+  ['DBG BASKETBALL','InkSoft · Sports team','/portfolio/dbg-basketball.webp','https://shop.arelistores.com/dbg_basketball/shop/home'],
+  ['TRUKER THOUGH','InkSoft · Print-on-Demand','/portfolio/truck.webp','https://stores.inksoft.com/truck/shop/'],
+  ['TAYLOR MADE FARM','InkSoft · Corporate','/portfolio/taylormadefarm.webp','https://stores.inksoft.com/taylormadefarm/shop/home'],
+  ['BETH CENTER SKI CLUB','InkSoft · Club','/portfolio/bethcentercheer.webp','https://stores.inksoft.com/bethcentercheer/shop/home'],
+  ['FALCON GYMNASTICS','InkSoft · Fundraising','/portfolio/falcon.webp','https://stores.inksoft.com/FalconGymnastics/shop/home']
+];
+const PORTFOLIO = '<section id="portfolio" class="fjx-global-section"><div class="fjx-global-wrap"><p class="fjx-global-kicker">Our Portfolio</p><h2>InkSoft Stores We\'ve Worked On</h2><p class="fjx-global-intro">A selection of InkSoft store projects involving product uploads, catalog organization, storefront setup and product customization. Open an example to view the customer-facing store; project scope varies by client.</p><div class="fjx-global-project-grid">' + projects.map(p => '<article class="fjx-global-project-card"><img src="' + p[2] + '" alt="' + p[0] + ' store example" loading="lazy" decoding="async"><div class="fjx-global-project-body"><span class="fjx-global-project-category">' + p[1] + '</span><h3>' + p[0] + '</h3><p>Product setup, catalog organization and storefront content support.</p><a href="' + p[3] + '" target="_blank" rel="noopener noreferrer">View Live Store ↗</a></div></article>').join('') + '</div></div></section>';
+
+const FOOTER = '<footer class="fjx-global-footer"><div class="fjx-global-footer-wrap"><div class="fjx-global-footer-grid"><div><a class="fjx-global-footer-brand" href="/"><span style="display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:9px;background:#9fe870;color:#17210f">FJ</span>FJX <span>Studio</span></a><p class="fjx-global-footer-copy">We design, build, and manage eCommerce experiences for the USA and Canadian markets. Eight years of experience across Shopify, WooCommerce, InkSoft and more.</p><div class="fjx-global-footer-social"><a href="https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.instagram.com/inksoftonlinestorefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a></div></div><div><h4 class="fjx-global-footer-heading">Navigation</h4><ul class="fjx-global-footer-links"><li><a href="/#portfolio">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/articles/">Articles</a></li><li><a href="/blog/">Blogs</a></li><li><a href="/#about">About</a></li><li><a href="/#testimonials">Reviews</a></li><li><a href="/#team">Team</a></li><li><a href="/#contact">Contact</a></li></ul></div><div><h4 class="fjx-global-footer-heading">Get In Touch</h4><ul class="fjx-global-footer-contact"><li><a href="mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio">sales@fjxstudio.com</a></li><li>Remote support for USA &amp; Canadian markets</li><li><a href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book a Consultation</a></li></ul></div></div><div class="fjx-global-footer-bottom"><p>© ' + new Date().getFullYear() + ' FJX Studio. All rights reserved.</p><a class="fjx-global-back-top" href="#">Back to Top ↑</a></div></div></footer>';
+
+const SCRIPT = '<script id="fjx-global-layout-script">(function(){var b=document.querySelector(".fjx-global-menu-toggle"),n=document.getElementById("fjx-global-nav");if(b&&n){b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));n.classList.toggle("is-open",!o);b.textContent=o?"Menu":"Close";});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("is-open");b.setAttribute("aria-expanded","false");b.textContent="Menu";}});}})();</script>';
 
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -18,22 +82,44 @@ async function walk(dir) {
   }
 }
 
+function replaceBlock(html, tag, replacement) {
+  const re = new RegExp('<' + tag + '\\b[^>]*>[\\s\\S]*?<\\/' + tag + '>', 'i');
+  return re.test(html) ? html.replace(re, replacement) : html;
+}
+
 async function update(file) {
   let html = await fs.readFile(file, 'utf8');
-  if (!/<body\b/i.test(html) || /class=["'][^"']*\bfjx-home-menu-link\b/i.test(html)) return;
-  if (!html.includes('.fjx-home-menu-link{')) html = html.replace(/<\/head>/i, '<style>' + STYLE + '</style></head>');
-  const link = '<a class="fjx-home-menu-link" href="/" aria-label="Home">Home</a>';
-  if (/<header\b/i.test(html)) {
-    if (/<a\b[^>]*class=["'][^"']*\bbrand\b[^"']*["'][^>]*>[\s\S]*?<\/a>/i.test(html)) {
-      html = html.replace(/(<a\b[^>]*class=["'][^"']*\bbrand\b[^"']*["'][^>]*>[\s\S]*?<\/a>)/i, '$1' + link);
-    } else {
-      html = html.replace(/(<header\b[^>]*>)/i, '$1' + link);
-    }
-  } else {
-    const header = '<header class="top fjx-generated-header"><div class="wrap"><a class="brand" href="/">FJX <span>Studio</span></a>' + link + '</div></header>';
-    html = html.replace(/<body\b[^>]*>/i, '$&' + header);
+  if (!/<body\b/i.test(html)) return;
+  if (!html.includes('id="fjx-global-layout-style"')) html = html.replace(/<\/head>/i, '<style id="fjx-global-layout-style">' + STYLE + '</style></head>');
+
+  // Replace every legacy header, including the old standalone Home link, with one responsive shared header.
+  if (/<header\b/i.test(html)) html = replaceBlock(html, 'header', NAV);
+  else html = html.replace(/<body\b[^>]*>/i, '$&' + NAV);
+
+  // Add the same Team and Portfolio sections site-wide without duplicating existing sections.
+  const missingSections = [];
+  if (!/id=["']team["']/i.test(html)) missingSections.push(TEAM);
+  if (!/id=["']portfolio["']/i.test(html)) missingSections.push(PORTFOLIO);
+  if (missingSections.length) {
+    const insert = missingSections.join('');
+    if (/<\/main>/i.test(html)) html = html.replace(/<\/main>/i, insert + '</main>');
+    else if (/<footer\b/i.test(html)) html = html.replace(/<footer\b/i, insert + '<footer');
+    else html = html.replace(/<\/body>/i, insert + '</body>');
   }
+
+  // Normalize the footer across all static pages and remove the redundant Home footer link.
+  if (/<footer\b/i.test(html)) html = replaceBlock(html, 'footer', FOOTER);
+  else html = html.replace(/<\/body>/i, FOOTER + '</body>');
+
+  if (!html.includes('id="fjx-global-layout-script"')) html = html.replace(/<\/body>/i, SCRIPT + '</body>');
+
+  // Ensure contact CTAs never point to a missing in-page target.
+  if (!/id=["']contact["']/i.test(html)) {
+    html = html.replace(/href=["']#contact["']/gi, 'href="/#contact"');
+  }
+
   await fs.writeFile(file, html);
 }
 
 await walk(ROOT);
+console.log('[sitewide-layout] Standardized headers and footers; added missing Team and Portfolio sections to all static HTML pages.');
