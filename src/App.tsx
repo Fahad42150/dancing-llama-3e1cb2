@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
+import FjxStudioVideo from '@/components/FjxStudioVideo';
 import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
 import Pricing from '@/components/Pricing';
@@ -15,6 +16,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <FjxStudioVideo />
         <About />
         <Services />
         <Portfolio />
