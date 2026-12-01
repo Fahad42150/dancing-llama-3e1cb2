@@ -178,9 +178,9 @@ for (const state of states) {
     const dir = path.join(publicDir, "service-areas", state[0], slug);
     fs.mkdirSync(dir, {recursive:true});
     fs.writeFileSync(path.join(dir, "index.html"), page.html, "utf8");
-    const loc = "<loc>" + page.url + "/</loc>";
+    const loc = "<loc>" + page.url + "</loc>";
     if (!sitemap.includes(loc)) {
-      sitemap = sitemap.replace("</urlset>", "  <url><loc>" + page.url + "/</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>\n</urlset>");
+      sitemap = sitemap.replace("</urlset>", "  <url><loc>" + page.url + "</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>\n</urlset>");
     }
     count++;
   }
