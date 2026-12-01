@@ -101,6 +101,28 @@ function contentFor(slug, title) {
     ];
     platforms = ["Canva", "Adobe Photoshop", "Adobe Illustrator", "Figma", "CapCut", "Adobe Premiere Pro", "Instagram", "YouTube", "TikTok"];
     workflow = "Original artwork, fonts, stock assets, music and brand materials must be supplied or licensed for the intended commercial use.";
+  } else if (/virtual-assistant|administrative-assistant|executive-assistant|remote-assistant|personal-assistant/.test(s)) {
+    intro = "This virtual assistant service is structured around the recurring administrative work and software used by the named business type. FJX Studio can provide remote task execution, record maintenance and workflow coordination using your procedures and authorized accounts.";
+    tasks = [
+      ["Inbox, calendar and appointment administration", "Organize business inboxes, label and route messages, prepare draft replies from approved templates, schedule meetings, maintain calendars, send reminders and track follow-up actions."],
+      ["Document preparation and data entry", "Update spreadsheets, CRM records, forms, contact lists, reports, proposals, meeting notes and shared folders; format documents and maintain consistent file naming."],
+      ["Customer, client and team coordination", "Maintain client records, onboarding checklists, service requests, task assignments and follow-up logs; route sensitive or decision-based matters to the responsible team member."],
+      ["Research, reporting and project tracking", "Research permitted business information, compile source-linked summaries, maintain project boards, track deadlines and prepare recurring status reports."],
+      ["Process documentation and recurring operations", "Follow SOPs, update task checklists, maintain shared knowledge bases and identify incomplete information or process exceptions for approval."]
+    ];
+    platforms = ["Google Workspace", "Microsoft 365", "Gmail", "Outlook", "Google Calendar", "Calendly", "Slack", "Zoom", "Asana", "Trello", "ClickUp", "Monday.com", "Notion", "Airtable"];
+    workflow = "Task access, response authority, confidentiality requirements and approval boundaries are agreed before work begins; financial, legal and regulated decisions remain with the client's authorized professionals.";
+  } else if (/customer-support|customer-service|live-chat|email-support|outsourced-customer-support|help-desk|technical-support/.test(s)) {
+    intro = "This customer support service covers the specific service channel and ticket workflow named on the page. FJX Studio can help manage incoming requests, organize cases, use approved response macros and escalate issues according to your support policy.";
+    tasks = [
+      ["Help desk ticket and email support", "Review incoming tickets, categorize requests, apply tags and priorities, use approved macros, update case notes and maintain ticket status through resolution or escalation."],
+      ["Live chat and customer messaging", "Handle routine live-chat and website inquiries, collect order or account details through approved verification steps, provide documented information and transfer complex cases."],
+      ["eCommerce order and returns support", "Check order status, shipment tracking, delivery exceptions, return requests, exchange details and refund status in connected store or carrier systems; process changes only with client authorization."],
+      ["Customer account and knowledge-base updates", "Maintain customer records, contact details, FAQ entries, saved replies, help-center articles and escalation notes to keep support information consistent."],
+      ["Service-level tracking and quality review", "Monitor assigned queues, response-time targets, unresolved tickets, repeat issues and customer feedback; prepare handover summaries and recurring support reports."]
+    ];
+    platforms = ["Zendesk", "Gorgias", "Freshdesk", "Help Scout", "Intercom", "HubSpot Service Hub", "Shopify Inbox", "Re:amaze", "LiveChat", "Tidio", "Gmail", "Outlook"];
+    workflow = "Refunds, account access changes, payment disputes, warranty decisions and policy exceptions are handled only under the client's written authorization and escalation rules.";
   } else if (/crm|lead-generation|appointment|sales-operations|recruit|hr|real-estate|property-management/.test(s)) {
     intro = "This service focuses on accurate business-system administration and follow-up coordination using your CRM stages, data definitions, scripts and approval rules.";
     tasks = [
