@@ -143,6 +143,43 @@ async function update(file) {
   await fs.writeFile(file, html);
 }
 
+async function ensureAboutPage() {
+  const dir = path.join(ROOT, 'about-us');
+  const file = path.join(dir, 'index.html');
+  await fs.mkdir(dir, { recursive: true });
+  const page = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About FJX Studio | eCommerce Store Management &amp; Virtual Assistant Services</title>
+<meta name="description" content="Learn about FJX Studio, providing eCommerce store management, product catalog and SKU management, and virtual assistant services across the USA and Canada since 2014.">
+<link rel="canonical" href="https://www.fjxstudio.com/about-us/">
+<meta name="robots" content="index,follow">
+</head>
+<body>
+<main>
+<section id="about" class="fjx-global-section">
+<div class="fjx-global-wrap">
+<p class="fjx-global-kicker">About FJX Studio</p>
+<h1>eCommerce Management &amp; Virtual Assistant Services | USA &amp; Canada</h1>
+<p class="fjx-global-intro">Since 2014, FJX Studio has delivered eCommerce store management, online store administration, product catalog management and virtual assistant services to businesses throughout the United States and Canada. We support online retailers, eCommerce brands, apparel businesses and organizations with the day-to-day work involved in keeping their online stores accurate, organized and up to date.</p>
+<p class="fjx-about-copy">Our team works across Shopify, WooCommerce, Wix, InkSoft, Chipply, OrderMyGear, other custom eCommerce platforms and online marketplaces. Support is adapted to each client's platform, procedures and business requirements.</p>
+<p class="fjx-about-copy">Our services include eCommerce order management, order processing and order status updates; returns coordination; product uploads, product listing creation and catalog maintenance; product information, descriptions, images and design updates; inventory updates and SKU management; and website content and store updates. We also provide bookkeeping and accounting assistance, social media management, data entry, general administrative support and virtual assistant services.</p>
+<p class="fjx-about-copy">In addition to these core services, we can assist with other reasonable tasks assigned by clients as part of their eCommerce operations and ongoing business support. Whether you need help with a one-time project or regular day-to-day tasks, FJX Studio provides flexible remote assistance based on your workflow and priorities.</p>
+<div class="fjx-about-services">
+<div><strong>eCommerce Platforms</strong><span>Shopify, WooCommerce, Wix, InkSoft, Chipply, OrderMyGear, custom stores and marketplaces.</span></div>
+<div><strong>Store &amp; Catalog Operations</strong><span>Orders, returns, product uploads, catalog updates, SKUs, inventory, images and website updates.</span></div>
+<div><strong>Virtual Assistant Support</strong><span>Bookkeeping assistance, accounting support, social media, data entry and administration.</span></div>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>`;
+  await fs.writeFile(file, page, 'utf8');
+}
+
 async function ensureContactPage() {
   const dir = path.join(ROOT, 'contact');
   const file = path.join(dir, 'index.html');
@@ -181,5 +218,6 @@ async function ensureContactPage() {
 }
 
 await ensureContactPage();
+await ensureAboutPage();
 await walk(ROOT);
 console.log('[sitewide-layout] Standardized headers and footers; added missing About Us, Team and Portfolio sections to all static HTML pages.');
