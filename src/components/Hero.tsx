@@ -18,13 +18,13 @@ export default function Hero() {
             Remote InkSoft & eCommerce store support for businesses across the USA and Canada
           </div>
 
-          <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-charcoal-900 text-balance sm:text-5xl lg:text-6xl">
-            Complete{' '}
-            <span className="rounded-lg bg-parrot-100 px-2 text-charcoal-900">ECommerce</span>{' '}
-            online store{' '}
-            <span className="rounded-lg bg-parrot-100 px-2 text-charcoal-900">Management</span>{' '}
-            &amp; Virtual Assistant Services{' '}
-            <span className="rounded-lg bg-parrot-100 px-2 text-charcoal-900">USA and Canada</span>
+          <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-charcoal-900 text-balance sm:text-5xl lg:text-6xl">
+            Complete ECommerce online store{' '}
+            <span className="text-parrot-600">Management</span>{' '}
+            &amp; <span className="text-parrot-600">Virtual Assistant Services</span>
+            <span className="mt-3 block text-2xl font-bold tracking-normal text-charcoal-700 sm:text-3xl lg:text-4xl">
+              USA and Canada
+            </span>
           </h1>
 
           <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-charcoal-500">
