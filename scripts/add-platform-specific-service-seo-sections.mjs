@@ -5,7 +5,7 @@ const publicDir = path.resolve("public");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const marker = "<!-- fjx-service-specific-platform-seo-section -->";
 const excluded = new Set(["", "services", "about-us", "pricing", "contact", "privacy-policy", "terms-of-service"]);
-const serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|orgdermygear|printavo|teesom|shopvox|commonsku|yoprint|deconetwork|cazrom|print-shop|apparel|team|virtual-assistant|freelancer|customer-support|customer-service|live-chat|email-support|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|constant-contact|business-process|outsourcing|data-entry|operations|admin-support|remote-administrative|sports-marketing|digital-marketing|video-editing|video-editor|medical-office|medical-virtual|ai-workflow|ai-chatbot|automation|embroidery-order|financial-client|screen-printing-artwork|marketing-campaign/i;
+const serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|orgdermygear|printavo|teesom|shopvox|commonsku|yoprint|deconetwork|cazrom|print-shop|screen-printing|embroidery|artwork|apparel|team|virtual-assistant|freelancer|customer-support|customer-service|live-chat|email-support|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|constant-contact|business-process|outsourcing|data-entry|operations|admin-support|remote-administrative|sports-marketing|digital-marketing|video-editing|video-editor|medical-office|medical-virtual|ai-workflow|ai-chatbot|automation|embroidery-order|financial-client|screen-printing-artwork|marketing-campaign/i;
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const textOnly = (s) => String(s || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
@@ -236,6 +236,7 @@ let updated = 0, skipped = 0;
 for (const file of walk(publicDir)) {
   const relative = path.relative(publicDir, path.dirname(file)).split(path.sep).join("/");
   if (!slugs.has(relative) || !serviceSlugPattern.test(relative)) continue;
+  if (/^(how-to-|what-is-|.*-vs-.*|.*-best-practices$|.*-trends$|.*-news$|.*-reviews$|.*-alternatives$|.*-guide$|.*-examples$|.*-requirements$|.*-comparison$)/i.test(relative)) continue;
   let html = fs.readFileSync(file, "utf8");
   if (html.includes(marker)) { skipped++; continue; }
   if (/-(usa|canada)$/.test(relative)) { skipped++; continue; }
