@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const navLinks = [
+  { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about-us/' },
   { label: 'Services', href: '/services/' },
   { label: 'Portfolio', href: '#portfolio' },
@@ -28,6 +29,15 @@ export default function Navbar() {
 
   const navigate = (href: string) => {
     setMobileOpen(false);
+    if (href === '/') {
+      if (window.location.pathname === '/' && document.querySelector('#home')) {
+        window.history.replaceState(null, '', '/');
+        document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.location.href = '/';
+      }
+      return;
+    }
     if (!href.startsWith('#')) {
       window.location.href = href;
       return;
