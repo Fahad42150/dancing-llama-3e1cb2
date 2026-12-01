@@ -6,7 +6,7 @@ const referencePath = path.join(publicDir, "inksoft-store-management", "index.ht
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const baseUrl = "https://www.fjxstudio.com";
 const keyword = "inksoft webtore store setup build design develop management product price supplier catalog managment assistant VA website help support";
-const keywordSlug = keyword.trim().toLowerCase().replace(/\\s+/g, "-");
+const keywordSlug = keyword.trim().toLowerCase().replace(/\s+/g, "-");
 if (!fs.existsSync(referencePath)) throw new Error("InkSoft reference page not found: " + referencePath);
 if (!fs.existsSync(sitemapPath)) throw new Error("Sitemap not found: " + sitemapPath);
 
@@ -111,7 +111,7 @@ function pageFor(area) {
 
   const main = [
     '<main>',
-    '<section class="hero"><div class="wrap"><div class="eyebrow">InkSoft-focused eCommerce support · ' + esc(name) + '</div><h1>' + esc(title) + '</h1><p class="lead">' + esc(intro) + '</p><a class="cta" href="#contact">Discuss Your Store</a><div class="hero-media-grid">' + (reference.match(/<figure class="hero-image">[\\s\\S]*?<\\/figure>/i)?.[0] || "") + (reference.match(/<div class="hero-video-card">[\\s\\S]*?<\\/div>/i)?.[0] || "") + '</div></div></section>',
+    '<section class="hero"><div class="wrap"><div class="eyebrow">InkSoft-focused eCommerce support · ' + esc(name) + '</div><h1>' + esc(title) + '</h1><p class="lead">' + esc(intro) + '</p><a class="cta" href="#contact">Discuss Your Store</a><div class="hero-media-grid">' + (reference.match(/<figure class="hero-image">[\s\S]*?<\/figure>/i)?.[0] || "") + (reference.match(/<div class="hero-video-card">[\s\S]*?<\/div>/i)?.[0] || "") + '</div></div></section>',
     '<section class="section"><div class="wrap"><h2>InkSoft store setup and management for ' + esc(name) + ' businesses</h2><p class="lead">' + esc("For businesses in " + name + ", " + focus + " can involve different product choices, artwork approvals and ordering schedules. " + operating + " FJX Studio helps keep those details organized in your existing InkSoft workflow.") + '</p><div class="grid">' + cardHtml + '</div></div></section>',
     '<section class="section band"><div class="wrap"><h2>How FJX Studio supports your workflow</h2><p class="lead">' + esc("A clear process is useful when " + challenge.toLowerCase() + ". We work from your approved information and keep store changes tied to the right organization, product group and ordering period.") + '</p><div class="grid">' + workflow + '</div></div></section>',
     '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' + faqs + '</div><p class="muted">FJX Studio supports businesses serving customers in the United States and Canada. Project scope, platform access, supplied assets and approval responsibilities are agreed before work begins.</p><a class="cta" href="#contact">Request a Consultation</a></div></section>',
@@ -120,7 +120,7 @@ function pageFor(area) {
   ].join("\n");
 
   let html = fs.readFileSync(referencePath, "utf8");
-  html = replaceOnce(html, /<title>[\\s\\S]*?<\\/title>/, "<title>" + esc(pageTitle) + "</title>", "title");
+  html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, "<title>" + esc(pageTitle) + "</title>", "title");
   html = replaceOnce(html, /<meta name="description"[^>]*>/, '<meta name="description" content="' + esc(description) + '">', "description");
   html = replaceOnce(html, /<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + url + '">', "canonical");
   html = replaceOnce(html, /<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + esc(pageTitle) + '">', "Open Graph title");
@@ -138,9 +138,9 @@ function pageFor(area) {
     provider: { "@type": "ProfessionalService", name: "FJX Studio", url: baseUrl + "/" },
     areaServed: { "@type": "AdministrativeArea", name }
   };
-  html = replaceOnce(html, /<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/, '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>', "structured data");
-  html = replaceOnce(html, /<main>[\\s\\S]*?<\\/main>/, main, "main content");
-  html = html.replace(/<p class="fjx-reviews-intro">[\\s\\S]*?<\\/p>/, '<p class="fjx-reviews-intro">Selected public client feedback for FJX Studio’s website and eCommerce support services.</p>');
+  html = replaceOnce(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>', "structured data");
+  html = replaceOnce(html, /<main>[\s\S]*?<\/main>/, main, "main content");
+  html = html.replace(/<p class="fjx-reviews-intro">[\s\S]*?<\/p>/, '<p class="fjx-reviews-intro">Selected public client feedback for FJX Studio’s website and eCommerce support services.</p>');
   return { pageSlug, url, html };
 }
 
