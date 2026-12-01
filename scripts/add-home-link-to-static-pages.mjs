@@ -112,7 +112,13 @@ async function update(file) {
   if (/id=["']portfolio["']/i.test(html) && html.includes('fjx-global-project-grid')) {
     const moreProjectsHref = file.includes(path.join('portfolio', 'index.html')) ? '/#portfolio' : '/portfolio/';
     const portfolioMarkup = PORTFOLIO.replace('href="/portfolio/">View More Projects', 'href="' + moreProjectsHref + '">View More Projects');
-    html = html.replace(/<section id=["']portfolio["'][^>]*>[\\s\\S]*?<\\/section>/i, portfolioMarkup);
+    const doubleQuoteStart = html.indexOf('<section id="portfolio"');
+    const singleQuoteStart = html.indexOf("<section id='portfolio'");
+    const portfolioStart = doubleQuoteStart >= 0 ? doubleQuoteStart : singleQuoteStart;
+    const portfolioEnd = html.indexOf('</section>', portfolioStart);
+    if (portfolioStart >= 0 && portfolioEnd >= 0) {
+      html = html.slice(0, portfolioStart) + portfolioMarkup + html.slice(portfolioEnd + '</section>'.length);
+    }
   }
 
   // Normalize the footer across all static pages and remove the redundant Home footer link.
