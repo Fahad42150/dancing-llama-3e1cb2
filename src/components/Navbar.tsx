@@ -56,7 +56,7 @@ export default function Navbar() {
         </a>
         <div className="hidden items-center gap-1 xl:flex">
           {navLinks.map((link) => (
-            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-600 transition-colors hover:bg-parrot-50 hover:text-charcoal-900">
+            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-charcoal-600 transition-colors hover:bg-parrot-50 hover:text-charcoal-900">
               {link.label}
             </a>
           ))}
