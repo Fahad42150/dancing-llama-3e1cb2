@@ -5,7 +5,7 @@ const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about-us/' },
+  { label: 'About Us', href: '#about' },
   { label: 'Services', href: '/services/' },
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Articles', href: '/articles/' },
