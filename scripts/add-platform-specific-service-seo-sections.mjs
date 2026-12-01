@@ -4,7 +4,8 @@ import path from "node:path";
 const publicDir = path.resolve("public");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const marker = "<!-- fjx-service-specific-platform-seo-section -->";
-const excluded = new Set(["", "services", "about-us", "pricing", "contact", "privacy-policy", "terms-of-service"]);\nconst serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|printavo|print-shop|apparel|team|virtual-assistant|customer-support|customer-service|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|business-process|outsourcing|data-entry|operations|admin-support/i;
+const excluded = new Set(["", "services", "about-us", "pricing", "contact", "privacy-policy", "terms-of-service"]);
+const serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|printavo|print-shop|apparel|team|virtual-assistant|customer-support|customer-service|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|business-process|outsourcing|data-entry|operations|admin-support/i;
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const textOnly = (s) => String(s || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
