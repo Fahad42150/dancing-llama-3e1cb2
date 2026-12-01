@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import ClientLogoCarousel from '@/components/ClientLogoCarousel';
 import About from '@/components/About';
 import FjxStudioVideo from '@/components/FjxStudioVideo';
 import Services from '@/components/Services';
@@ -16,6 +17,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <ClientLogoCarousel />
         <FjxStudioVideo />
         <About />
         <Services />
