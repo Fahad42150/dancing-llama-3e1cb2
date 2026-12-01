@@ -131,6 +131,47 @@ function ecomPage(state, template) {
   return {url, html};
 }
 
+
+function dedicatedEcommerceVaPage(state, template) {
+  const name = state[1], angle = state[3], workflow = state[4];
+  const slug = "ecommerce-store-management-product-catalog-add-order-updates-website-updates-shopify-wordpress-dedicated-virtual-assistant-va-" + state[2].toLowerCase();
+  const url = areaUrl(state, slug);
+  const title = "Dedicated eCommerce Virtual Assistant in " + name + " | Catalog, Orders & Website Updates | FJX Studio";
+  const description = "Dedicated remote eCommerce virtual assistant support for " + name + " businesses: add products, manage catalogs, update orders and maintain Shopify, WordPress and WooCommerce websites.";
+  const intro = "FJX Studio provides dedicated remote virtual assistant support for eCommerce operations serving " + name + ". Get structured help adding products, maintaining catalog details, updating order records and making approved Shopify, WordPress and WooCommerce website changes.";
+  const tasks = [
+    ["Product catalog additions and edits","Create and update product listings from approved source data, including product titles, descriptions, images, categories, collections, tags, SKUs, attributes, variants and pricing fields."],
+    ["Product data and catalog management","Maintain spreadsheets, product imports, SKU lists, variant details and inventory records. Flag missing or conflicting information for review rather than guessing."],
+    ["Order updates and administration","Review order queues, update permitted status and tracking fields, record fulfillment notes, prepare customer follow-ups and escalate exceptions under your documented rules."],
+    ["Shopify store assistance","Add and edit Shopify products, organize collections, update storefront content and navigation, and maintain approved inventory and product information."],
+    ["WordPress and WooCommerce website updates","Edit WordPress pages and posts, maintain WooCommerce products and categories, replace images, format content and complete routine website updates."],
+    ["Dedicated ongoing virtual assistant support","Follow recurring checklists, maintain task logs, report completed work and coordinate handoffs around your priorities, access permissions and approval process."]
+  ];
+  const cards = tasks.map((t) => '<div class="item"><h3>' + esc(t[0]) + '</h3><p class="muted">' + esc(t[1]) + '</p></div>').join("");
+  const faq = [
+    ["What does a dedicated eCommerce virtual assistant do for a " + name + " business?", "A dedicated remote assistant can add and edit products, maintain catalog data, update order records, support Shopify and WordPress or WooCommerce website changes, and keep recurring task logs. The exact workload and schedule are agreed before work begins."],
+    ["Can you add products and manage product catalog details?", "Yes. We can create and edit listings from information you approve, including titles, descriptions, images, categories, SKUs, variants, attributes and pricing fields. Bulk imports are used only where your platform and source file support them."],
+    ["Can the virtual assistant update order status and tracking?", "We can maintain permitted order fields, tracking details, fulfillment notes and follow-up records using your workflow. Refunds, cancellations, payment decisions and sensitive exceptions remain subject to your explicit authorization."],
+    ["Do you provide Shopify and WordPress website updates?", "Yes. The agreed scope can include Shopify products, collections and storefront content, plus WordPress page and post edits and WooCommerce product or category maintenance."],
+    ["Is the service available in person in " + name + "?", "FJX Studio provides remote support to businesses serving " + name + ". The state reference identifies the service area; it does not represent a local office or promise on-site service."],
+    ["How is dedicated virtual assistant work managed?", "We agree on responsibilities, platform permissions, source data, communication channels, task priorities, reporting and escalation rules. Your business retains approval over publishing decisions and sensitive account actions."]
+  ];
+  const faqHtml = faq.map(([q,a]) => '<div class="item"><h3>' + esc(q) + '</h3><p class="muted">' + esc(a) + '</p></div>').join("");
+  const main = [
+    '<main>',
+    '<section class="hero"><div class="wrap"><div class="eyebrow">Dedicated remote eCommerce VA support · ' + esc(name) + '</div><h1>' + esc("Dedicated eCommerce Virtual Assistant for " + name + " Businesses") + '</h1><p class="lead">' + esc(intro) + '</p><a class="cta" href="#contact">Discuss Dedicated Support</a><div class="hero-media-grid"><figure class="hero-image"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80" alt="eCommerce product and order administration" width="1400" height="800" loading="eager" fetchpriority="high" decoding="async"></figure><div class="hero-video-card"><iframe src="https://www.youtube-nocookie.com/embed/SjJHmcJUK7c" title="FJX Studio service overview video" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div></section>',
+    '<section class="section"><div class="wrap"><h2>Product catalog, order and website tasks handled by your remote VA</h2><p class="lead">' + esc("For " + angle + ", store administration can involve frequent product changes, order records and customer-facing website content. " + workflow + " A dedicated virtual assistant can follow your documented process and keep recurring work visible.") + '</p><div class="grid">' + cards + '</div></div></section>',
+    '<section class="section band"><div class="wrap"><h2>How dedicated eCommerce VA support works</h2><div class="grid"><div class="item"><h3>1. Define responsibilities</h3><p class="muted">We confirm platforms, expected task volume, working arrangements, access levels, priorities and reporting needs.</p></div><div class="item"><h3>2. Follow your approved workflow</h3><p class="muted">You provide product data, order rules, website content, publishing instructions and escalation contacts. Unclear or sensitive actions are referred for approval.</p></div><div class="item"><h3>3. Complete and report tasks</h3><p class="muted">The assistant updates agreed records, checks completed changes and shares progress, outstanding questions and handoff notes.</p></div></div></div></section>',
+    '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' + faqHtml + '</div><p class="muted">FJX Studio provides remote virtual assistant support. Workload, availability, platform access and approval responsibilities are agreed before engagement.</p><a class="cta" href="#contact">Request a Consultation</a></div></section>',
+    '<section class="section band"><div class="wrap"><h2>Explore related FJX Studio services</h2><div class="links"><a href="/ecommerce-virtual-assistant/">eCommerce Virtual Assistant</a><a href="/ecommerce-store-management/">eCommerce Store Management</a><a href="/shopify-store-management/">Shopify Store Management</a><a href="/woocommerce-wordpress-store-management/">WooCommerce &amp; WordPress Store Management</a></div></div></section>',
+    '</main>'
+  ].join("\n");
+  const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
+  let html = head(template, title, description, url, {"@context":"https://schema.org","@type":"Service","name":title,"serviceType":"Dedicated eCommerce virtual assistant, product catalog management, order administration and website updates","description":description,"url":url,"provider":{"@type":"Organization","@id":baseUrl+"/#business","name":"FJX Studio","url":baseUrl+"/"},"areaServed":{"@type":"AdministrativeArea","name":name}}, faqSchema);
+  html = replaceRequired(html, /<main>[\s\S]*?<\/main>/, main, "dedicated eCommerce virtual assistant main content");
+  return {url, html};
+}
+
 function vaPage(state, template) {
   const name = state[1], code = state[2], angle = state[3], workflow = state[4];
   const slug = "best-virtual-assistant-" + code.toLowerCase();
@@ -173,7 +214,7 @@ const vaTemplate = fs.readFileSync(vaTemplatePath, "utf8");
 let sitemap = fs.readFileSync(sitemapPath, "utf8");
 let count = 0;
 for (const state of states) {
-  for (const page of [ecomPage(state, ecomTemplate), vaPage(state, vaTemplate)]) {
+  for (const page of [ecomPage(state, ecomTemplate), vaPage(state, vaTemplate), dedicatedEcommerceVaPage(state, ecomTemplate)]) {
     const slug = page.url.split("/").filter(Boolean).at(-1);
     const dir = path.join(publicDir, "service-areas", state[0], slug);
     fs.mkdirSync(dir, {recursive:true});
@@ -186,5 +227,5 @@ for (const state of states) {
   }
 }
 fs.writeFileSync(sitemapPath, sitemap, "utf8");
-if (count !== 100) throw new Error("Expected 100 pages, generated " + count);
-console.log("[us-state-ecommerce-va-pages] Generated 100 pages (50 eCommerce + 50 virtual assistant) using the existing service templates.");
+if (count !== 150) throw new Error("Expected 150 pages, generated " + count);
+console.log("[us-state-ecommerce-va-pages] Generated 150 pages (50 eCommerce + 50 virtual assistant + 50 dedicated eCommerce VA) using the existing service templates.");
