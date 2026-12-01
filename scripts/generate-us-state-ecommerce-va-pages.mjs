@@ -168,7 +168,7 @@ function dedicatedEcommerceVaPage(state, template) {
   ].join("\n");
   const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
   let html = head(template, title, description, url, {"@context":"https://schema.org","@type":"Service","name":title,"serviceType":"Dedicated eCommerce virtual assistant, product catalog management, order administration and website updates","description":description,"url":url,"provider":{"@type":"Organization","@id":baseUrl+"/#business","name":"FJX Studio","url":baseUrl+"/"},"areaServed":{"@type":"AdministrativeArea","name":name}}, faqSchema);
-  html = replaceRequired(html, /<main>[\\s\\S]*?<\\/main>/, main, "dedicated eCommerce virtual assistant main content");
+  html = replaceRequired(html, /<main>[\s\S]*?<\/main>/, main, "dedicated eCommerce virtual assistant main content");
   return {url, html};
 }
 
