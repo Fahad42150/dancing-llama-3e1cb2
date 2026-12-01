@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Linkedin, Twitter, ArrowUp } from 'lucide-react';
+import { Facebook, Instagram, ArrowUp } from 'lucide-react';
 
 const socialLinks = [
   { icon: Facebook, href: 'https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer', label: 'Facebook' },
@@ -6,13 +6,13 @@ const socialLinks = [
 ];
 
 const footerLinks = [
-  { label: 'Home', href: '#home' },
   { label: 'Portfolio', href: '/portfolio/' },
   { label: 'Services', href: '#services' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'About', href: '#about' },
   { label: 'Reviews', href: '#testimonials' },
+  { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ];
 
