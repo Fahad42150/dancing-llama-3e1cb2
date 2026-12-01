@@ -40,26 +40,37 @@ export default function About() {
               InkSoft-Focused eCommerce Store Support
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-charcoal-500">
-              Since 2014, FJX Studio has provided professional eCommerce store
-              management, product catalog management, product listing, data
-              entry and virtual assistant services to businesses across the
-              United States and Canada. We help eCommerce brands, online
-              retailers, apparel companies and growing businesses manage daily
-              operations, maintain accurate product catalogs, streamline order
-              processing and keep their online stores updated.
+              Since 2014, FJX Studio has delivered eCommerce store management,
+              online store administration, product catalog management and
+              virtual assistant services to businesses throughout the United
+              States and Canada. We support online retailers, eCommerce brands,
+              apparel businesses and organizations with the day-to-day work
+              involved in keeping their online stores accurate, organized and
+              up to date.
             </p>
             <p className="mt-4 text-base leading-relaxed text-charcoal-500">
-              We support a wide range of eCommerce platforms, marketplaces and
-              custom-built systems, including Shopify, WooCommerce, Wix,
-              InkSoft, Chipply and OrderMyGear. Our services include product
-              uploads and catalog updates, product descriptions and variations,
-              order processing and status updates, returns and refunds
-              coordination, inventory and SKU management, website updates,
-              product image editing and design, bookkeeping and accounting
-              assistance, social media management, and general administrative
-              virtual assistant support. From individual tasks to ongoing store
-              operations, we provide flexible support based on each client's
-              requirements and agreed workflows.
+              Our team works across Shopify, WooCommerce, Wix, InkSoft,
+              Chipply, OrderMyGear, other custom eCommerce platforms and
+              online marketplaces. Support is adapted to each client's
+              platform, procedures and business requirements.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-charcoal-500">
+              Our services include eCommerce order management, order
+              processing and order status updates; returns coordination;
+              product uploads, product listing creation and catalog
+              maintenance; product information, descriptions, images and
+              design updates; inventory updates and SKU management; and
+              website content and store updates. We also provide bookkeeping
+              and accounting assistance, social media management, data entry,
+              general administrative support and virtual assistant services.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-charcoal-500">
+              In addition to these core services, we can assist with other
+              reasonable tasks assigned by clients as part of their
+              eCommerce operations and ongoing business support. Whether you
+              need help with a one-time project or regular day-to-day tasks,
+              FJX Studio provides flexible remote assistance based on your
+              workflow and priorities.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
