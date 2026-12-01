@@ -9,6 +9,7 @@ const keyword = "inksoft webtore store setup build design develop management pro
 const keywordSlug = keyword.trim().toLowerCase().replace(/\s+/g, "-");
 if (!fs.existsSync(referencePath)) throw new Error("InkSoft reference page not found: " + referencePath);
 if (!fs.existsSync(sitemapPath)) throw new Error("Sitemap not found: " + sitemapPath);
+const reference = fs.readFileSync(referencePath, "utf8");
 
 const areas = [
   ["alabama","Alabama","AL","school spirit wear, team apparel and community fundraising stores","A decorator may need separate storefronts for school programs, local clubs and company apparel, each with its own approved products, artwork and ordering dates.","Keeping several organization stores consistent while each has a different product range","How can an Alabama print shop keep several team stores organized?","Use a repeatable store checklist for each organization: confirm the approved product list, sizes and colors, artwork versions, pricing rules, order window and final review contact before publishing changes."],
@@ -119,7 +120,7 @@ function pageFor(area) {
     '</main>'
   ].join("\n");
 
-  let html = fs.readFileSync(referencePath, "utf8");
+  let html = reference;
   html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, "<title>" + esc(pageTitle) + "</title>", "title");
   html = replaceOnce(html, /<meta name="description"[^>]*>/, '<meta name="description" content="' + esc(description) + '">', "description");
   html = replaceOnce(html, /<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + url + '">', "canonical");
