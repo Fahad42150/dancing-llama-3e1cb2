@@ -5,7 +5,7 @@ const publicDir = path.resolve("public");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const marker = "<!-- fjx-service-specific-platform-seo-section -->";
 const excluded = new Set(["", "services", "about-us", "pricing", "contact", "privacy-policy", "terms-of-service"]);
-const serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|printavo|print-shop|apparel|team|virtual-assistant|customer-support|customer-service|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|business-process|outsourcing|data-entry|operations|admin-support/i;
+const serviceSlugPattern = /ecommerce|e-commerce|store|shop|product|catalog|listing|sku|inventory|supplier|marketplace|inksoft|chipply|ordermygear|orgdermygear|printavo|teesom|shopvox|commonsku|yoprint|deconetwork|cazrom|print-shop|apparel|team|virtual-assistant|freelancer|customer-support|customer-service|live-chat|email-support|social-media|canva|graphic|design|website|web-development|bookkeep|account|quickbooks|xero|invoice|payroll|fractional|tax|crm|lead-generation|appointment|recruit|human-resources|real-estate|property-management|email-management|email-marketing|constant-contact|business-process|outsourcing|data-entry|operations|admin-support|remote-administrative|sports-marketing|digital-marketing|video-editing|video-editor|medical-office|medical-virtual|ai-workflow|ai-chatbot|automation|embroidery-order|financial-client|screen-printing-artwork|marketing-campaign/i;
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const textOnly = (s) => String(s || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
@@ -135,6 +135,72 @@ function contentFor(slug, title) {
     ];
     platforms = ["HubSpot", "Salesforce", "Zoho CRM", "Pipedrive", "Monday.com", "Airtable", "Google Workspace", "Microsoft 365", "Calendly"];
     workflow = "CRM fields, outreach permissions, data privacy rules and sales decisions remain controlled by the client.";
+  } else if (/ai-workflow|ai-chatbot|automation/.test(s)) {
+    intro = "This service covers practical AI workflow and chatbot implementation for defined business processes. FJX Studio can help configure approved tools, connect business data and test repeatable automations with human review points.";
+    tasks = [
+      ["AI chatbot setup and knowledge-base preparation", "Organize approved FAQs, service information, product data and support policies; configure conversation intents, fallback responses, lead capture and escalation paths for the selected chatbot platform."],
+      ["Business process automation", "Map repetitive steps such as form intake, lead routing, appointment requests, order notifications and task creation; configure triggers, actions, filters and error handling for agreed workflows."],
+      ["AI-assisted content and data workflows", "Set up controlled drafting, summarization, classification or data extraction workflows using approved source material, validation rules and human approval before external publishing."],
+      ["CRM, help desk and store integrations", "Connect supported forms, CRM records, help desk tickets, spreadsheets and eCommerce events using native integrations, APIs or automation connectors where access permits."],
+      ["Testing, documentation and handover", "Test normal and exception scenarios, document connected apps and permissions, record usage limits and provide a handover checklist for ongoing monitoring."]
+    ];
+    platforms = ["Zapier", "Make", "n8n", "OpenAI API", "ChatGPT", "HubSpot", "Salesforce", "Shopify", "Google Sheets", "Airtable", "Intercom", "Zendesk"];
+    workflow = "AI outputs require human review for accuracy and suitability. API availability, data permissions, usage costs and third-party plan limits are confirmed before deployment.";
+  } else if (/digital-marketing|marketing-campaign|sports-marketing/.test(s)) {
+    intro = "This service supports channel-specific digital marketing execution and campaign administration. Deliverables are tied to the channels, audience, creative assets and reporting goals agreed for the project.";
+    tasks = [
+      ["Campaign planning and channel coordination", "Organize campaign calendars, audience segments, offer details, landing-page links, creative requirements and publishing schedules for the selected channels."],
+      ["Meta and social campaign administration", "Prepare approved Facebook and Instagram campaign assets, copy variations, destination URLs and campaign naming; support Ads Manager setup and reporting when authorized."],
+      ["Google Ads and search campaign support", "Organize campaign structures, ad copy, keyword groups, extensions, landing-page references and search-term reports for review by the account owner."],
+      ["Sports team, club and league marketing", "Prepare season announcements, registration campaigns, sponsor promotions, event reminders, team-store promotions and community engagement content for sports organizations."],
+      ["Performance tracking and reporting", "Maintain UTM links, campaign trackers and platform export summaries; organize spend, reach, clicks, leads and conversion data for client review."]
+    ];
+    platforms = ["Google Ads", "Google Analytics 4", "Google Tag Manager", "Meta Ads Manager", "Facebook", "Instagram", "TikTok", "LinkedIn", "Mailchimp", "Canva", "Looker Studio"];
+    workflow = "Ad spend, targeting, audience permissions, claims and final campaign launches require client approval and authorized advertising-account access.";
+  } else if (/video-editing|video-editor|short-form-video|business-video/.test(s)) {
+    intro = "This service is for editing and repurposing supplied footage into platform-ready business and social video assets, with format, duration, captions and delivery specifications agreed before editing.";
+    tasks = [
+      ["Short-form video editing for Reels, TikTok and Shorts", "Create vertical 9:16 edits from supplied footage, select agreed clips, add captions, hooks, titles, transitions and end cards, and export platform-ready files."],
+      ["YouTube and business video editing", "Edit longer videos, product explainers, testimonials, training clips and company updates with clean cuts, audio leveling, titles and branded lower thirds."],
+      ["Video repurposing and content cutdowns", "Convert approved long-form recordings, webinars, podcasts or product videos into multiple short clips with platform-specific framing and captions."],
+      ["Captions, subtitles and visual assets", "Add supplied or reviewed captions, subtitles, logo placement, thumbnails, simple motion graphics and calls to action using approved brand assets."],
+      ["Export, file naming and delivery checks", "Check aspect ratio, resolution, audio, safe areas, spelling, file size and naming conventions; deliver agreed MP4 and editable project files when included."]
+    ];
+    platforms = ["Adobe Premiere Pro", "CapCut", "Canva", "DaVinci Resolve", "YouTube", "Instagram Reels", "TikTok", "Facebook", "LinkedIn"];
+    workflow = "The client supplies footage and confirms music, stock media, fonts and talent permissions for the intended commercial channels.";
+  } else if (/medical-office|medical-virtual|healthcare|financial-client/.test(s)) {
+    intro = "This service provides administrative coordination for the named professional-services environment using client-approved procedures and role-based access. It does not replace licensed clinical, financial or regulated professional judgment.";
+    tasks = [
+      ["Client, patient or case administration", "Maintain approved contact records, intake status, appointment details, document checklists and follow-up queues; route clinical, financial or sensitive decisions to authorized staff."],
+      ["Scheduling, reminders and inbox coordination", "Manage approved calendar entries, appointment reminders, shared inbox labels, document requests and routine status updates using client-approved templates."],
+      ["Document and data processing", "Enter information from authorized forms, organize files, update spreadsheets and prepare records for review while following the client's privacy and retention procedures."],
+      ["Practice and business software support", "Assist with approved administrative workflows in scheduling, CRM, accounting or practice-management tools without changing clinical records or making professional determinations."],
+      ["Quality checks and exception reporting", "Check records for missing fields, duplicate entries and pending tasks; maintain exception logs and escalate urgent or ambiguous items."]
+    ];
+    platforms = ["Google Workspace", "Microsoft 365", "Calendly", "HubSpot", "Salesforce", "QuickBooks Online", "Xero", "Practice-management software", "Excel", "Google Sheets"];
+    workflow = "Access to protected health, financial or other sensitive records is limited to the minimum authorized scope and applicable client security, privacy and compliance procedures.";
+  } else if (/embroidery-order|screen-printing-artwork|orgdermygear|cazrom/.test(s)) {
+    intro = "This service supports decorated-apparel and promotional-products workflows, including order records, artwork coordination, product setup and production handoffs in the systems used by the shop.";
+    tasks = [
+      ["Embroidery and screen-print order administration", "Organize customer details, garment styles, quantities, sizes, colors, decoration methods, placements, due dates and production notes from approved order specifications."],
+      ["Artwork and digitizing file coordination", "Collect and label supplied vector artwork, stitch files, print separations, mockups and approval proofs; track revisions and flag missing or unsuitable files for production review."],
+      ["Product and supplier catalog updates", "Maintain garment and promotional-product details, supplier SKUs, color/size options, pricing references, availability and product images using approved vendor data."],
+      ["Quotes, job tickets and production tracking", "Prepare quote and job information, update order stages, record customer approvals and coordinate handoffs between sales, artwork, production and fulfillment."],
+      ["Storefront and team-store support", "Update online catalog records, group/team store products, personalization fields and order information in the connected platform where supported."]
+    ];
+    platforms = ["InkSoft", "Printavo", "OrderMyGear", "Chipply", "DecoNetwork", "shopVOX", "YoPrint", "Teesom", "SAGE", "ESP+", "SanMar", "S&S Activewear", "alphabroder"];
+    workflow = "Production specifications, artwork suitability, supplier availability and final pricing are confirmed by the client or production team before orders are released.";
+  } else if (/remote-administrative|administrative-support|financial-client|freelancer-in-usa/.test(s)) {
+    intro = "This service provides remote administrative support for the business functions named on this page, with recurring tasks, communication rules and escalation responsibilities defined before work starts.";
+    tasks = [
+      ["Email, calendar and document administration", "Organize inboxes, draft routine replies from approved templates, schedule meetings, format documents and maintain shared folders and naming conventions."],
+      ["Data entry and business record updates", "Maintain contact lists, spreadsheets, CRM fields, order records, task trackers and status logs using source data and field rules supplied by the client."],
+      ["Customer and vendor coordination", "Send approved follow-ups, track requests, organize vendor information, maintain onboarding checklists and route decisions to the responsible manager."],
+      ["Research and recurring task management", "Compile source-linked research, maintain SOP checklists, track due dates and prepare daily or weekly work summaries."],
+      ["Quality assurance and handover", "Review completed entries, identify missing details, maintain exception lists and provide clear handoff notes for open tasks."]
+    ];
+    platforms = ["Google Workspace", "Microsoft 365", "Gmail", "Outlook", "Google Sheets", "Excel", "Slack", "Zoom", "Asana", "Trello", "ClickUp", "Monday.com", "Notion"];
+    workflow = "Task scope, confidentiality, data access and approval limits are agreed with the client; regulated decisions and financial authorization remain with the client's designated professionals.";
   } else {
     intro = "This service is organized around the specific operational tasks named on this page. FJX Studio works from your existing tools, documented process, source information and approval rules rather than applying a generic workflow.";
     tasks = [
