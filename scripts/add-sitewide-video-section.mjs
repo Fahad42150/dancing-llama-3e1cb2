@@ -105,10 +105,10 @@ function findAboutSectionEnd(html) {
   return -1;
 }
 
-const files = [...collectHtml(path.resolve("public")), path.resolve("index.html")];
+// Only modify static pages under /public. Keep the React homepage index.html untouched.
+const files = collectHtml(path.resolve("public"));
 let updated = 0;
 for (const file of files) {
-  if (!fs.existsSync(file)) continue;
   let html = fs.readFileSync(file, "utf8");
   let videoBlock = section;
   const existingStart = html.indexOf('<section id="fjx-sitewide-video"');
@@ -123,14 +123,24 @@ for (const file of files) {
   }
   if (!/<\/body\s*>/i.test(html)) continue;
 
+  // Place after About only when it is before the footer; otherwise place before footer.
+  const footerMatch = /<footer\b/i.exec(html);
+  const footerStart = footerMatch ? footerMatch.index : -1;
   const aboutEnd = findAboutSectionEnd(html);
-  if (aboutEnd >= 0) {
+  if (aboutEnd >= 0 && (footerStart < 0 || aboutEnd <= footerStart)) {
     html = html.slice(0, aboutEnd) + "\n" + videoBlock + html.slice(aboutEnd);
+  } else if (footerStart >= 0) {
+    html = html.slice(0, footerStart) + videoBlock + "\n" + html.slice(footerStart);
   } else {
-    html = html.replace(/<\/body\s*>/i, videoBlock + "\n</body>");
+    const mainClose = html.toLowerCase().lastIndexOf("</main>");
+    if (mainClose >= 0) {
+      html = html.slice(0, mainClose) + videoBlock + "\n" + html.slice(mainClose);
+    } else {
+      html = html.replace(/<\/body\s*>/i, videoBlock + "\n</body>");
+    }
   }
   fs.writeFileSync(file, html, "utf8");
   updated += 1;
 }
 
-console.log(`Placed the responsive FJX Studio video section immediately after About on ${updated} HTML page(s); the homepage is positioned after React renders its About section.`);
+console.log("Placed the FJX Studio video section before the footer on " + updated + " static HTML page(s); homepage index.html was not modified.");
