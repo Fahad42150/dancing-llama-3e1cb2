@@ -95,3 +95,19 @@ pre { max-width: 100%; overflow-x: auto; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Seamless client logo marquee */
+.client-logo-marquee { width: 100%; overflow: hidden; }
+.client-logo-track {
+  display: flex;
+  width: max-content;
+  animation: client-logo-scroll 36s linear infinite;
+  will-change: transform;
+}
+@keyframes client-logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-logo-track { animation: none; }
+}
