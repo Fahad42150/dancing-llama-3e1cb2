@@ -37,7 +37,7 @@ export default function About() {
               About FJX Studio
             </div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-charcoal-900 sm:text-4xl">
-              InkSoft-Focused eCommerce Store Support
+              eCommerce Store Management, Product SKUs & Catalog Management, and Virtual Assistant Services in the USA and Canada
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-charcoal-500">
               Since 2014, FJX Studio has delivered eCommerce store management,
