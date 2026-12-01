@@ -14,7 +14,7 @@ const teamMembers = [
     role: 'USA Consultant',
     description:
       'Jill Miles supports FJX Studio as a USA-based consultant, bringing local market perspective and professional guidance to client communication and project coordination.',
-    image: '/jill-miles-portrait.jpg',
+    image: '/jill-miles-portrait.webp',
   },
 ];
 
