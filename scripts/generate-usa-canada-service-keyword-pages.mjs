@@ -22,13 +22,17 @@ const countries = [
 const services = [
   {
     slug: "website-design-and-development",
+    detail: {"heading":"WordPress, Shopify and Custom Website Design & Development Services","intro":"Looking for a business website designer, WordPress developer or Shopify website developer? FJX Studio scopes website design and development around the platform, page types and functionality your business actually needs—not a one-size-fits-all template.","items":[["WordPress website design and development","Business website design, custom WordPress page layouts, Gutenberg blocks, Elementor page builds, theme customization, service pages, contact forms, blog templates, responsive CSS fixes and WordPress content management."],["Shopify, Wix, Squarespace and Webflow websites","Shopify theme sections and storefront pages; Wix and Squarespace business websites; Webflow CMS collections, landing pages and responsive layouts. Work is limited to features supported by your plan, theme and platform."],["Custom website and web application development","Requirements-led development for custom websites, customer portals, admin dashboards, booking or quote-request workflows, database-backed web apps and API-connected business tools. Software scope, integrations and ongoing support are defined before development."],["Website functionality and technical implementation","Navigation, forms, reusable page sections, CMS structures, analytics tags supplied by the client, third-party app integrations, browser/mobile checks and agreed launch support."]]},
     name: "Website Design and Development",
     short: "Custom website design and development for businesses that need a clear, responsive and easy-to-manage online presence.",
     audience: "small businesses, service providers, retailers and growing brands",
+    platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify","Custom-built websites","Custom web applications","Business dashboards and portals"],
+    metaDescription: "Website design, custom software and web app development for WordPress, Webflow, Wix, Squarespace and Shopify businesses.",
     cards: [
-      ["Responsive website design", "Plan a consistent desktop, tablet and mobile experience with clear navigation, readable content and focused calls to action."],
-      ["Website development", "Build agreed pages and functionality around your business goals, content, brand assets and technical requirements."],
+      ["Responsive website design", "Design responsive WordPress, Webflow, Wix, Squarespace or Shopify pages with clear navigation, mobile layouts, contact forms and conversion-focused calls to action."],
+      ["Website development", "Develop WordPress pages and blocks, Webflow CMS layouts, Wix or Squarespace sections, and Shopify theme sections or storefront features within the agreed platform scope."],
       ["Landing pages and content", "Create service, campaign and information pages with a logical hierarchy and search-friendly page content."],
+      ["Custom software and web applications", "Scope custom business websites, web applications, customer portals, admin dashboards, API connections and database-backed workflows when an off-the-shelf CMS is not the right fit."],
       ["Quality checks and handover", "Review links, forms, responsive layouts and key page elements, then provide an organized handover."]
     ],
     steps: [
@@ -44,14 +48,18 @@ const services = [
   },
   {
     slug: "online-store-products-upload-update",
+    detail: {"heading":"Shopify, WooCommerce, Amazon and Marketplace Product Upload Services","intro":"Need a Shopify product upload specialist, WooCommerce product listing service or bulk marketplace listing assistant? FJX Studio can add, import, edit and quality-check product catalog records using your approved spreadsheets, supplier files, product images and account access.","items":[["Shopify product upload and product listing","Create or update Shopify products with SEO product titles, descriptions, vendor, product type, tags, collections, prices, compare-at prices, images, image alt text, options, variants, SKUs, barcodes, inventory and metafields when supplied. Handle Shopify CSV imports and carefully test field mapping before large batches."],["WooCommerce product upload and variable products","Add simple, variable and grouped WooCommerce products; configure attributes, variations, categories, tags, regular and sale prices, SKU, stock status, weight, dimensions, shipping class, featured images and product galleries. Use WooCommerce CSV imports for bulk product upload and updates."],["Amazon Seller Central and Walmart Marketplace listings","Prepare Amazon product detail records and category-specific flat-file uploads with product titles, bullet points, descriptions, browse nodes, variation relationships, identifiers and image references. Prepare Walmart Seller Center item setup templates and catalog updates subject to category, identifier and seller-account requirements."],["eBay, Etsy and BigCommerce product listings","Create or revise eBay Seller Hub listings with titles, item specifics, categories, variations, condition, photos, price and quantity; prepare Etsy product listings with titles, descriptions, tags, attributes and variations; manage BigCommerce product records, options, categories and bulk CSV updates."],["Product data cleanup and bulk import","Format Excel, Google Sheets and CSV files; map supplier columns to platform fields; organize product images; check missing descriptions, duplicate records, invalid SKUs and inconsistent variants; and provide an exceptions list before publishing unresolved data."]]},
     name: "Online Store Products Upload and Update",
     short: "Accurate online store product uploads and listing updates, including product details, images, categories, variants and approved changes.",
     audience: "eCommerce businesses, online retailers, wholesalers and growing product brands",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce","Wix Stores","Custom product catalog software","Marketplace integrations","Multichannel listing tools"],
+    metaDescription: "Shopify, WooCommerce, Amazon, eBay and Etsy product uploads, marketplace listings, bulk CSV updates and custom catalog software.",
     cards: [
-      ["Bulk product uploads", "Prepare and upload product records from approved spreadsheets or source files using the agreed store workflow."],
-      ["Product descriptions and attributes", "Enter titles, descriptions, specifications, tags, categories and other supplied product information consistently."],
-      ["Images and product organization", "Upload supplied images, organize product categories and check that listings display the intended assets."],
-      ["Listing corrections and updates", "Revise existing product details, replace images and apply client-approved content or availability changes."]
+      ["Bulk product uploads", "Upload products individually or in bulk to Shopify and WooCommerce; prepare Amazon Seller Central flat files, eBay listings, Etsy listings or Walmart Marketplace catalog data where account/category requirements allow."],
+      ["Product descriptions and attributes", "Enter product titles, SEO descriptions, bullet points, tags, product types, vendor/brand, attributes, weights and category fields using your approved product data."],
+      ["Images and product organization", "Upload and order product photos, add image alt text where supported, assign Shopify collections or WooCommerce categories, and map Amazon/eBay/Etsy listing images to the correct items."],
+      ["Listing corrections and updates", "Edit Shopify and WooCommerce listings, revise Amazon/eBay/Etsy product details, update variants and approved price or stock fields, and correct catalog errors."],
+      ["Marketplace and custom catalog workflows", "Prepare multichannel product data for supported marketplaces and connect catalog workflows with approved apps, feeds or custom software where APIs and platform permissions allow."]
     ],
     steps: [
       ["Review product source files", "Check spreadsheets, image folders, category rules, required fields and any existing product conventions."],
@@ -66,14 +74,18 @@ const services = [
   },
   {
     slug: "online-store-sku-upload-update-management",
+    detail: {"heading":"Shopify SKU Management, WooCommerce Variations and Marketplace Inventory Data","intro":"FJX Studio provides SKU upload and cleanup for eCommerce catalogs where product codes, variants, barcodes and stock records need to remain consistent. Work follows your approved SKU rules and source-of-truth spreadsheet or inventory system.","items":[["Shopify SKU and barcode updates","Enter and bulk update variant SKUs, barcode/GTIN/UPC values, inventory quantities, inventory tracking settings and product identifiers using Shopify Admin or supported CSV workflows. Check that each code is assigned to the correct size, colour, pack or product variant."],["WooCommerce SKU and variation management","Maintain product SKUs, variation-level identifiers, attributes, stock quantities, stock status, backorders, dimensions and shipping fields for simple and variable products. Review duplicate or blank SKU values and check parent product/variation mapping."],["Amazon, eBay and Walmart catalog identifiers","Prepare and maintain marketplace identifiers such as seller SKUs, ASIN relationships, UPC/GTIN/EAN values, variation attributes, item specifics and inventory quantities in the applicable Seller Central, eBay or Walmart templates. Marketplace identifier rules and category restrictions apply."],["Bulk SKU upload, migration and reconciliation","Clean and map SKU lists in Excel, Google Sheets and CSV; compare source and destination records; identify duplicates, missing codes and mismatched variants; and prepare controlled imports or migration batches."],["Custom SKU and inventory software","Document SKU logic and map product identifiers between a custom catalog, PIM, ERP, warehouse or inventory application and connected sales channels. API-based synchronization and automation require a separate technical scope and supported access."]]},
     name: "Online Store SKU Upload, Update and Management",
     short: "Structured SKU entry, product identifier cleanup and catalog maintenance for online stores with changing products and variants.",
     audience: "online retailers, distributors, wholesalers and multi-SKU product catalogs",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Walmart Marketplace","BigCommerce","Custom inventory and SKU software","Marketplace integrations","Product information management (PIM) tools"],
+    metaDescription: "SKU upload and inventory management for Shopify, WooCommerce, Amazon and eBay, with marketplace syncing and custom catalog software.",
     cards: [
       ["SKU creation from your rules", "Apply your approved SKU format and naming rules to product records; confirm any new code conventions before entry."],
-      ["SKU uploads and bulk edits", "Import or update SKU values from validated spreadsheets and map them to the correct products and variants."],
-      ["Variant and inventory references", "Organize SKU relationships for sizes, colors, bundles and other variants using your supplied product data."],
-      ["Catalog checks and exception lists", "Identify missing, duplicated or inconsistent identifiers and return exceptions for your approval."]
+      ["SKU uploads and bulk edits", "Import SKU, barcode/GTIN/UPC and variant identifiers from Excel or CSV; map values to Shopify variants, WooCommerce variations and marketplace listing records."],
+      ["Variant and inventory references", "Set or correct variant-level SKUs for size, color and pack options; reconcile parent/child relationships and variation attributes in Shopify, WooCommerce and supported marketplace templates."],
+      ["Catalog checks and exception lists", "Identify missing, duplicated or inconsistent identifiers and return exceptions for your approval."],
+      ["Custom SKU and inventory tools", "Maintain SKU rules in custom spreadsheets, catalog databases or approved inventory software, and map product identifiers between connected marketplaces where supported."]
     ],
     steps: [
       ["Document SKU conventions", "Review your existing codes, product/variant structure, source spreadsheet and rules for new identifiers."],
@@ -88,14 +100,18 @@ const services = [
   },
   {
     slug: "online-shop-store-setup-design-development-create-build",
+    detail: {"heading":"Shopify Store Setup, WooCommerce Website Design and eCommerce Store Development","intro":"From a new Shopify store setup to a WooCommerce online shop build, FJX Studio plans the storefront structure, catalog foundation and launch requirements around your products and sales workflow.","items":[["Shopify store setup and theme customization","Configure store navigation, homepage sections, product and collection templates, menus, essential pages, theme settings, apps and supplied brand assets. Set up product options and collections and prepare payment, shipping and tax settings using instructions and access approved by the store owner."],["WooCommerce store development","Set up WooCommerce on WordPress, configure shop pages, product categories, simple and variable products, attributes, shipping zones, payment gateways, tax settings and essential plugins. Theme, hosting and plugin compatibility are reviewed as part of the agreed scope."],["BigCommerce, Wix Stores, Squarespace Commerce and OpenCart","Build or configure storefront pages, category structures, product options, navigation, checkout-related settings and supported integrations on the selected platform. Available functions depend on platform plans, extensions and account permissions."],["Store design, product pages and conversion paths","Customize responsive homepages, collection/category pages, product detail layouts, promotional banners, trust content, navigation and contact paths so shoppers can find products and understand the offer."],["Custom eCommerce software and marketplace integrations","Scope custom storefront features, product configurators, vendor portals, B2B quote workflows, marketplace feeds, inventory connections and API integrations where the selected services provide supported endpoints."]]},
     name: "Online Shop Store Setup, Design, Development and Build",
     short: "End-to-end online shop setup and build support, from storefront structure and design through product organization and launch checks.",
     audience: "new online sellers, retailers, makers and businesses moving into eCommerce",
+    platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart","Custom eCommerce software","Marketplace integrations","Custom storefronts"],
+    metaDescription: "Build Shopify, WooCommerce and BigCommerce stores with custom eCommerce software, marketplace integrations and product setup.",
     cards: [
-      ["Store platform and structure", "Set up the agreed store foundation, navigation, collections or categories and essential storefront pages."],
-      ["Theme and storefront design", "Configure the selected theme and align typography, colors, imagery and page sections with your brand."],
-      ["Products and store settings", "Add supplied products and configure agreed shipping, tax, payment and store settings with client authorization."],
-      ["Pre-launch review", "Check core pages, product presentation, navigation and test workflows before the store is handed over."]
+      ["Store platform and structure", "Configure Shopify, WooCommerce, BigCommerce, Wix Stores, Squarespace Commerce or OpenCart foundations, including menus, collections/categories, policy pages and storefront settings."],
+      ["Theme and storefront design", "Customize a Shopify theme, WordPress WooCommerce theme, BigCommerce storefront or Wix/Squarespace store design using your brand assets and approved layout."],
+      ["Products and store settings", "Add sample or supplied catalog items, configure product options and collections, and assist with shipping zones, tax settings and payment-provider setup under your account authorization."],
+      ["Pre-launch review", "Check core pages, product presentation, navigation and test workflows before the store is handed over."],
+      ["Custom eCommerce features and integrations", "Plan custom checkout-adjacent workflows, product configurators, customer portals, marketplace connections or API-based features subject to platform capabilities and security requirements."]
     ],
     steps: [
       ["Plan the store", "Confirm platform, catalog size, brand assets, store structure, required integrations and launch priorities."],
@@ -110,14 +126,18 @@ const services = [
   },
   {
     slug: "website-update-redesign",
+    detail: {"heading":"WordPress Website Redesign, Shopify Theme Updates and Website Fix Services","intro":"If your current website looks dated, has broken layouts or needs new service pages, FJX Studio can update or redesign the existing site while treating content, functionality and URL continuity as explicit project requirements.","items":[["WordPress redesign and page updates","Refresh WordPress themes and page layouts; update Elementor or Gutenberg sections; revise headers, footers, menus, service pages, blog templates, images, forms and supplied content; and check responsive behavior."],["Shopify theme redesign and storefront updates","Update Shopify theme sections, homepage layout, navigation, collection pages, product templates, banners, app blocks and Liquid/CSS styling within the active theme and platform capabilities."],["Wix, Squarespace and Webflow website refresh","Revise Wix and Squarespace page sections, mobile layouts and content; update Webflow CMS templates, collection content, interactions and responsive styling while preserving agreed page paths."],["Website bug fixes, content and SEO maintenance","Address scoped display issues, broken links, image sizing, heading hierarchy, page titles, meta descriptions, image alt text, internal links and outdated business information. SEO changes are implemented without promising rankings."],["Custom web application and feature updates","Improve agreed dashboard screens, portal workflows, forms, API-connected features and custom website modules. Changes are assessed against the existing codebase, hosting, security and integration dependencies."]]},
     name: "Website Update and Redesign",
     short: "Website updates and redesign support to refresh page layouts, improve content clarity, fix presentation issues and keep business information current.",
     audience: "business owners, service companies, online retailers and organizations with existing websites",
+    platforms: ["WordPress","Webflow","Wix","Squarespace","Shopify","Custom-built websites","Custom web applications","Business dashboards and portals"],
+    metaDescription: "Website redesign, custom software and web app updates for WordPress, Webflow, Wix, Squarespace and Shopify sites.",
     cards: [
       ["Visual redesign and layout refresh", "Improve page hierarchy, spacing, typography, imagery and calls to action while respecting your brand."],
       ["Content and page updates", "Revise supplied text, service details, images, links, banners and other website content."],
       ["Responsive and usability fixes", "Review mobile layouts, navigation, readability and common display issues across screen sizes."],
-      ["Technical and quality review", "Check broken links, page titles, metadata and agreed functionality before updates are finalized."]
+      ["Technical and quality review", "Check broken links, page titles, metadata and agreed functionality before updates are finalized."],
+      ["Custom feature updates", "Maintain agreed custom website functionality, web application screens, customer portals, dashboards and API-connected features alongside CMS or storefront updates."]
     ],
     steps: [
       ["Review the current website", "Identify the pages, issues, content gaps and design changes included in the requested scope."],
@@ -132,14 +152,18 @@ const services = [
   },
   {
     slug: "online-store-setup-design-development-create-build",
+    detail: {"heading":"Online Store Development, eCommerce Website Setup and Custom Store Features","intro":"FJX Studio helps businesses launch or rebuild an online store with a platform-specific setup plan, product catalog structure, responsive storefront design and agreed launch checks.","items":[["Shopify online store development","Build Shopify storefronts with theme setup, homepage design, navigation, collections, product templates, menus, policy pages, apps and supplied product content. Customize theme sections and Liquid/CSS features where included in scope."],["WooCommerce online shop design and setup","Develop a WordPress WooCommerce store with shop and product pages, categories, variable products, attributes, cart and checkout configuration, payment/shipping settings and plugin setup compatible with the chosen hosting."],["BigCommerce, Wix and Squarespace online stores","Configure storefront layouts, product catalogs, category navigation, product options, essential pages and supported payment or shipping integrations for the selected platform."],["eCommerce catalog, marketplace and multichannel setup","Prepare product data structures for Shopify, WooCommerce, Amazon Seller Central, eBay, Etsy or Walmart Marketplace; plan catalog fields, identifiers, category mapping and supported channel connections."],["Custom eCommerce software and integrations","Define custom B2B ordering, wholesale pricing, vendor dashboards, product configurators, customer portals, inventory tools, product feeds and API connections as separate deliverables with agreed acceptance criteria."]]},
     name: "Online Store Setup, Design, Development and Build",
     short: "Online store setup and development for businesses preparing a new eCommerce storefront or rebuilding an existing shopping experience.",
     audience: "eCommerce startups, established retailers, product brands and wholesale businesses",
+    platforms: ["Shopify","WooCommerce","BigCommerce","Wix Stores","Squarespace Commerce","OpenCart","Custom eCommerce software","Marketplace integrations","Custom storefronts"],
+    metaDescription: "Online store setup for Shopify, WooCommerce and BigCommerce with custom software features, product catalogs and marketplace integrations.",
     cards: [
       ["Store setup and navigation", "Configure the store foundation, menus, collections, product categories and essential customer-facing pages."],
       ["Storefront design and customization", "Apply an approved theme or design direction, with consistent branding and clear shopping paths."],
       ["Catalog and product configuration", "Add supplied product data, images, options and variants using the agreed catalog structure."],
-      ["Launch readiness checks", "Review key store pages, product display, navigation and agreed test scenarios before handover."]
+      ["Launch readiness checks", "Review key store pages, product display, navigation and agreed test scenarios before handover."],
+      ["Custom store software and marketplace connections", "Scope custom storefront features, product configurators, vendor portals, marketplace feeds and API integrations where the selected systems provide supported access."]
     ],
     steps: [
       ["Requirements and platform review", "Confirm business model, catalog needs, preferred platform, integrations and launch requirements."],
@@ -154,14 +178,18 @@ const services = [
   },
   {
     slug: "online-shop-pricing-products-supplier-update-add-fixes",
+    detail: {"heading":"Shopify Price Updates, Supplier Product Data and Marketplace Catalog Maintenance","intro":"Keep product prices, supplier information and marketplace listings aligned with approved source data. FJX Studio handles structured catalog updates and reports exceptions instead of guessing missing prices, costs or product specifications.","items":[["Shopify product price and inventory updates","Apply approved regular prices, compare-at prices, sale prices, cost-per-item values, SKU changes, inventory quantities and product status updates through Shopify Admin or supported CSV imports. Check variant-level pricing where products have multiple options."],["WooCommerce pricing and supplier field maintenance","Update regular and sale prices, SKU, stock status, stock quantity, product attributes, weights, dimensions, vendor or supplier references and variable-product records using approved spreadsheets and WooCommerce tools."],["Amazon, eBay, Etsy and Walmart marketplace changes","Prepare permitted price, quantity, listing-detail and item-specific updates in Amazon Seller Central, eBay Seller Hub, Etsy and Walmart Seller Center using each marketplace's available bulk templates and account permissions."],["Supplier price lists, cost sheets and product data cleanup","Process supplier Excel/CSV files, map supplier part numbers and product codes, update approved cost and retail price fields, normalize product names and attributes, and flag discontinued items, missing costs or conflicting records."],["Marketplace feeds and custom catalog synchronization","Plan data mapping between supplier feeds, ERP/PIM or custom inventory software and connected stores. Automated price or stock sync, scheduled feeds and API integrations require separate testing, credentials and technical scope."]]},
     name: "Online Shop Pricing, Products and Supplier Updates",
     short: "Online shop administration for approved price changes, product data updates, supplier information and catalog corrections.",
     audience: "online retailers, wholesalers, distributors and businesses working with multiple suppliers",
+    platforms: ["Shopify","WooCommerce","Amazon Seller Central","eBay Seller Hub","Etsy","Walmart Marketplace","BigCommerce","Custom catalog management software","Marketplace integrations","Multichannel inventory tools"],
+    metaDescription: "Product pricing, supplier updates and marketplace catalog management for Shopify, WooCommerce, Amazon and eBay, plus custom catalog tools.",
     cards: [
-      ["Product pricing updates", "Apply client-approved retail, sale or wholesale prices from supplied price lists and effective dates."],
-      ["Supplier and vendor data", "Update supplied supplier names, references, product costs and related catalog fields where supported."],
-      ["Product details and catalog fixes", "Correct titles, descriptions, attributes, images, categories and other agreed listing information."],
-      ["Change checks and reporting", "Compare updated records against source files and report missing values, conflicts or items needing approval."]
+      ["Product pricing updates", "Apply approved regular, sale and wholesale price changes in Shopify, WooCommerce, Amazon Seller Central, eBay and Walmart Marketplace using your dated CSV or spreadsheet."],
+      ["Supplier and vendor data", "Update vendor/brand, supplier SKU, cost and source references in Shopify or WooCommerce fields, product metafields or approved catalog sheets; update marketplace attributes where the platform permits."],
+      ["Product details and catalog fixes", "Fix product titles, descriptions, images, category mappings, variants, SKU/barcode fields, inventory quantities and listing attributes across supported stores and marketplaces."],
+      ["Change checks and reporting", "Compare updated records against source files and report missing values, conflicts or items needing approval."],
+      ["Marketplace feeds and custom catalog software", "Coordinate approved product, price and stock data across connected marketplaces, inventory tools, supplier feeds or custom catalog software; integration scope depends on available APIs and data formats."]
     ],
     steps: [
       ["Collect approved source data", "Review supplier sheets, price lists, product records, effective dates and the fields to be updated."],
@@ -183,10 +211,12 @@ function buildPage(service, country) {
   const otherUrl = baseUrl + "/" + service.slug + "-" + other.code + "/";
   const title = service.name + " in " + country.name;
   const pageTitle = title + " | FJX Studio";
-  const description = service.short + " Remote support for businesses serving customers in " + country.name + ".";
+  const description = service.metaDescription + " Serving businesses in " + country.name + ".";
   const lead = "FJX Studio provides remote " + service.name.toLowerCase() + " support for " + service.audience + " serving customers across " + country.name + ". Work is scoped around your platform, supplied information, approvals and business requirements.";
   const locationCopy = country.locationNote + " " + country.locations + ". These are example search areas, not FJX Studio office addresses; support is delivered remotely.";
   const cards = service.cards.map(([h,p]) => '<article class="item"><h3>' + esc(h) + '</h3><p class="muted">' + esc(p) + '</p></article>').join("");
+  const detailItems = service.detail.items.map(([h,p]) => '<article class="item"><h3>' + esc(h) + '</h3><p class="muted">' + esc(p) + '</p></article>').join("");
+  const detailSection = '<section class="section band"><div class="wrap"><h2>' + esc(service.detail.heading) + '</h2><p class="lead">' + esc(service.detail.intro) + '</p><div class="grid">' + detailItems + '</div></div></section>';
   const steps = service.steps.map(([h,p],i) => '<div class="item"><h3>' + (i+1) + '. ' + esc(h) + '</h3><p class="muted">' + esc(p) + '</p></div>').join("");
   const faqs = service.faqs.map(([q,a]) => '<div class="item"><h3>' + esc(q) + '</h3><p class="muted">' + esc(a) + '</p></div>').join("");
   const image = reference.match(/<figure class="hero-image">[\s\S]*?<\/figure>/i)?.[0] || "";
@@ -195,7 +225,9 @@ function buildPage(service, country) {
     '<main>',
     '<section class="hero"><div class="wrap"><div class="eyebrow">' + esc(service.name + " · " + country.label) + '</div><h1>' + esc(title) + '</h1><p class="lead">' + esc(lead) + '</p><a class="cta" href="#contact">Discuss Your Requirements</a>' + media + '</div></section>',
     '<section class="section"><div class="wrap"><h2>' + esc(service.name) + '</h2><p class="lead">' + esc(description) + '</p><div class="grid">' + cards + '</div></div></section>',
+    detailSection,
     '<section class="section band"><div class="wrap"><h2>How FJX Studio supports your workflow</h2><div class="grid">' + steps + '</div></div></section>',
+    '<section class="section"><div class="wrap"><h2>Platforms and marketplaces supported</h2><p class="lead">FJX Studio can assist with the platforms most relevant to this service, subject to your account access, platform rules and project scope.</p><div class="links">' + service.platforms.map(p => '<span class="service-card">' + esc(p) + '</span>').join('') + '</div><p class="muted">Custom software, web applications, dashboards, marketplace integrations, product feeds and API connections can be scoped to the project. Marketplace category approvals, seller account eligibility, API/import limits and third-party app subscriptions remain subject to each provider’s requirements.</p></div></section>',
     '<section class="section"><div class="wrap"><h2>Location-based service coverage</h2><p class="lead">' + esc(locationCopy) + '</p><p class="muted">City and postal-code references help describe the market areas this remote service can support. They do not imply a local office, physical presence or guaranteed in-person availability.</p></div></section>',
     '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' + faqs + '</div><p class="muted">FJX Studio is an independent service provider. Project scope, platform access, supplied assets and approval responsibilities are agreed before work begins.</p><a class="cta" href="#contact">Request a Consultation</a></div></section>',
     '<section class="section band"><div class="wrap"><h2>Explore related services</h2><div class="links"><a href="' + otherUrl + '">' + esc(service.name + " — " + other.label) + '</a><a href="/services/">All FJX Studio services</a><a href="/inksoft-store-management/">InkSoft Store Management</a></div></div></section>',
@@ -244,7 +276,7 @@ if (fs.existsSync(servicesPath)) {
   let html = fs.readFileSync(servicesPath,"utf8");
   const marker = "<!-- fjx-usa-canada-keyword-service-pages -->";
   const links = pages.map(p => '<a class="service-card" href="/'+p.slug+'/"><span><strong>'+esc(p.title)+'</strong></span><span class="arrow" aria-hidden="true">→</span></a>').join("");
-  const section = marker+'<section class="section"><div class="wrap"><h2>Website and eCommerce Services — USA &amp; Canada</h2><p class="lead">Explore website design, online store setup, product catalog, SKU, supplier and website maintenance services for businesses in the United States and Canada.</p><div class="grid">'+links+'</div></div></section>';
+  const section = marker+'<section class="section"><div class="wrap"><h2>Website and eCommerce Services — USA &amp; Canada</h2><p class="lead">Explore website design, custom software, web applications, online store setup, marketplace product uploads, catalog and SKU management, supplier updates and eCommerce integrations for businesses in the United States and Canada.</p><div class="grid">'+links+'</div></div></section>';
   if (html.includes(marker)) {
     const start = html.indexOf(marker), sectionStart = html.indexOf("<section",start), end = html.indexOf("</section>",sectionStart);
     if (sectionStart >= 0 && end >= 0) html = html.slice(0,start)+section+html.slice(end+"</section>".length);
