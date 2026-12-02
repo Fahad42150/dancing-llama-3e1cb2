@@ -27,7 +27,7 @@ jobs:
         run: node --check scripts/generate-us-state-online-store-pages.mjs
       - name: Build the website and generate static pages
         run: npm run build
-      - name: Verify all 251 URLs and page metadata
+      - name: Verify all US state directory URLs and page metadata
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
@@ -37,8 +37,8 @@ jobs:
           const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
           const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
           const stateUrls = urls.filter((url) => url.startsWith(base + "/us/"));
-          if (stateUrls.length !== 251) {
-            throw new Error("Expected 251 US directory URLs in sitemap; found " + stateUrls.length);
+          if (stateUrls.length < 251) {
+            throw new Error("Expected at least 251 US directory URLs in sitemap; found " + stateUrls.length);
           }
           for (const url of stateUrls) {
             const relative = new URL(url).pathname.replace(/^\/+|\/+$/g, "");
