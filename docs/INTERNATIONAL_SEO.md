@@ -25,10 +25,12 @@ Argos is self-hosted/local inference, not a cloud translation service. Translati
 Use a machine with Python 3.9+ and sufficient free disk space, memory, and time:
 
 1. Install Node.js dependencies for the project as usual.
-2. Run `npm run translate:offline`. This installs the Python dependencies in the current Python environment, downloads the Argos language models as needed, and generates locale HTML under `public/<locale>/`.
-3. Review the generated pages and diffs, especially language-specific terminology and Arabic/Urdu layout.
-4. Commit the generated locale files, updated English hreflang tags, and updated `public/sitemap.xml`.
-5. Run `npm run build` to build the site. The normal production build does not download translation models or run translation again.
+2. Create a Python virtual environment: `python3 -m venv .venv-translation`.
+3. Install the offline translator dependencies: `.venv-translation/bin/python -m pip install -r scripts/translation-requirements.txt` (on Windows PowerShell, use `.venv-translation\\Scripts\\python.exe -m pip install -r scripts/translation-requirements.txt`).
+4. Run `PYTHON=.venv-translation/bin/python npm run translate:offline` (on Windows PowerShell, set `$env:PYTHON='.venv-translation\\Scripts\\python.exe'` before running `npm run translate:offline`).
+5. Review the generated pages and diffs, especially language-specific terminology and Arabic/Urdu layout.
+6. Commit the generated locale files, updated English hreflang tags, and updated `public/sitemap.xml`.
+7. Run `npm run build` to build the site. The normal production build does not download translation models or run translation again.
 
 Run `npm run translate:offline` again after changing English source pages. It regenerates the locale output from the current English pages.
 
