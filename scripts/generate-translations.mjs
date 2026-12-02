@@ -261,7 +261,7 @@ if (fs.existsSync(sitemapFile)) {
     }
   }
   if (localizedEntries.length) {
-    sitemap = sitemap.replace(/<\/urlset>\\s*$/i, `${localizedEntries.join('\n')}\n</urlset>`);
+    sitemap = sitemap.replace(/<\/urlset>\s*$/i, `${localizedEntries.join('\n')}\n</urlset>`);
     fs.writeFileSync(sitemapFile, sitemap);
   }
 }
