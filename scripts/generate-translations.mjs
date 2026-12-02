@@ -252,7 +252,7 @@ for (const page of sourcePages) {
 const sitemapFile = path.join(PUBLIC_DIR, 'sitemap.xml');
 if (fs.existsSync(sitemapFile)) {
   let sitemap = fs.readFileSync(sitemapFile, 'utf8');
-  const existingUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gi)].map((match) => match[1]));
+  const existingUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1]));
   const localizedEntries = [];
   for (const page of sourcePages) {
     for (const locale of LOCALES) {
@@ -261,7 +261,7 @@ if (fs.existsSync(sitemapFile)) {
     }
   }
   if (localizedEntries.length) {
-    sitemap = sitemap.replace(/<\\/urlset>\\s*$/i, `${localizedEntries.join('\\n')}\\n</urlset>`);
+    sitemap = sitemap.replace(/<\/urlset>\\s*$/i, `${localizedEntries.join('\n')}\n</urlset>`);
     fs.writeFileSync(sitemapFile, sitemap);
   }
 }
