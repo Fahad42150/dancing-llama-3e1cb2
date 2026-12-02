@@ -30,19 +30,18 @@ if package is None:
     )
 
 installed = argostranslate.translate.get_installed_languages()
-has_model = any(
-    language.code == "en"
-    and any(target.code == args.target for target in language.translations_from)
-    for language in installed
-)
-if not has_model:
-    print(f"Downloading and installing Argos model en->{args.target}...", flush=True)
-    argostranslate.package.install_from_path(package.download())
-
-installed = argostranslate.translate.get_installed_languages()
 source_language = next(language for language in installed if language.code == "en")
 target_language = next(language for language in installed if language.code == args.target)
 translation = source_language.get_translation(target_language)
+
+if translation is None:
+    print(f"Downloading and installing Argos model en->{args.target}...", flush=True)
+    argostranslate.package.install_from_path(package.download())
+    installed = argostranslate.translate.get_installed_languages()
+    source_language = next(language for language in installed if language.code == "en")
+    target_language = next(language for language in installed if language.code == args.target)
+    translation = source_language.get_translation(target_language)
+
 if translation is None:
     raise RuntimeError(f"Argos could not initialize en->{args.target} translation.")
 
