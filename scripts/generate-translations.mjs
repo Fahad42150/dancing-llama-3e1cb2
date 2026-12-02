@@ -3,7 +3,6 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const SITE_ORIGIN = 'https://www.fjxstudio.com';
 const API_KEY = process.env.GOOGLE_TRANSLATE_API_KEY;
 const API_URL = 'https://translation.googleapis.com/language/translate/v2';
 const BATCH_CHAR_LIMIT = 28000;
@@ -50,24 +49,24 @@ function getRelativeOutputPath(sourceFile) {
 }
 
 function getCanonical(html) {
-  return html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i)?.[1] ?? null;
+  return html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1] ?? null;
 }
 
 function getExistingAlternates(html) {
-  return [...html.matchAll(/<link\\b(?=[^>]*\\brel=["']alternate["'])(?=[^>]*\\bhreflang=["']([^"']+)["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/gi)]
+  return [...html.matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)]
     .map((match) => [match[1], match[2]]);
 }
 
 function setHtmlLanguage(html, locale) {
   const lang = locale.code;
-  if (/<html\\b[^>]*\\blang=["'][^"']*["']/i.test(html)) {
-    html = html.replace(/(<html\\b[^>]*\\blang=["'])[^"']*(["'])/i, `$1${lang}$2`);
+  if (/<html\b[^>]*\blang=["'][^"']*["']/i.test(html)) {
+    html = html.replace(/(<html\b[^>]*\blang=["'])[^"']*(["'])/i, `$1${lang}$2`);
   } else {
-    html = html.replace(/<html\\b/i, `<html lang="${lang}"`);
+    html = html.replace(/<html\b/i, `<html lang="${lang}"`);
   }
   if (locale.rtl) {
-    html = html.replace(/<html\\b([^>]*)>/i, (tag) => /\\bdir=/.test(tag)
-      ? tag.replace(/\\bdir=["'][^"']*["']/i, 'dir="rtl"')
+    html = html.replace(/<html\b([^>]*)>/i, (tag) => /\bdir=/.test(tag)
+      ? tag.replace(/\bdir=["'][^"']*["']/i, 'dir="rtl"')
       : tag.replace(/>$/, ' dir="rtl">'));
   }
   return html;
@@ -84,14 +83,14 @@ function localizedUrl(canonical, locale) {
 
 function localizeInternalLinks(html, sourceCanonical, locale) {
   const sourceOrigin = new URL(sourceCanonical).origin;
-  return html.replace(/\\b(href|action)=("([^"]*)"|'([^']*)')/gi, (whole, attr, quoted, doubleValue, singleValue) => {
+  return html.replace(/\b(href|action)=("([^"]*)"|'([^']*)')/gi, (whole, attr, quoted, doubleValue, singleValue) => {
     const value = doubleValue ?? singleValue ?? '';
     if (!value || value.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(value)) return whole;
     try {
       const target = new URL(value, sourceCanonical);
       if (target.origin !== sourceOrigin) return whole;
-      if (/\\.(?:css|js|mjs|png|jpe?g|gif|svg|webp|ico|pdf|xml|txt|json|woff2?|ttf|eot|mp4|webm)$/i.test(target.pathname)) return whole;
-      if (/^\\/(?:assets|images|fonts|api|_)/i.test(target.pathname)) return whole;
+      if (/\.(?:css|js|mjs|png|jpe?g|gif|svg|webp|ico|pdf|xml|txt|json|woff2?|ttf|eot|mp4|webm)$/i.test(target.pathname)) return whole;
+      if (/^\/(?:assets|images|fonts|api|_)/i.test(target.pathname)) return whole;
       if (!target.pathname.startsWith(`/${locale.code}/`)) {
         target.pathname = `/${locale.code}${target.pathname === '/' ? '/' : target.pathname}`;
       }
@@ -115,18 +114,18 @@ function addAlternates(html, sourceCanonical, localeUrls, existingAlternates, lo
 
   const linkMarkup = [...links.entries()]
     .map(([language, href]) => `<link rel="alternate" hreflang="${language}" href="${href}" />`)
-    .join('\\n');
+    .join('\n');
 
-  html = html.replace(/<link\\b(?=[^>]*\\brel=["']alternate["'])(?=[^>]*\\bhreflang=["'][^"']+["'])[^>]*>\\s*/gi, '');
-  const canonicalTag = /<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["'][^"']+["'])[^>]*>/i;
+  html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, '');
+  const canonicalTag = /<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["'][^"']+["'])[^>]*>/i;
   if (localizedCanonical) {
     html = html.replace(canonicalTag, `<link rel="canonical" href="${canonical}" />`);
   }
-  return html.replace(canonicalTag, (tag) => `${tag}\\n${linkMarkup}`);
+  return html.replace(canonicalTag, (tag) => `${tag}\n${linkMarkup}`);
 }
 
 function setSocialCanonical(html, canonical) {
-  return html.replace(/(<meta\\b[^>]*\\bproperty=["']og:url["'][^>]*\\bcontent=["'])[^"']*(["'][^>]*>)/i, `$1${canonical}$2`);
+  return html.replace(/(<meta\b[^>]*\bproperty=["']og:url["'][^>]*\bcontent=["'])[^"']*(["'][^>]*>)/i, `$1${canonical}$2`);
 }
 
 async function translateBatch(locale, pages) {
@@ -197,23 +196,18 @@ if (!API_KEY) {
   process.exit(0);
 }
 
-const sourcePages = getSourcePages().map((file) => {
+const discoveredPages = getSourcePages().map((file) => {
   const html = fs.readFileSync(file, 'utf8');
   const canonical = getCanonical(html);
   return { file, html, canonical, relativePath: getRelativeOutputPath(file) };
-}).filter((page) => page.canonical && /<\\/head>/i.test(page.html));
+}).filter((page) => page.canonical && /<\/head>/i.test(page.html));
+const sourcePages = discoveredPages.filter((page) => page.html.length <= BATCH_CHAR_LIMIT);
+const skippedPages = discoveredPages.length - sourcePages.length;
+if (skippedPages) console.warn(`Skipping ${skippedPages} oversized HTML pages (> ${BATCH_CHAR_LIMIT} chars) to avoid broken translations.`);
 
 if (!sourcePages.length) {
   console.log('No canonical HTML pages found for translation.');
   process.exit(0);
-}
-
-const localeUrlMaps = new Map();
-for (const locale of LOCALES) {
-  localeUrlMaps.set(locale.code, Object.fromEntries(sourcePages.map((page) => [
-    page.relativePath,
-    localizedUrl(page.canonical, locale),
-  ])));
 }
 
 let translatedCount = 0;
