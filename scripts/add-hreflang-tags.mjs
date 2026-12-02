@@ -79,9 +79,10 @@ function desiredLinks(relativePath, canonical) {
   const market = getMarket(relativePath);
   if (market === 'US') return [['en-US', canonical], ['x-default', canonical]];
   if (market === 'CA') return [['en-CA', canonical], ['x-default', canonical]];
+  // General pages have one English URL, not separate US and Canadian
+  // versions. Do not assign multiple regional hreflang values to the same URL.
   return [
-    ['en-US', canonical],
-    ['en-CA', canonical],
+    ['en', canonical],
     ['x-default', canonical],
   ];
 }
