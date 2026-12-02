@@ -17,12 +17,12 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <ClientLogoCarousel />
         <FjxStudioVideo />
         <About />
         <Services />
         <Portfolio />
         <Pricing />
+        <ClientLogoCarousel />
         <Testimonials />
         <Team />
         <Contact />
