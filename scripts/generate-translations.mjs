@@ -249,4 +249,21 @@ for (const page of sourcePages) {
   fs.writeFileSync(page.file, html);
 }
 
+const sitemapFile = path.join(PUBLIC_DIR, 'sitemap.xml');
+if (fs.existsSync(sitemapFile)) {
+  let sitemap = fs.readFileSync(sitemapFile, 'utf8');
+  const existingUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gi)].map((match) => match[1]));
+  const localizedEntries = [];
+  for (const page of sourcePages) {
+    for (const locale of LOCALES) {
+      const url = localizedUrl(page.canonical, locale);
+      if (!existingUrls.has(url)) localizedEntries.push(`<url><loc>${url}</loc></url>`);
+    }
+  }
+  if (localizedEntries.length) {
+    sitemap = sitemap.replace(/<\\/urlset>\\s*$/i, `${localizedEntries.join('\\n')}\\n</urlset>`);
+    fs.writeFileSync(sitemapFile, sitemap);
+  }
+}
+
 console.log(`Generated ${translatedCount} localized HTML pages across ${LOCALES.length} languages.`);
