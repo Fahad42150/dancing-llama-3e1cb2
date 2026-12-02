@@ -5,8 +5,6 @@ const publicDir = path.resolve("public");
 const referencePath = path.join(publicDir, "inksoft-store-management", "index.html");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const baseUrl = "https://www.fjxstudio.com";
-const keyword = "inksoft store management";
-const keywordSlug = keyword.trim().toLowerCase().replace(/\s+/g, "-");
 if (!fs.existsSync(referencePath)) throw new Error("InkSoft reference page not found: " + referencePath);
 if (!fs.existsSync(sitemapPath)) throw new Error("Sitemap not found: " + sitemapPath);
 const reference = fs.readFileSync(referencePath, "utf8");
