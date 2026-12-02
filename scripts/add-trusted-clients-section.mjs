@@ -63,20 +63,20 @@ let updated = 0;
 let skipped = 0;
 for (const file of collectHtmlFiles(publicRoot)) {
   let html = fs.readFileSync(file, "utf8");
-  const sectionPattern = /<section\\b[^>]*id=["']fjx-client-trust-section["'][\\s\\S]*?<\\/section>/i;
-  const stylesPattern = /<style\\b[^>]*id=["']fjx-client-trust-styles["'][^>]*>[\\s\\S]*?<\\/style>/i;
+  const sectionPattern = /<section\b[^>]*id=["']fjx-client-trust-section["'][\s\\S]*?<\/section>/i;
+  const stylesPattern = /<style\b[^>]*id=["']fjx-client-trust-styles["'][^>]*>[\s\\S]*?<\/style>/i;
   if (sectionPattern.test(html)) {
-    html = html.replace(sectionPattern, section.match(/<section[\\s\\S]*?<\\/section>/i)[0]);
+    html = html.replace(sectionPattern, section.match(/<section[\s\\S]*?<\/section>/i)[0]);
     if (stylesPattern.test(html)) {
-      html = html.replace(stylesPattern, section.match(/<style[\\s\\S]*?<\\/style>/i)[0]);
+      html = html.replace(stylesPattern, section.match(/<style[\s\\S]*?<\/style>/i)[0]);
     } else {
-      html = html.replace("</head>", section.match(/<style[\\s\\S]*?<\\/style>/i)[0] + "\\n</head>");
+      html = html.replace("</head>", section.match(/<style[\s\\S]*?<\/style>/i)[0] + "\\n</head>");
     }
     fs.writeFileSync(file, html);
     updated += 1;
     continue;
   }
-  const pricingSection = /<section\\b[^>]*class=["'][^"']*\\bfjx-price-section\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/i;
+  const pricingSection = /<section\b[^>]*class=["'][^"']*\bfjx-price-section\b[^"']*["'][^>]*>[\s\\S]*?<\/section>/i;
   const match = pricingSection.exec(html);
   if (!match) { skipped += 1; continue; }
   const insertionPoint = match.index + match[0].length;
