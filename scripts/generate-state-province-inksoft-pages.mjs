@@ -5,6 +5,8 @@ const publicDir = path.resolve("public");
 const referencePath = path.join(publicDir, "inksoft-store-management", "index.html");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const baseUrl = "https://www.fjxstudio.com";
+const keyword = "inksoft webtore store setup build design develop management product price supplier catalog managment assistant VA website help support";
+const keywordSlug = keyword.trim().toLowerCase().replace(/\s+/g, "-");
 if (!fs.existsSync(referencePath)) throw new Error("InkSoft reference page not found: " + referencePath);
 if (!fs.existsSync(sitemapPath)) throw new Error("Sitemap not found: " + sitemapPath);
 const reference = fs.readFileSync(referencePath, "utf8");
@@ -83,7 +85,7 @@ const replaceOnce = (html, pattern, value, label) => {
 
 function pageFor(area) {
   const [slug, name, code, focus, operating, challenge, question, answer] = area;
-  const pageSlug = "inksoft-store-management";
+  const pageSlug = keywordSlug + "-" + code.toLowerCase();
   const urlPath = "/service-areas/" + slug + "/" + pageSlug + "/";
   const url = baseUrl + urlPath;
   const title = "InkSoft Store Management in " + name + " | Setup & Catalog Support";
