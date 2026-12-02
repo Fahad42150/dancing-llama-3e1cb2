@@ -1,37 +1,46 @@
-# Multilingual SEO build setup
+# Multilingual SEO: offline translation setup
 
-The production build can generate localized static HTML pages from the English source pages for:
+The site supports English plus these generated locale paths:
 
-- French (`/fr/`)
-- German (`/de/`)
-- Spanish (`/es/`)
-- Italian (`/it/`)
-- Dutch (`/nl/`)
-- Portuguese (`/pt/`)
-- Arabic (`/ar/`, right-to-left)
-- Hindi (`/hi/`)
-- Urdu (`/ur/`, right-to-left)
+- French: `/fr/`
+- German: `/de/`
+- Spanish: `/es/`
+- Italian: `/it/`
+- Dutch: `/nl/`
+- Portuguese: `/pt/`
+- Arabic: `/ar/` (right-to-left)
+- Hindi: `/hi/`
+- Urdu: `/ur/` (right-to-left)
 
-English remains at the existing URLs. The generator uses Google Cloud Translation API v2, preserves HTML markup, updates the page language and canonical URL, localizes same-site page links, adds reciprocal hreflang annotations, and adds generated URLs to `public/sitemap.xml`.
+## Translation engine and costs
 
-## Required deployment configuration
+Translations are generated locally with **Argos Translate**, an open-source offline machine-translation engine. The process does not call Google Cloud Translation, LibreTranslate's hosted API, or another paid translation API, and it does not require an API key.
 
-1. Create or select a Google Cloud project.
-2. Enable the **Cloud Translation API** and configure billing/quotas.
-3. Create an API key restricted to the Cloud Translation API. Keep the key private.
-4. Add the key to the production build environment as `GOOGLE_TRANSLATE_API_KEY`.
-   - In Vercel: Project → Settings → Environment Variables.
-   - Add it to the Production environment (and Preview if preview builds should generate translations).
-5. Trigger a new production deployment.
+Argos model files are downloaded from the public Argos package index the first time each language is generated. Model downloads and local CPU processing are not translation API charges. Your computer, CI runner, or build host still uses its own compute time, storage, and bandwidth; hosting-provider limits or charges may apply.
 
-Do not put the key in source code, `VITE_*` variables, or client-side settings. The script reads it only during the Node.js build.
+Argos is self-hosted/local inference, not a cloud translation service. Translation quality varies by language and is generally below professional human translation. Have fluent reviewers check commercial copy, service descriptions, pricing, legal claims, and RTL layouts before publishing.
 
-If the variable is absent, the build safely skips translation generation and does not add language alternates for pages that have not been translated.
+## Generate locale pages
+
+Use a machine with Python 3.9+ and sufficient free disk space, memory, and time:
+
+1. Install Node.js dependencies for the project as usual.
+2. Run `npm run translate:offline`. This installs the Python dependencies in the current Python environment, downloads the Argos language models as needed, and generates locale HTML under `public/<locale>/`.
+3. Review the generated pages and diffs, especially language-specific terminology and Arabic/Urdu layout.
+4. Commit the generated locale files, updated English hreflang tags, and updated `public/sitemap.xml`.
+5. Run `npm run build` to build the site. The normal production build does not download translation models or run translation again.
+
+Run `npm run translate:offline` again after changing English source pages. It regenerates the locale output from the current English pages.
+
+## SEO behavior
+
+English remains at the existing URLs. Generated pages receive a localized `lang` attribute, localized canonical and Open Graph URL, same-site localized links, reciprocal hreflang annotations, and sitemap entries. Arabic and Urdu receive `dir="rtl"`.
+
+Only generate and publish alternate links together with the matching translated pages. Do not add hreflang references for locale URLs that have not been generated. The generator updates English alternates after successful locale generation.
 
 ## Operational notes
 
-- The first translated build makes API requests for each source page and each target language. Monitor Google Cloud quotas and billing.
-- Rebuilds translate the pages again; use API quotas/budgets to control spend.
-- Very large HTML documents above the per-request size limit are reported and skipped rather than being partially translated. Check build logs for any such pages.
-- Machine translations should be reviewed by fluent speakers before being treated as final commercial/legal copy, especially service claims, pricing, local terminology, and Arabic/Urdu right-to-left presentation.
-- The locale folders are generated into `public/` during the build; do not edit generated locale HTML directly.
+- Model downloads happen once per locale when the Argos model is not already installed in the local environment; keep the model cache between runs to avoid downloading again.
+- Translation is CPU-intensive. Generate on a capable local machine or a dedicated runner rather than on every Vercel deployment.
+- The generated locale pages are static files copied into the production build. The Vercel build only needs the committed files and does not need Python or Argos installed.
+- Review all machine translations before launch. Machine-translated pages should not be treated as reviewed or localized commercial copy without human QA.
