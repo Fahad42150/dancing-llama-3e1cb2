@@ -14,35 +14,29 @@ The site supports English plus these generated locale paths:
 
 ## Translation engine and costs
 
-Translations are generated locally with **Argos Translate**, an open-source offline machine-translation engine. The process does not call Google Cloud Translation, LibreTranslate's hosted API, or another paid translation API, and it does not require an API key.
+Translations are generated with **Argos Translate**, an open-source offline machine-translation engine. The process does not call Google Cloud Translation, LibreTranslate's hosted API, or another paid translation API, and it does not require an API key.
 
-Argos model files are downloaded from the public Argos package index the first time each language is generated. Model downloads and local CPU processing are not translation API charges. Your computer, CI runner, or build host still uses its own compute time, storage, and bandwidth; hosting-provider limits or charges may apply.
+Argos model files are downloaded from the public Argos package index the first time each language is generated. Model downloads and local CPU processing are not translation API charges. GitHub Actions uses a hosted runner to perform generation; repository/runner quotas and bandwidth limits still apply.
 
-Argos is self-hosted/local inference, not a cloud translation service. Translation quality varies by language and is generally below professional human translation. Have fluent reviewers check commercial copy, service descriptions, pricing, legal claims, and RTL layouts before publishing.
+Argos is local inference, not a cloud translation service. Translation quality varies by language and is generally below professional human translation. Have fluent reviewers check commercial copy, service descriptions, pricing, legal claims, and RTL layouts before publishing.
 
-## Generate locale pages
+## Automatic generation
 
-Use a machine with Python 3.9+ and sufficient free disk space, memory, and time:
+The GitHub Actions workflow at `.github/workflows/generate-translations.yml` automatically runs when relevant source pages or translation scripts change on the `feat/multilingual-seo` branch. It installs the Python dependencies, downloads the Argos models as needed, generates the locale HTML under `public/<locale>/`, and commits the generated pages back to that branch.
 
-1. Install Node.js dependencies for the project as usual.
-2. Create a Python virtual environment: `python3 -m venv .venv-translation`.
-3. Install the offline translator dependencies: `.venv-translation/bin/python -m pip install -r scripts/translation-requirements.txt` (on Windows PowerShell, use `.venv-translation\\Scripts\\python.exe -m pip install -r scripts/translation-requirements.txt`).
-4. Run `PYTHON=.venv-translation/bin/python npm run translate:offline` (on Windows PowerShell, set `$env:PYTHON='.venv-translation\\Scripts\\python.exe'` before running `npm run translate:offline`).
-5. Review the generated pages and diffs, especially language-specific terminology and Arabic/Urdu layout.
-6. Commit the generated locale files, updated English hreflang tags, and updated `public/sitemap.xml`.
-7. Run `npm run build` to build the site. The normal production build does not download translation models or run translation again.
+The generated pages are static files. The normal Vercel production build does not need Python or Argos installed and does not run translation again.
 
-Run `npm run translate:offline` again after changing English source pages. It regenerates the locale output from the current English pages.
+To run generation manually, open the repository's **Actions** tab, select **Generate offline translations**, and choose **Run workflow** on the `feat/multilingual-seo` branch. This is an optional fallback; no API key or local setup is required.
 
 ## SEO behavior
 
-English remains at the existing URLs. Generated pages receive a localized `lang` attribute, localized canonical and Open Graph URL, same-site localized links, reciprocal hreflang annotations, and sitemap entries. Arabic and Urdu receive `dir="rtl"`.
+English remains at the existing URLs. Generated pages receive a localized `lang` attribute, localized canonical and Open Graph URLs, same-site localized links, reciprocal hreflang annotations, and sitemap entries. Arabic and Urdu receive `dir="rtl"`.
 
-Only generate and publish alternate links together with the matching translated pages. Do not add hreflang references for locale URLs that have not been generated. The generator updates English alternates after successful locale generation.
+Only publish alternate links together with the matching translated pages. The generator updates English alternates only after all locale pages have been generated successfully.
 
 ## Operational notes
 
-- Model downloads happen once per locale when the Argos model is not already installed in the local environment; keep the model cache between runs to avoid downloading again.
-- Translation is CPU-intensive. Generate on a capable local machine or a dedicated runner rather than on every Vercel deployment.
-- The generated locale pages are static files copied into the production build. The Vercel build only needs the committed files and does not need Python or Argos installed.
+- Model downloads are cached by the GitHub Actions workflow to avoid downloading them again on every run.
+- Translation is CPU-intensive and may take a while for a large site.
+- Generated locale pages are committed as static files so production deployments do not need a translation API, Python, or model downloads.
 - Review all machine translations before launch. Machine-translated pages should not be treated as reviewed or localized commercial copy without human QA.
