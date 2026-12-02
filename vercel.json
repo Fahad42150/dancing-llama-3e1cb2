@@ -833,6 +833,26 @@
       "permanent": true
     },
     {
+      "source": "/inksoft-pricing-setup-usa",
+      "destination": "/inksoft-pricing-matrix-setup/",
+      "permanent": true
+    },
+    {
+      "source": "/inksoft-pricing-setup-usa/",
+      "destination": "/inksoft-pricing-matrix-setup/",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-product-catalog-management-usa",
+      "destination": "/ecommerce-online-store-product-catalog-management/",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-product-catalog-management-usa/",
+      "destination": "/ecommerce-online-store-product-catalog-management/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
