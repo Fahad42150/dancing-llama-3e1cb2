@@ -165,7 +165,7 @@ function updateHead(source, title, description, canonical, serviceType, faqItems
   replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index,follow,max-image-preview:large">', "robots directive");
   replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonical + '">', "canonical link");
   for (const [key, value] of [["og:title", title], ["og:description", description], ["og:url", canonical], ["twitter:title", title], ["twitter:description", description]]) {
-    const pattern = new RegExp('<meta\\\\s+(?:property|name)=["\\\\']' + key.replace(":", "\\\\:") + '["\\\\'][^>]*>', "i");
+    const pattern = new RegExp('<meta[^>]*(?:property|name)="' + key + '"[^>]*>', "i");
     replace(pattern, '<meta ' + (key.startsWith("og:") ? "property" : "name") + '="' + key + '" content="' + esc(value) + '">', key);
   }
   const serviceSchema = {
