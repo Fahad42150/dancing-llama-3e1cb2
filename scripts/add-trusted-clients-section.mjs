@@ -3,7 +3,7 @@ import path from "node:path";
 
 const publicRoot = path.resolve("public");
 const excludedDirectories = new Set([
-  "articles", "blog", "portfolio", "pricing", "services",
+  "articles", "blog", "portfolio", "pricing",
   "canada-service-areas", "usa-service-areas",
 ]);
 
@@ -25,7 +25,7 @@ const section = `
   </div>
   <div class="fjx-client-trust__marquee" aria-label="Client partner logos">
     <div class="fjx-client-trust__track">
-      ${[...logos, ...logos].map((src) => `<div class="fjx-client-trust__logo"><img src="${src}" alt="Client partner logo" loading="lazy" decoding="async"></div>`).join("\\n      ")}
+      ${[...logos, ...logos].map((src) => `<div class="fjx-client-trust__logo"><img src="${src}" alt="Client partner logo" loading="lazy" decoding="async"></div>`).join("\n      ")}
     </div>
   </div>
 </section>
@@ -52,37 +52,55 @@ function collectHtmlFiles(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     if (excludedDirectories.has(entry.name)) continue;
-    const indexFile = path.join(directory, entry.name, "index.html");
+    const child = path.join(directory, entry.name);
+    const indexFile = path.join(child, "index.html");
     if (fs.existsSync(indexFile)) found.push(indexFile);
-    found.push(...collectHtmlFiles(path.join(directory, entry.name)));
+    found.push(...collectHtmlFiles(child));
   }
   return found;
 }
+
+const sectionPattern = /<section\b[^>]*id=["']fjx-client-trust-section["'][\s\S]*?<\/section>/i;
+const stylesPattern = /<style\b[^>]*id=["']fjx-client-trust-styles["'][^>]*>[\s\S]*?<\/style>/i;
+const sectionMarkup = section.match(/<section[\s\S]*?<\/section>/i)[0];
+const styleMarkup = section.match(/<style[\s\S]*?<\/style>/i)[0];
+const pricingPattern = /<section\b[^>]*class=["'][^"']*\bfjx-price-section\b[^"']*["'][^>]*>[\s\S]*?<\/section>/i;
 
 let updated = 0;
 let skipped = 0;
 for (const file of collectHtmlFiles(publicRoot)) {
   let html = fs.readFileSync(file, "utf8");
-  const sectionPattern = /<section\b[^>]*id=["']fjx-client-trust-section["'][\s\\S]*?<\/section>/i;
-  const stylesPattern = /<style\b[^>]*id=["']fjx-client-trust-styles["'][^>]*>[\s\\S]*?<\/style>/i;
-  if (sectionPattern.test(html)) {
-    html = html.replace(sectionPattern, section.match(/<section[\s\\S]*?<\/section>/i)[0]);
-    if (stylesPattern.test(html)) {
-      html = html.replace(stylesPattern, section.match(/<style[\s\\S]*?<\/style>/i)[0]);
-    } else {
-      html = html.replace("</head>", section.match(/<style[\s\\S]*?<\/style>/i)[0] + "\\n</head>");
-    }
+  const relativePath = path.relative(publicRoot, file).toLowerCase();
+  const isServicePage = /(^|[/_-])services?([/_.-]|$)|inksoft|ecommerce|e-commerce|virtual-assistant|store-management|store-manager/.test(relativePath);
+  const existingSection = sectionPattern.exec(html);
+
+  if (existingSection) {
+    html = html.replace(sectionPattern, sectionMarkup);
+    if (stylesPattern.test(html)) html = html.replace(stylesPattern, styleMarkup);
+    else html = html.replace("</head>", styleMarkup + "\n</head>");
     fs.writeFileSync(file, html);
     updated += 1;
     continue;
   }
-  const pricingSection = /<section\b[^>]*class=["'][^"']*\bfjx-price-section\b[^"']*["'][^>]*>[\s\\S]*?<\/section>/i;
-  const match = pricingSection.exec(html);
-  if (!match) { skipped += 1; continue; }
-  const insertionPoint = match.index + match[0].length;
-  html = html.slice(0, insertionPoint) + "\\n" + section + html.slice(insertionPoint);
+
+  const pricingMatch = pricingPattern.exec(html);
+  let insertionPoint = pricingMatch ? pricingMatch.index + pricingMatch[0].length : -1;
+
+  if (insertionPoint < 0 && isServicePage) {
+    const mainClose = html.lastIndexOf("</main>");
+    const bodyClose = html.lastIndexOf("</body>");
+    insertionPoint = mainClose >= 0 ? mainClose : bodyClose;
+  }
+
+  if (insertionPoint < 0) {
+    skipped += 1;
+    continue;
+  }
+
+  html = html.slice(0, insertionPoint) + "\n" + section + html.slice(insertionPoint);
+  if (!stylesPattern.test(html)) html = html.replace("</head>", styleMarkup + "\n</head>");
   fs.writeFileSync(file, html);
   updated += 1;
 }
 
-console.log(`Updated the Trusted by Our Clients marquee on ${updated} service pages; ${skipped} pages had no matching pricing section.`);
+console.log(`Updated the Trusted by Our Clients marquee on ${updated} service pages; ${skipped} non-service pages were skipped.`);
