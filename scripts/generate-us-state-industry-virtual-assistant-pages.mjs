@@ -94,7 +94,7 @@ for (const [slug,state,code] of states) {
  const sitemapPath=path.join(root,"sitemap.xml");
  let sitemap=fs.readFileSync(sitemapPath,"utf8");
  const loc="<loc>"+url+"</loc>";
- if(!sitemap.includes(loc)) sitemap=sitemap.replace("</urlset>","  <url>"+loc+"<lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\\n</urlset>");
+ if(!sitemap.includes(loc)) sitemap=sitemap.replace("</urlset>","  <url>"+loc+"<lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>");
  fs.writeFileSync(sitemapPath,sitemap,"utf8");
  const hubPath=path.join(root,"us",folder,"index.html");
  if(fs.existsSync(hubPath)){
