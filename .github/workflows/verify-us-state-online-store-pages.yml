@@ -1,0 +1,54 @@
+name: Verify US state online store SEO pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "scripts/generate-us-state-online-store-pages.mjs"
+      - "public/ecommerce-store-management/**"
+      - "public/sitemap.xml"
+
+jobs:
+  build-and-check-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check generator syntax
+        run: node --check scripts/generate-us-state-online-store-pages.mjs
+      - name: Build the website and generate static pages
+        run: npm run build
+      - name: Verify all 251 URLs and page metadata
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+          const root = "public";
+          const base = "https://www.fjxstudio.com";
+          const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+          const urls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1]);
+          const stateUrls = urls.filter((url) => url.startsWith(base + "/us/"));
+          if (stateUrls.length !== 251) {
+            throw new Error("Expected 251 US directory URLs in sitemap; found " + stateUrls.length);
+          }
+          for (const url of stateUrls) {
+            const relative = new URL(url).pathname.replace(/^\\/+|\\/+$/g, "");
+            const file = path.join(root, relative, "index.html");
+            if (!fs.existsSync(file)) throw new Error("Missing generated page: " + file);
+            const html = fs.readFileSync(file, "utf8");
+            if (!/<title>[^<]+<\\/title>/i.test(html)) throw new Error("Missing title: " + file);
+            if (!/<meta name="description" content="[^"]+"/i.test(html)) throw new Error("Missing meta description: " + file);
+            if (!/<link rel="canonical" href="[^"]+"/i.test(html)) throw new Error("Missing canonical: " + file);
+            if ((html.match(/<h1\\b/gi) || []).length !== 1) throw new Error("Expected exactly one H1: " + file);
+          }
+          console.log("Verified " + stateUrls.length + " US country/state/service pages.");
+          NODE
