@@ -833,16 +833,6 @@
       "permanent": true
     },
     {
-      "source": "/service-areas/:state/inksoft-webtore-store-setup-build-design-develop-management-product-price-supplier-catalog-managment-assistant-va-website-help-support-:code",
-      "destination": "/service-areas/:state/inksoft-store-management/",
-      "permanent": true
-    },
-    {
-      "source": "/service-areas/:state/inksoft-webtore-store-setup-build-design-develop-management-product-price-supplier-catalog-managment-assistant-va-website-help-support-:code/",
-      "destination": "/service-areas/:state/inksoft-store-management/",
-      "permanent": true
-    },
-    {
       "source": "/inksoft-pricing-setup-usa",
       "destination": "/inksoft-pricing-matrix-setup/",
       "permanent": true
