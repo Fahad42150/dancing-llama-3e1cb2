@@ -1,2 +1,2 @@
 argostranslate>=1.9,<2
-translatehtml>=1.9,<2
+translatehtml==1.5.3
