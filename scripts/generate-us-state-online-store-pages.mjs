@@ -298,6 +298,17 @@ for (const output of outputs) {
 }
 fs.writeFileSync(sitemapPath, sitemap, "utf8");
 
+const directorySection = '<section class="section band"><div class="wrap"><h2>Browse online store support by US state</h2><p class="muted">Explore state-specific information about inventory updates, product additions, SKU maintenance and order administration.</p><a href="/us/">View all 50 US state service areas</a></div></section>';
+for (const pageName of ["ecommerce-store-management", "ecommerce-inventory-management", "ecommerce-online-store-product-catalog-management", "ecommerce-order-management"]) {
+  const pagePath = path.join(publicDir, pageName, "index.html");
+  if (!fs.existsSync(pagePath)) continue;
+  let pageHtml = fs.readFileSync(pagePath, "utf8");
+  if (!pageHtml.includes('href="/us/"')) {
+    pageHtml = pageHtml.replace(/<\/main>/i, directorySection + "</main>");
+    fs.writeFileSync(pagePath, pageHtml, "utf8");
+  }
+}
+
 const expected = 1 + 50 + 50 * 4;
 if (outputs.length !== expected) throw new Error("Expected " + expected + " pages, generated " + outputs.length);
 console.log("[us-state-online-store-pages] Generated " + outputs.length + " unique USA, state and service pages; sitemap updated.");
