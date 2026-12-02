@@ -61,11 +61,11 @@ for (const file of collectHtmlFiles(publicRoot)) {
     skipped += 1;
     continue;
   }
-  const pricingSection = /<section\\b[^>]*class=["'][^"']*\\bfjx-price-section\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/i;
+  const pricingSection = /<section\b[^>]*class=["'][^"']*\bfjx-price-section\b[^"']*["'][^>]*>[\s\S]*?<\/section>/i;
   const match = pricingSection.exec(html);
   if (!match) continue;
   const insertionPoint = match.index + match[0].length;
-  html = html.slice(0, insertionPoint) + "\\n" + section + html.slice(insertionPoint);
+  html = html.slice(0, insertionPoint) + "\n" + section + html.slice(insertionPoint);
   fs.writeFileSync(file, html);
   updated += 1;
 }
