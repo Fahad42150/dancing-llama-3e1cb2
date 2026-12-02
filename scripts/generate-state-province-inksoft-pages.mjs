@@ -5,7 +5,7 @@ const publicDir = path.resolve("public");
 const referencePath = path.join(publicDir, "inksoft-store-management", "index.html");
 const sitemapPath = path.join(publicDir, "sitemap.xml");
 const baseUrl = "https://www.fjxstudio.com";
-const keyword = "inksoft webtore store setup build design develop management product price supplier catalog managment assistant VA website help support";
+const keyword = "inksoft store management";
 const keywordSlug = keyword.trim().toLowerCase().replace(/\s+/g, "-");
 if (!fs.existsSync(referencePath)) throw new Error("InkSoft reference page not found: " + referencePath);
 if (!fs.existsSync(sitemapPath)) throw new Error("Sitemap not found: " + sitemapPath);
@@ -85,12 +85,12 @@ const replaceOnce = (html, pattern, value, label) => {
 
 function pageFor(area) {
   const [slug, name, code, focus, operating, challenge, question, answer] = area;
-  const pageSlug = keywordSlug + "-" + code.toLowerCase();
+  const pageSlug = "inksoft-store-management";
   const urlPath = "/service-areas/" + slug + "/" + pageSlug + "/";
   const url = baseUrl + urlPath;
-  const title = "InkSoft Store Setup, Product Uploads & Management in " + name;
+  const title = "InkSoft Store Management in " + name + " | Setup & Catalog Support";
   const pageTitle = title + " | FJX Studio";
-  const description = "InkSoft store setup, product, pricing, supplier and catalog management support for apparel decorators and print businesses in " + name + ".";
+  const description = "Remote InkSoft store management for apparel decorators, screen printers, team dealers and promotional product businesses serving " + name + ". Product setup, catalog updates, artwork coordination and approved pricing administration.";
   const intro = "FJX Studio provides remote InkSoft store setup and management support for apparel decorators, screen printers, team dealers and promotional product businesses serving " + name + ". The work is planned around your existing storefront, approved product information, artwork, pricing rules and customer-order workflow.";
   const cards = [
     ["Store setup and storefront content", "Plan or refine the existing InkSoft store structure for " + focus + ". We can update approved landing-page content, navigation labels, store notices, ordering dates and customer instructions while retaining the current store setup unless you request a change."],
