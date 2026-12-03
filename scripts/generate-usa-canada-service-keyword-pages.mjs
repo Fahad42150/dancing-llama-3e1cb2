@@ -202,6 +202,565 @@ const services = [
       ["Will you decide my product prices or supplier costs?", "No. You provide or approve all pricing and supplier values. FJX Studio handles the agreed administrative updates."]
     ]
   }
+
+  {
+    "slug": "ai-automation-agency",
+    "name": "AI Automation Agency",
+    "audience": "small and mid-sized businesses, SaaS companies, eCommerce operators, professional service firms and multi-location organizations",
+    "metaDescription": "AI automation agency for business process automation, custom AI workflows, CRM integration, lead routing and eCommerce automation in",
+    "keywords": [
+      "AI automation agency",
+      "AI workflow automation services",
+      "business process automation company",
+      "hire AI automation agency",
+      "custom AI automation consulting",
+      "AI automation for small businesses",
+      "CRM and lead automation",
+      "eCommerce workflow automation"
+    ],
+    "platforms": [
+      "OpenAI API",
+      "Anthropic Claude API",
+      "Zapier",
+      "Make",
+      "n8n",
+      "Microsoft Power Automate",
+      "HubSpot",
+      "Salesforce",
+      "Shopify Flow",
+      "Google Workspace",
+      "Slack",
+      "Airtable",
+      "Notion",
+      "REST APIs and webhooks"
+    ],
+    "detail": {
+      "heading": "AI Workflow Design, Integration and Business Process Automation",
+      "intro": "Map repetitive work, connect approved systems and introduce AI assistance where it improves speed or consistency without removing necessary human control.",
+      "items": [
+        [
+          "AI-assisted lead intake and CRM automation",
+          "Capture enquiries from website forms and approved channels, classify intent, summarize requests and route qualified leads into HubSpot or Salesforce with clear ownership and follow-up rules."
+        ],
+        [
+          "eCommerce and order operations automation",
+          "Connect Shopify or WooCommerce events to internal task queues, customer notifications and reporting. Automate routine status updates and exception routing while keeping refunds, pricing and fulfillment decisions with authorized staff."
+        ],
+        [
+          "Customer support triage and knowledge workflows",
+          "Classify incoming support messages, retrieve approved knowledge-base content and draft response suggestions for review in Zendesk, Gorgias or shared inboxes."
+        ],
+        [
+          "Document, spreadsheet and reporting workflows",
+          "Extract structured fields from approved documents, validate records against defined rules and prepare summaries using Airtable, Google Sheets or Microsoft 365."
+        ],
+        [
+          "API integrations, monitoring and handover",
+          "Connect supported applications through APIs, webhooks or automation platforms; document permissions, error handling, audit trails, fallback steps and maintenance responsibilities."
+        ]
+      ]
+    },
+    "cards": [
+      [
+        "AI workflow automation consulting",
+        "Audit repetitive, high-volume processes and prioritize workflows by business impact, complexity and operational risk."
+      ],
+      [
+        "Custom AI assistants and agent workflows",
+        "Configure bounded AI-assisted tasks for classification, summarization, drafting and knowledge retrieval, with human approval for sensitive or consequential actions."
+      ],
+      [
+        "Zapier, Make, n8n and Power Automate integrations",
+        "Connect business apps using supported connectors, APIs and webhooks, with validation and exception handling."
+      ],
+      [
+        "CRM, sales and lead automation",
+        "Connect website forms, HubSpot or Salesforce records, task assignment, reminders and reporting to reduce manual sales administration."
+      ],
+      [
+        "Industry-specific process automation",
+        "Design workflows for eCommerce, real estate, SaaS, agencies, logistics, manufacturing and professional services based on documented operating procedures."
+      ]
+    ],
+    "steps": [
+      [
+        "Map the process and success measure",
+        "Review the current workflow, tools, data sources, permissions, exceptions and the operational result you want to improve."
+      ],
+      [
+        "Design and build a controlled workflow",
+        "Choose suitable automation tools, configure integrations and define validation, fallback and human-approval points."
+      ],
+      [
+        "Test, document and improve",
+        "Run agreed test cases, hand over workflow documentation and review performance against the baseline."
+      ]
+    ],
+    "faqs": [
+      [
+        "What does an AI automation agency build?",
+        "Work can include lead intake, CRM updates, support triage, document processing, eCommerce operations and reporting workflows. Scope depends on your systems, data and approval requirements."
+      ],
+      [
+        "Do you build custom AI agents or use Zapier and Make?",
+        "Both approaches can be considered. We select APIs, Zapier, Make, n8n or Power Automate based on workflow complexity, reliability, permissions and maintainability."
+      ],
+      [
+        "Can you automate Shopify and HubSpot workflows?",
+        "Yes, where the required events, APIs or supported connectors are available. Platform capabilities and access are confirmed before implementation."
+      ],
+      [
+        "Will AI make decisions without staff review?",
+        "Human review remains part of workflows for pricing, refunds, financial approvals, sensitive customer matters and other decisions requiring authorized staff."
+      ]
+    ]
+  },
+  {
+    "slug": "custom-apparel-webstore-development",
+    "name": "Custom Apparel Webstore Development",
+    "audience": "screen printers, embroidery shops, apparel decorators, team dealers, schools, sports clubs, uniform suppliers and promotional merchandise businesses",
+    "metaDescription": "Custom apparel webstore development for InkSoft, Shopify and WooCommerce team stores, spirit wear, uniforms and branded merchandise in",
+    "keywords": [
+      "custom apparel webstore development",
+      "InkSoft webstore development",
+      "team store website development",
+      "apparel eCommerce website design",
+      "hire apparel webstore developer",
+      "custom team store development quote",
+      "online store for screen printing business",
+      "spirit wear fundraising webstore"
+    ],
+    "platforms": [
+      "InkSoft",
+      "Shopify",
+      "WooCommerce",
+      "Printavo",
+      "OrderMyGear",
+      "Chipply",
+      "DecoNetwork",
+      "Printful",
+      "Printify",
+      "Custom storefronts",
+      "Supported payment and shipping integrations"
+    ],
+    "detail": {
+      "heading": "Apparel Storefront Design, Catalog Configuration and Group Ordering",
+      "intro": "Build a storefront around apparel products, decoration methods, customer groups and the operational steps behind each order.",
+      "items": [
+        [
+          "InkSoft storefront setup and design",
+          "Plan InkSoft store pages, navigation, product categories, product presentation and supplied artwork for decorators, team dealers, schools and branded merchandise programs."
+        ],
+        [
+          "Shopify and WooCommerce apparel stores",
+          "Develop apparel storefronts with product collections, size and colour variants, product detail pages, custom theme sections and supported apps or integrations."
+        ],
+        [
+          "Team, school and fundraising stores",
+          "Organize team shops, spirit-wear collections, club merchandise, school fundraising campaigns and employee stores with clear product choices and campaign information."
+        ],
+        [
+          "Decoration and product catalog workflows",
+          "Structure screen printing, embroidery, DTF, DTG, sublimation and promotional product catalogs with approved artwork, garment details, decoration placement and variant information."
+        ],
+        [
+          "Store updates and launch checks",
+          "Review mobile shopping journeys, product imagery, size/color options, content, navigation and agreed order flows before launch or campaign opening."
+        ]
+      ]
+    },
+    "cards": [
+      [
+        "Custom apparel storefront design",
+        "Create branded storefront layouts for apparel decorators, schools, clubs, teams and promotional product companies."
+      ],
+      [
+        "InkSoft store setup and configuration",
+        "Configure agreed store structure, categories, product content, supplied artwork and catalog details within InkSoft's available features."
+      ],
+      [
+        "Shopify and WooCommerce apparel development",
+        "Build apparel product pages, collections, variant selectors and custom theme sections for the selected commerce platform."
+      ],
+      [
+        "Team shops and fundraising campaigns",
+        "Organize team apparel, school spirit wear, club merchandise, fundraising products and employee uniform programs."
+      ],
+      [
+        "Catalog uploads and ongoing updates",
+        "Maintain product descriptions, images, SKUs, sizes, colours, client-approved pricing and campaign content."
+      ]
+    ],
+    "steps": [
+      [
+        "Define the apparel business model",
+        "Confirm whether the store serves retail buyers, teams, schools, decorators, corporate clients or fundraising campaigns."
+      ],
+      [
+        "Design the catalog and storefront",
+        "Select the platform, map product categories and variants, prepare supplied artwork and build the agreed customer journey."
+      ],
+      [
+        "Review products and prepare launch",
+        "Check product information, mobile layouts, store content and agreed ordering steps before handover."
+      ]
+    ],
+    "faqs": [
+      [
+        "Can you build an InkSoft webstore for a screen printing business?",
+        "Yes. We can scope InkSoft storefront setup, design, catalog organization and product uploads based on your account access, artwork and store requirements."
+      ],
+      [
+        "Do you develop Shopify apparel stores too?",
+        "Yes. Shopify and WooCommerce apparel storefronts can include collections, product detail pages, size and colour variants, theme customization and supported apps."
+      ],
+      [
+        "Can you create team stores for schools and sports clubs?",
+        "Yes. Store structures can be planned for school spirit wear, team uniforms, club merchandise, booster fundraising and employee apparel programs."
+      ],
+      [
+        "Do you provide physical printing or fulfillment?",
+        "FJX Studio provides webstore and digital operations services. Physical production, decoration, inventory, shipping and fulfillment remain with the client's selected suppliers and team."
+      ]
+    ]
+  },
+  {
+    "slug": "local-seo-subscription-service",
+    "name": "Local SEO Subscription Service",
+    "audience": "local service businesses, clinics, home-service contractors, professional practices, retailers, restaurants, multi-location brands and franchise operators",
+    "metaDescription": "Local SEO subscription service for Google Business Profile management, local landing pages, citations and monthly SEO support in",
+    "keywords": [
+      "local SEO services",
+      "monthly local SEO subscription",
+      "Google Business Profile management",
+      "local SEO agency",
+      "hire local SEO company",
+      "local SEO monthly packages and pricing",
+      "Google Maps optimization",
+      "multi-location local SEO"
+    ],
+    "platforms": [
+      "Google Business Profile",
+      "Google Search Console",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "BrightLocal",
+      "Whitespark",
+      "Semrush",
+      "Ahrefs",
+      "Local Falcon",
+      "WordPress",
+      "Shopify"
+    ],
+    "detail": {
+      "heading": "Monthly Local Search Optimization and Business Profile Management",
+      "intro": "A recurring local SEO program should make business information clearer, service pages more relevant and reporting easier to act on.",
+      "items": [
+        [
+          "Google Business Profile maintenance",
+          "Review eligible business categories, services, hours, contact details, photos, updates and profile completeness with client approval and account access."
+        ],
+        [
+          "Local keyword and competitor research",
+          "Map service-plus-location search themes, identify relevant local competitors and prioritize pages around the locations and services the business genuinely serves."
+        ],
+        [
+          "Location and service-page optimization",
+          "Improve title tags, headings, service descriptions, internal links, local context and conversion paths on existing pages or agreed new landing pages."
+        ],
+        [
+          "Citation and business information checks",
+          "Review key directory listings for business name, address, phone and website consistency, document discrepancies and coordinate approved corrections."
+        ],
+        [
+          "Reviews, reporting and monthly priorities",
+          "Provide review-response drafts, monitor agreed search metrics and summarize completed tasks, changes and next-month priorities. We never buy or fabricate reviews."
+        ]
+      ]
+    },
+    "cards": [
+      [
+        "Google Business Profile support",
+        "Maintain eligible profiles, business details, services, photos and approved updates with clear client review."
+      ],
+      [
+        "Local keyword mapping",
+        "Research service, city and neighborhood search intent and map relevant phrases to the right landing pages."
+      ],
+      [
+        "Local landing page optimization",
+        "Improve location and service pages with distinct, useful content instead of duplicating the same page across cities."
+      ],
+      [
+        "Citation consistency checks",
+        "Review business listings and identify inconsistent details that may confuse customers or search engines."
+      ],
+      [
+        "Monthly reporting and action plan",
+        "Track agreed Search Console, analytics and local ranking indicators, then report completed work and next priorities."
+      ]
+    ],
+    "steps": [
+      [
+        "Set the local SEO baseline",
+        "Confirm eligible business locations, service areas, core services, current profiles, website access and target outcomes."
+      ],
+      [
+        "Work through the monthly plan",
+        "Complete agreed profile, content, technical and citation tasks, documenting changes and items that need client approval."
+      ],
+      [
+        "Review performance and prioritize",
+        "Share a monthly summary of work, search trends and practical next steps. Rankings and leads are not guaranteed."
+      ]
+    ],
+    "faqs": [
+      [
+        "What is included in a local SEO subscription?",
+        "A recurring scope can include Google Business Profile maintenance, local keyword research, service-page improvements, citation checks, review-response drafts and monthly reporting."
+      ],
+      [
+        "Can you guarantee a Google Maps top-three position?",
+        "No. Local rankings vary by searcher location, competition, relevance and other factors. We do not guarantee map-pack positions, traffic or lead volume."
+      ],
+      [
+        "Do you create Google reviews for clients?",
+        "No. We can help organize a review-request process and draft responses, but reviews must come from genuine customers and cannot be bought or fabricated."
+      ],
+      [
+        "Can you manage SEO for multiple locations?",
+        "Yes, where each location is genuine and eligible. Each location page needs useful, distinct information rather than copied city-name substitutions."
+      ]
+    ]
+  },
+  {
+    "slug": "virtual-assistant-subscription-agency",
+    "name": "Virtual Assistant Subscription Agency",
+    "audience": "eCommerce brands, apparel decorators, print shops, real estate teams, consultants, agencies, SaaS companies and growing small businesses",
+    "metaDescription": "Virtual assistant subscription agency for recurring eCommerce, InkSoft, customer support and business administration in",
+    "keywords": [
+      "virtual assistant subscription agency",
+      "monthly virtual assistant services",
+      "eCommerce virtual assistant subscription",
+      "hire virtual assistant monthly",
+      "virtual assistant agency packages",
+      "dedicated eCommerce VA retainer",
+      "remote administrative assistant subscription",
+      "outsourced back office support"
+    ],
+    "platforms": [
+      "Shopify",
+      "InkSoft",
+      "WooCommerce",
+      "Amazon Seller Central",
+      "eBay Seller Hub",
+      "Walmart Marketplace",
+      "Printavo",
+      "OrderMyGear",
+      "Chipply",
+      "Gorgias",
+      "Zendesk",
+      "HubSpot",
+      "Google Workspace",
+      "Microsoft 365",
+      "Slack",
+      "Asana",
+      "ClickUp"
+    ],
+    "detail": {
+      "heading": "Monthly Virtual Assistant Coverage for eCommerce and Business Operations",
+      "intro": "A useful VA subscription defines recurring responsibilities, task limits, response windows, escalation rules and a clear record of completed work.",
+      "items": [
+        [
+          "eCommerce store administration",
+          "Maintain approved Shopify, WooCommerce and marketplace product records, collections, images, variants, order information and catalog updates."
+        ],
+        [
+          "InkSoft and apparel business operations",
+          "Assist screen printers, embroidery shops and team dealers with InkSoft product uploads, store content, artwork coordination, team-store updates and administrative order checks."
+        ],
+        [
+          "Customer inbox and CRM administration",
+          "Organize support queues, tag and route enquiries, update HubSpot records and prepare response drafts in Gorgias, Zendesk or approved shared inboxes."
+        ],
+        [
+          "Research, data entry and back-office tasks",
+          "Maintain spreadsheets, prepare research summaries, update records, organize documents and complete repeatable administrative tasks from documented instructions."
+        ],
+        [
+          "Website content and project coordination",
+          "Update approved website content, track tasks in Asana or ClickUp, maintain checklists and coordinate handoffs with your internal team."
+        ]
+      ]
+    },
+    "cards": [
+      [
+        "Monthly task planning",
+        "Define recurring tasks, priorities, expected volumes, response windows and the person who approves exceptions."
+      ],
+      [
+        "Store and marketplace support",
+        "Handle agreed catalog, listing, product image, order-information and routine store-administration tasks."
+      ],
+      [
+        "Customer and CRM administration",
+        "Organize inboxes, update CRM records, route enquiries and prepare approved customer-response drafts."
+      ],
+      [
+        "Industry-specific operational support",
+        "Support print shops, apparel decorators, team dealers, real estate teams, agencies, SaaS and professional service businesses with documented workflows."
+      ],
+      [
+        "Reporting and continuity",
+        "Provide task logs, open-item lists and regular check-ins so recurring work remains visible and transferable."
+      ]
+    ],
+    "steps": [
+      [
+        "Onboard and document tasks",
+        "Review platforms, task volume, instructions, security permissions, escalation contacts and approval responsibilities."
+      ],
+      [
+        "Assign recurring support",
+        "Set up the monthly task queue, communication channels, priorities and reporting cadence."
+      ],
+      [
+        "Review workload and adjust scope",
+        "Track completed work and outstanding tasks, then agree any changes to coverage or monthly capacity."
+      ]
+    ],
+    "faqs": [
+      [
+        "What does a virtual assistant subscription include?",
+        "A subscription covers a defined set of recurring administrative tasks, hours or capacity, response windows and reporting. The exact package is agreed before work starts."
+      ],
+      [
+        "Can your virtual assistants support InkSoft and Shopify?",
+        "Yes. Support can include approved product uploads, catalog updates, store content, order administration and routine platform tasks, subject to access and platform permissions."
+      ],
+      [
+        "Can I hire a dedicated virtual assistant monthly?",
+        "A recurring arrangement can be scoped for consistent task coverage. Whether it is dedicated or shared depends on the agreed workload and service plan."
+      ],
+      [
+        "Do you provide customer support in French?",
+        "French-language workflows can be discussed for Canadian clients. The client must provide approved translations, terminology and escalation guidance where specialist language is required."
+      ]
+    ]
+  },
+  {
+    "slug": "ecommerce-landing-page-agency",
+    "name": "E-commerce Landing Page Agency",
+    "audience": "Shopify brands, DTC retailers, subscription businesses, apparel stores, beauty and wellness brands, electronics sellers, home goods companies and B2B eCommerce teams",
+    "metaDescription": "E-commerce landing page agency for Shopify and WooCommerce landing page design, development, redesign and conversion improvements in",
+    "keywords": [
+      "ecommerce landing page agency",
+      "Shopify landing page design agency",
+      "eCommerce landing page development",
+      "hire ecommerce landing page agency",
+      "Shopify landing page design quote",
+      "conversion focused product landing page",
+      "WooCommerce sales landing page",
+      "landing page redesign and CRO"
+    ],
+    "platforms": [
+      "Shopify",
+      "Shopify Liquid",
+      "WooCommerce",
+      "WordPress",
+      "Webflow",
+      "Unbounce",
+      "Instapage",
+      "Leadpages",
+      "Klaviyo",
+      "Mailchimp",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Meta Pixel",
+      "Google Ads"
+    ],
+    "detail": {
+      "heading": "Campaign Landing Page Design, Storefront Development and Conversion Improvements",
+      "intro": "Build campaign pages that align the offer, product information, creative assets, analytics and store checkout path.",
+      "items": [
+        [
+          "Shopify landing page design and development",
+          "Create campaign and product landing pages using Shopify themes, sections and Liquid where appropriate, with clear product information, responsive layouts and supported app integrations."
+        ],
+        [
+          "WooCommerce and WordPress sales pages",
+          "Build WooCommerce product-focused landing pages and WordPress campaign pages with structured content, product links, forms and supported plugins."
+        ],
+        [
+          "Webflow and dedicated landing page platforms",
+          "Design and develop pages in Webflow, Unbounce, Instapage or Leadpages when the campaign requires a separate landing page environment."
+        ],
+        [
+          "Campaign content and merchandising",
+          "Organize headlines, product benefits, images, comparison content, FAQs, client-supplied proof, offers and calls to action for launches and promotions."
+        ],
+        [
+          "Analytics, testing and ongoing updates",
+          "Implement agreed GA4, GTM and advertising-pixel events where access is supplied; update page content and test approved variations without promising conversion outcomes."
+        ]
+      ]
+    },
+    "cards": [
+      [
+        "Campaign strategy and page structure",
+        "Map the campaign audience, offer, product, traffic source and desired action before designing the page."
+      ],
+      [
+        "Landing page design",
+        "Create branded, mobile-first layouts with clear hierarchy, product imagery, benefit sections, FAQs and calls to action."
+      ],
+      [
+        "Platform-specific development",
+        "Build within Shopify, WooCommerce, WordPress, Webflow or a dedicated landing page platform based on your current stack."
+      ],
+      [
+        "Landing page redesign and updates",
+        "Improve existing campaign pages, update product details, refresh creative and maintain seasonal or promotional content."
+      ],
+      [
+        "Analytics and conversion review",
+        "Check agreed tracking events, forms, links and shopping paths; use available data to prioritize future tests."
+      ]
+    ],
+    "steps": [
+      [
+        "Review offer and traffic source",
+        "Confirm the product, audience, campaign objective, advertising source, platform, assets and required tracking."
+      ],
+      [
+        "Design and implement the page",
+        "Build the approved structure and content in the selected platform, with responsive behavior and clear calls to action."
+      ],
+      [
+        "Test, launch and iterate",
+        "Review links, forms, analytics events and mobile layouts, then plan updates based on campaign data."
+      ]
+    ],
+    "faqs": [
+      [
+        "What does an eCommerce landing page agency do?",
+        "An eCommerce landing page agency plans, designs and develops campaign pages for product launches, paid advertising, promotions and collection campaigns, then helps maintain and improve them."
+      ],
+      [
+        "Can you build landing pages directly in Shopify?",
+        "Yes. We can work with Shopify themes, sections and Liquid-based customization within the selected theme and project scope."
+      ],
+      [
+        "Do you also update existing landing pages?",
+        "Yes. Work can include new page builds, redesigns, product and offer updates, seasonal refreshes and ongoing maintenance."
+      ],
+      [
+        "Can you guarantee a higher conversion rate?",
+        "No. Conversion results depend on the offer, traffic quality, price, product, audience and checkout experience. We focus on implementation quality and measurable testing rather than guaranteed outcomes."
+      ]
+    ]
+  }
+,
 ];
 
 function buildPage(service, country) {
