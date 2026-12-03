@@ -108,7 +108,7 @@ async function inject(file, marker, markup) {
   try { html = await fs.readFile(file, "utf8"); }
   catch { console.warn("[orphan-links] Missing hub:", file); return false; }
   if (html.includes(marker)) return false;
-  const section = markup.replace("<section ", <section \${marker} );
+  const section = markup.replace("<section ", '<section ' + marker + ' ');
   if (/<\/main>/i.test(html)) html = html.replace(/<\/main>/i, section + "\n</main>");
   else if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, section + "\n</body>");
   else html += section;
