@@ -90,16 +90,25 @@ async function buildRegionGroups() {
 }
 function sectionMarkup(id, heading, intro, groups) {
   const groupMarkup = [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
-    .map(([region, items]) => \`<section class="fjx-orphan-region"><h3>\${esc(region.split("-").map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" "))}</h3><div class="grid">\${items.map(item => \`<article class="item"><h3><a href="\${esc(item.href)}">\${esc(item.label)}</a></h3><p class="muted">Remote service support · \${esc(region.split("-").map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" "))}</p></article>\`).join("")}</div></section>\`)
-    .join("\n");
-  return \`<section id="\${id}" class="section band fjx-orphan-directory"><div class="wrap"><p class="eyebrow">Explore by location</p><h2>\${esc(heading)}</h2><p class="lead">\${esc(intro)}</p>\${groupMarkup}</div></section>\`;
+    .map(([region, items]) => {
+      const regionLabel = region.split("-").map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" ");
+      const cards = items.map(item =>
+        '<article class="item"><h3><a href="' + esc(item.href) + '">' + esc(item.label) +
+        '</a></h3><p class="muted">Remote service support · ' + esc(regionLabel) + '</p></article>'
+      ).join("");
+      return '<section class="fjx-orphan-region"><h3>' + esc(regionLabel) +
+        '</h3><div class="grid">' + cards + '</div></section>';
+    }).join("\n");
+  return '<section id="' + esc(id) + '" class="section band fjx-orphan-directory"><div class="wrap">' +
+    '<p class="eyebrow">Explore by location</p><h2>' + esc(heading) + '</h2><p class="lead">' +
+    esc(intro) + '</p>' + groupMarkup + '</div></section>';
 }
 async function inject(file, marker, markup) {
   let html;
   try { html = await fs.readFile(file, "utf8"); }
   catch { console.warn("[orphan-links] Missing hub:", file); return false; }
   if (html.includes(marker)) return false;
-  const section = markup.replace("<section ", \`<section \${marker} \`);
+  const section = markup.replace("<section ", <section \${marker} );
   if (/<\/main>/i.test(html)) html = html.replace(/<\/main>/i, section + "\n</main>");
   else if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, section + "\n</body>");
   else html += section;
