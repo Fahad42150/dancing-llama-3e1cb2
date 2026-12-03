@@ -201,8 +201,7 @@ const services = [
       ["Can you update supplier information too?", "Yes. Supplier and vendor fields can be maintained when the platform exposes those fields and you provide the approved information."],
       ["Will you decide my product prices or supplier costs?", "No. You provide or approve all pricing and supplier values. FJX Studio handles the agreed administrative updates."]
     ]
-  }
-
+  },
   {
     "slug": "ai-automation-agency",
     "name": "AI Automation Agency",
