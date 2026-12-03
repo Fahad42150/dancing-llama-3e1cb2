@@ -93,8 +93,8 @@ function sectionMarkup(id, heading, intro, groups) {
     .map(([region, items]) => {
       const regionLabel = region.split("-").map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" ");
       const cards = items.map(item =>
-        '<article class="item"><h3><a href="' + esc(item.href) + '">' + esc(item.label) +
-        '</a></h3><p class="muted">Remote service support · ' + esc(regionLabel) + '</p></article>'
+        '<a class="service-card" href="' + esc(item.href) + '"><span>' + esc(item.label) +
+        '</span><span class="arrow" aria-hidden="true">→</span></a>'
       ).join("");
       return '<section class="fjx-orphan-region"><h3>' + esc(regionLabel) +
         '</h3><div class="grid">' + cards + '</div></section>';
