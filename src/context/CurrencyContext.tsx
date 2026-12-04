@@ -6,6 +6,8 @@ export const CURRENCY_OPTIONS = [
   { code: 'PKR', label: 'PKR — Pakistani Rupee' },
   { code: 'GBP', label: 'GBP — British Pound' },
   { code: 'EUR', label: 'EUR — Euro' },
+  { code: 'AUD', label: 'AUD — Australian Dollar' },
+  { code: 'NZD', label: 'NZD — New Zealand Dollar' },
 ] as const;
 
 export type CurrencyCode = (typeof CURRENCY_OPTIONS)[number]['code'];
@@ -21,7 +23,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = 'fjxstudio-display-currency';
 
 const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
-  US: 'USD', CA: 'CAD', PK: 'PKR', GB: 'GBP',
+  US: 'USD', CA: 'CAD', PK: 'PKR', GB: 'GBP', AU: 'AUD', NZ: 'NZD',
   IE: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR',
   NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR',
   GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
