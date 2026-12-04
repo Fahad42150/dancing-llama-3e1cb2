@@ -24,12 +24,12 @@ async function getSupabaseClient() {
 }
 
 function getInitials(name: string) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
+  return name.split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 }
 
 function formatReviewLocation(location: string) {
   const cityAndState = location
-    .replace(/,\s*(USA|US|United States)(?:\s*🇺🇸)?$/i, '')
+    .replace(/,\\s*(USA|US|United States)(?:\\s*🇺🇸)?$/i, '')
     .trim();
   return `${cityAndState}, United States 🇺🇸`;
 }
@@ -38,7 +38,16 @@ export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
-    document.title = 'Client Reviews | FJX Studio';
+    document.title = 'FJX Studio Reviews & Client Testimonials';
+    const description = 'Read client feedback about FJX Studio’s InkSoft store setup, eCommerce store management, product uploads and catalog support.';
+    let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta');
+      descriptionTag.name = 'description';
+      document.head.appendChild(descriptionTag);
+    }
+    descriptionTag.content = description;
+
     let active = true;
     getSupabaseClient().then(async (supabase) => {
       if (!active || !supabase) return;
@@ -91,10 +100,9 @@ export default function ReviewsPage() {
     })),
   ];
 
-
   // Remove repeated review copy while preserving the first occurrence and its card metadata.
   const normalizedReviewText = (text: string) =>
-    text.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
+    text.normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu, ' ').trim();
   const seenReviewText = new Set<string>();
   const uniqueReviews = allReviews.filter((review) => {
     const normalized = normalizedReviewText(review.text);
@@ -103,9 +111,8 @@ export default function ReviewsPage() {
     return true;
   }).map((review) => ({
     ...review,
-    // Older imported reviews have no rating; show the site's standard five-star rating.
-    // Preserve any rating that is already present.
-    rating: review.rating > 0 ? review.rating : 5,
+    // Do not infer or assign a rating when the original review did not include one.
+    rating: review.rating > 0 ? review.rating : 0,
   }));
 
   // If the same full reviewer name appears on multiple cards, use the first name
@@ -126,47 +133,68 @@ export default function ReviewsPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
+        <header className="mx-auto mb-14 max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-400/20 px-4 py-2 text-sm font-medium text-parrot-300">
             <Star size={16} className="fill-parrot-400 text-parrot-400" />
             Client Feedback
           </div>
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">What Our Clients Say</h1>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">FJX Studio Reviews &amp; Client Testimonials</h1>
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
-            Read feedback from businesses that have worked with FJX Studio for eCommerce support, InkSoft store setup and product catalog management.
+            Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.
           </p>
           <p className="mt-4 text-sm text-charcoal-400">{uniqueReviews.length} client {uniqueReviews.length === 1 ? 'review' : 'reviews'}</p>
-        </div>
+        </header>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {uniqueReviews.map((review) => (
-            <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
-              <Quote size={30} className="mb-4 text-parrot-400/60" />
-              {review.rating > 0 && (
-                <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                  {Array.from({ length: review.rating }).map((_, index) => (
-                    <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
-                  ))}
+        <section aria-label="FJX Studio client reviews">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {uniqueReviews.map((review) => (
+              <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
+                <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
+                {review.rating > 0 && (
+                  <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                    {Array.from({ length: review.rating }).map((_, index) => (
+                      <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
+                    ))}
+                  </div>
+                )}
+                <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
+                    {getInitials(review.name)}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">{getDisplayName(review.name)}</div>
+                    {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
+                    {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{formatReviewLocation(review.location)}</div>}
+                  </div>
                 </div>
-              )}
-              <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
-              <div className="mt-6 flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
-                  {getInitials(review.name)}
-                </div>
-                <div>
-                  <div className="font-semibold text-white">{getDisplayName(review.name)}</div>
-                  {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
-                  {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{formatReviewLocation(review.location)}</div>}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto mt-20 max-w-4xl" aria-labelledby="services-mentioned-heading">
+          <h2 id="services-mentioned-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">Services Clients Work With FJX Studio For</h2>
+          <p className="mt-4 leading-relaxed text-charcoal-300">
+            FJX Studio supports apparel decorators, screen printers, team dealers and other businesses with practical online store tasks. Depending on the project, support can include product setup, catalog updates, product information maintenance and ongoing store administration.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <a href="/inksoft-store-management/" className="rounded-xl border border-charcoal-700 bg-charcoal-800 p-5 text-white transition-colors hover:border-parrot-400/50">
+              <h3 className="font-semibold">InkSoft Store Management</h3>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal-300">Explore InkSoft store setup, product uploads and ongoing catalog support.</p>
+            </a>
+            <a href="/ecommerce-store-management/" className="rounded-xl border border-charcoal-700 bg-charcoal-800 p-5 text-white transition-colors hover:border-parrot-400/50">
+              <h3 className="font-semibold">eCommerce Store Management</h3>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal-300">Learn about online store administration and product management services.</p>
+            </a>
+          </div>
+        </section>
+
         <div className="mt-16 text-center">
-          <a href="/#testimonials" className="inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
-            Return to Homepage
+          <a href="/contact/" className="inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
+            Discuss Your Project
           </a>
+          <p className="mt-4 text-sm text-charcoal-400">Have questions about a service? <a href="/services/" className="text-parrot-300 underline underline-offset-4 hover:text-parrot-200">Explore all FJX Studio services</a>.</p>
         </div>
       </main>
       <Footer />
