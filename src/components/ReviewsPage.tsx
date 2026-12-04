@@ -3,6 +3,7 @@ import { ArrowLeft, Quote, Star } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
+import { latestClientReviews } from '@/data/latestClientReviews';
 
 type Review = {
   id: string;
@@ -53,10 +54,19 @@ export default function ReviewsPage() {
       rating: 0,
       text: review.text,
     })),
+    ...latestClientReviews.map((review) => ({
+      id: review.id,
+      name: review.name,
+      role: '',
+      location: review.location,
+      avatar: '',
+      rating: 0,
+      text: review.text,
+    })),
     ...clientReviews.map((review) => ({
       id: review.id,
       name: review.name,
-      role: review.company,
+      role: '',
       location: review.location,
       avatar: '',
       rating: 0,
