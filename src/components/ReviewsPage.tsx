@@ -108,6 +108,19 @@ export default function ReviewsPage() {
     rating: review.rating > 0 ? review.rating : 5,
   }));
 
+  // If the same full reviewer name appears on multiple cards, use the first name
+  // consistently for each occurrence to avoid repeating the duplicated full name.
+  const reviewerNameCounts = uniqueReviews.reduce((counts, review) => {
+    const key = review.name.trim().toLocaleLowerCase();
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    return counts;
+  }, new Map<string, number>());
+  const getDisplayName = (name: string) => {
+    const key = name.trim().toLocaleLowerCase();
+    if ((reviewerNameCounts.get(key) ?? 0) < 2) return name;
+    return name.trim().split(/\\s+/)[0] || name;
+  };
+
   return (
     <div className="min-h-screen bg-charcoal-900">
       <Navbar />
@@ -142,7 +155,7 @@ export default function ReviewsPage() {
                   {getInitials(review.name)}
                 </div>
                 <div>
-                  <div className="font-semibold text-white">{review.name}</div>
+                  <div className="font-semibold text-white">{getDisplayName(review.name)}</div>
                   {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
                   {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{formatReviewLocation(review.location)}</div>}
                 </div>
