@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { CURRENCY_OPTIONS, useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
 
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
@@ -15,6 +16,28 @@ const navLinks = [
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ];
+
+function CurrencySelector({ compact = false }: { compact?: boolean }) {
+  const { currency, setCurrency } = useCurrency();
+
+  return (
+    <label className={compact ? 'block' : 'ml-1'}>
+      <span className="sr-only">Display currency</span>
+      <select
+        aria-label="Display currency"
+        value={currency}
+        onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
+        className={compact
+          ? 'w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5 text-sm font-semibold text-charcoal-800'
+          : 'max-w-[88px] rounded-lg border border-charcoal-200 bg-white px-2 py-2 text-xs font-semibold text-charcoal-800'}
+      >
+        {CURRENCY_OPTIONS.map((option) => (
+          <option key={option.code} value={option.code}>{option.code}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -60,6 +83,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <CurrencySelector />
           <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="ml-2 rounded-xl border border-charcoal-300 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
             Get a Quote
           </a>
@@ -79,6 +103,10 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <div className="px-4 py-2">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal-500">Display currency</div>
+              <CurrencySelector compact />
+            </div>
             <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="mt-2 rounded-xl border border-charcoal-300 px-4 py-3 text-center text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
               Get a Quote
             </a>

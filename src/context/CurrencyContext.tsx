@@ -1,0 +1,115 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+export const CURRENCY_OPTIONS = [
+  { code: 'USD', label: 'USD — US Dollar' },
+  { code: 'CAD', label: 'CAD — Canadian Dollar' },
+  { code: 'PKR', label: 'PKR — Pakistani Rupee' },
+  { code: 'GBP', label: 'GBP — British Pound' },
+  { code: 'EUR', label: 'EUR — Euro' },
+] as const;
+
+export type CurrencyCode = (typeof CURRENCY_OPTIONS)[number]['code'];
+
+type CurrencyContextValue = {
+  currency: CurrencyCode;
+  setCurrency: (currency: CurrencyCode) => void;
+  formatPrice: (amountInUsd: number) => string;
+  ratesReady: boolean;
+};
+
+const CurrencyContext = createContext<CurrencyContextValue | null>(null);
+const STORAGE_KEY = 'fjxstudio-display-currency';
+
+const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
+  US: 'USD', CA: 'CAD', PK: 'PKR', GB: 'GBP',
+  IE: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR',
+  NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR',
+  GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
+  LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR',
+};
+
+type ExchangeRateResponse = {
+  result?: string;
+  rates?: Partial<Record<CurrencyCode, number>>;
+};
+
+type GeoResponse = {
+  country_code?: string;
+};
+
+export function CurrencyProvider({ children }: { children: ReactNode }) {
+  const [currency, setCurrencyState] = useState<CurrencyCode>('USD');
+  const [rates, setRates] = useState<Partial<Record<CurrencyCode, number>>>({ USD: 1 });
+  const [ratesReady, setRatesReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const savedCurrency = window.localStorage.getItem(STORAGE_KEY);
+    const validSavedCurrency = CURRENCY_OPTIONS.some((option) => option.code === savedCurrency);
+
+    if (validSavedCurrency) {
+      setCurrencyState(savedCurrency as CurrencyCode);
+    } else {
+      fetch('https://ipapi.co/json/')
+        .then((response) => {
+          if (!response.ok) throw new Error('Country lookup failed');
+          return response.json() as Promise<GeoResponse>;
+        })
+        .then((data) => {
+          if (!active || !data.country_code) return;
+          setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
+        })
+        .catch(() => {
+          // Keep USD as the safe default if country detection is unavailable.
+        });
+    }
+
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((response) => {
+        if (!response.ok) throw new Error('Exchange-rate lookup failed');
+        return response.json() as Promise<ExchangeRateResponse>;
+      })
+      .then((data) => {
+        if (!active || data.result !== 'success' || !data.rates) return;
+        setRates(data.rates);
+        setRatesReady(true);
+      })
+      .catch(() => {
+        // If rates are unavailable, keep displaying the original USD price.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const setCurrency = useCallback((nextCurrency: CurrencyCode) => {
+    setCurrencyState(nextCurrency);
+    window.localStorage.setItem(STORAGE_KEY, nextCurrency);
+  }, []);
+
+  const value = useMemo<CurrencyContextValue>(() => ({
+    currency,
+    setCurrency,
+    ratesReady,
+    formatPrice: (amountInUsd: number) => {
+      const rate = rates[currency];
+      const displayCurrency = rate ? currency : 'USD';
+      const convertedAmount = rate ? amountInUsd * rate : amountInUsd;
+      return new Intl.NumberFormat('en', {
+        style: 'currency',
+        currency: displayCurrency,
+        maximumFractionDigits: displayCurrency === 'PKR' ? 0 : 2,
+      }).format(convertedAmount);
+    },
+  }), [currency, rates, ratesReady, setCurrency]);
+
+  return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
+}
+
+export function useCurrency() {
+  const context = useContext(CurrencyContext);
+  if (!context) throw new Error('useCurrency must be used inside CurrencyProvider');
+  return context;
+}
