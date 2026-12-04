@@ -2457,5 +2457,355 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Twin Falls, ID, USA",
     "text": "Excellent remote support for e-commerce businesses. They helped with store updates, product catalog management, and everyday administrative tasks."
+  },
+  {
+    "id": "supplied-review-251",
+    "name": "Wade Kensington",
+    "company": "",
+    "location": "Akron, NY, USA",
+    "text": "I needed help setting up products in OrderMyGear, and the team helped organize the catalog, product options, and store details. It made things much easier."
+  },
+  {
+    "id": "supplied-review-252",
+    "name": "Brenna Carlisle",
+    "company": "",
+    "location": "Roswell, GA, USA",
+    "text": "FJX Studio helped with our Chipply team store updates. They assisted with product information, sizes, and artwork placement. Very helpful service."
+  },
+  {
+    "id": "supplied-review-253",
+    "name": "Drew Whitlock",
+    "company": "",
+    "location": "Conway, AR, USA",
+    "text": "Good support with Printavo. They helped enter order details, update job information, and keep our production tasks organized."
+  },
+  {
+    "id": "supplied-review-254",
+    "name": "Greta Holloway",
+    "company": "",
+    "location": "Salinas, CA, USA",
+    "text": "I was looking for someone who understood apparel stores. Their InkSoft product catalog support was useful, especially for adding products and updating sizes."
+  },
+  {
+    "id": "supplied-review-255",
+    "name": "Tanner McCoy",
+    "company": "",
+    "location": "Muncie, IN, USA",
+    "text": "Really helpful with our OrderMyGear store. They assisted with product uploads, logos, and store updates. Communication was easy throughout."
+  },
+  {
+    "id": "supplied-review-256",
+    "name": "Joelle Ramsey",
+    "company": "",
+    "location": "Holland, MI, USA",
+    "text": "Our Chipply store needed new products and updated pricing. FJX Studio helped get everything organized without making the process complicated."
+  },
+  {
+    "id": "supplied-review-257",
+    "name": "Gordon Phelps",
+    "company": "",
+    "location": "Lodi, CA, USA",
+    "text": "Their team helped with Shopify orders and product updates. Having someone available for these regular tasks saves a lot of time."
+  },
+  {
+    "id": "supplied-review-258",
+    "name": "Macy Ellington",
+    "company": "",
+    "location": "Ames, IA, USA",
+    "text": "I needed help managing WooCommerce products and inventory. They understood my requirements and handled the updates carefully."
+  },
+  {
+    "id": "supplied-review-259",
+    "name": "Lyle Carmichael",
+    "company": "",
+    "location": "Bristol, VA, USA",
+    "text": "Great assistance with Amazon Seller Central listings. They helped organize product information, update descriptions, and manage listing details."
+  },
+  {
+    "id": "supplied-review-260",
+    "name": "Shayla Monroe",
+    "company": "",
+    "location": "Plymouth, MA, USA",
+    "text": "FJX Studio provided helpful support with our DecoNetwork store. Product details and store information were updated in an organized way."
+  },
+  {
+    "id": "supplied-review-261",
+    "name": "Merritt Dawson",
+    "company": "",
+    "location": "Eureka, CA, USA",
+    "text": "They helped us with Printavo order entry and job tracking. It was nice to have someone take care of these everyday tasks."
+  },
+  {
+    "id": "supplied-review-262",
+    "name": "Kade Richardson",
+    "company": "",
+    "location": "Stillwater, OK, USA",
+    "text": "Really good support for team store management. They helped with product listings, size options, and regular updates in OrderMyGear."
+  },
+  {
+    "id": "supplied-review-263",
+    "name": "Afton Bradley",
+    "company": "",
+    "location": "Dubuque, IA, USA",
+    "text": "I needed help with Chipply product uploads for a team store. The team was easy to work with and followed my instructions."
+  },
+  {
+    "id": "supplied-review-264",
+    "name": "Lennox Fletcher",
+    "company": "",
+    "location": "Poughkeepsie, NY, USA",
+    "text": "Their Amazon product listing assistance was helpful. They worked on product titles, descriptions, images, and other catalog information."
+  },
+  {
+    "id": "supplied-review-265",
+    "name": "Greer Calloway",
+    "company": "",
+    "location": "Kissimmee, FL, USA",
+    "text": "FJX Studio helped with my eBay store updates and product information. It was a good experience, and the work saved me time."
+  },
+  {
+    "id": "supplied-review-266",
+    "name": "Baylor Jennings",
+    "company": "",
+    "location": "Harrisonburg, VA, USA",
+    "text": "I needed help managing Etsy products and updating listings. They made the work easier and kept the product information organized."
+  },
+  {
+    "id": "supplied-review-267",
+    "name": "Tatum Sinclair",
+    "company": "",
+    "location": "Brea, CA, USA",
+    "text": "Their WordPress website support was useful. They helped update pages, add content, and take care of regular website changes."
+  },
+  {
+    "id": "supplied-review-268",
+    "name": "Marlon Everett",
+    "company": "",
+    "location": "Owensboro, KY, USA",
+    "text": "Good assistance with Shopify inventory and order updates. They helped me keep track of routine store work."
+  },
+  {
+    "id": "supplied-review-269",
+    "name": "Nerissa Vaughn",
+    "company": "",
+    "location": "Kalamazoo, MI, USA",
+    "text": "Our InkSoft store needed product catalog updates. They helped with product descriptions, pricing, and artwork information. Very convenient."
+  },
+  {
+    "id": "supplied-review-270",
+    "name": "Davis Merriweather",
+    "company": "",
+    "location": "Huntsville, TX, USA",
+    "text": "FJX Studio helped organize our Chipply merchandise store. They assisted with product options and store updates, which made things easier for us."
+  },
+  {
+    "id": "supplied-review-271",
+    "name": "Mckenna Carlisle",
+    "company": "",
+    "location": "Jamestown, ND, USA",
+    "text": "Their virtual assistant support has been helpful for everyday business work. They assisted with emails, customer follow-ups, and data entry."
+  },
+  {
+    "id": "supplied-review-272",
+    "name": "Rory Ellison",
+    "company": "",
+    "location": "Muskegon, MI, USA",
+    "text": "I needed help with Printavo quotes and order information. Their team helped keep the details organized and made the workflow easier to manage."
+  },
+  {
+    "id": "supplied-review-273",
+    "name": "Kassidy Warren",
+    "company": "",
+    "location": "Walla Walla, WA, USA",
+    "text": "Great help with OrderMyGear store setup. They assisted with product uploads, artwork, and basic store organization. I appreciate their support."
+  },
+  {
+    "id": "supplied-review-274",
+    "name": "Fletcher Nolan",
+    "company": "",
+    "location": "Danville, IL, USA",
+    "text": "They helped us manage product listings on our BigCommerce store. Product images, descriptions, and pricing updates were handled carefully."
+  },
+  {
+    "id": "supplied-review-275",
+    "name": "Lorna Beckett",
+    "company": "",
+    "location": "Macon, GA, USA",
+    "text": "FJX Studio provided good support with customer emails and online orders. It helped us stay on top of daily customer service work."
+  },
+  {
+    "id": "supplied-review-276",
+    "name": "Carter Hensley",
+    "company": "",
+    "location": "Auburn, NY, USA",
+    "text": "Their team helped update products in WooCommerce and organize the catalog. It was a straightforward experience, and the support was useful."
+  },
+  {
+    "id": "supplied-review-277",
+    "name": "Marlena Russo",
+    "company": "",
+    "location": "Brockton, MA, USA",
+    "text": "I needed assistance with Shopify product descriptions and SEO details. They helped update the listings and make the catalog more organized."
+  },
+  {
+    "id": "supplied-review-278",
+    "name": "Shepherd Blake",
+    "company": "",
+    "location": "Lufkin, TX, USA",
+    "text": "Good support for our apparel business. They helped with InkSoft product uploads and made regular catalog maintenance easier."
+  },
+  {
+    "id": "supplied-review-279",
+    "name": "Alondra McKinley",
+    "company": "",
+    "location": "Holland, MI, USA",
+    "text": "FJX Studio helped with our team store administration in Chipply. Product updates and store information were handled according to our instructions."
+  },
+  {
+    "id": "supplied-review-280",
+    "name": "Cullen Barrett",
+    "company": "",
+    "location": "Burlington, IA, USA",
+    "text": "Their OrderMyGear product management assistance was helpful. They worked on sizes, product details, and catalog updates for our store."
+  },
+  {
+    "id": "supplied-review-281",
+    "name": "Mireya Dawson",
+    "company": "",
+    "location": "Riverside, CA, USA",
+    "text": "I appreciate their help with website content and WordPress updates. They made it easier to keep our website information current."
+  },
+  {
+    "id": "supplied-review-282",
+    "name": "Jensen McBride",
+    "company": "",
+    "location": "Bismarck, ND, USA",
+    "text": "Very useful service for managing online orders. They helped with order processing, customer updates, and other store administration tasks."
+  },
+  {
+    "id": "supplied-review-283",
+    "name": "Kori Maddox",
+    "company": "",
+    "location": "Bentonville, AR, USA",
+    "text": "Their team helped with product uploads and inventory updates across our online store. Good communication and a simple working process."
+  },
+  {
+    "id": "supplied-review-284",
+    "name": "Milo Hartley",
+    "company": "",
+    "location": "Elyria, OH, USA",
+    "text": "FJX Studio helped us with Printavo data entry and production tracking. It was helpful to have support with our daily shop workflow."
+  },
+  {
+    "id": "supplied-review-285",
+    "name": "Sasha Whitmore",
+    "company": "",
+    "location": "Newark, DE, USA",
+    "text": "I needed someone to help with marketplace management. They assisted with Amazon and eBay product information and regular listing updates."
+  },
+  {
+    "id": "supplied-review-286",
+    "name": "Rylan Carmichael",
+    "company": "",
+    "location": "Caldwell, ID, USA",
+    "text": "Great assistance with our DecoNetwork apparel store. They helped update products and organize the online catalog. Very convenient."
+  },
+  {
+    "id": "supplied-review-287",
+    "name": "Bexley Morgan",
+    "company": "",
+    "location": "Hattiesburg, MS, USA",
+    "text": "Their virtual assistant helped with social media scheduling, basic research, and administrative work. It made my weekly routine easier."
+  },
+  {
+    "id": "supplied-review-288",
+    "name": "Treyson Wallace",
+    "company": "",
+    "location": "Mankato, MN, USA",
+    "text": "FJX Studio helped with product variations and size information in our Shopify store. The updates were handled carefully and professionally."
+  },
+  {
+    "id": "supplied-review-289",
+    "name": "Katalina Brooks",
+    "company": "",
+    "location": "Pueblo, CO, USA",
+    "text": "Their support with Chipply team stores was useful. They helped organize merchandise listings and make updates for our store."
+  },
+  {
+    "id": "supplied-review-290",
+    "name": "Zayden Coleman",
+    "company": "",
+    "location": "Hickory, NC, USA",
+    "text": "I needed help with OrderMyGear store maintenance and product uploads. Their remote assistance made the work much easier."
+  },
+  {
+    "id": "supplied-review-291",
+    "name": "Livia Hartwell",
+    "company": "",
+    "location": "Canton, GA, USA",
+    "text": "Good help with returns, order status updates, and customer emails. Their e-commerce support has been useful for our online business."
+  },
+  {
+    "id": "supplied-review-292",
+    "name": "Blaise Montgomery",
+    "company": "",
+    "location": "Eau Claire, WI, USA",
+    "text": "They helped with bookkeeping administration and organizing invoices. It was nice to have additional support with these regular tasks."
+  },
+  {
+    "id": "supplied-review-293",
+    "name": "Maren Castillo",
+    "company": "",
+    "location": "Santa Fe, NM, USA",
+    "text": "FJX Studio provided helpful assistance with InkSoft store settings and catalog updates. They understood what we needed for our apparel business."
+  },
+  {
+    "id": "supplied-review-294",
+    "name": "Ronan Ellsworth",
+    "company": "",
+    "location": "Saratoga Springs, NY, USA",
+    "text": "Their team helped manage product listings across Shopify and Etsy. Having help with product descriptions and images made things much easier."
+  },
+  {
+    "id": "supplied-review-295",
+    "name": "Talia McKenna",
+    "company": "",
+    "location": "Flagstaff, AZ, USA",
+    "text": "Very helpful with customer support and live chat tasks. They helped us respond to routine questions and keep customer communication organized."
+  },
+  {
+    "id": "supplied-review-296",
+    "name": "Graham Whitaker",
+    "company": "",
+    "location": "Rochester, NH, USA",
+    "text": "I appreciate their assistance with social media posts and scheduling. It saved me time and helped keep our business pages updated."
+  },
+  {
+    "id": "supplied-review-297",
+    "name": "Saylor Jennings",
+    "company": "",
+    "location": "Wichita, KS, USA",
+    "text": "Their e-commerce team helped with product catalog cleanup, SKU information, and inventory updates. Good support for a busy online store."
+  },
+  {
+    "id": "supplied-review-298",
+    "name": "Benson McAllister",
+    "company": "",
+    "location": "Coeur d'Alene, ID, USA",
+    "text": "FJX Studio helped with our OrderMyGear store products and team merchandise updates. The support was convenient and easy to coordinate."
+  },
+  {
+    "id": "supplied-review-299",
+    "name": "Amaris Sutton",
+    "company": "",
+    "location": "Dover, DE, USA",
+    "text": "Their Printavo assistance helped us organize job details, quotes, and production information. It made everyday shop administration easier."
+  },
+  {
+    "id": "supplied-review-300",
+    "name": "Kellan Whitfield",
+    "company": "",
+    "location": "Casper, WY, USA",
+    "text": "Really good experience with their remote business support. They helped with online store management, product uploads, and general virtual assistant tasks."
   }
 ];
