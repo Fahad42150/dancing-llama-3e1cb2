@@ -28,10 +28,17 @@ function getInitials(name: string) {
 }
 
 function formatReviewLocation(location: string) {
-  const cityAndState = location
-    .replace(/,\s*(USA|US|United States)(?:\s*🇺🇸)?$/i, '')
+  const normalized = location.replace(/[🇨🇦🇺🇸]/gu, '').trim();
+  const isCanada = /(?:^|,)\s*Canada\s*(?:,|$)/i.test(normalized);
+  const isUnitedStates = /(?:^|,)\s*(?:USA|US|United States)\s*(?:,|$)/i.test(normalized);
+  const cityAndRegion = normalized
+    .replace(/,\s*(?:Canada|USA|US|United States)\s*/gi, '')
+    .replace(/,\s*$/, '')
     .trim();
-  return `${cityAndState}, United States 🇺🇸`;
+
+  if (isCanada) return `${cityAndRegion}, Canada 🇨🇦`;
+  if (isUnitedStates) return `${cityAndRegion}, United States 🇺🇸`;
+  return location.trim();
 }
 
 export default function ReviewsPage() {
