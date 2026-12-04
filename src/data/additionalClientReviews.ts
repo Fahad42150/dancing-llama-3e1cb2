@@ -6,7 +6,7 @@ export interface AdditionalClientReview {
   text: string;
 }
 
-// Additional client-supplied review samples; no star ratings were provided.
+// Original client reviews supplied by FJX Studio; no star ratings were provided.
 export const additionalClientReviews: AdditionalClientReview[] = [
   {
     "id": "additional-client-review-1",
