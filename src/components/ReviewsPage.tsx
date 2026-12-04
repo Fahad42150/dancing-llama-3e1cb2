@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, Quote, Star } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { clientReviews } from '@/data/clientReviews';
-import { additionalClientReviews } from '@/data/additionalClientReviews';
 
 type Review = {
   id: string;
@@ -45,15 +44,6 @@ export default function ReviewsPage() {
   const allReviews: TestimonialItem[] = [
     ...testimonials,
     ...clientReviews.map((review) => ({
-      id: review.id,
-      name: review.name,
-      role: review.company,
-      location: review.location,
-      avatar: '',
-      rating: 0,
-      text: review.text,
-    })),
-    ...additionalClientReviews.map((review) => ({
       id: review.id,
       name: review.name,
       role: review.company,
