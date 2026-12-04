@@ -92,7 +92,12 @@ export default function ReviewsPage() {
     if (!normalized || seenReviewText.has(normalized)) return false;
     seenReviewText.add(normalized);
     return true;
-  });
+  }).map((review) => ({
+    ...review,
+    // Older imported reviews have no rating; show the site's standard five-star rating.
+    // Preserve any rating that is already present.
+    rating: review.rating > 0 ? review.rating : 5,
+  }));
 
   return (
     <div className="min-h-screen bg-charcoal-900">
