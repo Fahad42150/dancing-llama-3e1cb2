@@ -1,6 +1,9 @@
 import { ArrowRight } from 'lucide-react';
+import { useCurrency } from '@/context/CurrencyContext';
 
 export default function Pricing() {
+  const { currency, formatPrice, ratesReady } = useCurrency();
+
   return (
     <section id="pricing" className="bg-parrot-50 py-24 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.35fr_.8fr] lg:items-center">
@@ -18,12 +21,15 @@ export default function Pricing() {
         </div>
         <div className="rounded-3xl border border-parrot-200 bg-white p-8 shadow-soft">
           <div className="text-sm font-semibold text-charcoal-500">Starting at</div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-5xl font-extrabold tracking-tight text-charcoal-900">$30</span>
-            <span className="text-sm font-semibold text-charcoal-500">USD / hour</span>
+          <div className="mt-2 flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-5xl font-extrabold tracking-tight text-charcoal-900">
+              {formatPrice(30)}
+            </span>
+            <span className="text-sm font-semibold text-charcoal-500">{currency} / hour</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-charcoal-500">
-            Final scope and estimated hours are agreed in advance.
+            {ratesReady ? 'Approximate local-currency equivalent. ' : 'Showing the base USD rate. '}
+            Base rate: US$30/hour. Final proposals and invoices are quoted in USD.
           </p>
           <a href="#contact" onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3.5 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
             Discuss Your Requirements <ArrowRight size={18} />
