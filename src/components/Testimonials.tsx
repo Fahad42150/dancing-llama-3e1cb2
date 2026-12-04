@@ -61,7 +61,7 @@ export default function Testimonials() {
   }, [isVisible]);
 
   const visibleTestimonials: TestimonialItem[] = [
-    ...testimonials,
+    ...testimonials.filter((testimonial) => !testimonial.id.startsWith('client-')),
     ...reviews.map((review) => ({
       id: review.id,
       name: review.name,
