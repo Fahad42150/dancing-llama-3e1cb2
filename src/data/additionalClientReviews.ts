@@ -3542,5 +3542,75 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Kitchener, ON, Canada",
     "text": "I appreciate the help with Shopify product variations, collections, and store updates. It's nice to have extra support when business gets busy."
+  },
+  {
+    "id": "supplied-review-406",
+    "name": "Emma",
+    "company": "",
+    "location": "Toronto, ON, Canada",
+    "text": "I was having trouble keeping up with all the product changes in InkSoft. Having a VA help with the store has taken a lot off my plate."
+  },
+  {
+    "id": "supplied-review-407",
+    "name": "Sophie",
+    "company": "",
+    "location": "Vancouver, BC, Canada",
+    "text": "We run a custom apparel business, and InkSoft needs regular updates. The VA support has made managing our products much less stressful."
+  },
+  {
+    "id": "supplied-review-408",
+    "name": "Mia",
+    "company": "",
+    "location": "Calgary, AB, Canada",
+    "text": "I needed someone familiar with InkSoft to help with product setup and daily store tasks. FJX Studio has been a useful support for my business."
+  },
+  {
+    "id": "supplied-review-409",
+    "name": "Olivia",
+    "company": "",
+    "location": "Ottawa, ON, Canada",
+    "text": "Managing apparel listings takes more time than I expected. My VA helps me update product details and keep our InkSoft store organized."
+  },
+  {
+    "id": "supplied-review-410",
+    "name": "Chloe",
+    "company": "",
+    "location": "Edmonton, AB, Canada",
+    "text": "I appreciate having help with InkSoft product entries, design updates, and store maintenance. It gives me more time to work with customers."
+  },
+  {
+    "id": "supplied-review-411",
+    "name": "Ava",
+    "company": "",
+    "location": "Mississauga, ON, Canada",
+    "text": "Our team has been using InkSoft for a while, but the daily admin work was piling up. Getting VA support was a good decision."
+  },
+  {
+    "id": "supplied-review-412",
+    "name": "Grace",
+    "company": "",
+    "location": "Winnipeg, MB, Canada",
+    "text": "FJX Studio helps me stay on top of our InkSoft store. I no longer have to put off product updates until the weekend."
+  },
+  {
+    "id": "supplied-review-413",
+    "name": "Lily",
+    "company": "",
+    "location": "Halifax, NS, Canada",
+    "text": "It's been helpful having a VA who understands apparel stores. Our InkSoft product information is easier to manage now."
+  },
+  {
+    "id": "supplied-review-414",
+    "name": "Ella",
+    "company": "",
+    "location": "Surrey, BC, Canada",
+    "text": "I was looking for reliable InkSoft assistance and found the support I needed. The VA helps with regular store tasks and product information."
+  },
+  {
+    "id": "supplied-review-415",
+    "name": "Hannah",
+    "company": "",
+    "location": "Hamilton, ON, Canada",
+    "text": "Running our apparel store is busy enough already. Having someone help with InkSoft updates has made my everyday workload more manageable."
   }
 ];
