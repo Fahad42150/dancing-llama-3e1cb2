@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Quote, Star } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
+import { clientReviews } from '@/data/clientReviews';
 
 type Review = {
   id: string;
@@ -42,6 +43,15 @@ export default function ReviewsPage() {
 
   const allReviews: TestimonialItem[] = [
     ...testimonials,
+    ...clientReviews.map((review) => ({
+      id: review.id,
+      name: review.name,
+      role: review.company,
+      location: review.location,
+      avatar: '',
+      rating: 0,
+      text: review.text,
+    })),
     ...reviews.map((review) => ({
       id: review.id,
       name: review.name,
@@ -83,11 +93,13 @@ export default function ReviewsPage() {
           {allReviews.map((review) => (
             <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
               <Quote size={30} className="mb-4 text-parrot-400/60" />
-              <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                {Array.from({ length: review.rating }).map((_, index) => (
-                  <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
-                ))}
-              </div>
+              {review.rating > 0 && (
+                <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                  {Array.from({ length: review.rating }).map((_, index) => (
+                    <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
+                  ))}
+                </div>
+              )}
               <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
               <div className="mt-6 flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
