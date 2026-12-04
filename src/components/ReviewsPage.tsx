@@ -29,7 +29,7 @@ function getInitials(name: string) {
 
 function formatReviewLocation(location: string) {
   const cityAndState = location
-    .replace(/,\\s*(USA|US|United States)(?:\\s*🇺🇸)?$/i, '')
+    .replace(/,\s*(USA|US|United States)(?:\s*🇺🇸)?$/i, '')
     .trim();
   return `${cityAndState}, United States 🇺🇸`;
 }
