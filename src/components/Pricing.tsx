@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useCurrency } from '@/context/CurrencyContext';
 
 export default function Pricing() {
-  const { currency, formatPrice, ratesReady } = useCurrency();
+  const { formatPrice, ratesReady } = useCurrency();
 
   return (
     <section id="pricing" className="bg-parrot-50 py-24 lg:py-28">
@@ -25,7 +25,7 @@ export default function Pricing() {
             <span className="font-display text-5xl font-extrabold tracking-tight text-charcoal-900">
               {formatPrice(30)}
             </span>
-            <span className="text-sm font-semibold text-charcoal-500">{currency} / hour</span>
+            <span className="text-sm font-semibold text-charcoal-500">/ hour</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-charcoal-500">
             {ratesReady ? 'Approximate local-currency equivalent. ' : 'Showing the base USD rate. '}
