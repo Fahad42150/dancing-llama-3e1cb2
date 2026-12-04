@@ -3612,5 +3612,145 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Hamilton, ON, Canada",
     "text": "Running our apparel store is busy enough already. Having someone help with InkSoft updates has made my everyday workload more manageable."
+  },
+  {
+    "id": "supplied-review-416",
+    "name": "USA customer 01",
+    "company": "",
+    "location": "Austin, TX, USA",
+    "text": "Great service! The VA support made managing my Shopify store so much easier."
+  },
+  {
+    "id": "supplied-review-417",
+    "name": "Canadian customer 02",
+    "company": "",
+    "location": "Toronto, ON, Canada",
+    "text": "Really happy with their InkSoft support. Saved me so much time!"
+  },
+  {
+    "id": "supplied-review-418",
+    "name": "USA customer 03",
+    "company": "",
+    "location": "Miami, FL, USA",
+    "text": "Best service for product uploads and daily store updates. Very helpful team."
+  },
+  {
+    "id": "supplied-review-419",
+    "name": "Canadian customer 04",
+    "company": "",
+    "location": "Vancouver, BC, Canada",
+    "text": "Having a VA for my everyday tasks has made a big difference. Great experience."
+  },
+  {
+    "id": "supplied-review-420",
+    "name": "USA customer 05",
+    "company": "",
+    "location": "Dallas, TX, USA",
+    "text": "Very happy with the Shopify product management. Everything is much easier now."
+  },
+  {
+    "id": "supplied-review-421",
+    "name": "Canadian customer 06",
+    "company": "",
+    "location": "Calgary, AB, Canada",
+    "text": "Good experience with OrderMyGear store management. The support is really useful."
+  },
+  {
+    "id": "supplied-review-422",
+    "name": "USA customer 07",
+    "company": "",
+    "location": "Phoenix, AZ, USA",
+    "text": "Excellent help with SKU updates and inventory management. Highly appreciated!"
+  },
+  {
+    "id": "supplied-review-423",
+    "name": "Canadian customer 08",
+    "company": "",
+    "location": "Ottawa, ON, Canada",
+    "text": "FJX Studio made our Chipply store tasks much easier. Great support!"
+  },
+  {
+    "id": "supplied-review-424",
+    "name": "USA customer 09",
+    "company": "",
+    "location": "Chicago, IL, USA",
+    "text": "Reliable VA service. I can finally focus on other parts of my business."
+  },
+  {
+    "id": "supplied-review-425",
+    "name": "Canadian customer 10",
+    "company": "",
+    "location": "Edmonton, AB, Canada",
+    "text": "Really good help with Amazon listings and product updates. Very satisfied."
+  },
+  {
+    "id": "supplied-review-426",
+    "name": "USA customer 11",
+    "company": "",
+    "location": "Denver, CO, USA",
+    "text": "Great experience with my Shopify VA. Product updates are no longer a headache."
+  },
+  {
+    "id": "supplied-review-427",
+    "name": "Canadian customer 12",
+    "company": "",
+    "location": "Mississauga, ON, Canada",
+    "text": "Very helpful with InkSoft product listings. I would definitely recommend their service."
+  },
+  {
+    "id": "supplied-review-428",
+    "name": "USA customer 13",
+    "company": "",
+    "location": "Seattle, WA, USA",
+    "text": "Best remote VA support I've tried so far. Friendly and easy to work with."
+  },
+  {
+    "id": "supplied-review-429",
+    "name": "Canadian customer 14",
+    "company": "",
+    "location": "Winnipeg, MB, Canada",
+    "text": "They helped me organize my Etsy store. Really appreciate the extra support!"
+  },
+  {
+    "id": "supplied-review-430",
+    "name": "USA customer 15",
+    "company": "",
+    "location": "Atlanta, GA, USA",
+    "text": "Great assistance with WooCommerce updates and product information. Thank you!"
+  },
+  {
+    "id": "supplied-review-431",
+    "name": "Canadian customer 16",
+    "company": "",
+    "location": "Halifax, NS, Canada",
+    "text": "Very happy with the daily VA tasks. It feels good to have reliable help."
+  },
+  {
+    "id": "supplied-review-432",
+    "name": "USA customer 17",
+    "company": "",
+    "location": "Orlando, FL, USA",
+    "text": "Excellent product catalog management. The team made everything easier for us."
+  },
+  {
+    "id": "supplied-review-433",
+    "name": "Canadian customer 18",
+    "company": "",
+    "location": "Surrey, BC, Canada",
+    "text": "Good support with Printify and product uploads. Saves me a lot of time."
+  },
+  {
+    "id": "supplied-review-434",
+    "name": "USA customer 19",
+    "company": "",
+    "location": "Boston, MA, USA",
+    "text": "Professional service without making things complicated. Great VA support!"
+  },
+  {
+    "id": "supplied-review-435",
+    "name": "Canadian customer 20",
+    "company": "",
+    "location": "London, ON, Canada",
+    "text": "Really pleased with the help managing our online store. Great service overall."
   }
 ];
