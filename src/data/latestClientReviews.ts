@@ -7891,4 +7891,180 @@ export const latestClientReviews: LatestClientReview[] = [
     "location": "Little Rock, AR, USA",
     "text": "The team delivered a practical solution and remained attentive to our priorities throughout."
   }
+,
+  {
+    "id": "latest-client-review-1141",
+    "name": "Lydia Brooks",
+    "position": "Vice President of Marketing",
+    "location": "Oakland, CA, USA",
+    "text": "The work was well considered and aligned with the direction we had established. Communication remained consistent throughout."
+  },
+  {
+    "id": "latest-client-review-1142",
+    "name": "Emmett Clark",
+    "position": "Senior E-commerce Manager",
+    "location": "Jersey City, NJ, USA",
+    "text": "I appreciated the structured workflow and the team's ability to turn our requirements into clear deliverables."
+  },
+  {
+    "id": "latest-client-review-1143",
+    "name": "Phoebe Sanders",
+    "position": "Design Manager",
+    "location": "St. Louis, MO, USA",
+    "text": "The team was receptive to feedback and made thoughtful refinements without losing sight of the original goals."
+  },
+  {
+    "id": "latest-client-review-1144",
+    "name": "Declan Brooks",
+    "position": "Corporate Strategy Manager",
+    "location": "Reno, NV, USA",
+    "text": "Their approach was practical and focused. The project moved forward with fewer complications than expected."
+  },
+  {
+    "id": "latest-client-review-1145",
+    "name": "Maren Ellis",
+    "position": "Account Director",
+    "location": "Fort Lauderdale, FL, USA",
+    "text": "The communication was thoughtful and timely, and the final delivery reflected the brief accurately."
+  },
+  {
+    "id": "latest-client-review-1146",
+    "name": "Colin Barrett",
+    "position": "Chief Financial Officer",
+    "location": "Lexington, KY, USA",
+    "text": "The team demonstrated professionalism and a clear understanding of the importance of accuracy and accountability."
+  },
+  {
+    "id": "latest-client-review-1147",
+    "name": "Eliza Vaughn",
+    "position": "Communications Specialist",
+    "location": "Grand Rapids, MI, USA",
+    "text": "The experience was collaborative and productive. I valued the clear explanations and consistent follow-up."
+  },
+  {
+    "id": "latest-client-review-1148",
+    "name": "Nolan Shepard",
+    "position": "Project Coordinator",
+    "location": "Durham, NC, USA",
+    "text": "The workflow was easy to follow, and the team kept each stage moving in the right direction."
+  },
+  {
+    "id": "latest-client-review-1149",
+    "name": "Camille Porter",
+    "position": "Brand Strategy Director",
+    "location": "Santa Fe, NM, USA",
+    "text": "The recommendations showed a good understanding of our goals and gave us a clear direction for moving forward."
+  },
+  {
+    "id": "latest-client-review-1150",
+    "name": "Wesley Grant",
+    "position": "Service Delivery Manager",
+    "location": "Toledo, OH, USA",
+    "text": "The team was dependable and organized, with a consistent focus on delivering the agreed work."
+  },
+  {
+    "id": "latest-client-review-1151",
+    "name": "Jocelyn Reed",
+    "position": "Human Resources Manager",
+    "location": "Rochester, NY, USA",
+    "text": "I appreciated the approachable communication style and the care taken to understand our needs."
+  },
+  {
+    "id": "latest-client-review-1152",
+    "name": "Everett Shaw",
+    "position": "Technical Project Manager",
+    "location": "Irvine, CA, USA",
+    "text": "The team handled the technical details carefully and kept the overall process clear and manageable."
+  },
+  {
+    "id": "latest-client-review-1153",
+    "name": "Nina Wallace",
+    "position": "E-commerce Operations Manager",
+    "location": "Norfolk, VA, USA",
+    "text": "Their practical suggestions helped us improve our workflow, and the delivery was completed with care."
+  },
+  {
+    "id": "latest-client-review-1154",
+    "name": "Patrick Wells",
+    "position": "Regional Director",
+    "location": "Akron, OH, USA",
+    "text": "The team was professional and responsive, and I was satisfied with the quality of the completed work."
+  },
+  {
+    "id": "latest-client-review-1155",
+    "name": "Sadie Monroe",
+    "position": "Communications Consultant",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The collaboration felt well balanced, with enough guidance to keep the work focused and flexible."
+  },
+  {
+    "id": "latest-client-review-1156",
+    "name": "Beckett James",
+    "position": "Sales Operations Manager",
+    "location": "Wichita, KS, USA",
+    "text": "Clear expectations and regular updates made the project easy to oversee."
+  },
+  {
+    "id": "latest-client-review-1157",
+    "name": "Amara Ellis",
+    "position": "Digital Content Director",
+    "location": "Eugene, OR, USA",
+    "text": "The final materials were organized and polished, and the team handled revisions constructively."
+  },
+  {
+    "id": "latest-client-review-1158",
+    "name": "Garrett Moore",
+    "position": "Compliance Manager",
+    "location": "Albany, NY, USA",
+    "text": "I valued the careful attention to requirements and the team's consistent, professional communication."
+  },
+  {
+    "id": "latest-client-review-1159",
+    "name": "Vera Campbell",
+    "position": "Business Development Director",
+    "location": "Savannah, GA, USA",
+    "text": "The team approached the work thoughtfully and provided useful recommendations at each stage."
+  },
+  {
+    "id": "latest-client-review-1160",
+    "name": "Silas Morgan",
+    "position": "Operations Consultant",
+    "location": "Bakersfield, CA, USA",
+    "text": "The process was efficient and clearly managed. The completed work addressed the priorities we had outlined."
+  },
+  {
+    "id": "latest-client-review-1161",
+    "name": "Audrey Hayes",
+    "position": "Public Affairs Manager",
+    "location": "Olympia, WA, USA",
+    "text": "The team was attentive to our feedback and delivered a result that felt consistent with our objectives."
+  },
+  {
+    "id": "latest-client-review-1162",
+    "name": "Jasper Cole",
+    "position": "Digital Product Manager",
+    "location": "Plano, TX, USA",
+    "text": "The project was handled with a strong sense of ownership and a practical focus on the desired outcome."
+  },
+  {
+    "id": "latest-client-review-1163",
+    "name": "Maeve Turner",
+    "position": "Marketing Communications Manager",
+    "location": "Gainesville, FL, USA",
+    "text": "The experience was straightforward, and the team made sure the final details were properly addressed."
+  },
+  {
+    "id": "latest-client-review-1164",
+    "name": "Roman Fletcher",
+    "position": "Senior Business Analyst",
+    "location": "Newark, DE, USA",
+    "text": "The team provided clear information and helpful recommendations that supported our decision-making."
+  },
+  {
+    "id": "latest-client-review-1165",
+    "name": "Delia Harper",
+    "position": "Office Manager",
+    "location": "Bellingham, WA, USA",
+    "text": "The service was professional and well organized. I appreciated how easy it was to get answers."
+  }
 ];
