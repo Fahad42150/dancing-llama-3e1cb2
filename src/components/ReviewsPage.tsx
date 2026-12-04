@@ -27,6 +27,13 @@ function getInitials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 }
 
+function formatReviewLocation(location: string) {
+  const cityAndState = location
+    .replace(/,\\s*(USA|US|United States)(?:\\s*🇺🇸)?$/i, '')
+    .trim();
+  return `${cityAndState}, United States 🇺🇸`;
+}
+
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
 
@@ -137,7 +144,7 @@ export default function ReviewsPage() {
                 <div>
                   <div className="font-semibold text-white">{review.name}</div>
                   {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
-                  {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{review.location}</div>}
+                  {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{formatReviewLocation(review.location)}</div>}
                 </div>
               </div>
             </article>
