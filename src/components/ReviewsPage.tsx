@@ -57,7 +57,7 @@ export default function ReviewsPage() {
     ...latestClientReviews.map((review) => ({
       id: review.id,
       name: review.name,
-      role: '',
+      role: review.position ?? '',
       location: review.location,
       avatar: '',
       rating: 0,
