@@ -3472,5 +3472,75 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Dallas, TX, USA",
     "text": "Managing my Etsy shop is easier now that I have a VA helping with product descriptions, tags, and new listings. I really appreciate the extra support."
+  },
+  {
+    "id": "supplied-review-396",
+    "name": "Customer 5831",
+    "company": "",
+    "location": "Toronto, ON, Canada",
+    "text": "My Shopify store had so many unfinished updates. My VA helped me get through the product listings and organize everything properly."
+  },
+  {
+    "id": "supplied-review-397",
+    "name": "Customer 2746",
+    "company": "",
+    "location": "Vancouver, BC, Canada",
+    "text": "I needed help adding new products to Shopify and keeping the details accurate. FJX Studio has made that part of my work much easier."
+  },
+  {
+    "id": "supplied-review-398",
+    "name": "Customer 9163",
+    "company": "",
+    "location": "Calgary, AB, Canada",
+    "text": "I like having a VA who can handle the little Shopify tasks that take up so much time. It has helped me focus on running my business."
+  },
+  {
+    "id": "supplied-review-399",
+    "name": "Customer 4308",
+    "company": "",
+    "location": "Ottawa, ON, Canada",
+    "text": "My Shopify product pages needed a lot of attention. The VA helped with descriptions, images, pricing, and product options."
+  },
+  {
+    "id": "supplied-review-400",
+    "name": "Customer 7529",
+    "company": "",
+    "location": "Edmonton, AB, Canada",
+    "text": "I used to spend hours organizing Shopify collections and checking product details. Now I have help, and my schedule is much easier to manage."
+  },
+  {
+    "id": "supplied-review-401",
+    "name": "Customer 1684",
+    "company": "",
+    "location": "Victoria, BC, Canada",
+    "text": "FJX Studio has been a great help with my Shopify store. I can pass along routine updates to my VA instead of doing everything myself."
+  },
+  {
+    "id": "supplied-review-402",
+    "name": "Customer 6942",
+    "company": "",
+    "location": "Brampton, ON, Canada",
+    "text": "My VA helps me keep Shopify inventory and product information up to date. It's a relief knowing these regular tasks are being handled."
+  },
+  {
+    "id": "supplied-review-403",
+    "name": "Customer 3257",
+    "company": "",
+    "location": "London, ON, Canada",
+    "text": "I needed ongoing Shopify support rather than a one-time setup. The VA assistance has been useful for keeping my online store active."
+  },
+  {
+    "id": "supplied-review-404",
+    "name": "Customer 8416",
+    "company": "",
+    "location": "Montreal, QC, Canada",
+    "text": "Product uploads and Shopify updates used to take time away from other parts of my business. Having a VA has made a real difference."
+  },
+  {
+    "id": "supplied-review-405",
+    "name": "Customer 5073",
+    "company": "",
+    "location": "Kitchener, ON, Canada",
+    "text": "I appreciate the help with Shopify product variations, collections, and store updates. It's nice to have extra support when business gets busy."
   }
 ];
