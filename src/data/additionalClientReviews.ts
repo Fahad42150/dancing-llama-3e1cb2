@@ -707,5 +707,355 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "Northstar Creative Solutions",
     "location": "Juneau, AK, USA",
     "text": "Professional service, clear updates, and quality work."
+  },
+  {
+    "id": "supplied-review-1",
+    "name": "Olivia Bennett",
+    "company": "",
+    "location": "Chicago, IL, USA",
+    "text": "FJX Studio Services made managing my business much easier. Their virtual assistant support is professional, reliable, and incredibly helpful."
+  },
+  {
+    "id": "supplied-review-2",
+    "name": "Ethan Mitchell",
+    "company": "",
+    "location": "Austin, TX, USA",
+    "text": "Their Shopify product upload service saved me hours of work. Every product was organized with accurate descriptions, images, and pricing."
+  },
+  {
+    "id": "supplied-review-3",
+    "name": "Sophia Anderson",
+    "company": "",
+    "location": "Miami, FL, USA",
+    "text": "FJX Studio Services provides excellent remote assistance. Their attention to detail and dedication make them a great business partner."
+  },
+  {
+    "id": "supplied-review-4",
+    "name": "Benjamin Carter",
+    "company": "",
+    "location": "Seattle, WA, USA",
+    "text": "I needed help managing my WooCommerce store, and their team made the entire process simple. Great service and excellent communication."
+  },
+  {
+    "id": "supplied-review-5",
+    "name": "Charlotte Morgan",
+    "company": "",
+    "location": "Denver, CO, USA",
+    "text": "One of the best e-commerce catalog management services I have come across. Product listings and store updates were handled efficiently."
+  },
+  {
+    "id": "supplied-review-6",
+    "name": "Lucas Thompson",
+    "company": "",
+    "location": "Boston, MA, USA",
+    "text": "Their virtual assistants are dependable and professional. Email management, scheduling, and administrative tasks are handled very well."
+  },
+  {
+    "id": "supplied-review-7",
+    "name": "Amelia Parker",
+    "company": "",
+    "location": "Phoenix, AZ, USA",
+    "text": "FJX Studio Services helped organize my online store and upload hundreds of products. Their Shopify support was outstanding."
+  },
+  {
+    "id": "supplied-review-8",
+    "name": "Henry Collins",
+    "company": "",
+    "location": "Portland, OR, USA",
+    "text": "Great remote services for growing businesses. Their team understands online store management and makes daily operations easier."
+  },
+  {
+    "id": "supplied-review-9",
+    "name": "Isabella Reed",
+    "company": "",
+    "location": "Atlanta, GA, USA",
+    "text": "I appreciate their excellent InkSoft product management support. Product details, images, and catalog updates were handled professionally."
+  },
+  {
+    "id": "supplied-review-10",
+    "name": "Alexander Brooks",
+    "company": "",
+    "location": "Nashville, TN, USA",
+    "text": "FJX Studio Services is a great choice for businesses looking for reliable virtual assistant support. Their work is organized and consistent."
+  },
+  {
+    "id": "supplied-review-11",
+    "name": "Mia Richardson",
+    "company": "",
+    "location": "Charlotte, NC, USA",
+    "text": "Their product listing service helped improve the organization of my e-commerce catalog. Excellent support from beginning to end."
+  },
+  {
+    "id": "supplied-review-12",
+    "name": "Daniel Foster",
+    "company": "",
+    "location": "Columbus, OH, USA",
+    "text": "I needed someone to manage product uploads and inventory updates. Their team delivered a smooth and dependable service."
+  },
+  {
+    "id": "supplied-review-13",
+    "name": "Evelyn Cooper",
+    "company": "",
+    "location": "San Diego, CA, USA",
+    "text": "Best virtual assistant support for handling repetitive business tasks. Their professionalism and communication made a real difference."
+  },
+  {
+    "id": "supplied-review-14",
+    "name": "Matthew Bailey",
+    "company": "",
+    "location": "Las Vegas, NV, USA",
+    "text": "The WooCommerce product management service was excellent. They handled product descriptions, categories, variations, and images carefully."
+  },
+  {
+    "id": "supplied-review-15",
+    "name": "Harper Peterson",
+    "company": "",
+    "location": "Minneapolis, MN, USA",
+    "text": "FJX Studio Services made online store maintenance stress-free. Their team is responsive, knowledgeable, and easy to work with."
+  },
+  {
+    "id": "supplied-review-16",
+    "name": "Jackson Gray",
+    "company": "",
+    "location": "Cleveland, OH, USA",
+    "text": "Excellent assistance with Shopify collections and product updates. Everything was organized professionally, and communication was great."
+  },
+  {
+    "id": "supplied-review-17",
+    "name": "Abigail James",
+    "company": "",
+    "location": "Orlando, FL, USA",
+    "text": "Their e-commerce catalog management service is a great solution for busy store owners. They handled my product information efficiently."
+  },
+  {
+    "id": "supplied-review-18",
+    "name": "Sebastian Murphy",
+    "company": "",
+    "location": "Pittsburgh, PA, USA",
+    "text": "Reliable remote business support with excellent attention to detail. FJX Studio Services helped me stay focused on growing my company."
+  },
+  {
+    "id": "supplied-review-19",
+    "name": "Emily Sanders",
+    "company": "",
+    "location": "Newark, NJ, USA",
+    "text": "I was impressed by their product upload and data entry services. They followed instructions carefully and completed the work professionally."
+  },
+  {
+    "id": "supplied-review-20",
+    "name": "David Russell",
+    "company": "",
+    "location": "Salt Lake City, UT, USA",
+    "text": "Great support for managing an online store. Their team helped with product descriptions, pricing changes, and regular catalog updates."
+  },
+  {
+    "id": "supplied-review-21",
+    "name": "Grace Henderson",
+    "company": "",
+    "location": "Kansas City, MO, USA",
+    "text": "FJX Studio Services offers excellent virtual assistance for small businesses. Their administrative support has made my daily workflow easier."
+  },
+  {
+    "id": "supplied-review-22",
+    "name": "Samuel Jenkins",
+    "company": "",
+    "location": "Indianapolis, IN, USA",
+    "text": "The Shopify catalog management service was exactly what I needed. Product uploads and collection organization were handled smoothly."
+  },
+  {
+    "id": "supplied-review-23",
+    "name": "Ella Coleman",
+    "company": "",
+    "location": "Raleigh, NC, USA",
+    "text": "Very professional remote assistance. Their team understands business requirements and provides dependable support for ongoing tasks."
+  },
+  {
+    "id": "supplied-review-24",
+    "name": "Owen Bryant",
+    "company": "",
+    "location": "Richmond, VA, USA",
+    "text": "Their InkSoft store assistance was extremely helpful. Managing product options and updating listings became much easier."
+  },
+  {
+    "id": "supplied-review-25",
+    "name": "Scarlett Howard",
+    "company": "",
+    "location": "Tampa, FL, USA",
+    "text": "FJX Studio Services provides great e-commerce support. Their product listing and online store maintenance services are highly useful."
+  },
+  {
+    "id": "supplied-review-26",
+    "name": "Gabriel Ward",
+    "company": "",
+    "location": "Omaha, NE, USA",
+    "text": "I appreciate the care they put into product uploads. The descriptions, images, and product information were organized properly."
+  },
+  {
+    "id": "supplied-review-27",
+    "name": "Lily Peterson",
+    "company": "",
+    "location": "Madison, WI, USA",
+    "text": "Excellent virtual assistant services for entrepreneurs. Their team is organized, responsive, and committed to delivering quality work."
+  },
+  {
+    "id": "supplied-review-28",
+    "name": "Wyatt Hughes",
+    "company": "",
+    "location": "Louisville, KY, USA",
+    "text": "Their BigCommerce product management support made catalog updates much more convenient. Great experience with their remote team."
+  },
+  {
+    "id": "supplied-review-29",
+    "name": "Victoria Simmons",
+    "company": "",
+    "location": "Albuquerque, NM, USA",
+    "text": "FJX Studio Services helped with product data entry and online inventory updates. Their attention to detail was impressive."
+  },
+  {
+    "id": "supplied-review-30",
+    "name": "Caleb Patterson",
+    "company": "",
+    "location": "Oklahoma City, OK, USA",
+    "text": "One of the best remote support experiences I have had. Their team helped manage daily administrative and e-commerce tasks."
+  },
+  {
+    "id": "supplied-review-31",
+    "name": "Zoey Long",
+    "company": "",
+    "location": "Sacramento, CA, USA",
+    "text": "Their Shopify product upload service is excellent for businesses with large catalogs. They made the process organized and convenient."
+  },
+  {
+    "id": "supplied-review-32",
+    "name": "Nathan Butler",
+    "company": "",
+    "location": "Memphis, TN, USA",
+    "text": "FJX Studio Services provided great assistance with online store updates. Their team was professional and easy to communicate with."
+  },
+  {
+    "id": "supplied-review-33",
+    "name": "Hannah Barnes",
+    "company": "",
+    "location": "Buffalo, NY, USA",
+    "text": "Their virtual assistants helped organize my emails, appointments, and administrative responsibilities. Very useful and dependable support."
+  },
+  {
+    "id": "supplied-review-34",
+    "name": "Isaac Fisher",
+    "company": "",
+    "location": "Birmingham, AL, USA",
+    "text": "Excellent WooCommerce catalog assistance. Product variations, categories, and descriptions were managed with care."
+  },
+  {
+    "id": "supplied-review-35",
+    "name": "Addison Ellis",
+    "company": "",
+    "location": "Boise, ID, USA",
+    "text": "Great e-commerce product listing support. Their team helped make my online store easier to manage and maintain."
+  },
+  {
+    "id": "supplied-review-36",
+    "name": "Levi Washington",
+    "company": "",
+    "location": "Des Moines, IA, USA",
+    "text": "I needed consistent assistance with store maintenance, and FJX Studio Services provided a professional solution."
+  },
+  {
+    "id": "supplied-review-37",
+    "name": "Natalie West",
+    "company": "",
+    "location": "Providence, RI, USA",
+    "text": "Their e-commerce team understands product catalog management. Uploading products and updating store information became much easier."
+  },
+  {
+    "id": "supplied-review-38",
+    "name": "Julian Torres",
+    "company": "",
+    "location": "El Paso, TX, USA",
+    "text": "Excellent remote assistance for growing online businesses. Their service is organized, convenient, and reliable."
+  },
+  {
+    "id": "supplied-review-39",
+    "name": "Stella Flores",
+    "company": "",
+    "location": "Honolulu, HI, USA",
+    "text": "Their Shopify store support was excellent. They helped organize collections, update product information, and maintain the catalog."
+  },
+  {
+    "id": "supplied-review-40",
+    "name": "Aaron Powell",
+    "company": "",
+    "location": "Little Rock, AR, USA",
+    "text": "FJX Studio Services is a great option for businesses that need professional administrative and online store assistance."
+  },
+  {
+    "id": "supplied-review-41",
+    "name": "Claire Diaz",
+    "company": "",
+    "location": "Wichita, KS, USA",
+    "text": "Their product upload service made managing my online catalog much easier. Great attention to detail and professional communication."
+  },
+  {
+    "id": "supplied-review-42",
+    "name": "Thomas Hayes",
+    "company": "",
+    "location": "Charleston, SC, USA",
+    "text": "I received excellent support with product descriptions, images, and inventory information. Their e-commerce assistance is very helpful."
+  },
+  {
+    "id": "supplied-review-43",
+    "name": "Lucy Myers",
+    "company": "",
+    "location": "Burlington, VT, USA",
+    "text": "FJX Studio Services helped streamline my daily business tasks. Their virtual assistant services are professional and convenient."
+  },
+  {
+    "id": "supplied-review-44",
+    "name": "Christopher Ford",
+    "company": "",
+    "location": "Fargo, ND, USA",
+    "text": "Their Magento catalog management assistance was very useful. Product updates and listing organization were handled professionally."
+  },
+  {
+    "id": "supplied-review-45",
+    "name": "Audrey Hamilton",
+    "company": "",
+    "location": "Jackson, MS, USA",
+    "text": "Great support for online retailers. Their team helped manage product information and regular store updates efficiently."
+  },
+  {
+    "id": "supplied-review-46",
+    "name": "Andrew Graham",
+    "company": "",
+    "location": "Cheyenne, WY, USA",
+    "text": "Their remote assistance helped me manage customer inquiries and administrative work more effectively. Excellent overall service."
+  },
+  {
+    "id": "supplied-review-47",
+    "name": "Brooklyn Sullivan",
+    "company": "",
+    "location": "Manchester, NH, USA",
+    "text": "I appreciate their professional approach to e-commerce product management. They made catalog organization simple and convenient."
+  },
+  {
+    "id": "supplied-review-48",
+    "name": "Ryan Wallace",
+    "company": "",
+    "location": "Billings, MT, USA",
+    "text": "FJX Studio Services provided excellent assistance with Etsy product listings and store updates. Their work was organized and helpful."
+  },
+  {
+    "id": "supplied-review-49",
+    "name": "Penelope Woods",
+    "company": "",
+    "location": "Littleton, CO, USA",
+    "text": "Best remote support for busy business owners. Their team helped with product uploads, data entry, and online store administration."
+  },
+  {
+    "id": "supplied-review-50",
+    "name": "Jonathan Westbrook",
+    "company": "",
+    "location": "Anchorage, AK, USA",
+    "text": "Their virtual assistant and e-commerce services are excellent. I appreciate their dedication, communication, and professional approach."
   }
 ];
