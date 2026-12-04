@@ -165,15 +165,6 @@ export const testimonials: TestimonialItem[] = [
     text: 'Done Great Job on inksoft store setup and catalog.',
   },
   {
-    id: 'client-1',
-    name: 'Olivia Carter',
-    role: 'Northstar Apparel Co.',
-    location: 'Los Angeles, CA, USA',
-    avatar: '',
-    rating: 5,
-    text: 'The InkSoft store setup was excellent, with well-organized product categories, clear navigation, and a professional storefront layout. Great work!',
-  },
-  {
     id: 'client-2',
     name: 'Liam',
     role: 'Blue Oak Screen Printing',
