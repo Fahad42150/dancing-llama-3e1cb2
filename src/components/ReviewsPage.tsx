@@ -24,12 +24,12 @@ async function getSupabaseClient() {
 }
 
 function getInitials(name: string) {
-  return name.split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 }
 
 function formatReviewLocation(location: string) {
   const cityAndState = location
-    .replace(/,\\s*(USA|US|United States)(?:\\s*🇺🇸)?$/i, '')
+    .replace(/,\s*(USA|US|United States)(?:\s*🇺🇸)?$/i, '')
     .trim();
   return `${cityAndState}, United States 🇺🇸`;
 }
@@ -102,7 +102,7 @@ export default function ReviewsPage() {
 
   // Remove repeated review copy while preserving the first occurrence and its card metadata.
   const normalizedReviewText = (text: string) =>
-    text.normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu, ' ').trim();
+    text.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
   const seenReviewText = new Set<string>();
   const uniqueReviews = allReviews.filter((review) => {
     const normalized = normalizedReviewText(review.text);
@@ -125,7 +125,7 @@ export default function ReviewsPage() {
   const getDisplayName = (name: string) => {
     const key = name.trim().toLocaleLowerCase();
     if ((reviewerNameCounts.get(key) ?? 0) < 2) return name;
-    return name.trim().split(/\\s+/)[0] || name;
+    return name.trim().split(/\s+/)[0] || name;
   };
 
   return (
