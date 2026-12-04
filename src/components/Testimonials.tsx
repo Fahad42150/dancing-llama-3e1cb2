@@ -208,6 +208,14 @@ export default function Testimonials() {
             <TestimonialCard key={testimonial.id} testimonial={testimonial} index={idx} />
           ))}
         </div>
+        <div className="mt-10 text-center">
+          <a
+            href="/reviews/"
+            className="inline-flex items-center justify-center rounded-xl border border-parrot-400 px-6 py-3 font-semibold text-parrot-300 transition-colors hover:bg-parrot-400 hover:text-charcoal-900"
+          >
+            Show More Reviews
+          </a>
+        </div>
       </div>
     </section>
   );
