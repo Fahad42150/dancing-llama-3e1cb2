@@ -4033,4 +4033,705 @@ export const latestClientReviews: LatestClientReview[] = [
     "location": "Phoenix, AZ, USA",
     "text": "They helped us communicate our ideas in a more effective and consistent way."
   }
+,
+  {
+    "id": "latest-client-review-590",
+    "name": "Abel Donnelly",
+    "position": "Managing Partner",
+    "location": "Hartford, CT, USA",
+    "text": "Their professional approach and dependable delivery made this a positive experience."
+  },
+  {
+    "id": "latest-client-review-591",
+    "name": "Bianca Rowland",
+    "position": "Digital Commerce Director",
+    "location": "Charlotte, NC, USA",
+    "text": "They understood the practical side of our project and delivered a useful solution."
+  },
+  {
+    "id": "latest-client-review-592",
+    "name": "Conrad Whitmore",
+    "position": "Program Director",
+    "location": "Nashville, TN, USA",
+    "text": "Their coordination kept every stage organized and made progress easy to track."
+  },
+  {
+    "id": "latest-client-review-593",
+    "name": "Daphne Ashcroft",
+    "position": "Design Director",
+    "location": "San Diego, CA, USA",
+    "text": "Their creative work felt intentional and aligned with the presentation we wanted."
+  },
+  {
+    "id": "latest-client-review-594",
+    "name": "Elias Fletcher",
+    "position": "Chief Strategy Officer",
+    "location": "Dallas, TX, USA",
+    "text": "Their advice helped us focus on the most important parts of our project."
+  },
+  {
+    "id": "latest-client-review-595",
+    "name": "Flora Merritt",
+    "position": "Office Operations Manager",
+    "location": "Richmond, VA, USA",
+    "text": "They were organized, responsive, and careful about following through on requests."
+  },
+  {
+    "id": "latest-client-review-596",
+    "name": "Gideon Harper",
+    "position": "Senior Product Manager",
+    "location": "San Jose, CA, USA",
+    "text": "Their ability to understand the requirements and recommend improvements was valuable."
+  },
+  {
+    "id": "latest-client-review-597",
+    "name": "Hazel Ellington",
+    "position": "Brand Development Manager",
+    "location": "Sacramento, CA, USA",
+    "text": "The result gave our brand a more consistent presentation and a clearer direction."
+  },
+  {
+    "id": "latest-client-review-598",
+    "name": "Irving Calloway",
+    "position": "Operations Director",
+    "location": "Milwaukee, WI, USA",
+    "text": "Their process was efficient, and the team handled every task with professionalism."
+  },
+  {
+    "id": "latest-client-review-599",
+    "name": "Janelle Thornton",
+    "position": "Content Marketing Manager",
+    "location": "Boston, MA, USA",
+    "text": "They created a clear content direction and delivered work that suited our audience."
+  },
+  {
+    "id": "latest-client-review-600",
+    "name": "Kellan Ashford",
+    "position": "VP of Product",
+    "location": "Minneapolis, MN, USA",
+    "text": "Their recommendations helped us make practical improvements without losing our original focus."
+  },
+  {
+    "id": "latest-client-review-601",
+    "name": "Lacey McKenzie",
+    "position": "Customer Relations Manager",
+    "location": "Orlando, FL, USA",
+    "text": "They were considerate and responsive, and the overall process felt well managed."
+  },
+  {
+    "id": "latest-client-review-602",
+    "name": "Morgan Pierce",
+    "position": "Data Analytics Director",
+    "location": "Pittsburgh, PA, USA",
+    "text": "Their methodical approach made the work easier to understand and review."
+  },
+  {
+    "id": "latest-client-review-603",
+    "name": "Nia Beaumont",
+    "position": "Senior Account Director",
+    "location": "San Francisco, CA, USA",
+    "text": "They maintained strong communication and took our feedback into account at every stage."
+  },
+  {
+    "id": "latest-client-review-604",
+    "name": "Orion Langford",
+    "position": "Founder and CEO",
+    "location": "Fort Worth, TX, USA",
+    "text": "They brought our ideas together and delivered a result that felt complete and professional."
+  },
+  {
+    "id": "latest-client-review-605",
+    "name": "Phoebe Ramsey",
+    "position": "E-commerce Marketing Director",
+    "location": "Tampa, FL, USA",
+    "text": "Their digital recommendations were practical and aligned with the goals we shared."
+  },
+  {
+    "id": "latest-client-review-606",
+    "name": "Quentin Foster",
+    "position": "Facilities Manager",
+    "location": "Omaha, NE, USA",
+    "text": "Their communication was reliable, and the work was handled with care."
+  },
+  {
+    "id": "latest-client-review-607",
+    "name": "Rhea Whitcomb",
+    "position": "Communications Specialist",
+    "location": "Burlington, VT, USA",
+    "text": "The team was approachable and delivered a clear, polished result."
+  },
+  {
+    "id": "latest-client-review-608",
+    "name": "Sterling Brooks",
+    "position": "VP of Administration",
+    "location": "Kansas City, MO, USA",
+    "text": "Their organized workflow and consistent updates made the engagement easy to oversee."
+  },
+  {
+    "id": "latest-client-review-609",
+    "name": "Taryn Mercer",
+    "position": "Creative Services Director",
+    "location": "New Orleans, LA, USA",
+    "text": "They brought a fresh perspective and made sure the creative work stayed on brief."
+  },
+  {
+    "id": "latest-client-review-610",
+    "name": "Ulrich Palmer",
+    "position": "Regional Business Director",
+    "location": "Detroit, MI, USA",
+    "text": "Their professional standards and dependable execution made a strong impression."
+  },
+  {
+    "id": "latest-client-review-611",
+    "name": "Valerie Harper",
+    "position": "Digital Project Manager",
+    "location": "Baltimore, MD, USA",
+    "text": "They made our project requirements clear and helped us move through each stage smoothly."
+  },
+  {
+    "id": "latest-client-review-612",
+    "name": "Wallace Thornton",
+    "position": "Chief Information Officer",
+    "location": "Salt Lake City, UT, USA",
+    "text": "Their technical planning was thorough, and the delivery met our expectations."
+  },
+  {
+    "id": "latest-client-review-613",
+    "name": "Xyla Whitfield",
+    "position": "Advertising Director",
+    "location": "Las Vegas, NV, USA",
+    "text": "Their ideas helped us create a stronger presentation and a more focused message."
+  },
+  {
+    "id": "latest-client-review-614",
+    "name": "Yannis Caldwell",
+    "position": "Business Strategy Manager",
+    "location": "Cincinnati, OH, USA",
+    "text": "They offered thoughtful recommendations and helped us prioritize the right tasks."
+  },
+  {
+    "id": "latest-client-review-615",
+    "name": "Zelda Merritt",
+    "position": "Senior UX Designer",
+    "location": "San Jose, CA, USA",
+    "text": "Their attention to usability made the final design practical and easy to navigate."
+  },
+  {
+    "id": "latest-client-review-616",
+    "name": "Amos Langston",
+    "position": "General Counsel",
+    "location": "Albany, NY, USA",
+    "text": "Their communication was direct and professional, and the process was easy to follow."
+  },
+  {
+    "id": "latest-client-review-617",
+    "name": "Bria Kensington",
+    "position": "Partnership Director",
+    "location": "Raleigh, NC, USA",
+    "text": "They were collaborative and made it easy to establish clear project priorities."
+  },
+  {
+    "id": "latest-client-review-618",
+    "name": "Cedric Ashbourne",
+    "position": "Sales Operations Director",
+    "location": "Indianapolis, IN, USA",
+    "text": "Their coordination and steady follow-through helped us maintain progress."
+  },
+  {
+    "id": "latest-client-review-619",
+    "name": "Della Westcott",
+    "position": "Editorial Manager",
+    "location": "Providence, RI, USA",
+    "text": "They understood our editorial requirements and delivered work with a consistent tone."
+  },
+  {
+    "id": "latest-client-review-620",
+    "name": "Emory Caldwell",
+    "position": "VP of Customer Experience",
+    "location": "Anaheim, CA, USA",
+    "text": "Their team listened carefully and provided support throughout the engagement."
+  },
+  {
+    "id": "latest-client-review-621",
+    "name": "Faye Langley",
+    "position": "Online Store Director",
+    "location": "Newark, NJ, USA",
+    "text": "They simplified our requirements and delivered a practical, well-presented solution."
+  },
+  {
+    "id": "latest-client-review-622",
+    "name": "Garrett Whitfield",
+    "position": "Procurement Director",
+    "location": "Harrisburg, PA, USA",
+    "text": "Their approach was reliable, and they kept us informed about important project details."
+  },
+  {
+    "id": "latest-client-review-623",
+    "name": "Helena Brooks",
+    "position": "Art Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The visual direction was distinctive and maintained a consistent professional standard."
+  },
+  {
+    "id": "latest-client-review-624",
+    "name": "Ivor Montgomery",
+    "position": "Chief Marketing Officer",
+    "location": "Houston, TX, USA",
+    "text": "They helped us strengthen our message and deliver a more cohesive project."
+  },
+  {
+    "id": "latest-client-review-625",
+    "name": "Jessa Palmer",
+    "position": "Community Engagement Director",
+    "location": "Athens, GA, USA",
+    "text": "Their willingness to listen made the collaboration feel productive and well balanced."
+  },
+  {
+    "id": "latest-client-review-626",
+    "name": "Keaton Mercer",
+    "position": "Technical Project Director",
+    "location": "Newark, DE, USA",
+    "text": "They managed technical requirements carefully and communicated progress clearly."
+  },
+  {
+    "id": "latest-client-review-627",
+    "name": "Lucinda Ashcroft",
+    "position": "Marketing Operations Director",
+    "location": "Irvine, CA, USA",
+    "text": "Their structured process made the project easier to coordinate and complete."
+  },
+  {
+    "id": "latest-client-review-628",
+    "name": "Merrick Donnelly",
+    "position": "Managing Director",
+    "location": "Oklahoma City, OK, USA",
+    "text": "Their team was professional, responsive, and committed to delivering quality work."
+  },
+  {
+    "id": "latest-client-review-629",
+    "name": "Nola Whitmore",
+    "position": "Digital Content Manager",
+    "location": "Ithaca, NY, USA",
+    "text": "They understood our content goals and produced material that felt polished and relevant."
+  },
+  {
+    "id": "latest-client-review-630",
+    "name": "Otto Beaumont",
+    "position": "VP of Administration",
+    "location": "Newport News, VA, USA",
+    "text": "Their planning and communication made the project feel controlled and predictable."
+  },
+  {
+    "id": "latest-client-review-631",
+    "name": "Priscilla Ellery",
+    "position": "Retail Marketing Director",
+    "location": "Naples, FL, USA",
+    "text": "Their suggestions improved our presentation and helped us maintain a consistent direction."
+  },
+  {
+    "id": "latest-client-review-632",
+    "name": "Rafferty Hayes",
+    "position": "Senior Operations Analyst",
+    "location": "Topeka, KS, USA",
+    "text": "Their systematic approach helped us review the work and understand each stage."
+  },
+  {
+    "id": "latest-client-review-633",
+    "name": "Simone Ashford",
+    "position": "Design and Brand Director",
+    "location": "Santa Barbara, CA, USA",
+    "text": "They delivered a cohesive visual result that reflected the ideas we provided."
+  },
+  {
+    "id": "latest-client-review-634",
+    "name": "Thaddeus Rowland",
+    "position": "Chief Commercial Officer",
+    "location": "Chattanooga, TN, USA",
+    "text": "Their professionalism and thoughtful recommendations made this a valuable engagement."
+  },
+  {
+    "id": "latest-client-review-635",
+    "name": "Una Whitcomb",
+    "position": "Client Success Director",
+    "location": "Worcester, MA, USA",
+    "text": "They responded to our questions promptly and kept our needs at the center of the process."
+  },
+  {
+    "id": "latest-client-review-636",
+    "name": "Vernon Langley",
+    "position": "E-commerce Growth Director",
+    "location": "Bellevue, WA, USA",
+    "text": "Their practical insights helped us refine our goals and move forward with clarity."
+  },
+  {
+    "id": "latest-client-review-637",
+    "name": "Wren Calloway",
+    "position": "Corporate Communications Director",
+    "location": "Roanoke, VA, USA",
+    "text": "They presented our message clearly and maintained consistency across the deliverables."
+  },
+  {
+    "id": "latest-client-review-638",
+    "name": "Xavi Ellington",
+    "position": "VP of Strategy and Planning",
+    "location": "Akron, OH, USA",
+    "text": "Their planning helped us establish priorities and approach the work with confidence."
+  },
+  {
+    "id": "latest-client-review-639",
+    "name": "Yvette Fairchild",
+    "position": "Founder and CEO",
+    "location": "Monterey, CA, USA",
+    "text": "They understood our expectations and delivered a professional result with a thoughtful approach."
+  },
+  {
+    "id": "latest-client-review-640",
+    "name": "Abram Sterling",
+    "position": "Operations Manager",
+    "location": "Littleton, CO, USA",
+    "text": "They handled the project carefully and made sure each stage was completed as planned."
+  },
+  {
+    "id": "latest-client-review-641",
+    "name": "Belinda Porter",
+    "position": "E-commerce Manager",
+    "location": "Fort Myers, FL, USA",
+    "text": "Their team provided useful guidance and helped us organize our online project requirements."
+  },
+  {
+    "id": "latest-client-review-642",
+    "name": "Cormac Ellison",
+    "position": "Marketing Director",
+    "location": "Cedar Rapids, IA, USA",
+    "text": "Their ideas helped us present our work with greater clarity and consistency."
+  },
+  {
+    "id": "latest-client-review-643",
+    "name": "Darla Whitmore",
+    "position": "Senior Project Manager",
+    "location": "Vancouver, WA, USA",
+    "text": "They kept our objectives in focus and handled changes in a very professional way."
+  },
+  {
+    "id": "latest-client-review-644",
+    "name": "Ewan Langston",
+    "position": "Chief Executive Officer",
+    "location": "McKinney, TX, USA",
+    "text": "The team showed a clear commitment to quality and a strong understanding of our brief."
+  },
+  {
+    "id": "latest-client-review-645",
+    "name": "Francesca Mercer",
+    "position": "Brand Manager",
+    "location": "Asheville, NC, USA",
+    "text": "Their creative approach helped us establish a more unified presentation."
+  },
+  {
+    "id": "latest-client-review-646",
+    "name": "Gordon Ashcroft",
+    "position": "Business Development Manager",
+    "location": "Naperville, IL, USA",
+    "text": "Their professional communication and steady follow-through made collaboration easy."
+  },
+  {
+    "id": "latest-client-review-647",
+    "name": "Hattie Beaumont",
+    "position": "Creative Director",
+    "location": "Santa Cruz, CA, USA",
+    "text": "The finished work was polished and showed a good understanding of our creative goals."
+  },
+  {
+    "id": "latest-client-review-648",
+    "name": "Idris Callahan",
+    "position": "Operations Director",
+    "location": "Wichita Falls, TX, USA",
+    "text": "Their workflow was clear, and they managed the project with consistent attention."
+  },
+  {
+    "id": "latest-client-review-649",
+    "name": "Josie Whitfield",
+    "position": "Digital Marketing Manager",
+    "location": "Greenville, SC, USA",
+    "text": "Their recommendations were useful and helped us move toward a stronger final result."
+  },
+  {
+    "id": "latest-client-review-650",
+    "name": "Kieran Hargrove",
+    "position": "Chief Operating Officer",
+    "location": "Aurora, IL, USA",
+    "text": "They were reliable throughout the engagement and maintained a high level of professionalism."
+  },
+  {
+    "id": "latest-client-review-651",
+    "name": "Livia Kensington",
+    "position": "Content Strategy Manager",
+    "location": "Santa Monica, CA, USA",
+    "text": "They helped us organize our message and create a more focused content direction."
+  },
+  {
+    "id": "latest-client-review-652",
+    "name": "Malcolm Rowe",
+    "position": "Sales Director",
+    "location": "Green Bay, WI, USA",
+    "text": "Their team understood our expectations and delivered the work in a timely manner."
+  },
+  {
+    "id": "latest-client-review-653",
+    "name": "Nadine Palmer",
+    "position": "Product Manager",
+    "location": "Frederick, MD, USA",
+    "text": "Their practical input helped us refine the project and improve the final outcome."
+  },
+  {
+    "id": "latest-client-review-654",
+    "name": "Orlando Whitaker",
+    "position": "Founder and Managing Director",
+    "location": "Frisco, TX, USA",
+    "text": "They were attentive to our vision and delivered a result that felt complete."
+  },
+  {
+    "id": "latest-client-review-655",
+    "name": "Poppy Ellery",
+    "position": "Communications Manager",
+    "location": "Salem, MA, USA",
+    "text": "The team made communication easy and maintained a thoughtful approach throughout."
+  },
+  {
+    "id": "latest-client-review-656",
+    "name": "Quincy Ashford",
+    "position": "Finance Director",
+    "location": "Roanoke, VA, USA",
+    "text": "We appreciated their careful planning and clear handling of project expectations."
+  },
+  {
+    "id": "latest-client-review-657",
+    "name": "Roxanne Lowell",
+    "position": "UX Design Director",
+    "location": "Santa Clara, CA, USA",
+    "text": "Their design choices were user-focused and created a more intuitive final experience."
+  },
+  {
+    "id": "latest-client-review-658",
+    "name": "Silas Whitcomb",
+    "position": "Regional Sales Manager",
+    "location": "Lincoln, NE, USA",
+    "text": "They remained responsive and made sure the work stayed aligned with our priorities."
+  },
+  {
+    "id": "latest-client-review-659",
+    "name": "Tiana Caldwell",
+    "position": "Public Relations Director",
+    "location": "Jacksonville, FL, USA",
+    "text": "Their communication strategy helped us present our ideas with greater confidence."
+  },
+  {
+    "id": "latest-client-review-660",
+    "name": "Ulysses Merritt",
+    "position": "VP of Marketing",
+    "location": "Spokane, WA, USA",
+    "text": "Their strategic perspective added value and helped us sharpen our project goals."
+  },
+  {
+    "id": "latest-client-review-661",
+    "name": "Veda Thornton",
+    "position": "E-commerce Director",
+    "location": "Plano, TX, USA",
+    "text": "They understood our requirements and delivered a solution that was straightforward to use."
+  },
+  {
+    "id": "latest-client-review-662",
+    "name": "Wyatt Kensington",
+    "position": "IT Project Manager",
+    "location": "Madison, WI, USA",
+    "text": "Their technical planning was detailed, and communication remained consistent."
+  },
+  {
+    "id": "latest-client-review-663",
+    "name": "Xanthe Palmer",
+    "position": "Human Resources Director",
+    "location": "Sarasota, FL, USA",
+    "text": "They approached our project with professionalism and made coordination easy."
+  },
+  {
+    "id": "latest-client-review-664",
+    "name": "Yuri Langford",
+    "position": "Chief Technology Officer",
+    "location": "Boise, ID, USA",
+    "text": "Their technical knowledge and practical recommendations helped us reach a dependable result."
+  },
+  {
+    "id": "latest-client-review-665",
+    "name": "Zinnia Brooks",
+    "position": "Retail Operations Manager",
+    "location": "Charleston, SC, USA",
+    "text": "The team paid attention to our day-to-day needs and delivered a well-organized solution."
+  },
+  {
+    "id": "latest-client-review-666",
+    "name": "Alonzo Whitfield",
+    "position": "Account Director",
+    "location": "Lexington, KY, USA",
+    "text": "Their consistent communication and thoughtful approach made the collaboration worthwhile."
+  },
+  {
+    "id": "latest-client-review-667",
+    "name": "Brigitte Rowland",
+    "position": "Social Media Director",
+    "location": "Eugene, OR, USA",
+    "text": "They gave our content a clearer direction and maintained a consistent tone."
+  },
+  {
+    "id": "latest-client-review-668",
+    "name": "Cedric Langley",
+    "position": "General Manager",
+    "location": "Amarillo, TX, USA",
+    "text": "Their service was dependable, and the project was completed with care."
+  },
+  {
+    "id": "latest-client-review-669",
+    "name": "Danica Mercer",
+    "position": "Senior Brand Strategist",
+    "location": "Santa Fe, NM, USA",
+    "text": "Their insight helped us establish a more distinctive and cohesive brand direction."
+  },
+  {
+    "id": "latest-client-review-670",
+    "name": "Everett Brooks",
+    "position": "VP of Business Development",
+    "location": "Peoria, IL, USA",
+    "text": "They understood the purpose of the project and worked steadily toward our goals."
+  },
+  {
+    "id": "latest-client-review-671",
+    "name": "Fallon Ashcroft",
+    "position": "Website Project Manager",
+    "location": "Cary, NC, USA",
+    "text": "Their organized process helped us manage requirements and feedback without confusion."
+  },
+  {
+    "id": "latest-client-review-672",
+    "name": "Grayson Palmer",
+    "position": "Supply Chain Manager",
+    "location": "Billings, MT, USA",
+    "text": "They were dependable and handled the coordination with care and precision."
+  },
+  {
+    "id": "latest-client-review-673",
+    "name": "Harlow Whitcomb",
+    "position": "Graphic Design Director",
+    "location": "Bellingham, WA, USA",
+    "text": "The visual presentation was consistent, attractive, and aligned with our brief."
+  },
+  {
+    "id": "latest-client-review-674",
+    "name": "Ismael Thornton",
+    "position": "Chief Financial Officer",
+    "location": "El Paso, TX, USA",
+    "text": "Their clear process and professional communication made the engagement straightforward."
+  },
+  {
+    "id": "latest-client-review-675",
+    "name": "Juno Ellington",
+    "position": "Customer Experience Manager",
+    "location": "Clearwater, FL, USA",
+    "text": "They listened to our feedback and ensured the finished work addressed our concerns."
+  },
+  {
+    "id": "latest-client-review-676",
+    "name": "Knox Fairchild",
+    "position": "Product Development Director",
+    "location": "Fort Wayne, IN, USA",
+    "text": "Their recommendations helped us refine the project and make more practical decisions."
+  },
+  {
+    "id": "latest-client-review-677",
+    "name": "Leona McKenzie",
+    "position": "Communications Director",
+    "location": "Olympia, WA, USA",
+    "text": "They helped us present our message in a way that was clear and consistent."
+  },
+  {
+    "id": "latest-client-review-678",
+    "name": "Matthias Rowe",
+    "position": "Digital Strategy Manager",
+    "location": "Tempe, AZ, USA",
+    "text": "Their planning gave us a clearer structure and helped us prioritize the right tasks."
+  },
+  {
+    "id": "latest-client-review-679",
+    "name": "Noelle Palmer",
+    "position": "Executive Director",
+    "location": "Wilmington, NC, USA",
+    "text": "Their team was considerate, professional, and focused on delivering a positive result."
+  },
+  {
+    "id": "latest-client-review-680",
+    "name": "Orion Ashcroft",
+    "position": "VP of Client Services",
+    "location": "Irvine, CA, USA",
+    "text": "They kept our priorities in focus and provided dependable support throughout."
+  },
+  {
+    "id": "latest-client-review-681",
+    "name": "Petra Langston",
+    "position": "E-commerce Operations Manager",
+    "location": "Mesa, AZ, USA",
+    "text": "Their recommendations were practical and helped us organize the project more effectively."
+  },
+  {
+    "id": "latest-client-review-682",
+    "name": "Remy Whitfield",
+    "position": "Senior Marketing Manager",
+    "location": "Madison, AL, USA",
+    "text": "They delivered thoughtful work that reflected a strong understanding of our objectives."
+  },
+  {
+    "id": "latest-client-review-683",
+    "name": "Sloane Beaumont",
+    "position": "Creative Project Coordinator",
+    "location": "Salem, OR, USA",
+    "text": "They managed the details well and kept the entire process moving smoothly."
+  },
+  {
+    "id": "latest-client-review-684",
+    "name": "Thayer Donnelly",
+    "position": "President",
+    "location": "Evansville, IN, USA",
+    "text": "We were pleased with the quality of service and the team's attention to detail."
+  },
+  {
+    "id": "latest-client-review-685",
+    "name": "Violette Mercer",
+    "position": "SEO Director",
+    "location": "Fort Collins, CO, USA",
+    "text": "Their advice was practical, clear, and useful for shaping our next steps."
+  },
+  {
+    "id": "latest-client-review-686",
+    "name": "Wilfred Calloway",
+    "position": "Business Operations Director",
+    "location": "Sioux Falls, SD, USA",
+    "text": "They established a dependable process and delivered work that met our expectations."
+  },
+  {
+    "id": "latest-client-review-687",
+    "name": "Xenia Porter",
+    "position": "Visual Design Lead",
+    "location": "Santa Barbara, CA, USA",
+    "text": "Their design work brought our ideas together with a polished and consistent appearance."
+  },
+  {
+    "id": "latest-client-review-688",
+    "name": "Yarden Ashford",
+    "position": "VP of Sales",
+    "location": "Knoxville, TN, USA",
+    "text": "They maintained clear communication and kept the project focused on the desired results."
+  },
+  {
+    "id": "latest-client-review-689",
+    "name": "Zella Whitmore",
+    "position": "Marketing Communications Manager",
+    "location": "Boulder, CO, USA",
+    "text": "Their approach helped us communicate our ideas more effectively."
+  }
 ];
