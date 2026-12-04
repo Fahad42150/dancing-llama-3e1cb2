@@ -85,7 +85,7 @@ export default function ReviewsPage() {
 
   // Remove repeated review copy while preserving the first occurrence and its card metadata.
   const normalizedReviewText = (text: string) =>
-    text.normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu, ' ').trim();
+    text.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
   const seenReviewText = new Set<string>();
   const uniqueReviews = allReviews.filter((review) => {
     const normalized = normalizedReviewText(review.text);
