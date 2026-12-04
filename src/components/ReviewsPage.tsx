@@ -43,11 +43,11 @@ export default function ReviewsPage() {
   }, []);
 
   const allReviews: TestimonialItem[] = [
-    ...testimonials,
+    ...testimonials.map((review) => ({ ...review, role: '' })),
     ...additionalClientReviews.map((review) => ({
       id: review.id,
       name: review.name,
-      role: review.company,
+      role: '',
       location: review.location,
       avatar: '',
       rating: 0,
@@ -65,7 +65,7 @@ export default function ReviewsPage() {
     ...reviews.map((review) => ({
       id: review.id,
       name: review.name,
-      role: review.company || 'FJX Studio Client',
+      role: '',
       avatar: '',
       rating: review.rating,
       text: review.feedback,
@@ -117,7 +117,7 @@ export default function ReviewsPage() {
                 </div>
                 <div>
                   <div className="font-semibold text-white">{review.name}</div>
-                  <div className="text-xs text-charcoal-400">{review.role}</div>
+                  {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
                   {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{review.location}</div>}
                 </div>
               </div>
