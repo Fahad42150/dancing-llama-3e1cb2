@@ -96,6 +96,7 @@ export default function ReviewsPage() {
                 <div>
                   <div className="font-semibold text-white">{review.name}</div>
                   <div className="text-xs text-charcoal-400">{review.role}</div>
+                  {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{review.location}</div>}
                 </div>
               </div>
             </article>
