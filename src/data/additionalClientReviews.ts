@@ -2807,5 +2807,355 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Casper, WY, USA",
     "text": "Really good experience with their remote business support. They helped with online store management, product uploads, and general virtual assistant tasks."
+  },
+  {
+    "id": "supplied-review-301",
+    "name": "Mason Whitlock",
+    "company": "",
+    "location": "Bangor, ME, USA",
+    "text": "FJX Studio has been a big help with my daily business tasks. I needed someone to manage emails, update spreadsheets, and keep things organized. Their virtual assistant support has been really useful."
+  },
+  {
+    "id": "supplied-review-302",
+    "name": "Cora Whitfield",
+    "company": "",
+    "location": "Lewiston, ME, USA",
+    "text": "I was looking for an affordable virtual assistant for my small business. Their team helped with data entry, online research, and regular admin work. Good service and easy communication."
+  },
+  {
+    "id": "supplied-review-303",
+    "name": "Elliot Ramsey",
+    "company": "",
+    "location": "Butte, MT, USA",
+    "text": "Having a remote assistant makes a big difference when you have too much work to handle. They helped me organize appointments, respond to emails, and manage my calendar."
+  },
+  {
+    "id": "supplied-review-304",
+    "name": "Alma Kensington",
+    "company": "",
+    "location": "Pocatello, ID, USA",
+    "text": "Their customer service virtual assistant support was very helpful. They assisted with customer emails, follow-ups, and basic questions. It made managing my business easier."
+  },
+  {
+    "id": "supplied-review-305",
+    "name": "Griffin Calloway",
+    "company": "",
+    "location": "Lufkin, TX, USA",
+    "text": "Great help with lead generation and online research. They organized the information I needed and helped keep my business records up to date."
+  },
+  {
+    "id": "supplied-review-306",
+    "name": "Brianna Lockwood",
+    "company": "",
+    "location": "Huntington, WV, USA",
+    "text": "I needed help with CRM data entry and updating customer information. FJX Studio made the process much easier. Very helpful remote support."
+  },
+  {
+    "id": "supplied-review-307",
+    "name": "Declan Avery",
+    "company": "",
+    "location": "Bangor, PA, USA",
+    "text": "Their executive virtual assistant service helped me stay on top of meetings, emails, and daily responsibilities. I appreciate having dependable support."
+  },
+  {
+    "id": "supplied-review-308",
+    "name": "Marlena Pierce",
+    "company": "",
+    "location": "Waterville, ME, USA",
+    "text": "Really good experience with their administrative virtual assistant service. They helped with documents, spreadsheets, scheduling, and other office tasks."
+  },
+  {
+    "id": "supplied-review-309",
+    "name": "Kieran Maddox",
+    "company": "",
+    "location": "Hoboken, NJ, USA",
+    "text": "I needed someone to help manage my social media accounts. Their team assisted with content scheduling, post updates, and keeping everything organized."
+  },
+  {
+    "id": "supplied-review-310",
+    "name": "Daphne Whitaker",
+    "company": "",
+    "location": "Mankato, MN, USA",
+    "text": "Their bookkeeping administrative support has been useful for my business. They helped organize invoices, records, and routine financial information."
+  },
+  {
+    "id": "supplied-review-311",
+    "name": "Rory McKenna",
+    "company": "",
+    "location": "Holland, MI, USA",
+    "text": "FJX Studio helped me with WordPress website updates and regular content changes. It is nice to have someone who can take care of these tasks remotely."
+  },
+  {
+    "id": "supplied-review-312",
+    "name": "Camryn Doyle",
+    "company": "",
+    "location": "Ames, IA, USA",
+    "text": "Good support with email management and calendar scheduling. I had several small tasks piling up, and their virtual assistant helped me get organized."
+  },
+  {
+    "id": "supplied-review-313",
+    "name": "Beckett Monroe",
+    "company": "",
+    "location": "Presque Isle, ME, USA",
+    "text": "Their online research service saved me time. They collected information, organized the data, and prepared everything in a way that was easy to review."
+  },
+  {
+    "id": "supplied-review-314",
+    "name": "Tessa Langford",
+    "company": "",
+    "location": "Lodi, CA, USA",
+    "text": "I needed help with appointment setting and customer follow-ups. Their remote assistant handled the routine work and helped me keep track of everything."
+  },
+  {
+    "id": "supplied-review-315",
+    "name": "Callan Bishop",
+    "company": "",
+    "location": "Muskogee, OK, USA",
+    "text": "Great virtual assistant services for a growing business. They helped with document formatting, spreadsheet updates, data entry, and general administrative support."
+  },
+  {
+    "id": "supplied-review-316",
+    "name": "Miriam Holloway",
+    "company": "",
+    "location": "Dubuque, IA, USA",
+    "text": "Their e-commerce virtual assistant helped with order processing, product updates, and inventory information. It was a good way to get extra help without hiring in-house staff."
+  },
+  {
+    "id": "supplied-review-317",
+    "name": "Jasper Whitmore",
+    "company": "",
+    "location": "Bristol, CT, USA",
+    "text": "FJX Studio provided helpful support with Shopify order management. They assisted with order records, customer updates, and product information."
+  },
+  {
+    "id": "supplied-review-318",
+    "name": "Lena Crawford",
+    "company": "",
+    "location": "Murray, KY, USA",
+    "text": "Their OrderMyGear support was useful for managing team store products and updates. They helped organize the information and keep things moving."
+  },
+  {
+    "id": "supplied-review-319",
+    "name": "Rylan Mercer",
+    "company": "",
+    "location": "Muskegon, MI, USA",
+    "text": "I needed assistance with Chipply team store administration. Their team helped with product information, store updates, and order-related tasks."
+  },
+  {
+    "id": "supplied-review-320",
+    "name": "Sienna Caldwell",
+    "company": "",
+    "location": "Clovis, NM, USA",
+    "text": "Very helpful with Printavo administrative work. They assisted with order information, job tracking, and keeping records organized."
+  },
+  {
+    "id": "supplied-review-321",
+    "name": "Tobias Grant",
+    "company": "",
+    "location": "Wausau, WI, USA",
+    "text": "Their virtual assistant helped me with inbox management and responding to routine emails. It has made my workday much less hectic."
+  },
+  {
+    "id": "supplied-review-322",
+    "name": "Elise Montgomery",
+    "company": "",
+    "location": "Dothan, AL, USA",
+    "text": "Good support for data entry and spreadsheet management. They followed my instructions and helped organize a large amount of business information."
+  },
+  {
+    "id": "supplied-review-323",
+    "name": "Nolan Whitaker",
+    "company": "",
+    "location": "Saratoga Springs, NY, USA",
+    "text": "I appreciate their help with social media management. They assisted with scheduling posts, organizing content, and keeping my accounts active."
+  },
+  {
+    "id": "supplied-review-324",
+    "name": "Avery Callahan",
+    "company": "",
+    "location": "Klamath Falls, OR, USA",
+    "text": "FJX Studio made customer follow-ups easier. Their assistant helped keep track of messages and organize important customer information."
+  },
+  {
+    "id": "supplied-review-325",
+    "name": "Dorian Keller",
+    "company": "",
+    "location": "Beckley, WV, USA",
+    "text": "Their virtual assistant for real estate tasks was helpful. They assisted with data entry, contact records, scheduling, and online research."
+  },
+  {
+    "id": "supplied-review-326",
+    "name": "Maya Ellington",
+    "company": "",
+    "location": "Marquette, MI, USA",
+    "text": "Really useful service for small business owners. They helped with invoices, document organization, bookkeeping administration, and other routine work."
+  },
+  {
+    "id": "supplied-review-327",
+    "name": "Wesley Carrington",
+    "company": "",
+    "location": "Harrisonburg, VA, USA",
+    "text": "I needed help managing product information across my online store. Their e-commerce assistant helped with product descriptions, images, categories, and inventory updates."
+  },
+  {
+    "id": "supplied-review-328",
+    "name": "Nadia Fletcher",
+    "company": "",
+    "location": "Brookings, SD, USA",
+    "text": "Good experience with their email support service. They helped organize my inbox and manage routine customer messages."
+  },
+  {
+    "id": "supplied-review-329",
+    "name": "Ethan Caldwell",
+    "company": "",
+    "location": "Walla Walla, WA, USA",
+    "text": "Their lead generation virtual assistant service was useful for organizing business contacts and preparing information for follow-ups."
+  },
+  {
+    "id": "supplied-review-330",
+    "name": "Lydia Kensington",
+    "company": "",
+    "location": "Eureka, CA, USA",
+    "text": "FJX Studio helped with website content updates and basic WordPress administration. It saved me from having to handle every small website change myself."
+  },
+  {
+    "id": "supplied-review-331",
+    "name": "Colby Franklin",
+    "company": "",
+    "location": "Danville, IL, USA",
+    "text": "I needed a reliable remote personal assistant for scheduling and everyday admin tasks. Their support has been convenient and easy to work with."
+  },
+  {
+    "id": "supplied-review-332",
+    "name": "Freya Donovan",
+    "company": "",
+    "location": "Kennebunk, ME, USA",
+    "text": "Their Amazon Seller Central assistance helped me with product information, listing updates, and routine seller account tasks. Very useful support."
+  },
+  {
+    "id": "supplied-review-333",
+    "name": "Landon Reeves",
+    "company": "",
+    "location": "Rolla, MO, USA",
+    "text": "Great help with Etsy shop management. They assisted with product listings, descriptions, and keeping store information organized."
+  },
+  {
+    "id": "supplied-review-334",
+    "name": "Noelle Harrington",
+    "company": "",
+    "location": "Suffolk, VA, USA",
+    "text": "Theirs virtual assistant service helped me manage several tasks at once. From online research to data entry, the support has been very helpful."
+  },
+  {
+    "id": "supplied-review-335",
+    "name": "Gavin McBride",
+    "company": "",
+    "location": "Rochester, NH, USA",
+    "text": "I appreciate their assistance with CRM management. They helped update customer records, organize contacts, and keep information consistent."
+  },
+  {
+    "id": "supplied-review-336",
+    "name": "Ariella Sutton",
+    "company": "",
+    "location": "Lompoc, CA, USA",
+    "text": "FJX Studio provided useful support with social media and business administration. They helped with content scheduling and everyday online tasks."
+  },
+  {
+    "id": "supplied-review-337",
+    "name": "Tanner Brooks",
+    "company": "",
+    "location": "Morgantown, WV, USA",
+    "text": "Their WooCommerce virtual assistant support made store management easier. They helped update products, check listings, and organize the catalog."
+  },
+  {
+    "id": "supplied-review-338",
+    "name": "Selah Morrison",
+    "company": "",
+    "location": "North Platte, NE, USA",
+    "text": "I was looking for a remote assistant who could help with regular office work. Their team assisted with spreadsheets, emails, and document organization."
+  },
+  {
+    "id": "supplied-review-339",
+    "name": "Cameron Lowell",
+    "company": "",
+    "location": "Port Angeles, WA, USA",
+    "text": "Good support with order processing and customer communication. They helped organize order details and keep track of routine updates."
+  },
+  {
+    "id": "supplied-review-340",
+    "name": "Iris Beaumont",
+    "company": "",
+    "location": "Pittsfield, MA, USA",
+    "text": "Their virtual assistant for bookkeeping administration was helpful. They assisted with invoice records, expense information, and organizing documents."
+  },
+  {
+    "id": "supplied-review-341",
+    "name": "Finley Dawson",
+    "company": "",
+    "location": "Hays, KS, USA",
+    "text": "FJX Studio helped me with appointment scheduling and calendar management. It is much easier to keep track of meetings and daily tasks now."
+  },
+  {
+    "id": "supplied-review-342",
+    "name": "Amara Livingston",
+    "company": "",
+    "location": "Yankton, SD, USA",
+    "text": "I needed help with online store maintenance and product catalog updates. Their team made the work easier and kept the information organized."
+  },
+  {
+    "id": "supplied-review-343",
+    "name": "Holden Pierce",
+    "company": "",
+    "location": "Coos Bay, OR, USA",
+    "text": "Their customer support and email management assistance has been very useful. They helped me stay organized and keep up with customer messages."
+  },
+  {
+    "id": "supplied-review-344",
+    "name": "Willa Kensington",
+    "company": "",
+    "location": "Schenectady, NY, USA",
+    "text": "Really happy with the help I received for product data entry and bulk product uploads. They handled the information carefully and followed the instructions."
+  },
+  {
+    "id": "supplied-review-345",
+    "name": "Bennett Shaw",
+    "company": "",
+    "location": "Altoona, PA, USA",
+    "text": "Their virtual assistant services are a good fit for businesses that need flexible remote support. They helped with admin tasks, research, and daily operations."
+  },
+  {
+    "id": "supplied-review-346",
+    "name": "Maren Ellis",
+    "company": "",
+    "location": "Kailua, HI, USA",
+    "text": "I needed help with Facebook and Instagram business accounts. Their team assisted with post scheduling, content organization, and basic social media tasks."
+  },
+  {
+    "id": "supplied-review-347",
+    "name": "Dashiell Porter",
+    "company": "",
+    "location": "Farmington, CT, USA",
+    "text": "FJX Studio helped organize my business documents and spreadsheets. Their data entry and administrative support made things easier to manage."
+  },
+  {
+    "id": "supplied-review-348",
+    "name": "Keely Donovan",
+    "company": "",
+    "location": "Hutchinson, KS, USA",
+    "text": "Their dedicated virtual assistant support has been helpful for my daily business needs. I appreciate having someone to assist with recurring tasks."
+  },
+  {
+    "id": "supplied-review-349",
+    "name": "Ronan Whitfield",
+    "company": "",
+    "location": "Grants Pass, OR, USA",
+    "text": "Great help with e-commerce order management, inventory updates, and product listings. Their remote team made my online store tasks easier to handle."
+  },
+  {
+    "id": "supplied-review-350",
+    "name": "Ainsley Mercer",
+    "company": "",
+    "location": "Auburn, ME, USA",
+    "text": "FJX Studio offers a useful mix of virtual assistant and e-commerce support. They helped with administration, product updates, customer communication, and online business tasks."
   }
 ];
