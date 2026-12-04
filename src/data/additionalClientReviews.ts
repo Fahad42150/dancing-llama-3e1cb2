@@ -3297,5 +3297,145 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "Boston, MA, USA",
     "text": "Their catalog management, product uploads, and SKU organization services are excellent. I would recommend their e-commerce VA support."
+  },
+  {
+    "id": "supplied-review-371",
+    "name": "Ariana Hayes",
+    "company": "",
+    "location": "New York, NY, USA",
+    "text": "FJX Studio Services provides excellent daily VA support. My VA manages emails, appointments, and administrative tasks efficiently, saving me valuable time."
+  },
+  {
+    "id": "supplied-review-372",
+    "name": "Brielle Morgan",
+    "company": "",
+    "location": "Chicago, IL, USA",
+    "text": "Their VA services are reliable and professional. My VA keeps my calendar organized, manages reminders, and helps me stay focused on important work."
+  },
+  {
+    "id": "supplied-review-373",
+    "name": "Camila Brooks",
+    "company": "",
+    "location": "Los Angeles, CA, USA",
+    "text": "Having a dedicated VA from FJX Studio has made my daily routine much easier. Their support with data entry and document organization is excellent."
+  },
+  {
+    "id": "supplied-review-374",
+    "name": "Delaney Carter",
+    "company": "",
+    "location": "Houston, TX, USA",
+    "text": "I was looking for a dependable remote VA, and FJX Studio delivered great service. They handle email follow-ups, scheduling, and daily admin work."
+  },
+  {
+    "id": "supplied-review-375",
+    "name": "Eliana Foster",
+    "company": "",
+    "location": "Miami, FL, USA",
+    "text": "My VA helps with online research, spreadsheets, and routine business tasks. FJX Studio offers some of the best remote VA services."
+  },
+  {
+    "id": "supplied-review-376",
+    "name": "Genevieve Parker",
+    "company": "",
+    "location": "Phoenix, AZ, USA",
+    "text": "FJX Studio assigned me a professional VA who handles meeting schedules, reports, and everyday administrative responsibilities with care."
+  },
+  {
+    "id": "supplied-review-377",
+    "name": "Hadley Bennett",
+    "company": "",
+    "location": "Seattle, WA, USA",
+    "text": "Their daily VA assistance has improved my productivity. I appreciate the consistent communication, attention to detail, and reliable task management."
+  },
+  {
+    "id": "supplied-review-378",
+    "name": "Isla Thompson",
+    "company": "",
+    "location": "Denver, CO, USA",
+    "text": "I highly recommend FJX Studio for VA services. Their assistant handles research, data updates, and document preparation professionally."
+  },
+  {
+    "id": "supplied-review-379",
+    "name": "Jocelyn Reed",
+    "company": "",
+    "location": "Atlanta, GA, USA",
+    "text": "My VA keeps my inbox organized and helps manage customer messages and follow-ups. It is a great service for busy business owners."
+  },
+  {
+    "id": "supplied-review-380",
+    "name": "Kinsley Mitchell",
+    "company": "",
+    "location": "Dallas, TX, USA",
+    "text": "FJX Studio provides excellent remote VA support for daily business operations. Their help with spreadsheets, records, and reports is impressive."
+  },
+  {
+    "id": "supplied-review-381",
+    "name": "Liana Cooper",
+    "company": "",
+    "location": "Orlando, FL, USA",
+    "text": "Having a reliable VA makes a big difference. FJX Studio helps me manage appointments, follow-up emails, and everyday office tasks."
+  },
+  {
+    "id": "supplied-review-382",
+    "name": "Maisie Collins",
+    "company": "",
+    "location": "Portland, OR, USA",
+    "text": "Their VA service is organized and dependable. My assistant helps track deadlines, prioritize tasks, and keep my daily workflow running smoothly."
+  },
+  {
+    "id": "supplied-review-383",
+    "name": "Nyla Richardson",
+    "company": "",
+    "location": "Nashville, TN, USA",
+    "text": "FJX Studio is a great choice for businesses needing professional VA support. Their daily administrative assistance has been very helpful."
+  },
+  {
+    "id": "supplied-review-384",
+    "name": "Oakley Simmons",
+    "company": "",
+    "location": "Charlotte, NC, USA",
+    "text": "My VA handles appointment reminders, email organization, and online research. Their support has made my workday much more productive."
+  },
+  {
+    "id": "supplied-review-385",
+    "name": "Piper Sullivan",
+    "company": "",
+    "location": "San Diego, CA, USA",
+    "text": "I appreciate the flexibility and professionalism of FJX Studio's VA services. They manage daily records, reports, and administrative tasks efficiently."
+  },
+  {
+    "id": "supplied-review-386",
+    "name": "Quinn Bailey",
+    "company": "",
+    "location": "Minneapolis, MN, USA",
+    "text": "Their VA support is excellent for managing customer inquiries, follow-up messages, and routine business responsibilities. Great experience overall."
+  },
+  {
+    "id": "supplied-review-387",
+    "name": "Rosalie Jenkins",
+    "company": "",
+    "location": "Tampa, FL, USA",
+    "text": "FJX Studio offers dependable VA services for file organization, data entry, calendar management, and everyday office support."
+  },
+  {
+    "id": "supplied-review-388",
+    "name": "Saylor Peterson",
+    "company": "",
+    "location": "Austin, TX, USA",
+    "text": "My remote VA helps me stay organized and complete recurring tasks on time. FJX Studio provides great support for daily business needs."
+  },
+  {
+    "id": "supplied-review-389",
+    "name": "Thea Russell",
+    "company": "",
+    "location": "Boston, MA, USA",
+    "text": "Finding a professional VA service has made managing my business easier. Their assistant keeps records updated and handles daily tasks reliably."
+  },
+  {
+    "id": "supplied-review-390",
+    "name": "Violet Henderson",
+    "company": "",
+    "location": "San Jose, CA, USA",
+    "text": "FJX Studio has been a great partner for daily VA support. Their team is responsive, organized, and helpful with a wide range of administrative tasks."
   }
 ];
