@@ -6131,4 +6131,1412 @@ export const latestClientReviews: LatestClientReview[] = [
     "location": "Monterey, CA, USA",
     "text": "They combined careful planning with creative execution and delivered a result we appreciated."
   }
+,
+  {
+    "id": "latest-client-review-890",
+    "name": "Jonathan Brooks",
+    "position": "Chief Executive Officer",
+    "location": "Ocala, FL, USA",
+    "text": "The team delivered a professional experience and demonstrated a clear commitment to quality and follow-through."
+  },
+  {
+    "id": "latest-client-review-891",
+    "name": "Amelia Sutton",
+    "position": "Vice President of Operations",
+    "location": "Albany, OR, USA",
+    "text": "The team took a measured approach and delivered work that addressed our priorities without unnecessary complexity."
+  },
+  {
+    "id": "latest-client-review-892",
+    "name": "Gavin Mitchell",
+    "position": "E-commerce Manager",
+    "location": "Peoria, IL, USA",
+    "text": "I appreciated the practical advice and the team's ability to keep the process moving efficiently."
+  },
+  {
+    "id": "latest-client-review-893",
+    "name": "Bianca Ramsey",
+    "position": "Marketing Director",
+    "location": "Lakeland, FL, USA",
+    "text": "The team was attentive to our goals and made sure the final work was clear and consistent."
+  },
+  {
+    "id": "latest-client-review-894",
+    "name": "Elliot Dawson",
+    "position": "Senior Project Manager",
+    "location": "Medford, OR, USA",
+    "text": "The project was handled in a structured way, and communication was dependable throughout."
+  },
+  {
+    "id": "latest-client-review-895",
+    "name": "Cora Whitaker",
+    "position": "Business Development Manager",
+    "location": "Topeka, KS, USA",
+    "text": "The recommendations were useful and gave us a more focused way to approach our plans."
+  },
+  {
+    "id": "latest-client-review-896",
+    "name": "Malcolm Pierce",
+    "position": "Chief Operating Officer",
+    "location": "Gainesville, FL, USA",
+    "text": "The team demonstrated good organization and a consistent commitment to completing the work properly."
+  },
+  {
+    "id": "latest-client-review-897",
+    "name": "Elise Monroe",
+    "position": "Digital Marketing Manager",
+    "location": "Bend, OR, USA",
+    "text": "The collaboration was productive, and the final delivery reflected the direction we had discussed."
+  },
+  {
+    "id": "latest-client-review-898",
+    "name": "Tristan Wells",
+    "position": "Finance Director",
+    "location": "Dayton, OH, USA",
+    "text": "The experience was transparent and professional, with clear communication around the work."
+  },
+  {
+    "id": "latest-client-review-899",
+    "name": "Willa Carter",
+    "position": "Brand Manager",
+    "location": "Columbia, SC, USA",
+    "text": "The team understood our preferred style and helped us create a more consistent presentation."
+  },
+  {
+    "id": "latest-client-review-900",
+    "name": "Franklin Bennett",
+    "position": "Technology Manager",
+    "location": "Tacoma, WA, USA",
+    "text": "The technical requirements were handled carefully, and the team was clear about the next steps."
+  },
+  {
+    "id": "latest-client-review-901",
+    "name": "Noelle Dawson",
+    "position": "Human Resources Director",
+    "location": "Fort Myers, FL, USA",
+    "text": "The service was organized and considerate, and the team took time to understand our requirements."
+  },
+  {
+    "id": "latest-client-review-902",
+    "name": "Harrison Reed",
+    "position": "Regional Sales Manager",
+    "location": "Wichita Falls, TX, USA",
+    "text": "The team was responsive and made sure the project stayed aligned with our expectations."
+  },
+  {
+    "id": "latest-client-review-903",
+    "name": "Delilah Grant",
+    "position": "Product Marketing Manager",
+    "location": "Eugene, OR, USA",
+    "text": "The recommendations were well considered and helped us communicate the value of our offering more clearly."
+  },
+  {
+    "id": "latest-client-review-904",
+    "name": "Spencer Hayes",
+    "position": "Managing Director",
+    "location": "Scranton, PA, USA",
+    "text": "I appreciated the direct communication and the team's ability to deliver on the agreed scope."
+  },
+  {
+    "id": "latest-client-review-905",
+    "name": "Tessa Bennett",
+    "position": "Customer Experience Manager",
+    "location": "Pensacola, FL, USA",
+    "text": "The team made collaboration easy and was attentive to the small details that improved the final result."
+  },
+  {
+    "id": "latest-client-review-906",
+    "name": "Dominic Carter",
+    "position": "Operations Director",
+    "location": "Salem, OR, USA",
+    "text": "The process was efficient and well planned, with a clear focus on our operational goals."
+  },
+  {
+    "id": "latest-client-review-907",
+    "name": "Laurel Mitchell",
+    "position": "Communications Manager",
+    "location": "Springfield, IL, USA",
+    "text": "The team's explanations were clear, and the final work reflected the feedback we had provided."
+  },
+  {
+    "id": "latest-client-review-908",
+    "name": "Everett Brooks",
+    "position": "IT Director",
+    "location": "Santa Fe, NM, USA",
+    "text": "The team approached the technical work carefully and maintained clear communication throughout."
+  },
+  {
+    "id": "latest-client-review-909",
+    "name": "Maren Dawson",
+    "position": "Creative Director",
+    "location": "Clearwater, FL, USA",
+    "text": "The ideas were thoughtful and well executed, and the team handled changes with flexibility."
+  },
+  {
+    "id": "latest-client-review-910",
+    "name": "Caleb Ward",
+    "position": "Procurement Manager",
+    "location": "Salem, MA, USA",
+    "text": "The experience was straightforward, with clear expectations and consistent follow-through."
+  },
+  {
+    "id": "latest-client-review-911",
+    "name": "Iris Bennett",
+    "position": "Strategy Director",
+    "location": "Norman, OK, USA",
+    "text": "Their perspective helped us organize our priorities and establish a clearer direction."
+  },
+  {
+    "id": "latest-client-review-912",
+    "name": "Gideon Carter",
+    "position": "Senior Account Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team communicated well and delivered a result that met the requirements we had agreed upon."
+  },
+  {
+    "id": "latest-client-review-913",
+    "name": "Phoebe Hayes",
+    "position": "E-commerce Director",
+    "location": "Clearwater, FL, USA",
+    "text": "The team's recommendations were practical and reflected a good understanding of our online business."
+  },
+  {
+    "id": "latest-client-review-914",
+    "name": "Travis Reed",
+    "position": "Business Operations Manager",
+    "location": "Lawrence, KS, USA",
+    "text": "The project was coordinated effectively, and the team kept the important details organized."
+  },
+  {
+    "id": "latest-client-review-915",
+    "name": "Celia Brooks",
+    "position": "Public Relations Manager",
+    "location": "Santa Cruz, CA, USA",
+    "text": "The communication was thoughtful and professional, and the final work was well suited to our needs."
+  },
+  {
+    "id": "latest-client-review-916",
+    "name": "Maxwell Grant",
+    "position": "Chief Executive Officer",
+    "location": "Bossier City, LA, USA",
+    "text": "The team brought a practical mindset to the project and delivered a result we were comfortable moving forward with."
+  },
+  {
+    "id": "latest-client-review-917",
+    "name": "Gemma Ward",
+    "position": "Content Strategy Manager",
+    "location": "Largo, FL, USA",
+    "text": "The team helped us bring our ideas together and present them in a more organized way."
+  },
+  {
+    "id": "latest-client-review-918",
+    "name": "Patrick Mitchell",
+    "position": "Logistics Manager",
+    "location": "Kenosha, WI, USA",
+    "text": "The process was dependable and well coordinated, with good attention to timing and details."
+  },
+  {
+    "id": "latest-client-review-919",
+    "name": "Serena Bennett",
+    "position": "Sales Director",
+    "location": "Santa Clarita, CA, USA",
+    "text": "I appreciated the team's responsiveness and the practical recommendations provided throughout the engagement."
+  },
+  {
+    "id": "latest-client-review-920",
+    "name": "Wesley Carter",
+    "position": "Product Development Manager",
+    "location": "Edmond, OK, USA",
+    "text": "The team listened carefully and offered suggestions that helped us refine our approach."
+  },
+  {
+    "id": "latest-client-review-921",
+    "name": "Naomi Grant",
+    "position": "Digital Strategy Director",
+    "location": "Fort Pierce, FL, USA",
+    "text": "The recommendations were clear and gave us a useful framework for improving our digital presence."
+  },
+  {
+    "id": "latest-client-review-922",
+    "name": "Reid Brooks",
+    "position": "Facilities Manager",
+    "location": "Bloomington, IL, USA",
+    "text": "The team was professional and organized, and the work was completed in a way that suited our requirements."
+  },
+  {
+    "id": "latest-client-review-923",
+    "name": "Piper Ward",
+    "position": "Advertising Manager",
+    "location": "Santa Barbara, CA, USA",
+    "text": "The creative input was helpful, and the team made sure the final direction stayed aligned with our goals."
+  },
+  {
+    "id": "latest-client-review-924",
+    "name": "Graham Carter",
+    "position": "Senior Operations Manager",
+    "location": "Auburn, WA, USA",
+    "text": "The work was handled efficiently, and the team kept us informed as the project progressed."
+  },
+  {
+    "id": "latest-client-review-925",
+    "name": "Lila Grant",
+    "position": "Client Services Director",
+    "location": "Sarasota, FL, USA",
+    "text": "The team was approachable and thoughtful, and the overall experience was easy to manage."
+  },
+  {
+    "id": "latest-client-review-926",
+    "name": "Simon Brooks",
+    "position": "Commercial Manager",
+    "location": "Olathe, KS, USA",
+    "text": "The engagement was productive, and the team delivered work that reflected our expectations."
+  },
+  {
+    "id": "latest-client-review-927",
+    "name": "Ruby Ward",
+    "position": "Social Media Manager",
+    "location": "San Clemente, CA, USA",
+    "text": "Their ideas were relevant to our audience, and the team was receptive to our suggestions."
+  },
+  {
+    "id": "latest-client-review-928",
+    "name": "Marcus Grant",
+    "position": "Information Systems Manager",
+    "location": "St. Joseph, MO, USA",
+    "text": "The process was well documented, and the team handled the details in a careful and professional way."
+  },
+  {
+    "id": "latest-client-review-929",
+    "name": "Freya Carter",
+    "position": "General Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team maintained a professional approach and made sure the work stayed on schedule."
+  },
+  {
+    "id": "latest-client-review-930",
+    "name": "Connor Ward",
+    "position": "Revenue Operations Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "I appreciated the clear planning and the team's ability to translate our requirements into practical steps."
+  },
+  {
+    "id": "latest-client-review-931",
+    "name": "Ada Brooks",
+    "position": "Editorial Director",
+    "location": "Lawrence, KS, USA",
+    "text": "The materials were carefully prepared and presented with a clear understanding of our intended message."
+  },
+  {
+    "id": "latest-client-review-932",
+    "name": "Felix Grant",
+    "position": "Business Intelligence Manager",
+    "location": "Gainesville, FL, USA",
+    "text": "The team provided useful insights and explained the findings in a straightforward way."
+  },
+  {
+    "id": "latest-client-review-933",
+    "name": "Paige Carter",
+    "position": "Retail Operations Manager",
+    "location": "Santa Maria, CA, USA",
+    "text": "The team was organized and responsive, and the recommendations were relevant to our daily operations."
+  },
+  {
+    "id": "latest-client-review-934",
+    "name": "Landon Brooks",
+    "position": "Marketing Operations Director",
+    "location": "Overland Park, KS, USA",
+    "text": "The project was managed well, and the team maintained a consistent focus on the objectives."
+  },
+  {
+    "id": "latest-client-review-935",
+    "name": "Eliza Grant",
+    "position": "Learning and Development Manager",
+    "location": "Largo, FL, USA",
+    "text": "The explanations were helpful, and the team made sure we understood each part of the process."
+  },
+  {
+    "id": "latest-client-review-936",
+    "name": "Warren Carter",
+    "position": "Executive Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The work was completed professionally, and the team demonstrated a good understanding of our priorities."
+  },
+  {
+    "id": "latest-client-review-937",
+    "name": "Mabel Brooks",
+    "position": "Communications Director",
+    "location": "Norman, OK, USA",
+    "text": "The collaboration was positive, and the final work was clear, polished, and easy to share."
+  },
+  {
+    "id": "latest-client-review-938",
+    "name": "Elliot Grant",
+    "position": "Supply Chain Manager",
+    "location": "Fort Lauderdale, FL, USA",
+    "text": "The team kept the work organized and made sure the key requirements were addressed."
+  },
+  {
+    "id": "latest-client-review-939",
+    "name": "Zara Carter",
+    "position": "Customer Success Director",
+    "location": "Santa Cruz, CA, USA",
+    "text": "The service was consistent and thoughtful, and the team responded promptly to our questions."
+  },
+  {
+    "id": "latest-client-review-940",
+    "name": "Theo Brooks",
+    "position": "Product Manager",
+    "location": "Lawrence, KS, USA",
+    "text": "The team's suggestions were practical and helped us make progress on the improvements we had planned."
+  },
+  {
+    "id": "latest-client-review-941",
+    "name": "Lydia Grant",
+    "position": "Vice President of Marketing",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team showed a strong understanding of our direction and delivered work with a professional finish."
+  },
+  {
+    "id": "latest-client-review-942",
+    "name": "Emmett Ward",
+    "position": "Senior E-commerce Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The process was organized, and the recommendations were useful for our current priorities."
+  },
+  {
+    "id": "latest-client-review-943",
+    "name": "Daphne Brooks",
+    "position": "Design Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team responded well to feedback and made refinements that improved the overall presentation."
+  },
+  {
+    "id": "latest-client-review-944",
+    "name": "Declan Grant",
+    "position": "Corporate Strategy Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The advice was practical and helped us focus on the decisions that mattered most."
+  },
+  {
+    "id": "latest-client-review-945",
+    "name": "Marissa Carter",
+    "position": "Account Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was professional and attentive, and the final work reflected our expectations."
+  },
+  {
+    "id": "latest-client-review-946",
+    "name": "Colin Brooks",
+    "position": "Chief Financial Officer",
+    "location": "Norman, OK, USA",
+    "text": "I appreciated the clear communication and the team's attention to accuracy and detail."
+  },
+  {
+    "id": "latest-client-review-947",
+    "name": "Elodie Ward",
+    "position": "Communications Specialist",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The experience was collaborative and straightforward, and the team made it easy to share feedback."
+  },
+  {
+    "id": "latest-client-review-948",
+    "name": "Nolan Grant",
+    "position": "Project Coordinator",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team kept the schedule organized and made sure we always understood the next step."
+  },
+  {
+    "id": "latest-client-review-949",
+    "name": "Camille Brooks",
+    "position": "Brand Strategy Director",
+    "location": "Norman, OK, USA",
+    "text": "Their ideas helped us clarify our identity and create a more consistent direction for our materials."
+  },
+  {
+    "id": "latest-client-review-950",
+    "name": "Wesley Carter",
+    "position": "Service Delivery Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The work was delivered reliably, and the team remained attentive to the agreed requirements."
+  },
+  {
+    "id": "latest-client-review-951",
+    "name": "Jocelyn Grant",
+    "position": "Human Resources Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was considerate and responsive, and the process was easy to follow."
+  },
+  {
+    "id": "latest-client-review-952",
+    "name": "Everett Ward",
+    "position": "Technical Project Manager",
+    "location": "Norman, OK, USA",
+    "text": "The technical details were handled carefully, and communication remained clear from start to finish."
+  },
+  {
+    "id": "latest-client-review-953",
+    "name": "Nina Brooks",
+    "position": "E-commerce Operations Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "Their recommendations were relevant and gave us a practical way to improve our workflow."
+  },
+  {
+    "id": "latest-client-review-954",
+    "name": "Patrick Grant",
+    "position": "Regional Director",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team was dependable and delivered work that was consistent with the scope we discussed."
+  },
+  {
+    "id": "latest-client-review-955",
+    "name": "Sadie Carter",
+    "position": "Communications Consultant",
+    "location": "Norman, OK, USA",
+    "text": "The collaboration was constructive, and the team helped us communicate our ideas more clearly."
+  },
+  {
+    "id": "latest-client-review-956",
+    "name": "Beckett Brooks",
+    "position": "Sales Operations Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team provided clear updates and made the project straightforward to oversee."
+  },
+  {
+    "id": "latest-client-review-957",
+    "name": "Amara Grant",
+    "position": "Digital Content Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The final materials were polished and consistent, and the team handled our comments thoughtfully."
+  },
+  {
+    "id": "latest-client-review-958",
+    "name": "Garrett Ward",
+    "position": "Compliance Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team showed care in addressing our requirements and maintained professional communication throughout."
+  },
+  {
+    "id": "latest-client-review-959",
+    "name": "Vera Brooks",
+    "position": "Business Development Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The discussions were productive, and the team's recommendations gave us useful options to consider."
+  },
+  {
+    "id": "latest-client-review-960",
+    "name": "Silas Grant",
+    "position": "Operations Consultant",
+    "location": "Santa Clara, CA, USA",
+    "text": "The process was organized and focused, and the completed work addressed the priorities we had set."
+  },
+  {
+    "id": "latest-client-review-961",
+    "name": "Audrey Carter",
+    "position": "Public Affairs Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team was thoughtful in its approach and made sure the final work reflected our feedback."
+  },
+  {
+    "id": "latest-client-review-962",
+    "name": "Jasper Brooks",
+    "position": "Digital Product Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "Their recommendations were clear and helped us make practical decisions about the next phase."
+  },
+  {
+    "id": "latest-client-review-963",
+    "name": "Maeve Grant",
+    "position": "Marketing Communications Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team made the process easy to manage and delivered work that met our expectations."
+  },
+  {
+    "id": "latest-client-review-964",
+    "name": "Roman Ward",
+    "position": "Senior Business Analyst",
+    "location": "Norman, OK, USA",
+    "text": "The information was presented clearly, and the team helped us evaluate the options available."
+  },
+  {
+    "id": "latest-client-review-965",
+    "name": "Delia Brooks",
+    "position": "Office Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The service was reliable, and the team made communication simple and efficient."
+  },
+  {
+    "id": "latest-client-review-966",
+    "name": "Mitchell Grant",
+    "position": "Chief Technology Officer",
+    "location": "Santa Clara, CA, USA",
+    "text": "The work was approached methodically, with a good balance between technical detail and practical needs."
+  },
+  {
+    "id": "latest-client-review-967",
+    "name": "Nina Carter",
+    "position": "Creative Services Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team brought fresh ideas and remained flexible as we refined our requirements."
+  },
+  {
+    "id": "latest-client-review-968",
+    "name": "Damian Brooks",
+    "position": "Territory Sales Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The experience was professional and efficient, and the team followed through on what we agreed."
+  },
+  {
+    "id": "latest-client-review-969",
+    "name": "Laurel Grant",
+    "position": "Customer Relations Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was approachable and attentive, and the overall process felt well organized."
+  },
+  {
+    "id": "latest-client-review-970",
+    "name": "Oscar Ward",
+    "position": "Program Director",
+    "location": "Norman, OK, USA",
+    "text": "The project was handled with a clear plan and consistent attention to the intended outcome."
+  },
+  {
+    "id": "latest-client-review-971",
+    "name": "Camille Carter",
+    "position": "E-commerce Consultant",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The guidance was relevant to our business and gave us several practical ideas to explore."
+  },
+  {
+    "id": "latest-client-review-972",
+    "name": "Elias Brooks",
+    "position": "Senior Marketing Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team understood our objectives and delivered a result that reflected the brief accurately."
+  },
+  {
+    "id": "latest-client-review-973",
+    "name": "Hallie Grant",
+    "position": "Project Director",
+    "location": "Norman, OK, USA",
+    "text": "The team kept the project organized and handled changes with professionalism."
+  },
+  {
+    "id": "latest-client-review-974",
+    "name": "Griffin Ward",
+    "position": "Database Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The details were handled carefully, and the team provided clear explanations when needed."
+  },
+  {
+    "id": "latest-client-review-975",
+    "name": "Serena Carter",
+    "position": "Corporate Communications Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The collaboration was productive, and the final materials were consistent with our communication goals."
+  },
+  {
+    "id": "latest-client-review-976",
+    "name": "Miles Brooks",
+    "position": "Senior Account Executive",
+    "location": "Norman, OK, USA",
+    "text": "The process was straightforward, and the team was dependable throughout the engagement."
+  },
+  {
+    "id": "latest-client-review-977",
+    "name": "Esme Grant",
+    "position": "Digital Experience Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The final work was thoughtfully presented, and the team was receptive to our feedback."
+  },
+  {
+    "id": "latest-client-review-978",
+    "name": "Franklin Ward",
+    "position": "Administration Director",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team was professional and organized, and each stage was handled with care."
+  },
+  {
+    "id": "latest-client-review-979",
+    "name": "Bianca Brooks",
+    "position": "Retail Marketing Manager",
+    "location": "Norman, OK, USA",
+    "text": "The recommendations were practical and reflected a good understanding of our business."
+  },
+  {
+    "id": "latest-client-review-980",
+    "name": "Curtis Grant",
+    "position": "Senior Operations Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The engagement was smooth and well managed, with a consistent focus on quality."
+  },
+  {
+    "id": "latest-client-review-981",
+    "name": "Talia Carter",
+    "position": "Communications Strategist",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team helped us organize our message and present our ideas more effectively."
+  },
+  {
+    "id": "latest-client-review-982",
+    "name": "Andrew Brooks",
+    "position": "Information Technology Manager",
+    "location": "Norman, OK, USA",
+    "text": "Questions were answered clearly, and the team maintained a practical focus on our requirements."
+  },
+  {
+    "id": "latest-client-review-983",
+    "name": "Greta Grant",
+    "position": "Marketing Project Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The project was well coordinated, and the team incorporated feedback without disrupting the overall direction."
+  },
+  {
+    "id": "latest-client-review-984",
+    "name": "Russell Ward",
+    "position": "Business Services Director",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team delivered a professional experience and kept communication consistent throughout."
+  },
+  {
+    "id": "latest-client-review-985",
+    "name": "Felicity Carter",
+    "position": "Content Marketing Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team understood our preferred tone and created materials that were clear and well structured."
+  },
+  {
+    "id": "latest-client-review-986",
+    "name": "Trevor Brooks",
+    "position": "General Counsel",
+    "location": "Palm Coast, FL, USA",
+    "text": "The process was transparent and professional, with appropriate attention to our requirements."
+  },
+  {
+    "id": "latest-client-review-987",
+    "name": "Lydia Grant",
+    "position": "Customer Support Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was responsive and made sure our questions were addressed throughout the project."
+  },
+  {
+    "id": "latest-client-review-988",
+    "name": "Warren Ward",
+    "position": "Business Systems Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team's structured approach helped us manage the details and keep the work moving."
+  },
+  {
+    "id": "latest-client-review-989",
+    "name": "Daphne Carter",
+    "position": "Advertising Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The creative recommendations were thoughtful, and the final direction aligned with our objectives."
+  },
+  {
+    "id": "latest-client-review-990",
+    "name": "Jeremy Brooks",
+    "position": "Managing Partner",
+    "location": "Santa Clara, CA, USA",
+    "text": "The engagement was productive and professional, and the team delivered work that reflected our priorities."
+  },
+  {
+    "id": "latest-client-review-991",
+    "name": "Kendra Ellis",
+    "position": "E-commerce Program Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team brought structure to the project and delivered each component with care."
+  },
+  {
+    "id": "latest-client-review-992",
+    "name": "Simon Grant",
+    "position": "Sales Enablement Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The recommendations were useful and presented in a way that made them easy to apply."
+  },
+  {
+    "id": "latest-client-review-993",
+    "name": "Alina Brooks",
+    "position": "Senior Brand Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team listened to our direction and delivered work that felt consistent with our goals."
+  },
+  {
+    "id": "latest-client-review-994",
+    "name": "Bryce Ward",
+    "position": "Director of Administration",
+    "location": "Norman, OK, USA",
+    "text": "The project was handled efficiently, and the team kept the requirements organized."
+  },
+  {
+    "id": "latest-client-review-995",
+    "name": "Marissa Grant",
+    "position": "Digital Communications Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team responded positively to our feedback and made the necessary refinements."
+  },
+  {
+    "id": "latest-client-review-996",
+    "name": "Conrad Brooks",
+    "position": "Chief Operating Officer",
+    "location": "Santa Clara, CA, USA",
+    "text": "The work was handled professionally, and the team demonstrated consistent follow-through."
+  },
+  {
+    "id": "latest-client-review-997",
+    "name": "Elodie Carter",
+    "position": "Creative Project Manager",
+    "location": "Norman, OK, USA",
+    "text": "The collaboration was productive, and the final materials were presented with care."
+  },
+  {
+    "id": "latest-client-review-998",
+    "name": "Nathaniel Ward",
+    "position": "Business Development Executive",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team was knowledgeable and offered practical suggestions that supported our planning."
+  },
+  {
+    "id": "latest-client-review-999",
+    "name": "Willow Grant",
+    "position": "Customer Experience Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The service was thoughtful, and the team kept our needs in focus throughout the process."
+  },
+  {
+    "id": "latest-client-review-1000",
+    "name": "Derek Brooks",
+    "position": "Marketing Analytics Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team explained the information clearly and provided useful insights for our next steps."
+  },
+  {
+    "id": "latest-client-review-1001",
+    "name": "Holly Grant",
+    "position": "Executive Assistant",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The coordination was efficient, and the team made communication and scheduling easy."
+  },
+  {
+    "id": "latest-client-review-1002",
+    "name": "Lawrence Brooks",
+    "position": "Operations Consultant",
+    "location": "Santa Clara, CA, USA",
+    "text": "The process was logical and organized, and the recommendations were directly relevant to our needs."
+  },
+  {
+    "id": "latest-client-review-1003",
+    "name": "Beatrice Carter",
+    "position": "Content Director",
+    "location": "Norman, OK, USA",
+    "text": "The final materials were cohesive and well prepared, with careful attention to the details."
+  },
+  {
+    "id": "latest-client-review-1004",
+    "name": "Caleb Ward",
+    "position": "Regional Operations Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team was dependable and kept the project moving with regular updates."
+  },
+  {
+    "id": "latest-client-review-1005",
+    "name": "Mallory Grant",
+    "position": "Social Media Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The ideas were relevant to our audience, and the team remained flexible as the brief developed."
+  },
+  {
+    "id": "latest-client-review-1006",
+    "name": "Quentin Brooks",
+    "position": "Senior Finance Manager",
+    "location": "Norman, OK, USA",
+    "text": "The experience was professional, and the team provided clear information about the work."
+  },
+  {
+    "id": "latest-client-review-1007",
+    "name": "Annika Carter",
+    "position": "Product Marketing Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team understood our product goals and delivered work that supported our intended direction."
+  },
+  {
+    "id": "latest-client-review-1008",
+    "name": "Joel Grant",
+    "position": "Operations Analyst",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team provided the information we needed and made the process easy to follow."
+  },
+  {
+    "id": "latest-client-review-1009",
+    "name": "Sabrina Brooks",
+    "position": "Client Relations Director",
+    "location": "Norman, OK, USA",
+    "text": "The team was attentive and professional, and the final delivery addressed our expectations."
+  },
+  {
+    "id": "latest-client-review-1010",
+    "name": "Martin Ward",
+    "position": "Project Management Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The project was coordinated effectively, and the team kept the work on a steady path."
+  },
+  {
+    "id": "latest-client-review-1011",
+    "name": "Delaney Grant",
+    "position": "Digital Marketing Specialist",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The suggestions were practical and helped us understand where we could make improvements."
+  },
+  {
+    "id": "latest-client-review-1012",
+    "name": "Philip Brooks",
+    "position": "Chief Information Officer",
+    "location": "Norman, OK, USA",
+    "text": "The team planned carefully and explained the more complex details in a clear way."
+  },
+  {
+    "id": "latest-client-review-1013",
+    "name": "Mallory Carter",
+    "position": "Brand Communications Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The final work was consistent with our direction, and the team handled revisions professionally."
+  },
+  {
+    "id": "latest-client-review-1014",
+    "name": "Gideon Grant",
+    "position": "Commercial Operations Director",
+    "location": "Santa Clara, CA, USA",
+    "text": "The process was transparent and well managed, with clear ownership of each stage."
+  },
+  {
+    "id": "latest-client-review-1015",
+    "name": "Anya Brooks",
+    "position": "Customer Marketing Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team took time to understand our audience and shaped the work around our needs."
+  },
+  {
+    "id": "latest-client-review-1016",
+    "name": "Robert Ward",
+    "position": "Senior Procurement Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The engagement was handled professionally, and the team made the requirements easy to review."
+  },
+  {
+    "id": "latest-client-review-1017",
+    "name": "Cassidy Grant",
+    "position": "Communications Coordinator",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The process was collaborative, and the team made sure our feedback was considered."
+  },
+  {
+    "id": "latest-client-review-1018",
+    "name": "Henry Brooks",
+    "position": "Technology Director",
+    "location": "Norman, OK, USA",
+    "text": "The team demonstrated a good understanding of the technical requirements and communicated clearly."
+  },
+  {
+    "id": "latest-client-review-1019",
+    "name": "Celeste Carter",
+    "position": "Business Strategy Consultant",
+    "location": "Palm Harbor, FL, USA",
+    "text": "Their advice helped us organize our priorities and identify practical opportunities."
+  },
+  {
+    "id": "latest-client-review-1020",
+    "name": "Derek Grant",
+    "position": "Regional Marketing Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team was easy to work with and delivered a result that matched our expectations."
+  },
+  {
+    "id": "latest-client-review-1021",
+    "name": "Marlowe Brooks",
+    "position": "Senior Content Manager",
+    "location": "Norman, OK, USA",
+    "text": "The content was thoughtfully prepared, and the team responded constructively to our suggestions."
+  },
+  {
+    "id": "latest-client-review-1022",
+    "name": "Austin Ward",
+    "position": "Business Operations Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The work was organized and dependable, with a clear focus on the intended outcomes."
+  },
+  {
+    "id": "latest-client-review-1023",
+    "name": "Valerie Grant",
+    "position": "Public Relations Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team helped us communicate our ideas more clearly and kept the process professional."
+  },
+  {
+    "id": "latest-client-review-1024",
+    "name": "Jonah Brooks",
+    "position": "E-commerce Strategy Manager",
+    "location": "Norman, OK, USA",
+    "text": "The recommendations were relevant to our online operations and easy to consider for implementation."
+  },
+  {
+    "id": "latest-client-review-1025",
+    "name": "Alana Carter",
+    "position": "Senior Account Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team was thorough and responsive, and the work was delivered in a professional manner."
+  },
+  {
+    "id": "latest-client-review-1026",
+    "name": "Vincent Grant",
+    "position": "Corporate Development Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The discussions were productive, and the team provided practical ideas that supported our plans."
+  },
+  {
+    "id": "latest-client-review-1027",
+    "name": "Elise Brooks",
+    "position": "Marketing Communications Director",
+    "location": "Norman, OK, USA",
+    "text": "The team paid attention to our messaging and helped us create a more consistent presentation."
+  },
+  {
+    "id": "latest-client-review-1028",
+    "name": "Franklin Ward",
+    "position": "Senior Program Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The project was managed carefully, with clear milestones and helpful progress updates."
+  },
+  {
+    "id": "latest-client-review-1029",
+    "name": "Noelle Grant",
+    "position": "Digital Operations Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was proactive and made the process easy to manage from beginning to end."
+  },
+  {
+    "id": "latest-client-review-1030",
+    "name": "Raymond Brooks",
+    "position": "Sales Director",
+    "location": "Norman, OK, USA",
+    "text": "The work reflected a good understanding of our priorities and was delivered with professionalism."
+  },
+  {
+    "id": "latest-client-review-1031",
+    "name": "Gemma Carter",
+    "position": "Customer Insights Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team's questions helped us define our needs, and the resulting recommendations were useful."
+  },
+  {
+    "id": "latest-client-review-1032",
+    "name": "Russell Grant",
+    "position": "Chief Strategy Officer",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team helped turn broad objectives into a clearer and more actionable plan."
+  },
+  {
+    "id": "latest-client-review-1033",
+    "name": "Holly Brooks",
+    "position": "E-commerce Marketing Director",
+    "location": "Norman, OK, USA",
+    "text": "The recommendations reflected our customer priorities and provided a useful basis for improvement."
+  },
+  {
+    "id": "latest-client-review-1034",
+    "name": "Peter Ward",
+    "position": "Quality Assurance Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team checked the details carefully and showed a consistent commitment to quality."
+  },
+  {
+    "id": "latest-client-review-1035",
+    "name": "Bianca Grant",
+    "position": "Corporate Affairs Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The communication was respectful and timely, and the team handled our requirements carefully."
+  },
+  {
+    "id": "latest-client-review-1036",
+    "name": "Adrian Brooks",
+    "position": "Digital Transformation Director",
+    "location": "Norman, OK, USA",
+    "text": "The team approached the work thoughtfully and helped us identify realistic next steps."
+  },
+  {
+    "id": "latest-client-review-1037",
+    "name": "Laurel Carter",
+    "position": "Marketing Coordinator",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The process was easy to follow, and the team was helpful whenever we needed clarification."
+  },
+  {
+    "id": "latest-client-review-1038",
+    "name": "Mitchell Grant",
+    "position": "Senior Business Consultant",
+    "location": "Santa Clara, CA, USA",
+    "text": "The advice was practical and gave us a clearer way to evaluate our options."
+  },
+  {
+    "id": "latest-client-review-1039",
+    "name": "Serena Brooks",
+    "position": "Brand Development Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team understood the direction we wanted and helped us create a more consistent presentation."
+  },
+  {
+    "id": "latest-client-review-1040",
+    "name": "Curtis Ward",
+    "position": "Operations Vice President",
+    "location": "Palm Coast, FL, USA",
+    "text": "The project was managed efficiently, and the team maintained strong communication throughout."
+  },
+  {
+    "id": "latest-client-review-1041",
+    "name": "Nadia Grant",
+    "position": "Marketing Research Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team took time to understand our questions and delivered findings that were easy to evaluate."
+  },
+  {
+    "id": "latest-client-review-1042",
+    "name": "Thomas Brooks",
+    "position": "Executive Director",
+    "location": "Norman, OK, USA",
+    "text": "The collaboration was professional and productive, with clear communication at each stage."
+  },
+  {
+    "id": "latest-client-review-1043",
+    "name": "Keira Carter",
+    "position": "E-commerce Content Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The content was well structured and reflected the information and tone we wanted to convey."
+  },
+  {
+    "id": "latest-client-review-1044",
+    "name": "Warren Grant",
+    "position": "Senior IT Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team was methodical and responsive, and the technical requirements were handled with care."
+  },
+  {
+    "id": "latest-client-review-1045",
+    "name": "Delia Brooks",
+    "position": "Client Experience Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team listened to our needs and made sure the process remained organized and clear."
+  },
+  {
+    "id": "latest-client-review-1046",
+    "name": "Joel Ward",
+    "position": "Business Process Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The recommendations were actionable, and the overall engagement was efficient."
+  },
+  {
+    "id": "latest-client-review-1047",
+    "name": "Audrey Grant",
+    "position": "Communications Consultant",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team helped refine our message and made the final presentation more coherent."
+  },
+  {
+    "id": "latest-client-review-1048",
+    "name": "Gregory Brooks",
+    "position": "Senior Sales Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team maintained a professional approach and addressed our questions in a timely manner."
+  },
+  {
+    "id": "latest-client-review-1049",
+    "name": "Willa Carter",
+    "position": "Digital Brand Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The final work was consistent and well considered, and the revision process was straightforward."
+  },
+  {
+    "id": "latest-client-review-1050",
+    "name": "Patrick Grant",
+    "position": "Program Operations Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team coordinated the project effectively and kept the objectives in focus."
+  },
+  {
+    "id": "latest-client-review-1051",
+    "name": "Monica Brooks",
+    "position": "Vice President of Sales",
+    "location": "Norman, OK, USA",
+    "text": "The team provided useful direction and kept communication consistent throughout the engagement."
+  },
+  {
+    "id": "latest-client-review-1052",
+    "name": "Samuel Ward",
+    "position": "Product Operations Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The structured process helped us keep the work organized and address details early."
+  },
+  {
+    "id": "latest-client-review-1053",
+    "name": "Taryn Grant",
+    "position": "Creative Strategy Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The creative input was thoughtful, and the team remained open to refining ideas as needed."
+  },
+  {
+    "id": "latest-client-review-1054",
+    "name": "Lewis Brooks",
+    "position": "Financial Controller",
+    "location": "Norman, OK, USA",
+    "text": "The team communicated clearly and gave appropriate attention to the scope and requirements."
+  },
+  {
+    "id": "latest-client-review-1055",
+    "name": "Annelise Carter",
+    "position": "E-commerce Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The recommendations were relevant to our online operations and offered useful ideas for improvement."
+  },
+  {
+    "id": "latest-client-review-1056",
+    "name": "Martin Grant",
+    "position": "Regional Business Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team was professional and consistent, and the work was completed as discussed."
+  },
+  {
+    "id": "latest-client-review-1057",
+    "name": "Felicia Brooks",
+    "position": "Customer Engagement Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team took a thoughtful approach and made sure the work reflected our expectations."
+  },
+  {
+    "id": "latest-client-review-1058",
+    "name": "Andrew Ward",
+    "position": "Senior Project Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The delivery was coordinated well, with clear milestones and practical communication."
+  },
+  {
+    "id": "latest-client-review-1059",
+    "name": "Corinne Grant",
+    "position": "Digital Content Strategist",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The content direction was clear, and the team maintained consistency across the materials."
+  },
+  {
+    "id": "latest-client-review-1060",
+    "name": "Douglas Brooks",
+    "position": "Operations Executive",
+    "location": "Norman, OK, USA",
+    "text": "A dependable experience with professional communication and a clear focus on our objectives."
+  },
+  {
+    "id": "latest-client-review-1061",
+    "name": "Leona Carter",
+    "position": "Public Relations Specialist",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team was thoughtful and made it easy to exchange ideas and feedback."
+  },
+  {
+    "id": "latest-client-review-1062",
+    "name": "Stephen Ward",
+    "position": "Senior Product Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team's recommendations helped us prioritize improvements and clarify our next steps."
+  },
+  {
+    "id": "latest-client-review-1063",
+    "name": "Maribel Grant",
+    "position": "Marketing Services Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team was flexible and organized, and the final work reflected our goals."
+  },
+  {
+    "id": "latest-client-review-1064",
+    "name": "Gregory Brooks",
+    "position": "Business Development Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The discussions were productive, and the team offered practical suggestions for moving forward."
+  },
+  {
+    "id": "latest-client-review-1065",
+    "name": "Nadia Carter",
+    "position": "Customer Operations Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team kept communication clear and helped the project progress steadily."
+  },
+  {
+    "id": "latest-client-review-1066",
+    "name": "Philip Ward",
+    "position": "Technology Project Manager",
+    "location": "Norman, OK, USA",
+    "text": "The technical details were managed carefully, and the final delivery met our requirements."
+  },
+  {
+    "id": "latest-client-review-1067",
+    "name": "Celia Grant",
+    "position": "Brand Communications Specialist",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The collaboration was constructive, and the finished work was clear and professional."
+  },
+  {
+    "id": "latest-client-review-1068",
+    "name": "Marcus Brooks",
+    "position": "Business Operations Executive",
+    "location": "Santa Clara, CA, USA",
+    "text": "The process was well structured, with clear responsibilities and a practical approach to delivery."
+  },
+  {
+    "id": "latest-client-review-1069",
+    "name": "Holly Carter",
+    "position": "Digital Campaign Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team understood our campaign goals and offered useful ideas for strengthening the approach."
+  },
+  {
+    "id": "latest-client-review-1070",
+    "name": "Daniel Grant",
+    "position": "Senior Account Manager",
+    "location": "Palm Coast, FL, USA",
+    "text": "The service was reliable, and the team handled each request professionally."
+  },
+  {
+    "id": "latest-client-review-1071",
+    "name": "Serena Ward",
+    "position": "E-commerce Growth Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The recommendations gave us a clearer perspective on possible improvements to the customer journey."
+  },
+  {
+    "id": "latest-client-review-1072",
+    "name": "Frederick Brooks",
+    "position": "Corporate Operations Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team maintained a consistent workflow and made the engagement straightforward."
+  },
+  {
+    "id": "latest-client-review-1073",
+    "name": "Alisha Grant",
+    "position": "Content Operations Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The materials were organized and easy to review, and the team was responsive throughout."
+  },
+  {
+    "id": "latest-client-review-1074",
+    "name": "Raymond Ward",
+    "position": "Senior Strategy Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team's perspective helped us organize our thinking and choose practical next steps."
+  },
+  {
+    "id": "latest-client-review-1075",
+    "name": "Maren Brooks",
+    "position": "Client Success Manager",
+    "location": "Norman, OK, USA",
+    "text": "The experience was positive, with clear communication and attention to our expectations."
+  },
+  {
+    "id": "latest-client-review-1076",
+    "name": "Jonathan Grant",
+    "position": "Digital Project Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The project was delivered in an organized way, with careful attention to the details."
+  },
+  {
+    "id": "latest-client-review-1077",
+    "name": "Vanessa Carter",
+    "position": "Marketing Strategy Consultant",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team helped us clarify our direction and provided suggestions we could realistically implement."
+  },
+  {
+    "id": "latest-client-review-1078",
+    "name": "Christopher Ward",
+    "position": "Operations Manager",
+    "location": "Norman, OK, USA",
+    "text": "The work was completed efficiently, and the team was dependable from planning through delivery."
+  },
+  {
+    "id": "latest-client-review-1079",
+    "name": "Bridget Grant",
+    "position": "Communications Director",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team understood our message and presented the final work in a clear and cohesive way."
+  },
+  {
+    "id": "latest-client-review-1080",
+    "name": "Lawrence Brooks",
+    "position": "Chief Executive Officer",
+    "location": "Santa Clara, CA, USA",
+    "text": "The experience was productive and professional, with good judgment and consistent follow-through."
+  },
+  {
+    "id": "latest-client-review-1081",
+    "name": "Simone Carter",
+    "position": "E-commerce Project Manager",
+    "location": "Norman, OK, USA",
+    "text": "The team organized the work well and made sure our priorities were reflected in the delivery."
+  },
+  {
+    "id": "latest-client-review-1082",
+    "name": "Bradley Grant",
+    "position": "Sales Operations Director",
+    "location": "Palm Coast, FL, USA",
+    "text": "The team's structured approach made communication clear and helped us maintain progress."
+  },
+  {
+    "id": "latest-client-review-1083",
+    "name": "Paige Brooks",
+    "position": "Digital Marketing Director",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The work aligned with our objectives, and the team handled feedback constructively."
+  },
+  {
+    "id": "latest-client-review-1084",
+    "name": "Anthony Ward",
+    "position": "Senior Business Manager",
+    "location": "Norman, OK, USA",
+    "text": "The process was smooth and well managed, and the team delivered on the agreed commitments."
+  },
+  {
+    "id": "latest-client-review-1085",
+    "name": "Miriam Grant",
+    "position": "Corporate Communications Manager",
+    "location": "Palm Harbor, FL, USA",
+    "text": "The team's communication was clear, and the final work reflected the requirements we shared."
+  },
+  {
+    "id": "latest-client-review-1086",
+    "name": "Edward Brooks",
+    "position": "Information Security Manager",
+    "location": "Santa Clara, CA, USA",
+    "text": "The team demonstrated professionalism and careful attention to the details of our project."
+  },
+  {
+    "id": "latest-client-review-1087",
+    "name": "Rosalie Carter",
+    "position": "Customer Marketing Director",
+    "location": "Norman, OK, USA",
+    "text": "Their input helped us better understand our audience and strengthen the direction of our work."
+  },
+  {
+    "id": "latest-client-review-1088",
+    "name": "Matthew Grant",
+    "position": "Senior Operations Consultant",
+    "location": "Palm Coast, FL, USA",
+    "text": "The engagement was efficient and well coordinated, with a practical focus on our priorities."
+  },
+  {
+    "id": "latest-client-review-1089",
+    "name": "Elaine Brooks",
+    "position": "Brand Marketing Manager",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was thoughtful and responsive, and the final work was delivered with care."
+  },
+  {
+    "id": "latest-client-review-1090",
+    "name": "Victor Ward",
+    "position": "Business Transformation Director",
+    "location": "Norman, OK, USA",
+    "text": "The process helped us bring structure to our plans and move forward with a clearer sense of direction."
+  }
 ];
