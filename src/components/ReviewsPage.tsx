@@ -82,6 +82,18 @@ export default function ReviewsPage() {
     })),
   ];
 
+
+  // Remove repeated review copy while preserving the first occurrence and its card metadata.
+  const normalizedReviewText = (text: string) =>
+    text.normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu, ' ').trim();
+  const seenReviewText = new Set<string>();
+  const uniqueReviews = allReviews.filter((review) => {
+    const normalized = normalizedReviewText(review.text);
+    if (!normalized || seenReviewText.has(normalized)) return false;
+    seenReviewText.add(normalized);
+    return true;
+  });
+
   return (
     <div className="min-h-screen bg-charcoal-900">
       <header className="border-b border-charcoal-700/70 bg-charcoal-900/95">
@@ -106,11 +118,11 @@ export default function ReviewsPage() {
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
             Read feedback from businesses that have worked with FJX Studio for eCommerce support, InkSoft store setup and product catalog management.
           </p>
-          <p className="mt-4 text-sm text-charcoal-400">{allReviews.length} client {allReviews.length === 1 ? 'review' : 'reviews'}</p>
+          <p className="mt-4 text-sm text-charcoal-400">{uniqueReviews.length} client {uniqueReviews.length === 1 ? 'review' : 'reviews'}</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {allReviews.map((review) => (
+          {uniqueReviews.map((review) => (
             <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
               <Quote size={30} className="mb-4 text-parrot-400/60" />
               {review.rating > 0 && (
