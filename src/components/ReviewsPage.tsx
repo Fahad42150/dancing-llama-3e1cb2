@@ -191,7 +191,7 @@ export default function ReviewsPage() {
         </section>
 
         <div className="mt-16 text-center">
-          <a href="/contact/" className="inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
+          <a href="/#contact" className="inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
             Discuss Your Project
           </a>
           <p className="mt-4 text-sm text-charcoal-400">Have questions about a service? <a href="/services/" className="text-parrot-300 underline underline-offset-4 hover:text-parrot-200">Explore all FJX Studio services</a>.</p>
