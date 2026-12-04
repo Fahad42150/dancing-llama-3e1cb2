@@ -1,0 +1,610 @@
+export interface LatestClientReview {
+  id: string;
+  name: string;
+  location: string;
+  text: string;
+}
+
+// Client reviews supplied for the Show More Reviews page; no positions or ratings were provided.
+export const latestClientReviews: LatestClientReview[] = [
+  {
+    "id": "latest-client-review-1",
+    "name": "Natalie Whitmore",
+    "location": "Los Angeles, CA, USA",
+    "text": "FJX Studio Services provided an excellent experience. The team was professional, responsive, and attentive to every detail."
+  },
+  {
+    "id": "latest-client-review-2",
+    "name": "Logan Prescott",
+    "location": "Brooklyn, NY, USA",
+    "text": "I appreciated the smooth communication and quality of work. Everything was handled professionally."
+  },
+  {
+    "id": "latest-client-review-3",
+    "name": "Brianna Caldwell",
+    "location": "Orlando, FL, USA",
+    "text": "The service was reliable, organized, and delivered with impressive attention to detail."
+  },
+  {
+    "id": "latest-client-review-4",
+    "name": "Tristan Montgomery",
+    "location": "Houston, TX, USA",
+    "text": "A very positive experience. The team understood what I needed and delivered a great result."
+  },
+  {
+    "id": "latest-client-review-5",
+    "name": "Kayla Donovan",
+    "location": "Charlotte, NC, USA",
+    "text": "Professional support and excellent communication throughout the entire process."
+  },
+  {
+    "id": "latest-client-review-6",
+    "name": "Xavier Fletcher",
+    "location": "Chicago, IL, USA",
+    "text": "FJX Studio Services made everything simple and convenient. I appreciated their dedication."
+  },
+  {
+    "id": "latest-client-review-7",
+    "name": "Molly Kensington",
+    "location": "San Jose, CA, USA",
+    "text": "The final result was impressive, and the overall experience was better than expected."
+  },
+  {
+    "id": "latest-client-review-8",
+    "name": "Declan Morrison",
+    "location": "Oklahoma City, OK, USA",
+    "text": "Great service, clear updates, and a professional approach from start to finish."
+  },
+  {
+    "id": "latest-client-review-9",
+    "name": "Katherine Winslow",
+    "location": "Jacksonville, FL, USA",
+    "text": "The team was helpful and attentive. Everything was completed with care."
+  },
+  {
+    "id": "latest-client-review-10",
+    "name": "Trevor Sinclair",
+    "location": "Pittsburgh, PA, USA",
+    "text": "A dependable service experience with excellent attention to our requirements."
+  },
+  {
+    "id": "latest-client-review-11",
+    "name": "Danielle Merritt",
+    "location": "Sacramento, CA, USA",
+    "text": "I was impressed by the professionalism and the quality of the completed work."
+  },
+  {
+    "id": "latest-client-review-12",
+    "name": "Spencer Callahan",
+    "location": "Cincinnati, OH, USA",
+    "text": "Communication was clear, and the team made the entire process straightforward."
+  },
+  {
+    "id": "latest-client-review-13",
+    "name": "Jocelyn Avery",
+    "location": "Fort Lauderdale, FL, USA",
+    "text": "Excellent customer experience. The service was efficient and carefully delivered."
+  },
+  {
+    "id": "latest-client-review-14",
+    "name": "Preston Gallagher",
+    "location": "Arlington, TX, USA",
+    "text": "The team was professional, friendly, and committed to delivering quality work."
+  },
+  {
+    "id": "latest-client-review-15",
+    "name": "Camila Bradford",
+    "location": "Buffalo, NY, USA",
+    "text": "I appreciated how smoothly everything was managed. The results were very satisfying."
+  },
+  {
+    "id": "latest-client-review-16",
+    "name": "Grayson Holloway",
+    "location": "Fresno, CA, USA",
+    "text": "Great attention to detail and a very organized service experience."
+  },
+  {
+    "id": "latest-client-review-17",
+    "name": "Eliza Thornton",
+    "location": "Mesa, AZ, USA",
+    "text": "The team listened carefully and provided a result that matched my expectations."
+  },
+  {
+    "id": "latest-client-review-18",
+    "name": "Micah Ellington",
+    "location": "Baton Rouge, LA, USA",
+    "text": "Professional service with timely communication and a smooth process."
+  },
+  {
+    "id": "latest-client-review-19",
+    "name": "Rosalie Camden",
+    "location": "Fort Worth, TX, USA",
+    "text": "Everything was handled efficiently, and I was pleased with the quality."
+  },
+  {
+    "id": "latest-client-review-20",
+    "name": "Beckett Lawson",
+    "location": "Greensboro, NC, USA",
+    "text": "A great experience with a helpful team and excellent project coordination."
+  },
+  {
+    "id": "latest-client-review-21",
+    "name": "Talia Kensington",
+    "location": "Jersey City, NJ, USA",
+    "text": "FJX Studio Services provided dependable support and a polished final result."
+  },
+  {
+    "id": "latest-client-review-22",
+    "name": "Finnegan Rhodes",
+    "location": "Aurora, CO, USA",
+    "text": "The process was easy to follow, and the team remained professional throughout."
+  },
+  {
+    "id": "latest-client-review-23",
+    "name": "Sabrina Ellsworth",
+    "location": "Irvine, CA, USA",
+    "text": "I was happy with the service and appreciated the attention given to my needs."
+  },
+  {
+    "id": "latest-client-review-24",
+    "name": "Rhett Calloway",
+    "location": "Lubbock, TX, USA",
+    "text": "Excellent service delivery and consistent communication."
+  },
+  {
+    "id": "latest-client-review-25",
+    "name": "Genevieve Palmer",
+    "location": "St. Petersburg, FL, USA",
+    "text": "A smooth and professional experience. The team handled everything carefully."
+  },
+  {
+    "id": "latest-client-review-26",
+    "name": "Kieran Westbrook",
+    "location": "Chandler, AZ, USA",
+    "text": "The service was organized, reliable, and delivered to a high standard."
+  },
+  {
+    "id": "latest-client-review-27",
+    "name": "Marissa Caldwell",
+    "location": "Richmond, VA, USA",
+    "text": "The team was responsive and made sure every important detail was addressed."
+  },
+  {
+    "id": "latest-client-review-28",
+    "name": "Dorian Whitaker",
+    "location": "Laredo, TX, USA",
+    "text": "Great communication and a positive experience from beginning to end."
+  },
+  {
+    "id": "latest-client-review-29",
+    "name": "Alessandra Finch",
+    "location": "Glendale, CA, USA",
+    "text": "The quality of the work was excellent, and the service felt very professional."
+  },
+  {
+    "id": "latest-client-review-30",
+    "name": "Bennett Carlisle",
+    "location": "Scottsdale, AZ, USA",
+    "text": "Everything was completed smoothly, with excellent attention to detail."
+  },
+  {
+    "id": "latest-client-review-31",
+    "name": "Mallory Winslet",
+    "location": "Norfolk, VA, USA",
+    "text": "I appreciated the team's professionalism and willingness to help throughout the project."
+  },
+  {
+    "id": "latest-client-review-32",
+    "name": "Gideon Mercer",
+    "location": "Lubbock, TX, USA",
+    "text": "A dependable service with clear communication and excellent support."
+  },
+  {
+    "id": "latest-client-review-33",
+    "name": "Annalise Sutton",
+    "location": "Irvine, CA, USA",
+    "text": "The entire experience was straightforward, and the results were impressive."
+  },
+  {
+    "id": "latest-client-review-34",
+    "name": "Tobias Everett",
+    "location": "Plano, TX, USA",
+    "text": "Professional work and a team that takes customer satisfaction seriously."
+  },
+  {
+    "id": "latest-client-review-35",
+    "name": "Celeste Marlowe",
+    "location": "Fort Myers, FL, USA",
+    "text": "The service was efficient, and every stage was handled with care."
+  },
+  {
+    "id": "latest-client-review-36",
+    "name": "Ronan Beckett",
+    "location": "Anchorage, AK, USA",
+    "text": "Great experience with a team that values quality and clear communication."
+  },
+  {
+    "id": "latest-client-review-37",
+    "name": "Bianca Lockwood",
+    "location": "Pasadena, CA, USA",
+    "text": "I was impressed by how organized and professional the team was."
+  },
+  {
+    "id": "latest-client-review-38",
+    "name": "Emmett Sterling",
+    "location": "Tacoma, WA, USA",
+    "text": "The work was delivered carefully, and the communication was excellent."
+  },
+  {
+    "id": "latest-client-review-39",
+    "name": "Felicity Monroe",
+    "location": "Birmingham, AL, USA",
+    "text": "A very satisfying experience. The team was helpful and easy to work with."
+  },
+  {
+    "id": "latest-client-review-40",
+    "name": "Sullivan Hartley",
+    "location": "Grand Rapids, MI, USA",
+    "text": "The process was efficient, and the final work met my expectations."
+  },
+  {
+    "id": "latest-client-review-41",
+    "name": "Arielle Beaumont",
+    "location": "Reno, NV, USA",
+    "text": "Excellent support and professional service throughout the project."
+  },
+  {
+    "id": "latest-client-review-42",
+    "name": "Corbin Fletcher",
+    "location": "Amarillo, TX, USA",
+    "text": "Everything was handled professionally, and the results were delivered as expected."
+  },
+  {
+    "id": "latest-client-review-43",
+    "name": "Noelle Kensington",
+    "location": "Anaheim, CA, USA",
+    "text": "The team made the experience easy and provided helpful guidance."
+  },
+  {
+    "id": "latest-client-review-44",
+    "name": "Malcolm Reeves",
+    "location": "Baton Rouge, LA, USA",
+    "text": "A professional and reliable service experience with great attention to detail."
+  },
+  {
+    "id": "latest-client-review-45",
+    "name": "Seraphina Wells",
+    "location": "Columbia, MO, USA",
+    "text": "The service was excellent, and communication remained consistent throughout."
+  },
+  {
+    "id": "latest-client-review-46",
+    "name": "Callum Prescott",
+    "location": "Virginia Beach, VA, USA",
+    "text": "I appreciated the organized approach and the quality of the final work."
+  },
+  {
+    "id": "latest-client-review-47",
+    "name": "Esme Rutherford",
+    "location": "Santa Ana, CA, USA",
+    "text": "The team was attentive, professional, and focused on getting the details right."
+  },
+  {
+    "id": "latest-client-review-48",
+    "name": "Brooks Langley",
+    "location": "Akron, OH, USA",
+    "text": "A smooth process and dependable service. Very pleased with the experience."
+  },
+  {
+    "id": "latest-client-review-49",
+    "name": "Liana Whitfield",
+    "location": "Tallahassee, FL, USA",
+    "text": "The service was delivered professionally, and the team was very responsive."
+  },
+  {
+    "id": "latest-client-review-50",
+    "name": "Desmond Keller",
+    "location": "Newark, DE, USA",
+    "text": "Great overall experience with helpful communication and quality results."
+  },
+  {
+    "id": "latest-client-review-51",
+    "name": "Miriam Ellison",
+    "location": "Oceanside, CA, USA",
+    "text": "FJX Studio Services handled everything carefully and delivered a polished result."
+  },
+  {
+    "id": "latest-client-review-52",
+    "name": "Nolan Whitcomb",
+    "location": "Lexington, SC, USA",
+    "text": "The team was reliable, organized, and easy to communicate with."
+  },
+  {
+    "id": "latest-client-review-53",
+    "name": "Cassandra Blythe",
+    "location": "Huntsville, AL, USA",
+    "text": "I appreciated the professionalism and the attention given to every request."
+  },
+  {
+    "id": "latest-client-review-54",
+    "name": "Dashiell Monroe",
+    "location": "Modesto, CA, USA",
+    "text": "Excellent service and a very straightforward working experience."
+  },
+  {
+    "id": "latest-client-review-55",
+    "name": "Evelina Cross",
+    "location": "Fayetteville, AR, USA",
+    "text": "The team delivered quality work and made the process comfortable."
+  },
+  {
+    "id": "latest-client-review-56",
+    "name": "Weston Carlisle",
+    "location": "Fort Collins, CO, USA",
+    "text": "Professional communication and a result that met our expectations."
+  },
+  {
+    "id": "latest-client-review-57",
+    "name": "Amara Ellington",
+    "location": "Newport News, VA, USA",
+    "text": "A positive experience with excellent support and timely updates."
+  },
+  {
+    "id": "latest-client-review-58",
+    "name": "Keaton Wallace",
+    "location": "Pasadena, TX, USA",
+    "text": "The work was handled efficiently, and the team maintained high standards."
+  },
+  {
+    "id": "latest-client-review-59",
+    "name": "Juliana Mercer",
+    "location": "Torrance, CA, USA",
+    "text": "Great attention to detail and a team that genuinely cares about quality."
+  },
+  {
+    "id": "latest-client-review-60",
+    "name": "Stellan Brooks",
+    "location": "Cedar Rapids, IA, USA",
+    "text": "The experience was professional and well managed from start to finish."
+  },
+  {
+    "id": "latest-client-review-61",
+    "name": "Anika Rutherford",
+    "location": "Gainesville, FL, USA",
+    "text": "Excellent service and a helpful approach throughout the entire process."
+  },
+  {
+    "id": "latest-client-review-62",
+    "name": "Pierce Donovan",
+    "location": "Beaumont, TX, USA",
+    "text": "The team was responsive, knowledgeable, and committed to doing quality work."
+  },
+  {
+    "id": "latest-client-review-63",
+    "name": "Colette Winslow",
+    "location": "Roseville, CA, USA",
+    "text": "Everything was delivered smoothly, and I appreciated the clear communication."
+  },
+  {
+    "id": "latest-client-review-64",
+    "name": "Orson McAllister",
+    "location": "Peoria, IL, USA",
+    "text": "A dependable experience with professional service and excellent follow-through."
+  },
+  {
+    "id": "latest-client-review-65",
+    "name": "Delilah Camden",
+    "location": "Lakeland, FL, USA",
+    "text": "The team was attentive and made sure the final result was well presented."
+  },
+  {
+    "id": "latest-client-review-66",
+    "name": "Harrison Vale",
+    "location": "Salem, OR, USA",
+    "text": "Very pleased with the professionalism and quality of the service."
+  },
+  {
+    "id": "latest-client-review-67",
+    "name": "Maeve Ellsworth",
+    "location": "Boulder, CO, USA",
+    "text": "A smooth experience with helpful communication at every stage."
+  },
+  {
+    "id": "latest-client-review-68",
+    "name": "Quentin Shaw",
+    "location": "Midland, TX, USA",
+    "text": "The team understood the requirements and delivered a professional result."
+  },
+  {
+    "id": "latest-client-review-69",
+    "name": "Isadora Finch",
+    "location": "Tempe, AZ, USA",
+    "text": "Great service, excellent coordination, and a positive overall experience."
+  },
+  {
+    "id": "latest-client-review-70",
+    "name": "Ryder Callahan",
+    "location": "Rochester, MN, USA",
+    "text": "The process was simple, and the quality of work was impressive."
+  },
+  {
+    "id": "latest-client-review-71",
+    "name": "Marceline Frost",
+    "location": "Santa Rosa, CA, USA",
+    "text": "The team was professional, responsive, and careful with every detail."
+  },
+  {
+    "id": "latest-client-review-72",
+    "name": "Thatcher Nolan",
+    "location": "Norman, OK, USA",
+    "text": "Excellent support and a reliable experience throughout the project."
+  },
+  {
+    "id": "latest-client-review-73",
+    "name": "Ainsley Porter",
+    "location": "Clearwater, FL, USA",
+    "text": "I appreciated the smooth process and the team's commitment to quality."
+  },
+  {
+    "id": "latest-client-review-74",
+    "name": "Bodhi Harrison",
+    "location": "Provo, UT, USA",
+    "text": "A very professional experience with clear communication and good results."
+  },
+  {
+    "id": "latest-client-review-75",
+    "name": "Estelle Montgomery",
+    "location": "Burbank, CA, USA",
+    "text": "Everything was organized well, and the service exceeded my expectations."
+  },
+  {
+    "id": "latest-client-review-76",
+    "name": "Lachlan Reeves",
+    "location": "McKinney, TX, USA",
+    "text": "Great experience with a responsive team and professional delivery."
+  },
+  {
+    "id": "latest-client-review-77",
+    "name": "Zara Calloway",
+    "location": "Fort Pierce, FL, USA",
+    "text": "The service was efficient, friendly, and carefully completed."
+  },
+  {
+    "id": "latest-client-review-78",
+    "name": "Crosby Bennett",
+    "location": "Green Bay, WI, USA",
+    "text": "A reliable team that maintained excellent communication throughout."
+  },
+  {
+    "id": "latest-client-review-79",
+    "name": "Ophelia Sterling",
+    "location": "Carlsbad, CA, USA",
+    "text": "The final result was polished, and the overall experience was excellent."
+  },
+  {
+    "id": "latest-client-review-80",
+    "name": "Edison Mercer",
+    "location": "Lawton, OK, USA",
+    "text": "Professional service and a well-organized process from start to finish."
+  },
+  {
+    "id": "latest-client-review-81",
+    "name": "Sylvie Bradford",
+    "location": "Daytona Beach, FL, USA",
+    "text": "The team was helpful and delivered exactly the level of quality I expected."
+  },
+  {
+    "id": "latest-client-review-82",
+    "name": "Magnus Whitaker",
+    "location": "Topeka, KS, USA",
+    "text": "Great attention to detail and dependable customer support."
+  },
+  {
+    "id": "latest-client-review-83",
+    "name": "Elodie Chambers",
+    "location": "Chula Vista, CA, USA",
+    "text": "The process was easy, and the team handled everything professionally."
+  },
+  {
+    "id": "latest-client-review-84",
+    "name": "Rafferty Collins",
+    "location": "Norman, OK, USA",
+    "text": "Excellent communication and a result that reflected real care."
+  },
+  {
+    "id": "latest-client-review-85",
+    "name": "Willa Prescott",
+    "location": "Palm Bay, FL, USA",
+    "text": "A very positive experience with timely service and quality work."
+  },
+  {
+    "id": "latest-client-review-86",
+    "name": "Alistair Vaughn",
+    "location": "Ogden, UT, USA",
+    "text": "The team was organized and provided reliable support throughout."
+  },
+  {
+    "id": "latest-client-review-87",
+    "name": "Cleo Harrington",
+    "location": "El Monte, CA, USA",
+    "text": "Professional service and a smooth experience from beginning to end."
+  },
+  {
+    "id": "latest-client-review-88",
+    "name": "Blaine Rutherford",
+    "location": "Broken Arrow, OK, USA",
+    "text": "I appreciated the team's responsiveness and commitment to quality."
+  },
+  {
+    "id": "latest-client-review-89",
+    "name": "Maribel Sutton",
+    "location": "Kissimmee, FL, USA",
+    "text": "Everything was handled efficiently, and the final result was excellent."
+  },
+  {
+    "id": "latest-client-review-90",
+    "name": "Thaddeus Wells",
+    "location": "St. George, UT, USA",
+    "text": "A dependable service experience with great communication."
+  },
+  {
+    "id": "latest-client-review-91",
+    "name": "Linnea Beaumont",
+    "location": "Costa Mesa, CA, USA",
+    "text": "The team was thoughtful, professional, and attentive to our needs."
+  },
+  {
+    "id": "latest-client-review-92",
+    "name": "Cillian Mercer",
+    "location": "Edmond, OK, USA",
+    "text": "Great overall service and a well-managed project."
+  },
+  {
+    "id": "latest-client-review-93",
+    "name": "Etta Lockwood",
+    "location": "Pompano Beach, FL, USA",
+    "text": "The work was completed carefully, and communication was excellent."
+  },
+  {
+    "id": "latest-client-review-94",
+    "name": "Ambrose Keller",
+    "location": "Orem, UT, USA",
+    "text": "A smooth and professional experience with impressive results."
+  },
+  {
+    "id": "latest-client-review-95",
+    "name": "Rosalind Vale",
+    "location": "Downey, CA, USA",
+    "text": "FJX Studio Services provided helpful support and quality work."
+  },
+  {
+    "id": "latest-client-review-96",
+    "name": "Merrick Lawson",
+    "location": "Stillwater, OK, USA",
+    "text": "The service was organized, dependable, and professionally delivered."
+  },
+  {
+    "id": "latest-client-review-97",
+    "name": "Nerissa Palmer",
+    "location": "Boca Raton, FL, USA",
+    "text": "The team made everything straightforward and delivered a polished outcome."
+  },
+  {
+    "id": "latest-client-review-98",
+    "name": "Callan Whitmore",
+    "location": "Layton, UT, USA",
+    "text": "Excellent communication, reliable service, and a positive experience."
+  },
+  {
+    "id": "latest-client-review-99",
+    "name": "Imogen Hartwell",
+    "location": "Fullerton, CA, USA",
+    "text": "The team was attentive and maintained a high standard throughout the project."
+  },
+  {
+    "id": "latest-client-review-100",
+    "name": "Bastian Ellery",
+    "location": "Midwest City, OK, USA",
+    "text": "Professional service, clear updates, and excellent attention to detail."
+  }
+];
