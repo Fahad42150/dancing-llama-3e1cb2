@@ -3437,5 +3437,40 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "company": "",
     "location": "San Jose, CA, USA",
     "text": "FJX Studio has been a great partner for daily VA support. Their team is responsive, organized, and helpful with a wide range of administrative tasks."
+  },
+  {
+    "id": "supplied-review-391",
+    "name": "Aubrey Lawson",
+    "company": "",
+    "location": "Austin, TX, USA",
+    "text": "I needed help updating my Shopify products, and having a VA take care of the work has made things so much easier. I can now spend more time growing my business."
+  },
+  {
+    "id": "supplied-review-392",
+    "name": "Brianna Ellis",
+    "company": "",
+    "location": "Miami, FL, USA",
+    "text": "My WooCommerce store needed regular attention, but I couldn't manage everything myself. Their VA helps me keep product information updated and saves me a lot of time."
+  },
+  {
+    "id": "supplied-review-393",
+    "name": "Cecilia Ward",
+    "company": "",
+    "location": "Denver, CO, USA",
+    "text": "I used to spend hours fixing product listings on Amazon. Now my VA helps me manage the catalog and keep things organized. It's been a big help."
+  },
+  {
+    "id": "supplied-review-394",
+    "name": "Daphne Rivera",
+    "company": "",
+    "location": "Seattle, WA, USA",
+    "text": "I am happy with the help I receive for my eBay store. My VA takes care of listing changes and other small tasks that used to take up my entire afternoon."
+  },
+  {
+    "id": "supplied-review-395",
+    "name": "Eloise Griffin",
+    "company": "",
+    "location": "Dallas, TX, USA",
+    "text": "Managing my Etsy shop is easier now that I have a VA helping with product descriptions, tags, and new listings. I really appreciate the extra support."
   }
 ];
