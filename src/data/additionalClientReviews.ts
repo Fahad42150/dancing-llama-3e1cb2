@@ -3044,7 +3044,7 @@ export const additionalClientReviews: AdditionalClientReview[] = [
     "name": "Noelle Harrington",
     "company": "",
     "location": "Suffolk, VA, USA",
-    "text": "Theirs virtual assistant service helped me manage several tasks at once. From online research to data entry, the support has been very helpful."
+    "text": "Their virtual assistant service helped me manage several tasks at once. From online research to data entry, the support has been very helpful."
   },
   {
     "id": "supplied-review-335",
