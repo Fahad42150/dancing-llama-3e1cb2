@@ -1415,7 +1415,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-216",
-    "name": "Talia Kensington",
+    "name": "Talia Merrick",
     "position": "Communications Director",
     "location": "Boston, MA, USA",
     "text": "The collaboration was productive, and the final deliverables were handled with care."
@@ -1485,7 +1485,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-226",
-    "name": "Beatrice Langston",
+    "name": "Beatrice Rowan",
     "position": "Retail Manager",
     "location": "Houston, TX, USA",
     "text": "The team was attentive, easy to coordinate with, and focused on getting the details right."
@@ -6260,7 +6260,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-908",
-    "name": "Everett Brooks",
+    "name": "Holly Sinclair",
     "position": "IT Director",
     "location": "Santa Fe, NM, USA",
     "text": "The team approached the technical work carefully and maintained clear communication throughout."
@@ -6442,7 +6442,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-934",
-    "name": "Landon Brooks",
+    "name": "Nolan Whitaker",
     "position": "Marketing Operations Director",
     "location": "Overland Park, KS, USA",
     "text": "The project was managed well, and the team maintained a consistent focus on the objectives."
@@ -6554,7 +6554,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-950",
-    "name": "Wesley Carter",
+    "name": "Franklin Mercer",
     "position": "Service Delivery Manager",
     "location": "Palm Coast, FL, USA",
     "text": "The work was delivered reliably, and the team remained attentive to the agreed requirements."
@@ -6813,7 +6813,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-987",
-    "name": "Lydia Grant",
+    "name": "Landon Pierce",
     "position": "Customer Support Director",
     "location": "Santa Rosa, CA, USA",
     "text": "The team was responsive and made sure our questions were addressed throughout the project."
@@ -6932,7 +6932,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1004",
-    "name": "Caleb Ward",
+    "name": "Everett Lawson",
     "position": "Regional Operations Manager",
     "location": "Palm Coast, FL, USA",
     "text": "The team was dependable and kept the project moving with regular updates."
@@ -7100,7 +7100,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1028",
-    "name": "Franklin Ward",
+    "name": "Willa Bennett",
     "position": "Senior Program Manager",
     "location": "Palm Coast, FL, USA",
     "text": "The project was managed carefully, with clear milestones and helpful progress updates."
@@ -7170,7 +7170,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1038",
-    "name": "Mitchell Grant",
+    "name": "Caleb Donovan",
     "position": "Senior Business Consultant",
     "location": "Santa Clara, CA, USA",
     "text": "The advice was practical and gave us a clearer way to evaluate our options."
@@ -7219,7 +7219,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1045",
-    "name": "Delia Brooks",
+    "name": "Wesley Hawthorne",
     "position": "Client Experience Manager",
     "location": "Norman, OK, USA",
     "text": "The team listened to our needs and made sure the process remained organized and clear."
@@ -7247,14 +7247,14 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1049",
-    "name": "Willa Carter",
+    "name": "Wesley Calloway",
     "position": "Digital Brand Manager",
     "location": "Palm Harbor, FL, USA",
     "text": "The final work was consistent and well considered, and the revision process was straightforward."
   },
   {
     "id": "latest-client-review-1050",
-    "name": "Patrick Grant",
+    "name": "Lydia Monroe",
     "position": "Program Operations Manager",
     "location": "Santa Clara, CA, USA",
     "text": "The team coordinated the project effectively and kept the objectives in focus."
@@ -7352,7 +7352,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1064",
-    "name": "Gregory Brooks",
+    "name": "Patrick Ellison",
     "position": "Business Development Director",
     "location": "Palm Coast, FL, USA",
     "text": "The discussions were productive, and the team offered practical suggestions for moving forward."
@@ -7464,7 +7464,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1080",
-    "name": "Lawrence Brooks",
+    "name": "Delia Sutton",
     "position": "Chief Executive Officer",
     "location": "Santa Clara, CA, USA",
     "text": "The experience was productive and professional, with good judgment and consistent follow-through."
@@ -7577,7 +7577,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1096",
-    "name": "Nolan Pierce",
+    "name": "Mitchell Avery-2",
     "position": "Chief Operating Officer",
     "location": "Tampa, FL, USA",
     "text": "The work was completed with care and professionalism. The team made the entire process easy to manage."
@@ -7633,7 +7633,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1104",
-    "name": "Wesley Carter",
+    "name": "Franklin Cole",
     "position": "Managing Director",
     "location": "Atlanta, GA, USA",
     "text": "I appreciated the combination of practical thinking, timely communication, and consistent execution."
@@ -8154,7 +8154,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1178",
-    "name": "Franklin Hayes",
+    "name": "Andrew Sterling-2",
     "position": "Administration Director",
     "location": "Roanoke, VA, USA",
     "text": "A professional and well-managed experience. The team made sure that expectations were understood at every stage."
@@ -8316,7 +8316,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1201",
-    "name": "Holly Bennett",
+    "name": "Marissa Vaughn",
     "position": "Executive Assistant",
     "location": "Gainesville, GA, USA",
     "text": "The coordination was excellent, and the team made scheduling and communication feel effortless."
@@ -8696,7 +8696,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1255",
-    "name": "Annelise Carter",
+    "name": "Lawrence Prescott",
     "position": "E-commerce Director",
     "location": "Irvine, CA, USA",
     "text": "The recommendations were relevant to our online operations and gave us several useful ideas to consider."
@@ -8717,7 +8717,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1258",
-    "name": "Andrew Brooks",
+    "name": "Nadia Ellis-2",
     "position": "Senior Project Director",
     "location": "Rock Hill, SC, USA",
     "text": "The delivery was well coordinated, with clear milestones and a practical approach to resolving questions."
@@ -8766,7 +8766,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1265",
-    "name": "Nadia Grant",
+    "name": "Thomas Caldwell",
     "position": "Customer Operations Director",
     "location": "Everett, WA, USA",
     "text": "I appreciated the team's clear communication and its ability to keep the work moving steadily."
@@ -9034,7 +9034,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1303",
-    "name": "Marissa Grant",
+    "name": "Gregory Hayes-2",
     "position": "Retail Strategy Manager",
     "location": "Kissimmee, FL, USA",
     "text": "The process was efficient, and the recommendations were relevant to our day-to-day business needs."
@@ -9111,7 +9111,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1314",
-    "name": "Thomas Brooks",
+    "name": "Annelise Morgan",
     "position": "Senior Account Director",
     "location": "St. Charles, MO, USA",
     "text": "The team kept the work moving and provided clear updates that made oversight simple."
@@ -9309,7 +9309,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1342",
-    "name": "Matthew Grant",
+    "name": "Andrew Foster",
     "position": "Vice President of Business Development",
     "location": "Allen, TX, USA",
     "text": "The engagement was productive, and the team showed a clear understanding of our commercial priorities."
@@ -9421,7 +9421,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1358",
-    "name": "Christopher Ward",
+    "name": "Christopher Hayes-2",
     "position": "Senior Program Manager",
     "location": "Lakewood, CO, USA",
     "text": "The team maintained good momentum and made sure we understood what was happening at each stage."
@@ -9478,7 +9478,7 @@ export const latestClientReviews: LatestClientReview[] = [
 ,
   {
     "id": "latest-client-review-1366",
-    "name": "Christopher Grant",
+    "name": "Matthew Ellis-2",
     "position": "Operations Program Director",
     "location": "Edmond, OK, USA",
     "text": "The team managed the project carefully and provided useful updates that supported our planning."
@@ -9520,7 +9520,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1372",
-    "name": "Jonathan Ward",
+    "name": "Jonathan Mercer",
     "position": "E-commerce Operations Manager",
     "location": "Georgetown, TX, USA",
     "text": "The process was straightforward, and the team gave practical attention to the details that mattered."
@@ -9548,7 +9548,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1376",
-    "name": "Andrew Ward",
+    "name": "Christopher Lawson",
     "position": "Senior Account Manager",
     "location": "New Braunfels, TX, USA",
     "text": "Communication was consistent, and the team followed through on the commitments we discussed."
@@ -9604,7 +9604,7 @@ export const latestClientReviews: LatestClientReview[] = [
   },
   {
     "id": "latest-client-review-1384",
-    "name": "Christopher Moore",
+    "name": "Christopher Bennett",
     "position": "Senior Business Development Manager",
     "location": "Broken Arrow, OK, USA",
     "text": "The discussions were useful and helped us identify a realistic path toward our objectives."
