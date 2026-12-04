@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 export const CURRENCY_OPTIONS = [
   { code: 'USD', label: 'USD — US Dollar' },
@@ -21,30 +21,11 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = 'fjxstudio-display-currency';
 
 const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
-  US: 'USD',
-  CA: 'CAD',
-  PK: 'PKR',
-  GB: 'GBP',
-  IE: 'EUR',
-  DE: 'EUR',
-  FR: 'EUR',
-  ES: 'EUR',
-  IT: 'EUR',
-  NL: 'EUR',
-  BE: 'EUR',
-  AT: 'EUR',
-  PT: 'EUR',
-  FI: 'EUR',
-  GR: 'EUR',
-  LU: 'EUR',
-  SK: 'EUR',
-  SI: 'EUR',
-  EE: 'EUR',
-  LV: 'EUR',
-  LT: 'EUR',
-  CY: 'EUR',
-  MT: 'EUR',
-  HR: 'EUR',
+  US: 'USD', CA: 'CAD', PK: 'PKR', GB: 'GBP',
+  IE: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR',
+  NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR',
+  GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
+  LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR',
 };
 
 type ExchangeRateResponse = {
@@ -103,10 +84,10 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const setCurrency = (nextCurrency: CurrencyCode) => {
+  const setCurrency = useCallback((nextCurrency: CurrencyCode) => {
     setCurrencyState(nextCurrency);
     window.localStorage.setItem(STORAGE_KEY, nextCurrency);
-  };
+  }, []);
 
   const value = useMemo<CurrencyContextValue>(() => ({
     currency,
@@ -122,7 +103,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         maximumFractionDigits: displayCurrency === 'PKR' ? 0 : 2,
       }).format(convertedAmount);
     },
-  }), [currency, rates, ratesReady]);
+  }), [currency, rates, ratesReady, setCurrency]);
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
 }
