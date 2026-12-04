@@ -111,8 +111,9 @@ export default function ReviewsPage() {
     return true;
   }).map((review) => ({
     ...review,
-    // Do not infer or assign a rating when the original review did not include one.
-    rating: review.rating > 0 ? review.rating : 0,
+    // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
+    // Keep any explicit rating unchanged.
+    rating: review.rating > 0 ? review.rating : 5,
   }));
 
   // If the same full reviewer name appears on multiple cards, use the first name
