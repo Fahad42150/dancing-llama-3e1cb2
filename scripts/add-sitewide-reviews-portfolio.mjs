@@ -83,11 +83,12 @@ async function readPortfolioProjects() {
 }
 
 const contentSource = await fs.readFile(path.resolve("src/data/content.ts"), "utf8");
-const [additionalReviews, latestReviews, importedReviews, clientReviews, projects] = await Promise.all([
+const [additionalReviews, latestReviews, importedReviews, clientReviews, fiverrReviews, projects] = await Promise.all([
   readSourceArray("src/data/additionalClientReviews.ts", "additionalClientReviews"),
   readSourceArray("src/data/latestClientReviews.ts", "latestClientReviews"),
   readSourceArray("src/data/importedClientReviews.ts", "importedClientReviews"),
   readSourceArray("src/data/clientReviews.ts", "clientReviews"),
+  readSourceArray("src/data/fiverrClientReviews.ts", "fiverrClientReviews"),
   readPortfolioProjects(),
 ]);
 
@@ -98,6 +99,15 @@ const reviews = [
   ...importedReviews.map((review) => ({ id: review.id, name: review.name, role: review.position || "", location: review.location, avatar: "", rating: 5, text: review.text })),
   ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: "", location: review.location, avatar: "", rating: 5, text: review.text })),
 ].map((review) => ({ ...review, rating: review.rating > 0 ? review.rating : 5 }));
+
+const existingReviewTexts = new Set(reviews.map((review) => review.text.trim().toLocaleLowerCase()));
+const seenFiverrTexts = new Set();
+for (const review of fiverrReviews) {
+  const key = review.text.trim().toLocaleLowerCase();
+  if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) continue;
+  seenFiverrTexts.add(key);
+  reviews.push({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating > 0 ? review.rating : 5, text: review.text });
+}
 
 const nameCounts = new Map();
 for (const review of reviews) {

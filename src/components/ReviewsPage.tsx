@@ -8,6 +8,7 @@ import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
+import { fiverrClientReviews } from '@/data/fiverrClientReviews';
 
 type Review = {
   id: string;
@@ -142,7 +143,16 @@ export default function ReviewsPage() {
     })),
   ];
 
-  // Display every supplied review entry, including reviews with identical wording.
+  // Add each verified Fiverr review unless its exact text is already present in the website review sources.
+  const existingReviewTexts = new Set(allReviews.map((review) => review.text.trim().toLocaleLowerCase()));
+  const seenFiverrTexts = new Set<string>();
+  const uniqueFiverrReviews = fiverrClientReviews.filter((review) => {
+    const key = review.text.trim().toLocaleLowerCase();
+    if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
+    seenFiverrTexts.add(key);
+    return true;
+  }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
+  allReviews.push(...uniqueFiverrReviews);
   const allVisibleReviews = allReviews.map((review) => ({
     ...review,
     // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
@@ -207,6 +217,8 @@ export default function ReviewsPage() {
             ))}
           </div>
         </section>
+
+        <div className="mt-8 text-center"><a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">View more client feedback on Fiverr ↗</a></div>
 
         <section className="mx-auto mt-20 max-w-4xl" aria-labelledby="services-mentioned-heading">
           <h2 id="services-mentioned-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">Services Clients Work With FJX Studio For</h2>
