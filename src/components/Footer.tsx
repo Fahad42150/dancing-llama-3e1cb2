@@ -14,6 +14,7 @@ const footerLinks = [
   { label: 'Reviews', href: '#testimonials' },
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
 ];
 
 const EMAIL_ADDRESS = 'sales@fjxstudio.com';
