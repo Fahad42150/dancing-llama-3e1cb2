@@ -197,7 +197,7 @@ export default function ReviewsPage() {
           </div>
           <div ref={carouselRef} aria-label="All client reviews" className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {allVisibleReviews.map((review) => (
-              <article data-review-card key={review.id} className="min-w-full snap-start rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40 sm:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)]">
+              <article data-review-card key={review.id} className="basis-full min-w-0 shrink-0 snap-start rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
