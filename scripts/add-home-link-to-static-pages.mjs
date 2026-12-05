@@ -134,6 +134,9 @@ async function update(file) {
   if (!/id=["']pricing["']/i.test(html) && /class=["'][^"']*fjx-price-section/i.test(html)) {
     html = html.replace(/<section\b([^>]*class=["'][^"']*fjx-price-section[^"']*["'])/i, '<section id="pricing"$1');
   }
+  if (!/id=["']contact["']/i.test(html) && /class=["'][^"']*contact-section/i.test(html)) {
+    html = html.replace(/<section\b([^>]*class=["'][^"']*contact-section[^"']*["'])/i, '<section id="contact"$1');
+  }
 
   // Add the same About, Team and Portfolio destinations without duplicating native sections.
   const missingSections = [];
