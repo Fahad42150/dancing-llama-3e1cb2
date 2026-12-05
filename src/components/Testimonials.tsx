@@ -285,7 +285,8 @@ function TestimonialCard({
         )}
         <div>
           <div className="font-semibold text-white">{testimonial.name}</div>
-          <div className="text-xs text-charcoal-400">{testimonial.role}</div>
+          {testimonial.role && <div className="text-xs text-charcoal-400">{testimonial.role}</div>}
+          {testimonial.location && <div className="mt-0.5 text-xs text-charcoal-500 break-words">{testimonial.location}</div>}
         </div>
       </div>
     </div>
