@@ -1,10 +1,17 @@
-import { useState } from 'react';
-import { ArrowRight, ExternalLink, FolderGit2, ShoppingBag } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, FolderGit2, ShoppingBag } from 'lucide-react';
 import { stores } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
 export default function Portfolio() {
   const { ref, isVisible } = useReveal();
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const moveCarousel = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const card = carousel.querySelector<HTMLElement>('[data-portfolio-card]');
+    carousel.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? carousel.clientWidth) + 32), behavior: 'smooth' });
+  };
 
   return (
     <section id="portfolio" className="bg-white py-24 lg:py-32">
@@ -28,10 +35,20 @@ export default function Portfolio() {
           </p>
         </div>
 
-        {/* Store grid */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Responsive project carousel */}
+        <div className="mb-5 flex items-center justify-end gap-3">
+          <button type="button" onClick={() => moveCarousel(-1)} aria-label="Previous portfolio projects" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-200 text-charcoal-800 transition hover:border-parrot-500 hover:bg-parrot-50 focus:outline-none focus:ring-2 focus:ring-parrot-500">
+            <ChevronLeft size={21} />
+          </button>
+          <button type="button" onClick={() => moveCarousel(1)} aria-label="Next portfolio projects" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-200 text-charcoal-800 transition hover:border-parrot-500 hover:bg-parrot-50 focus:outline-none focus:ring-2 focus:ring-parrot-500">
+            <ChevronRight size={21} />
+          </button>
+        </div>
+        <div ref={carouselRef} aria-label="Featured portfolio projects" className="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {stores.map((store, idx) => (
-            <StoreCard key={store.id} store={store} index={idx} />
+            <div key={store.id} data-portfolio-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-16px)] lg:basis-[calc(33.333%-21.34px)]">
+              <StoreCard store={store} index={idx} />
+            </div>
           ))}
         </div>
         <div className="mt-12 flex justify-center">
@@ -48,7 +65,7 @@ export default function Portfolio() {
   );
 }
 
-function StoreCard({
+export function StoreCard({
   store,
   index,
 }: {
