@@ -115,15 +115,17 @@ export function StoreCard({
         <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-500">
           {store.description}
         </p>
-        <a
-          href={store.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-parrot-400 hover:text-charcoal-900"
-        >
-          View Live Store
-          <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        {store.liveUrl && (
+          <a
+            href={store.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-parrot-400 hover:text-charcoal-900"
+          >
+            View Live Store
+            <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        )}
       </div>
     </article>
   );
