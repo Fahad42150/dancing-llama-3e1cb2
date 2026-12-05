@@ -98,7 +98,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...latestClientReviews.map((review) => ({
@@ -107,7 +107,7 @@ export default function ReviewsPage() {
       role: review.position ?? '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...importedClientReviews.map((review) => ({
@@ -116,7 +116,7 @@ export default function ReviewsPage() {
       role: review.position,
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...clientReviews.map((review) => ({
@@ -125,7 +125,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...reviews.map((review) => ({
@@ -149,8 +149,8 @@ export default function ReviewsPage() {
   }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
   allReviews.push(...uniqueFiverrReviews);
 
-  // Do not manufacture a five-star rating when the source review has no stored rating.
-  // Reviews without an explicit rating remain visible, but no star score is displayed.
+  // The manually curated testimonial sources are confirmed by the site owner as genuine five-star reviews.
+  // Their source files contain no rating field, so assign the confirmed five-star score here.
   const allVisibleReviews = allReviews;
 
   // If the same full reviewer name appears on multiple cards, use the first name
