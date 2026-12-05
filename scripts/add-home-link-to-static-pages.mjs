@@ -5,7 +5,7 @@ const ROOT = path.resolve('public');
 const BOOK_NOW = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const STYLE = `
-.fjx-global-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid #e8ece5;backdrop-filter:blur(14px);font-family:Inter,Arial,sans-serif}
+.fjx-global-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.94);border-bottom:1px solid #e8ece5;backdrop-filter:blur(14px);font-family:Inter,Arial,sans-serif}body{padding-top:76px}html{scroll-behavior:smooth}section[id]{scroll-margin-top:100px}
 .fjx-global-header *,.fjx-global-footer *,.fjx-global-section *{box-sizing:border-box}
 .fjx-global-header-inner{width:min(1280px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .fjx-global-brand,.fjx-global-footer-brand{display:inline-flex;align-items:center;gap:9px;color:#202326;text-decoration:none;font-weight:850;font-size:21px;white-space:nowrap}
@@ -19,7 +19,7 @@ const STYLE = `
 .fjx-global-currency-label{display:inline-flex;align-items:center;gap:5px;margin:0 4px;padding:4px 7px;border:1px solid #dfe6d9;border-radius:9px;background:#fff;color:#50585b;font-size:11px;font-weight:750}
 .fjx-global-currency-caption{font-size:10px;text-transform:uppercase;letter-spacing:.04em}
 .fjx-global-currency{max-width:68px;border:0;background:transparent;color:#202326;font:750 12px Inter,Arial,sans-serif;cursor:pointer;outline-offset:2px}
-.fjx-global-menu-toggle{display:none;border:1px solid #e4e9e0;border-radius:10px;background:#fff;padding:9px 12px;color:#202326;font-weight:750}
+.fjx-global-menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #e4e9e0;border-radius:10px;background:#fff;padding:8px;color:#202326;font-size:22px;font-weight:750;cursor:pointer}
 .fjx-global-section{padding:68px 0;font-family:Inter,Arial,sans-serif;color:#202326}
 .fjx-global-section .fjx-global-wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
 .fjx-global-kicker{margin:0 0 10px;color:#638d2c;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
@@ -61,12 +61,12 @@ const STYLE = `
 .fjx-global-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:38px;padding-top:22px;border-top:1px solid #e8e9e7}
 .fjx-global-footer-bottom p{margin:0;font-size:13px}
 .fjx-global-back-top{padding:9px 13px;border:1px solid #e6e9e2;border-radius:10px}
-@media(max-width:1100px){.fjx-global-header-inner{min-height:70px}.fjx-global-menu-toggle{display:inline-flex}.fjx-global-nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;max-height:calc(100vh - 80px);overflow:auto;flex-direction:column;align-items:stretch;padding:12px 22px 18px;border-bottom:1px solid #e8ece5;background:#fff;box-shadow:0 14px 24px rgba(0,0,0,.08)}.fjx-global-nav.is-open{display:flex}.fjx-global-nav a{justify-content:flex-start;padding:11px 13px}.fjx-global-nav .fjx-nav-quote,.fjx-global-nav .fjx-nav-book{margin:4px 0 0;justify-content:center}.fjx-global-currency-label{align-self:stretch;justify-content:space-between;margin:5px 0;padding:10px 13px}.fjx-global-currency{max-width:100px}}
+@media(max-width:1279px){.fjx-global-header-inner{min-height:70px}.fjx-global-menu-toggle{display:inline-flex}.fjx-global-nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;max-height:calc(100vh - 80px);overflow:auto;flex-direction:column;align-items:stretch;padding:12px 22px 18px;border-bottom:1px solid #e8ece5;background:#fff;box-shadow:0 14px 24px rgba(0,0,0,.08)}.fjx-global-nav.is-open{display:flex}.fjx-global-nav a{justify-content:flex-start;padding:11px 13px}.fjx-global-nav .fjx-nav-quote,.fjx-global-nav .fjx-nav-book{margin:4px 0 0;justify-content:center}.fjx-global-currency-label{align-self:stretch;justify-content:space-between;margin:5px 0;padding:10px 13px}.fjx-global-currency{max-width:100px}}
 @media(max-width:700px){.fjx-global-header-inner,.fjx-global-footer-wrap{width:calc(100% - 32px)}.fjx-global-team-grid,.fjx-global-project-grid,.fjx-global-footer-grid{grid-template-columns:1fr}.fjx-global-section{padding:46px 0}.fjx-global-team-photo{height:230px}.fjx-global-project-card img{height:210px}.fjx-global-footer-bottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.fjx-global-header *,.fjx-global-section *,.fjx-global-footer *{scroll-behavior:auto!important;transition:none!important}}
 `;
 
-const NAV = '<header class="fjx-global-header"><div class="fjx-global-header-inner"><a class="fjx-global-brand" href="https://www.fjxstudio.com/" aria-label="FJX Studio home"><img src="/favicon.svg" alt="" width="36" height="36"><span>FJX</span><span>Studio</span></a><button class="fjx-global-menu-toggle" type="button" aria-expanded="false" aria-controls="fjx-global-nav">Menu</button><nav class="fjx-global-nav" id="fjx-global-nav" aria-label="Main navigation"><a href="https://www.fjxstudio.com/">Home</a><a href="/about-us/">About Us</a><a href="/services/">Services</a><a href="/service-areas/">Service Areas</a><a href="#portfolio">Portfolio</a><a href="/articles/">Articles</a><a href="/blog/">Blogs</a><a href="https://www.fjxstudio.com/#pricing">Pricing</a><a href="https://www.fjxstudio.com/#testimonials">Reviews</a><a href="#team">Team</a><a href="/contact/">Contact</a><label class="fjx-global-currency-label" aria-label="Display currency"><span class="fjx-global-currency-caption">Currency</span><select class="fjx-global-currency" aria-label="Display currency"><option value="USD">USD</option><option value="CAD">CAD</option><option value="PKR">PKR</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="AUD">AUD</option><option value="NZD">NZD</option></select></label><a class="fjx-nav-quote" href="/contact/">Get a Quote</a><a class="fjx-nav-book" href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book Now</a></nav></div></header>';
+const NAV = "<header class=\"fjx-global-header\"><div class=\"fjx-global-header-inner\"><a class=\"fjx-global-brand\" href=\"/\" aria-label=\"FJX Studio home\"><img src=\"/favicon.svg\" alt=\"\" width=\"36\" height=\"36\"><span>FJX</span><span>Studio</span></a><button class=\"fjx-global-menu-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"fjx-global-nav\" aria-label=\"Open navigation\">☰</button><nav class=\"fjx-global-nav\" id=\"fjx-global-nav\" aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"#about\">About Us</a><a href=\"/services/\">Services</a><a href=\"#portfolio\">Portfolio</a><a href=\"/articles/\">Articles</a><a href=\"/blog/\">Blogs</a><a href=\"#pricing\">Pricing</a><a href=\"#fjx-global-reviews\">Reviews</a><a href=\"#team\">Team</a><a href=\"#contact\">Contact</a><label class=\"fjx-global-currency-label\" aria-label=\"Display currency\"><span class=\"fjx-global-currency-caption\">Currency</span><select class=\"fjx-global-currency\" aria-label=\"Display currency\"><option value=\"USD\">USD</option><option value=\"CAD\">CAD</option><option value=\"PKR\">PKR</option><option value=\"GBP\">GBP</option><option value=\"EUR\">EUR</option><option value=\"AUD\">AUD</option><option value=\"NZD\">NZD</option></select></label><a class=\"fjx-nav-quote\" href=\"#contact\">Get a Quote</a><a class=\"fjx-nav-book\" href=\"https://calendar.app.google/S23mhjJCcXo7M2HE7\" target=\"_blank\" rel=\"noopener noreferrer\">Book Now</a></nav></div></header>";
 
 const ABOUT = '<section id="about" class="fjx-global-section"><div class="fjx-global-wrap"><p class="fjx-global-kicker">About FJX Studio</p><h2>eCommerce Management &amp; Virtual Assistant Services | USA &amp; Canada</h2><p class="fjx-global-intro">Since 2014, FJX Studio has delivered eCommerce store management, online store administration, product catalog management and virtual assistant services to businesses throughout the United States and Canada. We support online retailers, eCommerce brands, apparel businesses and organizations with the day-to-day work involved in keeping their online stores accurate, organized and up to date.</p><p class="fjx-about-copy">Our team works across Shopify, WooCommerce, Wix, InkSoft, Chipply, OrderMyGear, other custom eCommerce platforms and online marketplaces. Support is adapted to each client&#39;s platform, procedures and business requirements.</p><p class="fjx-about-copy">Our services include eCommerce order management, order processing and order status updates; returns coordination; product uploads, product listing creation and catalog maintenance; product information, descriptions, images and design updates; inventory updates and SKU management; and website content and store updates. We also provide bookkeeping and accounting assistance, social media management, data entry, general administrative support and virtual assistant services.</p><p class="fjx-about-copy">In addition to these core services, we can assist with other reasonable tasks assigned by clients as part of their eCommerce operations and ongoing business support. Whether you need help with a one-time project or regular day-to-day tasks, FJX Studio provides flexible remote assistance based on your workflow and priorities.</p><div class="fjx-about-services"><div><strong>eCommerce Platforms</strong><span>Shopify, WooCommerce, Wix, InkSoft, Chipply, OrderMyGear, custom stores and marketplaces.</span></div><div><strong>Store &amp; Catalog Operations</strong><span>Orders, returns, product uploads, catalog updates, SKUs, inventory, images and website updates.</span></div><div><strong>Virtual Assistant Support</strong><span>Bookkeeping assistance, accounting support, social media, data entry and administration.</span></div></div></div></section>';
 
@@ -84,14 +84,26 @@ const PORTFOLIO = '<section id="portfolio" class="fjx-global-section"><div class
 
 const FOOTER = '<footer class="fjx-global-footer"><div class="fjx-global-footer-wrap"><div class="fjx-global-footer-grid"><div><a class="fjx-global-footer-brand" href="https://www.fjxstudio.com/"><span style="display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:9px;background:#9fe870;color:#17210f">FJ</span>FJX <span>Studio</span></a><p class="fjx-global-footer-copy">We design, build, and manage eCommerce experiences for the USA and Canadian markets. Eight years of experience across Shopify, WooCommerce, InkSoft and more.</p><div class="fjx-global-footer-social"><a href="https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.instagram.com/inksoftonlinestorefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a></div></div><div><h4 class="fjx-global-footer-heading">Navigation</h4><ul class="fjx-global-footer-links"><li><a href="https://www.fjxstudio.com/">Home</a></li><li><a href="https://www.fjxstudio.com/#portfolio">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/articles/">Articles</a></li><li><a href="/blog/">Blogs</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/#testimonials">Reviews</a></li><li><a href="https://www.fjxstudio.com/#team">Team</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h4 class="fjx-global-footer-heading">Get In Touch</h4><ul class="fjx-global-footer-contact"><li><a href="mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio">sales@fjxstudio.com</a></li><li>Remote support for USA &amp; Canadian markets</li><li><a href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book a Consultation</a></li></ul></div></div><div class="fjx-global-footer-bottom"><p>© ' + new Date().getFullYear() + ' FJX Studio. All rights reserved.</p><a class="fjx-global-back-top" href="#">Back to Top ↑</a></div></div></footer>';
 
-const SCRIPT = '<script id="fjx-global-layout-script">(function(){var b=document.querySelector(".fjx-global-menu-toggle"),n=document.getElementById("fjx-global-nav");if(b&&n){b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));n.classList.toggle("is-open",!o);b.textContent=o?"Menu":"Close";});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("is-open");b.setAttribute("aria-expanded","false");b.textContent="Menu";}});}var selects=document.querySelectorAll(".fjx-global-currency"),key="fjxstudio-display-currency",supported=["USD","CAD","PKR","GBP","EUR","AUD","NZD"],map={US:"USD",CA:"CAD",PK:"PKR",GB:"GBP",AU:"AUD",NZ:"NZD",IE:"EUR",DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",BE:"EUR",AT:"EUR",PT:"EUR",FI:"EUR",GR:"EUR",LU:"EUR",SK:"EUR",SI:"EUR",EE:"EUR",LV:"EUR",LT:"EUR",CY:"EUR",MT:"EUR",HR:"EUR"};if(!selects.length)return;function apply(code){if(supported.indexOf(code)<0)return;selects.forEach(function(el){el.value=code;});}var saved=null;try{saved=localStorage.getItem(key);}catch(e){}if(supported.indexOf(saved)>=0)apply(saved);else fetch("https://ipapi.co/json/").then(function(r){if(!r.ok)throw new Error("geo");return r.json();}).then(function(d){var code=map[String(d.country_code||"").toUpperCase()]||"USD";apply(code);}).catch(function(){apply("USD");});selects.forEach(function(el){el.addEventListener("change",function(){var code=el.value;apply(code);try{localStorage.setItem(key,code);}catch(e){}});});})();</script>';
+const SCRIPT = "<script id=\"fjx-global-layout-script\">(function(){\nvar b=document.querySelector(\".fjx-global-menu-toggle\"),n=document.getElementById(\"fjx-global-nav\");\nfunction closeMenu(){if(!b||!n)return;n.classList.remove(\"is-open\");b.setAttribute(\"aria-expanded\",\"false\");b.setAttribute(\"aria-label\",\"Open navigation\");b.textContent=\"☰\";}\nif(b&&n){b.addEventListener(\"click\",function(){var open=b.getAttribute(\"aria-expanded\")===\"true\";b.setAttribute(\"aria-expanded\",String(!open));b.setAttribute(\"aria-label\",open?\"Open navigation\":\"Close navigation\");n.classList.toggle(\"is-open\",!open);b.textContent=open?\"☰\":\"×\";});}\nfunction getTarget(hash){\nvar id=hash.replace(/^#/,\"\");\nvar target=document.getElementById(id);\nif(!target&&id===\"fjx-global-reviews\")target=document.getElementById(\"testimonials\")||document.querySelector(\".fjx-reviews-section\");\nif(!target&&id===\"pricing\")target=document.querySelector(\".fjx-price-section,.pricing-section,[data-section='pricing']\");\nif(!target&&id===\"contact\")target=document.querySelector(\".contact-section,[data-section='contact']\");\nreturn target;\n}\nfunction fallback(hash){\nvar routes={\"#about\":\"/about-us/#about\",\"#portfolio\":\"/portfolio/#portfolio\",\"#pricing\":\"/pricing/#pricing\",\"#fjx-global-reviews\":\"/reviews/#testimonials\",\"#team\":\"/about-us/#team\",\"#contact\":\"/contact/#contact\"};\nreturn routes[hash]||\"/\";\n}\nif(n){n.addEventListener(\"click\",function(e){\nvar link=e.target.closest(\"a\");if(!link)return;\nvar href=link.getAttribute(\"href\")||\"\";\nif(href.charAt(0)!==\"#\"){closeMenu();return;}\ne.preventDefault();closeMenu();\nvar target=getTarget(href);\nif(target){if(!target.id)target.id=href.slice(1);history.replaceState(null,\"\",href);target.scrollIntoView({behavior:window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches?\"auto\":\"smooth\",block:\"start\"});}\nelse{window.location.href=fallback(href);}\n});}\nvar selects=document.querySelectorAll(\".fjx-global-currency\"),key=\"fjxstudio-display-currency\",supported=[\"USD\",\"CAD\",\"PKR\",\"GBP\",\"EUR\",\"AUD\",\"NZD\"],map={US:\"USD\",CA:\"CAD\",PK:\"PKR\",GB:\"GBP\",AU:\"AUD\",NZ:\"NZD\",IE:\"EUR\",DE:\"EUR\",FR:\"EUR\",ES:\"EUR\",IT:\"EUR\",NL:\"EUR\",BE:\"EUR\",AT:\"EUR\",PT:\"EUR\",FI:\"EUR\",GR:\"EUR\",LU:\"EUR\",SK:\"EUR\",SI:\"EUR\",EE:\"EUR\",LV:\"EUR\",LT:\"EUR\",CY:\"EUR\",MT:\"EUR\",HR:\"EUR\"};\nif(!selects.length)return;\nfunction apply(code){if(supported.indexOf(code)<0)return;selects.forEach(function(el){el.value=code;});}\nvar saved=null;try{saved=localStorage.getItem(key);}catch(e){}\nif(supported.indexOf(saved)>=0)apply(saved);else fetch(\"https://ipapi.co/json/\").then(function(r){if(!r.ok)throw new Error(\"geo\");return r.json();}).then(function(d){var code=map[String(d.country_code||\"\").toUpperCase()]||\"USD\";apply(code);}).catch(function(){apply(\"USD\");});\nselects.forEach(function(el){el.addEventListener(\"change\",function(){var code=el.value;apply(code);try{localStorage.setItem(key,code);}catch(e){}});});\n})();</script>";
+
+function isExcludedPage(file, html = "") {
+  const relative = path.relative(ROOT, file).split(path.sep).join("/").toLowerCase();
+  if (/^(services|service-areas|blog|articles)\//.test(relative)) return true;
+  if (/<meta[^>]*property=["']og:type["'][^>]*content=["']article["']/i.test(html)) return true;
+  const slug = relative.split("/").slice(0, -1).join("-");
+  // Root-level service landing pages are intentionally left on their existing navigation.
+  return /(?:^|-)(?:inksoft|chipply|ordermygear|printavo|shopify|woocommerce|wordpress|ecommerce|virtual|assistant|bookkeeping|social-media|data-entry|inventory|order-management|product-upload|product-catalog|website|digital-marketing|seo|facebook|instagram|youtube|pinterest|tiktok|quickbooks|xero|email-management|customer-service|lead-generation|administrative|executive-assistant|team-store|store-setup|store-management|product-listing|online-store|marketing|startup|remote-support|small-business-bookkeeping|service|services|catalog|support|management|setup)(?:-|$)/.test(slug);
+}
 
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await walk(full);
-    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && full !== path.join(ROOT, 'index.html') && !entry.name.toLowerCase().startsWith('yandex_')) await update(full);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && full !== path.join(ROOT, 'index.html') && !entry.name.toLowerCase().startsWith('yandex_')) {
+      const html = await fs.readFile(full, 'utf8');
+      if (!isExcludedPage(full, html)) await update(full);
+    }
   }
 }
 
@@ -109,11 +121,28 @@ async function update(file) {
   if (/<header\b/i.test(html)) html = replaceBlock(html, 'header', NAV);
   else html = html.replace(/<body\b[^>]*>/i, '$&' + NAV);
 
-  // Add the same Team and Portfolio sections site-wide without duplicating existing sections.
+  // Remove old floating/duplicate Book Now controls; Book Now lives in the shared header only.
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-nav["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+
+  // Point Portfolio at the full native project gallery on its own page.
+  const isPortfolioPage = /(?:^|[\/])portfolio[\/]index\.html$/i.test(file);
+  if (isPortfolioPage && !/id=["']portfolio["']/i.test(html)) {
+    html = html.replace(/<section\b([^>]*class=["'][^"']*\bprojects\b[^"']*["'])/i, '<section id="portfolio"$1');
+  }
+  // Give the existing pricing and contact sections stable in-page destinations.
+  if (!/id=["']pricing["']/i.test(html) && /class=["'][^"']*fjx-price-section/i.test(html)) {
+    html = html.replace(/<section\b([^>]*class=["'][^"']*fjx-price-section[^"']*["'])/i, '<section id="pricing"$1');
+  }
+  if (!/id=["']contact["']/i.test(html) && /class=["'][^"']*contact-section/i.test(html)) {
+    html = html.replace(/<section\b([^>]*class=["'][^"']*contact-section[^"']*["'])/i, '<section id="contact"$1');
+  }
+
+  // Add the same About, Team and Portfolio destinations without duplicating native sections.
   const missingSections = [];
   if (!/id=["']about["']/i.test(html)) missingSections.push(ABOUT);
   if (!/id=["']team["']/i.test(html)) missingSections.push(TEAM);
-  if (!/id=["']portfolio["']/i.test(html)) missingSections.push(PORTFOLIO);
+  if (!/id=["']portfolio["']/i.test(html) && !isPortfolioPage) missingSections.push(PORTFOLIO);
   if (missingSections.length) {
     const insert = missingSections.join('');
     if (/<\/main>/i.test(html)) html = html.replace(/<\/main>/i, insert + '</main>');
@@ -122,7 +151,7 @@ async function update(file) {
   }
 
   // Refresh only the script-generated portfolio section on static pages. The homepage is excluded by walk().
-  if (/id=["']portfolio["']/i.test(html) && html.includes('fjx-global-project-grid')) {
+  if (/id=["']portfolio["']/i.test(html) && html.includes('class="fjx-global-project-grid"')) {
     const moreProjectsHref = file.includes(path.join('portfolio', 'index.html')) ? '/#portfolio' : '/portfolio/';
     const portfolioMarkup = PORTFOLIO.replace('href="/portfolio/">View More Projects', 'href="' + moreProjectsHref + '">View More Projects');
     const doubleQuoteStart = html.indexOf('<section id="portfolio"');
@@ -140,10 +169,19 @@ async function update(file) {
 
   if (!html.includes('id="fjx-global-layout-script"')) html = html.replace(/<\/body>/i, SCRIPT + '</body>');
 
-  // Ensure contact CTAs never point to a missing in-page target.
-  if (!/id=["']contact["']/i.test(html)) {
-    html = html.replace(/href=["']#contact["']/gi, 'href="/contact/"');
+  // Keep contact/quote actions on the current page whenever a contact section exists.
+  if (/id=["']contact["']/i.test(html) || /class=["'][^"']*contact-section/i.test(html)) {
+    html = html.replace(/href=["']\/#contact["']/gi, 'href="#contact"');
+    html = html.replace(/href=["']\/contact\/?(?:#contact)?["']/gi, 'href="#contact"');
+    html = html.replace(/href=["']https?:\/\/www\.fjxstudio\.com\/#contact["']/gi, 'href="#contact"');
+  } else {
+    html = html.replace(/href=["']#contact["']/gi, 'href="/contact/#contact"');
+    html = html.replace(/href=["']\/#contact["']/gi, 'href="/contact/#contact"');
   }
+  // Native portfolio and pricing CTAs should remain within their current page.
+  if (/id=["']portfolio["']/i.test(html)) html = html.replace(/href=["']\/#portfolio["']/gi, 'href="#portfolio"');
+  if (/id=["']pricing["']/i.test(html)) html = html.replace(/href=["']\/#pricing["']/gi, 'href="#pricing"');
+  html = html.replace(/scroll-behavior:\s*smooth/gi, 'scroll-behavior:smooth');
 
   await fs.writeFile(file, html);
 }

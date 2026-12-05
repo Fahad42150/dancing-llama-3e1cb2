@@ -191,7 +191,7 @@ export default function ReviewsPage() {
           <p className="mt-4 text-sm text-charcoal-400">Showing {Math.min(visibleReviewCount, allVisibleReviews.length).toLocaleString()} of {allVisibleReviews.length.toLocaleString()} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
         </header>
 
-        <section aria-label="FJX Studio client reviews">
+        <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {allVisibleReviews.slice(0, visibleReviewCount).map((review) => (
               <article key={review.id} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
