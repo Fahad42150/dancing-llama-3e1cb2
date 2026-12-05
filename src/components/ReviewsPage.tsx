@@ -8,6 +8,7 @@ import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
+import { fiverrClientReviews } from '@/data/fiverrClientReviews';
 
 type Review = {
   id: string;
@@ -123,6 +124,15 @@ export default function ReviewsPage() {
       rating: 0,
       text: review.text,
     })),
+    ...fiverrClientReviews.map((review) => ({
+      id: review.id,
+      name: review.name,
+      role: "Fiverr review",
+      location: review.location,
+      avatar: "",
+      rating: review.rating,
+      text: review.text,
+    })),
     ...clientReviews.map((review) => ({
       id: review.id,
       name: review.name,
@@ -142,8 +152,9 @@ export default function ReviewsPage() {
     })),
   ];
 
-  // Display every supplied review entry, including reviews with identical wording.
-  const allVisibleReviews = allReviews.map((review) => ({
+  // Keep each verified review once when the same text already exists in another source.
+  const uniqueReviews = allReviews.filter((review, index, all) => all.findIndex((candidate) => candidate.text.trim().toLocaleLowerCase() === review.text.trim().toLocaleLowerCase()) === index);
+  const allVisibleReviews = uniqueReviews.map((review) => ({
     ...review,
     // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
     // Keep any explicit rating unchanged.
@@ -207,6 +218,8 @@ export default function ReviewsPage() {
             ))}
           </div>
         </section>
+
+        <div className="mt-8 text-center"><a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">View more client feedback on Fiverr ↗</a></div>
 
         <section className="mx-auto mt-20 max-w-4xl" aria-labelledby="services-mentioned-heading">
           <h2 id="services-mentioned-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">Services Clients Work With FJX Studio For</h2>
