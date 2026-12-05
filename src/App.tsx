@@ -5,6 +5,7 @@ import About from '@/components/About';
 import FjxStudioVideo from '@/components/FjxStudioVideo';
 import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
+import PortfolioPage from '@/components/PortfolioPage';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import Team from '@/components/Team';
