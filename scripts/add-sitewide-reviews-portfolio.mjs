@@ -10,7 +10,7 @@ async function readSourceArray(file, exportName) {
   if (!match) throw new Error("Could not find " + exportName + " in " + file);
   // Source arrays are TypeScript object literals; some use unquoted property keys.
   // Normalize those keys before parsing the JSON-compatible data.
-  const jsonCompatible = match[1].replace(/(^|\n)(\s*)([A-Za-z_$][\w$]*)(\s*:)/g, '$1$2"$3"$4');
+  const jsonCompatible = match[1].replace(/([,{][ \t\r\n]*)([A-Za-z_$][\w$]*)([ \t]*:)/g, '$1"$2"$3');
   try {
     return JSON.parse(jsonCompatible);
   } catch (error) {
