@@ -231,6 +231,25 @@ export default function ReviewsPage() {
         </section>
 
 
+        <section className="mx-auto mt-16 max-w-4xl rounded-2xl border border-parrot-400/30 bg-charcoal-800 p-8 text-center sm:p-10" aria-labelledby="fiverr-reviews-heading">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-parrot-400/15 px-4 py-2 text-sm font-medium text-parrot-300">
+            <Star size={15} className="fill-parrot-400 text-parrot-400" />
+            More Client Feedback
+          </div>
+          <h2 id="fiverr-reviews-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">See Our Fiverr Reviews</h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-charcoal-300">
+            Explore additional client feedback and completed-service reviews on the FJX Studio Fiverr profile.
+          </p>
+          <a
+            href="https://www.fiverr.com/fahadharoon387"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300"
+          >
+            See Fiverr Reviews <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
         <section className="mx-auto mt-20 max-w-4xl" aria-labelledby="services-mentioned-heading">
           <h2 id="services-mentioned-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">Services Clients Work With FJX Studio For</h2>
           <p className="mt-4 leading-relaxed text-charcoal-300">
