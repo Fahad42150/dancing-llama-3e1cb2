@@ -30,7 +30,8 @@ function getInitials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 }
 
-function formatReviewLocation(location: string) {
+function formatReviewLocation(location: string | undefined) {
+  if (!location?.trim()) return '';
   const normalized = location.replace(/[🇨🇦🇺🇸]/gu, '').trim();
   const parts = normalized.split(',').map((part) => part.trim()).filter(Boolean);
   if (parts.length === 0) return '';
