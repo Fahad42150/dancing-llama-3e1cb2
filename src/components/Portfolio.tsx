@@ -14,12 +14,12 @@ export default function Portfolio() {
   };
 
   return (
-    <section id="portfolio" className="bg-white py-24 lg:py-32">
+    <section id="portfolio" className="bg-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6">
         {/* Section header */}
         <div
           ref={ref}
-          className={`reveal mb-16 max-w-2xl ${isVisible ? 'is-visible' : ''}`}
+          className={`reveal mb-8 sm:mb-10 max-w-2xl ${isVisible ? 'is-visible' : ''}`}
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-50 px-4 py-2 text-sm font-medium text-parrot-700">
             <FolderGit2 size={16} />
@@ -51,7 +51,7 @@ export default function Portfolio() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex justify-center">
+        <div className="mt-8 sm:mt-10 flex justify-center">
           <a
             href="/portfolio/"
             className="group inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500"
