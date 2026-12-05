@@ -6,6 +6,7 @@ import { testimonials, type TestimonialItem } from '@/data/content';
 import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
+import { importedClientReviews } from '@/data/importedClientReviews';
 
 type Review = {
   id: string;
@@ -83,6 +84,15 @@ export default function ReviewsPage() {
       id: review.id,
       name: review.name,
       role: review.position ?? '',
+      location: review.location,
+      avatar: '',
+      rating: 0,
+      text: review.text,
+    })),
+    ...importedClientReviews.map((review) => ({
+      id: review.id,
+      name: review.name,
+      role: review.position,
       location: review.location,
       avatar: '',
       rating: 0,
