@@ -244,9 +244,6 @@ export default function Testimonials() {
           >
             Show More Reviews
           </a>
-          <a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center justify-center rounded-xl px-3 py-3 text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">
-            View on Fiverr ↗
-          </a>
         </div>
       </div>
     </section>

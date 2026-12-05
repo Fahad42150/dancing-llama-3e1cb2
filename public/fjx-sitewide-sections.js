@@ -87,7 +87,7 @@
             (review.role ? '<span>' + esc(review.role) + '</span>' : '') +
             (review.location ? '<span>' + esc(review.location) + '</span>' : '') +
             '</div></article></div>';
-        }).join("") + '</div><div class="fjx-shared-review-more"><a href="/reviews/">Show More Reviews</a><a class="fjx-shared-fiverr-link" href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer">View on Fiverr ↗</a></div></div>';
+        }).join("") + '</div><div class="fjx-shared-review-more"><a href="/reviews/">Show More Reviews</a></div></div>';
 
       var portfolioSection = null;
       if (!isPortfolioPage) {

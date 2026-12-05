@@ -230,7 +230,6 @@ export default function ReviewsPage() {
           )}
         </section>
 
-        <div className="mt-8 text-center"><a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">View more client feedback on Fiverr ↗</a></div>
 
         <section className="mx-auto mt-20 max-w-4xl" aria-labelledby="services-mentioned-heading">
           <h2 id="services-mentioned-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">Services Clients Work With FJX Studio For</h2>
