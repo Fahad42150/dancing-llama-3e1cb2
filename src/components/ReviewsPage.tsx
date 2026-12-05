@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Quote, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { testimonials, type TestimonialItem } from '@/data/content';
@@ -68,6 +68,13 @@ function formatReviewLocation(location: string) {
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const moveCarousel = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const card = carousel.querySelector<HTMLElement>('[data-review-card]');
+    carousel.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? carousel.clientWidth) + 24), behavior: 'smooth' });
+  };
 
   useEffect(() => {
     document.title = 'FJX Studio Reviews & Client Testimonials';
@@ -180,9 +187,17 @@ export default function ReviewsPage() {
         </header>
 
         <section aria-label="FJX Studio client reviews">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-5 flex items-center justify-end gap-3">
+            <button type="button" onClick={() => moveCarousel(-1)} aria-label="Previous client reviews" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-600 text-white transition hover:border-parrot-400 hover:text-parrot-300 focus:outline-none focus:ring-2 focus:ring-parrot-400">
+              <ChevronLeft size={21} />
+            </button>
+            <button type="button" onClick={() => moveCarousel(1)} aria-label="Next client reviews" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-600 text-white transition hover:border-parrot-400 hover:text-parrot-300 focus:outline-none focus:ring-2 focus:ring-parrot-400">
+              <ChevronRight size={21} />
+            </button>
+          </div>
+          <div ref={carouselRef} aria-label="All client reviews" className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {allVisibleReviews.map((review) => (
-              <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
+              <article data-review-card key={review.id} className="basis-full min-w-0 shrink-0 snap-start rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40 sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
