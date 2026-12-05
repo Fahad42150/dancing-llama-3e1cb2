@@ -107,16 +107,8 @@ export default function ReviewsPage() {
     })),
   ];
 
-  // Remove repeated review copy while preserving the first occurrence and its card metadata.
-  const normalizedReviewText = (text: string) =>
-    text.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ' ').trim();
-  const seenReviewText = new Set<string>();
-  const uniqueReviews = allReviews.filter((review) => {
-    const normalized = normalizedReviewText(review.text);
-    if (!normalized || seenReviewText.has(normalized)) return false;
-    seenReviewText.add(normalized);
-    return true;
-  }).map((review) => ({
+  // Display every supplied review entry, including reviews with identical wording.
+  const allVisibleReviews = allReviews.map((review) => ({
     ...review,
     // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
     // Keep any explicit rating unchanged.
@@ -125,7 +117,7 @@ export default function ReviewsPage() {
 
   // If the same full reviewer name appears on multiple cards, use the first name
   // consistently for each occurrence to avoid repeating the duplicated full name.
-  const reviewerNameCounts = uniqueReviews.reduce((counts, review) => {
+  const reviewerNameCounts = allVisibleReviews.reduce((counts, review) => {
     const key = review.name.trim().toLocaleLowerCase();
     counts.set(key, (counts.get(key) ?? 0) + 1);
     return counts;
@@ -150,12 +142,12 @@ export default function ReviewsPage() {
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
             Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.
           </p>
-          <p className="mt-4 text-sm text-charcoal-400">{uniqueReviews.length} client {uniqueReviews.length === 1 ? 'review' : 'reviews'}</p>
+          <p className="mt-4 text-sm text-charcoal-400">{allVisibleReviews.length} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
         </header>
 
         <section aria-label="FJX Studio client reviews">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {uniqueReviews.map((review) => (
+            {allVisibleReviews.map((review) => (
               <article key={review.id} className="rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
