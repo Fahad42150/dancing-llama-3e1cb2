@@ -5,6 +5,7 @@ import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
+import { fiverrClientReviews } from '@/data/fiverrClientReviews';
 import { useReveal } from '@/hooks/useReveal';
 
 type Review = {
@@ -81,6 +82,14 @@ export default function Testimonials() {
     ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
     ...reviews.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
   ];
+  const existingReviewTexts = new Set(visibleTestimonials.map((review) => review.text.trim().toLocaleLowerCase()));
+  const seenFiverrTexts = new Set<string>();
+  visibleTestimonials.push(...fiverrClientReviews.filter((review) => {
+    const key = review.text.trim().toLocaleLowerCase();
+    if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
+    seenFiverrTexts.add(key);
+    return true;
+  }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text })));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -234,6 +243,9 @@ export default function Testimonials() {
             className="inline-flex items-center justify-center rounded-xl border border-parrot-400 px-6 py-3 font-semibold text-parrot-300 transition-colors hover:bg-parrot-400 hover:text-charcoal-900"
           >
             Show More Reviews
+          </a>
+          <a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center justify-center rounded-xl px-3 py-3 text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">
+            View on Fiverr ↗
           </a>
         </div>
       </div>
