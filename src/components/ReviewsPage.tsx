@@ -124,15 +124,6 @@ export default function ReviewsPage() {
       rating: 0,
       text: review.text,
     })),
-    ...fiverrClientReviews.map((review) => ({
-      id: review.id,
-      name: review.name,
-      role: "Fiverr review",
-      location: review.location,
-      avatar: "",
-      rating: review.rating,
-      text: review.text,
-    })),
     ...clientReviews.map((review) => ({
       id: review.id,
       name: review.name,
@@ -152,9 +143,17 @@ export default function ReviewsPage() {
     })),
   ];
 
-  // Keep each verified review once when the same text already exists in another source.
-  const uniqueReviews = allReviews.filter((review, index, all) => all.findIndex((candidate) => candidate.text.trim().toLocaleLowerCase() === review.text.trim().toLocaleLowerCase()) === index);
-  const allVisibleReviews = uniqueReviews.map((review) => ({
+  // Add each verified Fiverr review unless its exact text is already present in the website review sources.
+  const existingReviewTexts = new Set(allReviews.map((review) => review.text.trim().toLocaleLowerCase()));
+  const seenFiverrTexts = new Set<string>();
+  const uniqueFiverrReviews = fiverrClientReviews.filter((review) => {
+    const key = review.text.trim().toLocaleLowerCase();
+    if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
+    seenFiverrTexts.add(key);
+    return true;
+  }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
+  allReviews.push(...uniqueFiverrReviews);
+  const allVisibleReviews = allReviews.map((review) => ({
     ...review,
     // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
     // Keep any explicit rating unchanged.
