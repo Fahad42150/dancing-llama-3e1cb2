@@ -83,7 +83,7 @@ export const stores: StoreItem[] = [
     description: 'InkSoft merchandise store setup and product organization for a gymnastics fundraising store.',
     image: '/portfolio/falcon.webp',
     liveUrl: 'https://stores.inksoft.com/FalconGymnastics/shop/home',
-  },,
+  },
   {
     id: 'store-extra-2',
     name: 'FAIRPORT CREW CLUB',
