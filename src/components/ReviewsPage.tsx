@@ -70,6 +70,7 @@ function formatReviewLocation(location: string) {
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [visibleReviewCount, setVisibleReviewCount] = useState(48);
 
   useEffect(() => {
     document.title = 'FJX Studio Reviews & Client Testimonials';
@@ -187,12 +188,12 @@ export default function ReviewsPage() {
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
             Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.
           </p>
-          <p className="mt-4 text-sm text-charcoal-400">{allVisibleReviews.length} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
+          <p className="mt-4 text-sm text-charcoal-400">Showing {Math.min(visibleReviewCount, allVisibleReviews.length).toLocaleString()} of {allVisibleReviews.length.toLocaleString()} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
         </header>
 
         <section aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {allVisibleReviews.map((review) => (
+            {allVisibleReviews.slice(0, visibleReviewCount).map((review) => (
               <article key={review.id} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
@@ -216,6 +217,17 @@ export default function ReviewsPage() {
               </article>
             ))}
           </div>
+          {visibleReviewCount < allVisibleReviews.length && (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleReviewCount((count) => Math.min(count + 48, allVisibleReviews.length))}
+                className="rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300"
+              >
+                Show More Reviews ({(allVisibleReviews.length - visibleReviewCount).toLocaleString()} remaining)
+              </button>
+            </div>
+          )}
         </section>
 
         <div className="mt-8 text-center"><a href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-parrot-300 underline underline-offset-4 transition-colors hover:text-parrot-200">View more client feedback on Fiverr ↗</a></div>
