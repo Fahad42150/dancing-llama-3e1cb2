@@ -22,7 +22,7 @@
     ".fjx-shared-review-by strong{color:#fff;font-size:13px}.fjx-shared-review-by span{color:#aab4ac;font-size:12px;overflow-wrap:anywhere}",
     ".fjx-shared-review-more,.fjx-shared-portfolio-more{display:flex;justify-content:center;margin-top:28px}",
     ".fjx-shared-review-more a{display:inline-flex;padding:12px 22px;border:1px solid #9fe870;border-radius:11px;color:#c8f4aa;text-decoration:none;font-size:14px;font-weight:750}",
-    ".fjx-shared-review-more a:hover{background:#9fe870;color:#17210f}.fjx-shared-portfolio{background:#fff;color:#202326}",
+    ".fjx-shared-review-more a:hover{background:#9fe870;color:#17210f}.fjx-shared-fiverr-link{display:inline-block;margin-left:12px;color:#a9e77d;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:650}.fjx-shared-portfolio{background:#fff;color:#202326}",
     ".fjx-shared-portfolio .fjx-shared-intro{color:#626b70;opacity:1}",
     ".fjx-shared-project-card{height:100%;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e6e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 26px rgba(32,35,38,.06)}",
     ".fjx-shared-project-image{display:block;width:100%;height:190px;object-fit:cover;object-position:top;background:#f2f5ef}",
@@ -87,7 +87,7 @@
             (review.role ? '<span>' + esc(review.role) + '</span>' : '') +
             (review.location ? '<span>' + esc(review.location) + '</span>' : '') +
             '</div></article></div>';
-        }).join("") + '</div><div class="fjx-shared-review-more"><a href="/reviews/">Show More Reviews</a></div></div>';
+        }).join("") + '</div><div class="fjx-shared-review-more"><a href="/reviews/">Show More Reviews</a><a class="fjx-shared-fiverr-link" href="https://www.fiverr.com/fahadharoon387" target="_blank" rel="noopener noreferrer">View on Fiverr ↗</a></div></div>';
 
       var portfolioSection = null;
       if (!isPortfolioPage) {
