@@ -71,13 +71,15 @@ export default function Testimonials() {
     return () => { active = false; };
   }, [isVisible]);
 
+  // Keep the homepage review carousel in sync with the Reviews page:
+  // render only entries from the same existing sources, in the same order.
   const visibleTestimonials: TestimonialItem[] = [
-    ...testimonials.filter((testimonial) => !testimonial.id.startsWith('client-')),
-    ...additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.company || '', location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
+    ...additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
     ...latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
     ...importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: review.company || '', location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...reviews.map((review) => ({ id: review.id, name: review.name, role: review.company || 'FJX Studio Client', avatar: '', rating: review.rating, text: review.feedback })),
+    ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...reviews.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
   ];
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
