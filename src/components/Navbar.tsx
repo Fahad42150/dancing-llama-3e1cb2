@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '#about' },
   { label: 'Services', href: '/services/' },
-  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Portfolio', href: '#portfolio' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'Pricing', href: '#pricing' },
@@ -55,7 +55,10 @@ export default function Navbar() {
     if (href === '/') {
       if (window.location.pathname === '/' && document.querySelector('#home')) {
         window.history.replaceState(null, '', '/');
-        document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' });
+        document.querySelector('#home')?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start',
+        });
       } else {
         window.location.href = '/';
       }
@@ -65,7 +68,26 @@ export default function Navbar() {
       window.location.href = href;
       return;
     }
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+
+    const target = document.querySelector(href);
+    if (target) {
+      window.history.replaceState(null, '', href);
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      return;
+    }
+
+    const fallback: Record<string, string> = {
+      '#about': '/about-us/#about',
+      '#portfolio': '/portfolio/#portfolio',
+      '#pricing': '/#pricing',
+      '#testimonials': '/reviews/#testimonials',
+      '#team': '/about-us/#team',
+      '#contact': '/#contact',
+    };
+    window.location.href = fallback[href] ?? '/';
   };
 
   return (
