@@ -73,16 +73,8 @@ export default function ReviewsPage() {
   const [visibleReviewCount, setVisibleReviewCount] = useState(48);
 
   useEffect(() => {
-    document.title = 'FJX Studio Reviews & Client Testimonials';
-    const description = 'Read client feedback about FJX Studio’s InkSoft store setup, eCommerce store management, product uploads and catalog support.';
-    let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (!descriptionTag) {
-      descriptionTag = document.createElement('meta');
-      descriptionTag.name = 'description';
-      document.head.appendChild(descriptionTag);
-    }
-    descriptionTag.content = description;
-
+    // The reviews page already declares its title and description in reviews/index.html.
+    // Keep metadata in the initial HTML rather than rewriting it after client-side rendering.
     let active = true;
     getSupabaseClient().then(async (supabase) => {
       if (!active || !supabase) return;
@@ -154,12 +146,10 @@ export default function ReviewsPage() {
     return true;
   }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
   allReviews.push(...uniqueFiverrReviews);
-  const allVisibleReviews = allReviews.map((review) => ({
-    ...review,
-    // Preserve the site's existing standard five-star display for imported reviews without a stored rating.
-    // Keep any explicit rating unchanged.
-    rating: review.rating > 0 ? review.rating : 5,
-  }));
+
+  // Do not manufacture a five-star rating when the source review has no stored rating.
+  // Reviews without an explicit rating remain visible, but no star score is displayed.
+  const allVisibleReviews = allReviews;
 
   // If the same full reviewer name appears on multiple cards, use the first name
   // consistently for each occurrence to avoid repeating the duplicated full name.
@@ -229,7 +219,6 @@ export default function ReviewsPage() {
             </div>
           )}
         </section>
-
 
         <section className="mx-auto mt-16 max-w-4xl rounded-2xl border border-parrot-400/30 bg-charcoal-800 p-8 text-center sm:p-10" aria-labelledby="fiverr-reviews-heading">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-parrot-400/15 px-4 py-2 text-sm font-medium text-parrot-300">
