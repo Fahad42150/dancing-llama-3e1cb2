@@ -221,7 +221,7 @@ export default function Testimonials() {
         </div>
         <div ref={carouselRef} aria-label="Client review carousel" className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {visibleTestimonials.map((testimonial, idx) => (
-            <div key={testimonial.id} data-review-card className="min-w-full snap-start sm:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)]">
+            <div key={testimonial.id} data-review-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
               <TestimonialCard testimonial={testimonial} index={idx} />
             </div>
           ))}
@@ -255,7 +255,7 @@ function TestimonialCard({
       className={`reveal rounded-2xl border border-charcoal-700/50 bg-charcoal-800 p-7 transition-all duration-500 hover:border-parrot-400/40 hover:bg-charcoal-800/80 ${
         isVisible ? 'is-visible' : ''
       }`}
-      style={{ transitionDelay: `${index * 70}ms` }}
+      style={{ transitionDelay: `${Math.min(index, 5) * 70}ms` }}
     >
       <Quote size={32} className="mb-4 text-parrot-400/50" />
       <div className="mb-4 flex gap-0.5" role="img" aria-label={`${testimonial.rating} out of 5 stars`}>
