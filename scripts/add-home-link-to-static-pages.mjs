@@ -89,7 +89,7 @@ const SCRIPT = "<script id=\"fjx-global-layout-script\">(function(){\nvar b=docu
 function isExcludedPage(file, html = "") {
   const relative = path.relative(ROOT, file).split(path.sep).join("/").toLowerCase();
   if (/^(services|service-areas|blog|articles)\//.test(relative)) return true;
-  if (/property=["']og:type["']\\s+content=["']article["']/i.test(html)) return true;
+  if (/<meta[^>]*property=["']og:type["'][^>]*content=["']article["']/i.test(html)) return true;
   const slug = relative.split("/")[0];
   // Root-level service landing pages are intentionally left on their existing navigation.
   return /^(?:inksoft|chipply|ordermygear|printavo|shopify|woocommerce|wordpress|ecommerce|virtual|bookkeeping|social-media|data-entry|inventory|order-management|product-upload|product-catalog|website-|digital-marketing|seo-|facebook|instagram|youtube|pinterest|tiktok|quickbooks|xero|email-management|customer-service|lead-generation|administrative|executive-assistant|team-store|store-setup|store-management|product-listing|online-store|marketing|startup|remote-support|small-business-bookkeeping)/.test(slug);
@@ -122,17 +122,17 @@ async function update(file) {
   else html = html.replace(/<body\b[^>]*>/i, '$&' + NAV);
 
   // Remove old floating/duplicate Book Now controls; Book Now lives in the shared header only.
-  html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-sitewide["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
-  html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-nav["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-nav["'])[^>]*>[\s\S]*?<\/a>/gi, '');
 
   // Point Portfolio at the full native project gallery on its own page.
-  const isPortfolioPage = /(?:^|[\\/])portfolio[\\/]index\\.html$/i.test(file);
+  const isPortfolioPage = /(?:^|[\/])portfolio[\/]index\.html$/i.test(file);
   if (isPortfolioPage && !/id=["']portfolio["']/i.test(html)) {
-    html = html.replace(/<section\\b([^>]*class=["'][^"']*\\bprojects\\b[^"']*["'])/i, '<section id="portfolio"$1');
+    html = html.replace(/<section\b([^>]*class=["'][^"']*\bprojects\b[^"']*["'])/i, '<section id="portfolio"$1');
   }
   // Give the existing pricing and contact sections stable in-page destinations.
   if (!/id=["']pricing["']/i.test(html) && /class=["'][^"']*fjx-price-section/i.test(html)) {
-    html = html.replace(/<section\\b([^>]*class=["'][^"']*fjx-price-section[^"']*["'])/i, '<section id="pricing"$1');
+    html = html.replace(/<section\b([^>]*class=["'][^"']*fjx-price-section[^"']*["'])/i, '<section id="pricing"$1');
   }
 
   // Add the same About, Team and Portfolio destinations without duplicating native sections.
@@ -168,15 +168,15 @@ async function update(file) {
 
   // Keep contact/quote actions on the current page whenever a contact section exists.
   if (/id=["']contact["']/i.test(html) || /class=["'][^"']*contact-section/i.test(html)) {
-    html = html.replace(/href=["']\\/#contact["']/gi, 'href="#contact"');
+    html = html.replace(/href=["']\/#contact["']/gi, 'href="#contact"');
   } else {
     html = html.replace(/href=["']#contact["']/gi, 'href="/contact/#contact"');
-    html = html.replace(/href=["']\\/#contact["']/gi, 'href="/contact/#contact"');
+    html = html.replace(/href=["']\/#contact["']/gi, 'href="/contact/#contact"');
   }
   // Native portfolio and pricing CTAs should remain within their current page.
-  if (/id=["']portfolio["']/i.test(html)) html = html.replace(/href=["']\\/#portfolio["']/gi, 'href="#portfolio"');
-  if (/id=["']pricing["']/i.test(html)) html = html.replace(/href=["']\\/#pricing["']/gi, 'href="#pricing"');
-  html = html.replace(/scroll-behavior:\\s*smooth/gi, 'scroll-behavior:smooth');
+  if (/id=["']portfolio["']/i.test(html)) html = html.replace(/href=["']\/#portfolio["']/gi, 'href="#portfolio"');
+  if (/id=["']pricing["']/i.test(html)) html = html.replace(/href=["']\/#pricing["']/gi, 'href="#pricing"');
+  html = html.replace(/scroll-behavior:\s*smooth/gi, 'scroll-behavior:smooth');
 
   await fs.writeFile(file, html);
 }
