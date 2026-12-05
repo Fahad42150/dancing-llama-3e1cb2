@@ -1,10 +1,11 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { Analytics } from '@vercel/analytics/react';
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
     <CurrencyProvider>
       <App />
@@ -12,3 +13,9 @@ createRoot(document.getElementById('root')!).render(
     </CurrencyProvider>
   </StrictMode>
 );
+
+if (root.hasAttribute('data-prerendered')) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

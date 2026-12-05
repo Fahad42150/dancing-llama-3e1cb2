@@ -30,7 +30,8 @@ function getInitials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 }
 
-function formatReviewLocation(location: string) {
+function formatReviewLocation(location: string | undefined) {
+  if (!location?.trim()) return '';
   const normalized = location.replace(/[🇨🇦🇺🇸]/gu, '').trim();
   const parts = normalized.split(',').map((part) => part.trim()).filter(Boolean);
   if (parts.length === 0) return '';
@@ -55,6 +56,7 @@ function formatReviewLocation(location: string) {
   const hasCanada = country === 'canada';
   const locationParts = (hasUnitedStates || hasCanada) ? parts.slice(0, -1) : parts;
   const region = locationParts[locationParts.length - 1];
+  if (!region) return location.trim();
   const expandedRegion = stateNames[region.toUpperCase()] ?? region;
   const isUsState = Boolean(stateNames[region.toUpperCase()]) || stateNamesLower.has(region.toLowerCase());
 
@@ -183,8 +185,8 @@ export default function ReviewsPage() {
 
         <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {allVisibleReviews.slice(0, visibleReviewCount).map((review) => (
-              <article key={review.id} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
+            {allVisibleReviews.map((review, index) => (
+              <article key={review.id} hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
