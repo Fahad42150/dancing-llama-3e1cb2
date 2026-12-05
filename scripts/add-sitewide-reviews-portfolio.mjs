@@ -98,9 +98,16 @@ const reviews = [
   ...latestReviews.map((review) => ({ id: review.id, name: review.name, role: review.position || "", location: review.location, avatar: "", rating: 5, text: review.text })),
   ...importedReviews.map((review) => ({ id: review.id, name: review.name, role: review.position || "", location: review.location, avatar: "", rating: 5, text: review.text })),
   ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: "", location: review.location, avatar: "", rating: 5, text: review.text })),
-  ...fiverrReviews.map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text, sourceUrl: review.gigUrl })),
-].filter((review, index, all) => all.findIndex((candidate) => candidate.text.trim().toLocaleLowerCase() === review.text.trim().toLocaleLowerCase()) === index)
- .map((review) => ({ ...review, rating: review.rating > 0 ? review.rating : 5 }));
+].map((review) => ({ ...review, rating: review.rating > 0 ? review.rating : 5 }));
+
+const existingReviewTexts = new Set(reviews.map((review) => review.text.trim().toLocaleLowerCase()));
+const seenFiverrTexts = new Set();
+for (const review of fiverrReviews) {
+  const key = review.text.trim().toLocaleLowerCase();
+  if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) continue;
+  seenFiverrTexts.add(key);
+  reviews.push({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating > 0 ? review.rating : 5, text: review.text });
+}
 
 const nameCounts = new Map();
 for (const review of reviews) {
