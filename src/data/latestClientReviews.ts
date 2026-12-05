@@ -9644,4 +9644,89 @@ export const latestClientReviews: LatestClientReview[] = [
     "location": "San Rafael, CA, USA",
     "text": "The process was collaborative and efficient, with thoughtful recommendations and clear communication."
   }
+,
+  {
+    "id": "latest-client-review-1390",
+    "name": "EmilyCarter971",
+    "position": "VP of Sales",
+    "location": "Tuscaloosa, Alabama, United States 🇺🇸",
+    "text": "The FJX Studio team was organized and responsive throughout our project. They helped us move our online store tasks forward and made communication easy."
+  },
+  {
+    "id": "latest-client-review-1391",
+    "name": "AmeliaBailey334",
+    "position": "Customer Experience Manager",
+    "location": "Hoover, Alabama, United States 🇺🇸",
+    "text": "FJX Studio helped simplify several eCommerce tasks for our business. Their professional approach and timely updates made the project easier to manage."
+  },
+  {
+    "id": "latest-client-review-1392",
+    "name": "ChloePowell420",
+    "position": "Marketing Manager",
+    "location": "Phenix City, Alabama, United States 🇺🇸",
+    "text": "Their team was dependable, professional, and quick to understand what we needed. The support helped keep our eCommerce work on track."
+  },
+  {
+    "id": "latest-client-review-1393",
+    "name": "LucyAlexander564",
+    "position": "VP of Sales",
+    "location": "Fairbanks, Alaska, United States 🇺🇸",
+    "text": "Working with FJX Studio was a positive experience. They were attentive to our requests and kept the process clear and efficient."
+  },
+  {
+    "id": "latest-client-review-1394",
+    "name": "CarolineCook100",
+    "position": "Customer Experience Manager",
+    "location": "Wasilla, Alaska, United States 🇺🇸",
+    "text": "The experience was smooth from start to finish. Their team was responsive, well-organized, and focused on delivering quality work."
+  },
+  {
+    "id": "latest-client-review-1395",
+    "name": "BriannaHayes358",
+    "position": "Marketing Manager",
+    "location": "Sitka, Alaska, United States 🇺🇸",
+    "text": "FJX Studio was easy to work with and maintained clear communication throughout. We appreciated the care they put into the work."
+  },
+  {
+    "id": "latest-client-review-1396",
+    "name": "AddisonGray999",
+    "position": "VP of Sales",
+    "location": "Surprise, Arizona, United States 🇺🇸",
+    "text": "Their attention to detail made a real difference in our product catalog work. Communication was straightforward, and the team was easy to collaborate with."
+  },
+  {
+    "id": "latest-client-review-1397",
+    "name": "ReaganJenkins980",
+    "position": "Customer Experience Manager",
+    "location": "Avondale, Arizona, United States 🇺🇸",
+    "text": "We appreciated the clear communication and careful attention to detail. FJX Studio made our product and store updates feel much more manageable."
+  },
+  {
+    "id": "latest-client-review-1398",
+    "name": "MiaWatson200",
+    "position": "Marketing Manager",
+    "location": "Goodyear, Arizona, United States 🇺🇸",
+    "text": "The team understood our priorities and approached the work in a structured way. We appreciated their consistency and willingness to help."
+  },
+  {
+    "id": "latest-client-review-1399",
+    "name": "ScarlettJames639",
+    "position": "VP of Sales",
+    "location": "Springdale, Arkansas, United States 🇺🇸",
+    "text": "FJX Studio brought a thoughtful, practical approach to our online store. The team kept us informed and handled each request with care."
+  },
+  {
+    "id": "latest-client-review-1400",
+    "name": "AudreyTurner141",
+    "position": "Customer Experience Manager",
+    "location": "Hot Springs, Arkansas, United States 🇺🇸",
+    "text": "Their support gave us more confidence in managing our online store updates. The team was courteous, responsive, and detail-focused."
+  },
+  {
+    "id": "latest-client-review-1401",
+    "name": "SavannahRoss181",
+    "position": "Marketing Manager",
+    "location": "Texarkana, Arkansas, United States 🇺🇸",
+    "text": "We valued having a team that listened to our requirements and followed through. FJX Studio provided reliable support for our store operations."
+  }
 ];
