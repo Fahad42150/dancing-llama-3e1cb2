@@ -90,7 +90,7 @@ function isExcludedPage(file, html = "") {
   const relative = path.relative(ROOT, file).split(path.sep).join("/").toLowerCase();
   if (/^(services|service-areas|blog|articles)\//.test(relative)) return true;
   if (/<meta[^>]*property=["']og:type["'][^>]*content=["']article["']/i.test(html)) return true;
-  const slug = relative.split("/")[0];
+  const slug = relative.split("/").slice(0, -1).join("-");
   // Root-level service landing pages are intentionally left on their existing navigation.
   return /(?:^|-)(?:inksoft|chipply|ordermygear|printavo|shopify|woocommerce|wordpress|ecommerce|virtual|assistant|bookkeeping|social-media|data-entry|inventory|order-management|product-upload|product-catalog|website|digital-marketing|seo|facebook|instagram|youtube|pinterest|tiktok|quickbooks|xero|email-management|customer-service|lead-generation|administrative|executive-assistant|team-store|store-setup|store-management|product-listing|online-store|marketing|startup|remote-support|small-business-bookkeeping|service|services|catalog|support|management|setup)(?:-|$)/.test(slug);
 }
