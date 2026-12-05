@@ -115,11 +115,11 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="bg-charcoal-900 py-24 lg:py-32">
+    <section id="testimonials" className="bg-charcoal-900 py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div
           ref={ref}
-          className={`reveal mx-auto mb-12 max-w-2xl text-center ${isVisible ? 'is-visible' : ''}`}
+          className={`reveal mx-auto mb-8 sm:mb-10 max-w-2xl text-center ${isVisible ? 'is-visible' : ''}`}
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-400/20 px-4 py-2 text-sm font-medium text-parrot-300">
             <Star size={16} className="fill-parrot-400 text-parrot-400" />
@@ -135,7 +135,7 @@ export default function Testimonials() {
           <button
             type="button"
             onClick={() => { setShowForm((value) => !value); setSubmitted(false); setError(''); }}
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300"
           >
             {showForm ? <X size={18} /> : <MessageSquarePlus size={18} />}
             {showForm ? 'Close Review Form' : 'Write a Review'}
@@ -228,7 +228,7 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-8 sm:mt-10 text-center">
           <a
             href="/reviews/"
             className="inline-flex items-center justify-center rounded-xl border border-parrot-400 px-6 py-3 font-semibold text-parrot-300 transition-colors hover:bg-parrot-400 hover:text-charcoal-900"
