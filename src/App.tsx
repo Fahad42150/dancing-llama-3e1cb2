@@ -15,7 +15,7 @@ import ReviewsPage from '@/components/ReviewsPage';
 import PrivacyPolicyPage from '@/components/PrivacyPolicyPage';
 
 export default function App() {
-  const pathname = window.location.pathname.replace(/\/+$/, '');
+  const pathname = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/+$/, '');
   if (pathname === '/reviews') return <ReviewsPage />;
   if (pathname === '/privacy-policy') return <PrivacyPolicyPage />;
 
