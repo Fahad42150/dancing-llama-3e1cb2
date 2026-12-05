@@ -260,6 +260,17 @@ async function ensureContactPage() {
   }
 }
 
+async function removeHomepageFloatingBookNow() {
+  const file = path.resolve("index.html");
+  let html = await fs.readFile(file, "utf8");
+  const cleaned = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-sitewide["'])[^>]*>[\\s\\S]*?<\\/a>/gi, "");
+  if (cleaned !== html) {
+    await fs.writeFile(file, cleaned, "utf8");
+    console.log("[sitewide-layout] Removed duplicate floating Book Now control from homepage.");
+  }
+}
+
+await removeHomepageFloatingBookNow();
 await ensureContactPage();
 await ensureAboutPage();
 await walk(ROOT);
