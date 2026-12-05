@@ -111,3 +111,9 @@ pre { max-width: 100%; overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) {
   .client-logo-track { animation: none; }
 }
+
+/* Keep every homepage testimonial card available to crawlers and readable without scrolling the carousel. */
+.homepage-review-carousel [data-review-card] .reveal {
+  opacity: 1;
+  transform: none;
+}
