@@ -5,7 +5,7 @@ const ROOT = path.resolve('public');
 const BOOK_NOW = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const STYLE = `
-.fjx-global-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid #e8ece5;backdrop-filter:blur(14px);font-family:Inter,Arial,sans-serif}
+.fjx-global-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.94);border-bottom:1px solid #e8ece5;backdrop-filter:blur(14px);font-family:Inter,Arial,sans-serif}body{padding-top:76px}html{scroll-behavior:smooth}section[id]{scroll-margin-top:100px}
 .fjx-global-header *,.fjx-global-footer *,.fjx-global-section *{box-sizing:border-box}
 .fjx-global-header-inner{width:min(1280px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .fjx-global-brand,.fjx-global-footer-brand{display:inline-flex;align-items:center;gap:9px;color:#202326;text-decoration:none;font-weight:850;font-size:21px;white-space:nowrap}
@@ -19,7 +19,7 @@ const STYLE = `
 .fjx-global-currency-label{display:inline-flex;align-items:center;gap:5px;margin:0 4px;padding:4px 7px;border:1px solid #dfe6d9;border-radius:9px;background:#fff;color:#50585b;font-size:11px;font-weight:750}
 .fjx-global-currency-caption{font-size:10px;text-transform:uppercase;letter-spacing:.04em}
 .fjx-global-currency{max-width:68px;border:0;background:transparent;color:#202326;font:750 12px Inter,Arial,sans-serif;cursor:pointer;outline-offset:2px}
-.fjx-global-menu-toggle{display:none;border:1px solid #e4e9e0;border-radius:10px;background:#fff;padding:9px 12px;color:#202326;font-weight:750}
+.fjx-global-menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid #e4e9e0;border-radius:10px;background:#fff;padding:8px;color:#202326;font-size:22px;font-weight:750;cursor:pointer}
 .fjx-global-section{padding:68px 0;font-family:Inter,Arial,sans-serif;color:#202326}
 .fjx-global-section .fjx-global-wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
 .fjx-global-kicker{margin:0 0 10px;color:#638d2c;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
