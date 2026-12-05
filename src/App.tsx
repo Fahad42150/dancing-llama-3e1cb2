@@ -12,11 +12,12 @@ import Team from '@/components/Team';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ReviewsPage from '@/components/ReviewsPage';
+import PrivacyPolicyPage from '@/components/PrivacyPolicyPage';
 
 export default function App() {
-  if (window.location.pathname.replace(/\/+$/, '') === '/reviews') {
-    return <ReviewsPage />;
-  }
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  if (pathname === '/reviews') return <ReviewsPage />;
+  if (pathname === '/privacy-policy') return <PrivacyPolicyPage />;
 
   return (
     <div className="min-h-screen bg-white">
