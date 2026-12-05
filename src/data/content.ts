@@ -54,7 +54,7 @@ export const stores: StoreItem[] = [
   },
   {
     id: 'store-3',
-    name: 'Truker Though',
+    name: 'TRUCKER THOUGH',
     category: 'InkSoft · Print-on-Demand',
     description: 'InkSoft store setup support, product catalog management, design studio configuration and wholesale ordering workflow.',
     image: '/portfolio/truck.webp',
@@ -84,14 +84,6 @@ export const stores: StoreItem[] = [
     image: '/portfolio/falcon.webp',
     liveUrl: 'https://stores.inksoft.com/FalconGymnastics/shop/home',
   },,
-  {
-    id: 'store-extra-1',
-    name: 'TRUCKER THOUGH',
-    category: 'InkSoft · Print-on-Demand',
-    description: 'TRUCKER THOUGH is featured as an InkSoft online store example for branded clothing, promotional products and customer-ready catalog listings. Related InkSoft services include store launch preparation, sales activation checks, product availability, payment settings, and shipping setup. FJX Studio helps keep InkSoft merchandise stores organized for teams and decorators working with customers in Wisconsin and New Brunswick.',
-    image: '/portfolio/truck.webp',
-    liveUrl: 'https://stores.inksoft.com/truck/shop/',
-  },
   {
     id: 'store-extra-2',
     name: 'FAIRPORT CREW CLUB',
