@@ -60,13 +60,45 @@
   <style id="fjx-book-now-header-position">header:first-of-type{position:relative}</style>
 </head>
   <body>
+    <style id="reviews-initial-loading-state">
+      body:has(#reviews-loading) { margin:0; background:#171717; color:#fff; font-family:Inter,system-ui,sans-serif; }
+      #reviews-loading { min-height:100vh; box-sizing:border-box; padding:clamp(32px,7vw,88px) 24px 64px; background:radial-gradient(ellipse at 50% 0%,rgba(159,232,112,.12),transparent 55%),#171717; }
+      #reviews-loading .loading-inner { max-width:1120px; margin:0 auto; }
+      #reviews-loading .loading-brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:-.03em; }
+      #reviews-loading .loading-mark { display:grid; width:38px; height:38px; place-items:center; border-radius:12px; background:#9fe870; color:#171717; font-size:13px; }
+      #reviews-loading .loading-heading { max-width:760px; margin:78px auto 42px; text-align:center; }
+      #reviews-loading .loading-kicker { display:inline-block; margin-bottom:18px; padding:8px 15px; border:1px solid rgba(159,232,112,.25); border-radius:999px; color:#b7e98e; font-size:13px; }
+      #reviews-loading h1 { margin:0; color:#fff; font-size:clamp(32px,5vw,52px); line-height:1.12; letter-spacing:-.04em; }
+      #reviews-loading .loading-copy { margin:18px auto 0; max-width:680px; color:#bdbdbd; font-size:16px; line-height:1.7; }
+      #reviews-loading .loading-status { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:24px; color:#b7e98e; font-size:13px; }
+      #reviews-loading .loading-spinner { width:15px; height:15px; border:2px solid rgba(159,232,112,.25); border-top-color:#9fe870; border-radius:50%; animation:reviews-spin .8s linear infinite; }
+      #reviews-loading .loading-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+      #reviews-loading .loading-card { min-height:190px; padding:25px; border:1px solid #393939; border-radius:18px; background:#222; }
+      #reviews-loading .loading-line { height:9px; margin:13px 0; border-radius:10px; background:linear-gradient(90deg,#303030,#414141,#303030); background-size:200% 100%; animation:reviews-shimmer 1.5s ease-in-out infinite; }
+      #reviews-loading .loading-line.short { width:55%; }
+      #reviews-loading .loading-line.medium { width:78%; }
+      @keyframes reviews-spin { to { transform:rotate(360deg); } }
+      @keyframes reviews-shimmer { to { background-position:-200% 0; } }
+      @media(max-width:720px) { #reviews-loading .loading-grid { grid-template-columns:1fr; } #reviews-loading .loading-card:nth-child(n+2) { display:none; } #reviews-loading .loading-heading { margin-top:58px; } }
+      @media(prefers-reduced-motion:reduce) { #reviews-loading .loading-spinner,#reviews-loading .loading-line { animation:none; } }
+    </style>
     <div id="root">
-      <main>
-        <header>
-          <p>Client Feedback</p>
-          <h1>FJX Studio Reviews &amp; Client Testimonials</h1>
-          <p>Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.</p>
-        
+      <div id="reviews-loading" role="status" aria-live="polite">
+        <div class="loading-inner">
+          <div class="loading-brand"><span class="loading-mark">FJ</span><span>FJX <span style="color:#9fe870">Studio</span></span></div>
+          <header class="loading-heading">
+            <span class="loading-kicker">Client Feedback</span>
+            <h1>FJX Studio Reviews &amp; Client Testimonials</h1>
+            <p class="loading-copy">Explore feedback from clients who work with FJX Studio on InkSoft stores, eCommerce management, product uploads and catalog support.</p>
+            <div class="loading-status"><span class="loading-spinner" aria-hidden="true"></span>Loading client reviews…</div>
+          </header>
+          <div class="loading-grid" aria-hidden="true">
+            <div class="loading-card"><div class="loading-line short"></div><div class="loading-line"></div><div class="loading-line medium"></div><div class="loading-line"></div><div class="loading-line short"></div></div>
+            <div class="loading-card"><div class="loading-line short"></div><div class="loading-line"></div><div class="loading-line medium"></div><div class="loading-line"></div><div class="loading-line short"></div></div>
+            <div class="loading-card"><div class="loading-line short"></div><div class="loading-line"></div><div class="loading-line medium"></div><div class="loading-line"></div><div class="loading-line short"></div></div>
+          </div>
+        </div>
+      </div>
 <a id="fjx-book-now-nav" href="https://calendar.app.google/S23mhjJCcXo7M2HE7" target="_blank" rel="noopener noreferrer"
    aria-label="Book Now - opens the FJX Studio booking calendar"
    style="position:absolute;top:12px;right:clamp(16px,calc((100vw - 1120px)/2),64px);z-index:1000;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:10px;background:#9fe870;color:#17210f;font:800 14px/1.2 Arial,sans-serif;text-decoration:none;white-space:nowrap;">
