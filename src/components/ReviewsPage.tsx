@@ -56,6 +56,7 @@ function formatReviewLocation(location: string | undefined) {
   const hasCanada = country === 'canada';
   const locationParts = (hasUnitedStates || hasCanada) ? parts.slice(0, -1) : parts;
   const region = locationParts[locationParts.length - 1];
+  if (!region) return location.trim();
   const expandedRegion = stateNames[region.toUpperCase()] ?? region;
   const isUsState = Boolean(stateNames[region.toUpperCase()]) || stateNamesLower.has(region.toLowerCase());
 
