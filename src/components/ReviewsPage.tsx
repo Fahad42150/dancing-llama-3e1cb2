@@ -30,15 +30,39 @@ function getInitials(name: string) {
 
 function formatReviewLocation(location: string) {
   const normalized = location.replace(/[🇨🇦🇺🇸]/gu, '').trim();
-  const isCanada = /(?:^|,)\s*Canada\s*(?:,|$)/i.test(normalized);
-  const isUnitedStates = /(?:^|,)\s*(?:USA|US|United States)\s*(?:,|$)/i.test(normalized);
-  const cityAndRegion = normalized
-    .replace(/,\s*(?:Canada|USA|US|United States)\s*/gi, '')
-    .replace(/,\s*$/, '')
-    .trim();
+  const parts = normalized.split(',').map((part) => part.trim()).filter(Boolean);
+  if (parts.length === 0) return '';
 
-  if (isCanada) return `${cityAndRegion}, Canada 🇨🇦`;
-  if (isUnitedStates) return `${cityAndRegion}, United States 🇺🇸`;
+  const stateNames: Record<string, string> = {
+    AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
+    CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia',
+    HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+    KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+    MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi',
+    MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+    NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+    NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+    OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+    SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
+    VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin',
+    WY: 'Wyoming', DC: 'District of Columbia',
+  };
+  const stateNamesLower = new Set(Object.values(stateNames).map((name) => name.toLowerCase()));
+  const country = parts[parts.length - 1].toLowerCase();
+  const hasUnitedStates = ['united states', 'usa', 'us'].includes(country);
+  const hasCanada = country === 'canada';
+  const locationParts = (hasUnitedStates || hasCanada) ? parts.slice(0, -1) : parts;
+  const region = locationParts[locationParts.length - 1];
+  const expandedRegion = stateNames[region.toUpperCase()] ?? region;
+  const isUsState = Boolean(stateNames[region.toUpperCase()]) || stateNamesLower.has(region.toLowerCase());
+
+  if (hasCanada) return `${locationParts.join(', ')}, Canada 🇨🇦`;
+  if (isUsState || hasUnitedStates) {
+    const cityAndState = locationParts.length > 1
+      ? [...locationParts.slice(0, -1), expandedRegion].join(', ')
+      : locationParts.join(', ');
+    return `${cityAndState}, United States 🇺🇸`;
+  }
   return location.trim();
 }
 
@@ -168,14 +192,14 @@ export default function ReviewsPage() {
                   </div>
                 )}
                 <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
-                <div className="mt-6 flex items-center gap-3">
+                <div className="mt-6 flex min-w-0 items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
                     {getInitials(review.name)}
                   </div>
-                  <div>
-                    <div className="font-semibold text-white">{getDisplayName(review.name)}</div>
-                    {review.role && <div className="text-xs text-charcoal-400">{review.role}</div>}
-                    {review.location && <div className="mt-0.5 text-xs text-charcoal-500">{formatReviewLocation(review.location)}</div>}
+                  <div className="min-w-0 break-words">
+                    <div className="font-semibold text-white break-words">{getDisplayName(review.name)}</div>
+                    {review.role && <div className="text-xs text-charcoal-400 break-words">{review.role}</div>}
+                    {review.location && <div className="mt-0.5 text-xs text-charcoal-500 break-words">{formatReviewLocation(review.location)}</div>}
                   </div>
                 </div>
               </article>
