@@ -172,6 +172,8 @@ async function update(file) {
   // Keep contact/quote actions on the current page whenever a contact section exists.
   if (/id=["']contact["']/i.test(html) || /class=["'][^"']*contact-section/i.test(html)) {
     html = html.replace(/href=["']\/#contact["']/gi, 'href="#contact"');
+    html = html.replace(/href=["']\/contact\/?(?:#contact)?["']/gi, 'href="#contact"');
+    html = html.replace(/href=["']https?:\/\/www\.fjxstudio\.com\/#contact["']/gi, 'href="#contact"');
   } else {
     html = html.replace(/href=["']#contact["']/gi, 'href="/contact/#contact"');
     html = html.replace(/href=["']\/#contact["']/gi, 'href="/contact/#contact"');
