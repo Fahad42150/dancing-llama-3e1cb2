@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Quote, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Portfolio from '@/components/Portfolio';
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { clientReviews } from '@/data/clientReviews';
 import { additionalClientReviews } from '@/data/additionalClientReviews';
@@ -231,6 +232,7 @@ export default function ReviewsPage() {
           <p className="mt-4 text-sm text-charcoal-400">Have questions about a service? <a href="/services/" className="text-parrot-300 underline underline-offset-4 hover:text-parrot-200">Explore all FJX Studio services</a>.</p>
         </div>
       </main>
+      <Portfolio />
       <Footer />
     </div>
   );
