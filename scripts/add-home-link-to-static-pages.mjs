@@ -151,7 +151,7 @@ async function update(file) {
   }
 
   // Refresh only the script-generated portfolio section on static pages. The homepage is excluded by walk().
-  if (/id=["']portfolio["']/i.test(html) && html.includes('fjx-global-project-grid')) {
+  if (/id=["']portfolio["']/i.test(html) && html.includes('class="fjx-global-project-grid"')) {
     const moreProjectsHref = file.includes(path.join('portfolio', 'index.html')) ? '/#portfolio' : '/portfolio/';
     const portfolioMarkup = PORTFOLIO.replace('href="/portfolio/">View More Projects', 'href="' + moreProjectsHref + '">View More Projects');
     const doubleQuoteStart = html.indexOf('<section id="portfolio"');
