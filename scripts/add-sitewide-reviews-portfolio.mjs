@@ -8,7 +8,14 @@ async function readSourceArray(file, exportName) {
   const source = await fs.readFile(path.resolve(file), "utf8");
   const match = source.match(new RegExp("export const\\s+" + exportName + "\\s*:[^=]*=\\s*(\\[[\\s\\S]*?\\n\\]);"));
   if (!match) throw new Error("Could not find " + exportName + " in " + file);
-  return JSON.parse(match[1]);
+  // Source arrays are TypeScript object literals; some use unquoted property keys.
+  // Normalize those keys before parsing the JSON-compatible data.
+  const jsonCompatible = match[1].replace(/(^|\\n)(\\s*)([A-Za-z_$][\\w$]*)(\\s*:)/g, '$1$2"$3"$4');
+  try {
+    return JSON.parse(jsonCompatible);
+  } catch (error) {
+    throw new Error("Could not parse " + exportName + " in " + file + ": " + error.message);
+  }
 }
 
 function readTestimonials(source) {
@@ -103,6 +110,8 @@ const reviews = [
 const existingReviewTexts = new Set(reviews.map((review) => review.text.trim().toLocaleLowerCase()));
 const seenFiverrTexts = new Set();
 for (const review of fiverrReviews) {
+  // Respect the explicit exclusion requested for this Fiverr customer.
+  if (review.name.trim().toLocaleLowerCase() === "jaysapovits") continue;
   const key = review.text.trim().toLocaleLowerCase();
   if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) continue;
   seenFiverrTexts.add(key);
