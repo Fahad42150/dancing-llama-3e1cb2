@@ -230,7 +230,7 @@ export default function Testimonials() {
             <ChevronRight size={21} />
           </button>
         </div>
-        <div ref={carouselRef} aria-label="Client review carousel" className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={carouselRef} aria-label="Client review carousel" className="homepage-review-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {visibleTestimonials.map((testimonial, idx) => (
             <div key={testimonial.id} data-review-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
               <TestimonialCard testimonial={testimonial} index={idx} />
