@@ -1,6 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
+import { clientReviews } from '@/data/clientReviews';
+import { additionalClientReviews } from '@/data/additionalClientReviews';
+import { latestClientReviews } from '@/data/latestClientReviews';
+import { importedClientReviews } from '@/data/importedClientReviews';
 import { useReveal } from '@/hooks/useReveal';
 
 type Review = {
@@ -33,6 +37,13 @@ function getInitials(name: string) {
 export default function Testimonials() {
   const { ref, isVisible } = useReveal();
   const [reviews, setReviews] = useState<Review[]>([]);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const moveCarousel = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const card = carousel.querySelector<HTMLElement>('[data-review-card]');
+    carousel.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? carousel.clientWidth) + 24), behavior: 'smooth' });
+  };
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -62,14 +73,11 @@ export default function Testimonials() {
 
   const visibleTestimonials: TestimonialItem[] = [
     ...testimonials.filter((testimonial) => !testimonial.id.startsWith('client-')),
-    ...reviews.map((review) => ({
-      id: review.id,
-      name: review.name,
-      role: review.company || 'FJX Studio Client',
-      avatar: '',
-      rating: review.rating,
-      text: review.feedback,
-    })),
+    ...additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.company || '', location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: review.company || '', location: review.location, avatar: '', rating: 5, text: review.text })),
+    ...reviews.map((review) => ({ id: review.id, name: review.name, role: review.company || 'FJX Studio Client', avatar: '', rating: review.rating, text: review.feedback })),
   ];
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -203,9 +211,19 @@ export default function Testimonials() {
           </div>
         )}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mb-5 flex items-center justify-end gap-3">
+          <button type="button" onClick={() => moveCarousel(-1)} aria-label="Previous client reviews" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-600 text-white transition hover:border-parrot-400 hover:text-parrot-300 focus:outline-none focus:ring-2 focus:ring-parrot-400">
+            <ChevronLeft size={21} />
+          </button>
+          <button type="button" onClick={() => moveCarousel(1)} aria-label="Next client reviews" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal-600 text-white transition hover:border-parrot-400 hover:text-parrot-300 focus:outline-none focus:ring-2 focus:ring-parrot-400">
+            <ChevronRight size={21} />
+          </button>
+        </div>
+        <div ref={carouselRef} aria-label="Client review carousel" className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {visibleTestimonials.map((testimonial, idx) => (
-            <TestimonialCard key={testimonial.id} testimonial={testimonial} index={idx} />
+            <div key={testimonial.id} data-review-card className="min-w-full snap-start sm:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)]">
+              <TestimonialCard testimonial={testimonial} index={idx} />
+            </div>
           ))}
         </div>
         <div className="mt-10 text-center">
@@ -246,7 +264,7 @@ function TestimonialCard({
         ))}
       </div>
       <p className="text-sm leading-relaxed text-charcoal-200">"{testimonial.text}"</p>
-      <div className="mt-6 flex items-center gap-4">
+      <div className="mt-6 flex min-w-0 items-center gap-4">
         {testimonial.avatar && !avatarFailed ? (
           <img
             src={testimonial.avatar}
