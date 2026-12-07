@@ -115,7 +115,7 @@ export default function Hero() {
                 alt="Online store management workspace and eCommerce dashboard"
                 className="h-full min-h-[300px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-900/25 via-transparent to-white/10" />
