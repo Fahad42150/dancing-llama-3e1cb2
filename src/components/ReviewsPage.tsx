@@ -231,23 +231,10 @@ export default function ReviewsPage() {
               <article key={review.id} hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
-                  <div className="mb-4 flex items-center gap-2" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                    <span className="flex gap-0.5" aria-hidden="true">
-                      {Array.from({ length: 5 }).map((_, index) => {
-                        const fillPercent = Math.max(0, Math.min(1, review.rating - index)) * 100;
-                        return (
-                          <span key={index} className="relative inline-flex">
-                            <Star size={16} className="text-charcoal-600" />
-                            <Star
-                              size={16}
-                              className="absolute inset-0 fill-parrot-400 text-parrot-400"
-                              style={{ clipPath: `inset(0 ${100 - fillPercent}% 0 0)` }}
-                            />
-                          </span>
-                        );
-                      })}
-                    </span>
-                    <span className="text-xs text-charcoal-400">{review.rating.toFixed(1)}/5</span>
+                  <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                    {Array.from({ length: Math.round(review.rating) }).map((_, index) => (
+                      <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
+                    ))}
                   </div>
                 )}
                 <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
