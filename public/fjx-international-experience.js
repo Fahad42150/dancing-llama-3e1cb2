@@ -20,7 +20,7 @@
       ['SI','Slovenia','EUR','sl-SI'],['ES','Spain','EUR','es-ES'],['SE','Sweden','SEK','sv-SE']
     ];
     var languages = [
-      ['en','English'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
+      ['en-US','English (US)'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
       ['bg','Bulgarian'],['hr','Croatian'],['cs','Czech'],['da','Danish'],['nl','Dutch'],['et','Estonian'],
       ['fi','Finnish'],['el','Greek'],['hu','Hungarian'],['ga','Irish'],['it','Italian'],['lv','Latvian'],
       ['lt','Lithuanian'],['mt','Maltese'],['pl','Polish'],['pt','Portuguese'],['ro','Romanian'],
@@ -94,13 +94,13 @@
     languages.forEach(function (l) { option(languageSelect,l[0],l[1]); });
     countrySelect.value = countries.some(function(c){return c[0]===country;}) ? country : 'US';
     currencySelect.value = currencies.indexOf(currency)>=0 ? currency : 'USD';
-    languageSelect.value = languages.some(function(l){return l[0]===language;}) ? language : 'en';
+    languageSelect.value = languages.some(function(l){return l[0]===language;}) ? language : (language.indexOf('en') === 0 ? 'en-US' : 'en-US');
     fromSelect.value = 'USD'; toSelect.value = currencySelect.value;
     root.querySelector('#fjx-form-timezone').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Not available';
 
     function apply() {
       document.documentElement.lang = language;
-      document.documentElement.dir = language === 'ar' || language === 'ur' ? 'rtl' : 'ltr';
+      document.documentElement.dir = language === 'ar' || language === 'ur' || language.indexOf('ar-') === 0 || language.indexOf('ur-') === 0 ? 'rtl' : 'ltr';
       localStorage.setItem('fjx-country',country);
       localStorage.setItem('fjx-language',language);
       localStorage.setItem('fjxstudio-display-currency',currency);
@@ -110,7 +110,7 @@
     countrySelect.addEventListener('change',function(){
       country=countrySelect.value;
       var match=countries.find(function(c){return c[0]===country;});
-      if(match){currency=match[2];language=match[3].split('-')[0];currencySelect.value=currency;languageSelect.value=language;toSelect.value=currency;}
+      if(match){currency=match[2];language=match[0] === 'US' ? 'en-US' : match[3].split('-')[0];currencySelect.value=currency;languageSelect.value=language;toSelect.value=currency;}
       apply(); calculate();
     });
     currencySelect.addEventListener('change',function(){currency=currencySelect.value;toSelect.value=currency;apply();calculate();});
