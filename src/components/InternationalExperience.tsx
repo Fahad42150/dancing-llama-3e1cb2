@@ -2,24 +2,65 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useCurrency, CURRENCY_OPTIONS, type CurrencyCode } from '@/context/CurrencyContext';
 
 const COUNTRIES = [
-  { code: 'US', name: 'United States', currency: 'USD' as CurrencyCode },
-  { code: 'CA', name: 'Canada', currency: 'CAD' as CurrencyCode },
-  { code: 'PK', name: 'Pakistan', currency: 'PKR' as CurrencyCode },
-  { code: 'GB', name: 'United Kingdom', currency: 'GBP' as CurrencyCode },
-  { code: 'IE', name: 'Ireland', currency: 'EUR' as CurrencyCode },
-  { code: 'DE', name: 'Germany', currency: 'EUR' as CurrencyCode },
-  { code: 'FR', name: 'France', currency: 'EUR' as CurrencyCode },
-  { code: 'ES', name: 'Spain', currency: 'EUR' as CurrencyCode },
-  { code: 'IT', name: 'Italy', currency: 'EUR' as CurrencyCode },
-  { code: 'AU', name: 'Australia', currency: 'AUD' as CurrencyCode },
-  { code: 'NZ', name: 'New Zealand', currency: 'NZD' as CurrencyCode },
+  { code: 'US', name: 'United States', currency: 'USD' as CurrencyCode, locale: 'en-US' },
+  { code: 'CA', name: 'Canada', currency: 'CAD' as CurrencyCode, locale: 'en-CA' },
+  { code: 'AT', name: 'Austria', currency: 'EUR' as CurrencyCode, locale: 'de-AT' },
+  { code: 'BE', name: 'Belgium', currency: 'EUR' as CurrencyCode, locale: 'nl-BE' },
+  { code: 'BG', name: 'Bulgaria', currency: 'EUR' as CurrencyCode, locale: 'bg-BG' },
+  { code: 'HR', name: 'Croatia', currency: 'EUR' as CurrencyCode, locale: 'hr-HR' },
+  { code: 'CY', name: 'Cyprus', currency: 'EUR' as CurrencyCode, locale: 'el-CY' },
+  { code: 'CZ', name: 'Czechia', currency: 'EUR' as CurrencyCode, locale: 'cs-CZ' },
+  { code: 'DK', name: 'Denmark', currency: 'EUR' as CurrencyCode, locale: 'da-DK' },
+  { code: 'EE', name: 'Estonia', currency: 'EUR' as CurrencyCode, locale: 'et-EE' },
+  { code: 'FI', name: 'Finland', currency: 'EUR' as CurrencyCode, locale: 'fi-FI' },
+  { code: 'FR', name: 'France', currency: 'EUR' as CurrencyCode, locale: 'fr-FR' },
+  { code: 'DE', name: 'Germany', currency: 'EUR' as CurrencyCode, locale: 'de-DE' },
+  { code: 'GR', name: 'Greece', currency: 'EUR' as CurrencyCode, locale: 'el-GR' },
+  { code: 'HU', name: 'Hungary', currency: 'EUR' as CurrencyCode, locale: 'hu-HU' },
+  { code: 'IE', name: 'Ireland', currency: 'EUR' as CurrencyCode, locale: 'en-IE' },
+  { code: 'IT', name: 'Italy', currency: 'EUR' as CurrencyCode, locale: 'it-IT' },
+  { code: 'LV', name: 'Latvia', currency: 'EUR' as CurrencyCode, locale: 'lv-LV' },
+  { code: 'LT', name: 'Lithuania', currency: 'EUR' as CurrencyCode, locale: 'lt-LT' },
+  { code: 'LU', name: 'Luxembourg', currency: 'EUR' as CurrencyCode, locale: 'fr-LU' },
+  { code: 'MT', name: 'Malta', currency: 'EUR' as CurrencyCode, locale: 'mt-MT' },
+  { code: 'NL', name: 'Netherlands', currency: 'EUR' as CurrencyCode, locale: 'nl-NL' },
+  { code: 'PL', name: 'Poland', currency: 'EUR' as CurrencyCode, locale: 'pl-PL' },
+  { code: 'PT', name: 'Portugal', currency: 'EUR' as CurrencyCode, locale: 'pt-PT' },
+  { code: 'RO', name: 'Romania', currency: 'EUR' as CurrencyCode, locale: 'ro-RO' },
+  { code: 'SK', name: 'Slovakia', currency: 'EUR' as CurrencyCode, locale: 'sk-SK' },
+  { code: 'SI', name: 'Slovenia', currency: 'EUR' as CurrencyCode, locale: 'sl-SI' },
+  { code: 'ES', name: 'Spain', currency: 'EUR' as CurrencyCode, locale: 'es-ES' },
+  { code: 'SE', name: 'Sweden', currency: 'EUR' as CurrencyCode, locale: 'sv-SE' },
 ];
 
 const LANGUAGE_OPTIONS = [
-  { code: 'en', label: 'English', dir: 'ltr' },
-  { code: 'fr', label: 'Français', dir: 'ltr' },
-  { code: 'es', label: 'Español', dir: 'ltr' },
-  { code: 'ar', label: 'العربية', dir: 'rtl' },
+  { code: 'bg-BG', label: 'Български — Bulgarian', dir: 'ltr' },
+  { code: 'hr-HR', label: 'Hrvatski — Croatian', dir: 'ltr' },
+  { code: 'cs-CZ', label: 'Čeština — Czech', dir: 'ltr' },
+  { code: 'da-DK', label: 'Dansk — Danish', dir: 'ltr' },
+  { code: 'nl-NL', label: 'Nederlands — Dutch', dir: 'ltr' },
+  { code: 'en-IE', label: 'English (Ireland)', dir: 'ltr' },
+  { code: 'et-EE', label: 'Eesti — Estonian', dir: 'ltr' },
+  { code: 'fi-FI', label: 'Suomi — Finnish', dir: 'ltr' },
+  { code: 'fr-FR', label: 'Français — French', dir: 'ltr' },
+  { code: 'de-DE', label: 'Deutsch — German', dir: 'ltr' },
+  { code: 'el-GR', label: 'Ελληνικά — Greek', dir: 'ltr' },
+  { code: 'hu-HU', label: 'Magyar — Hungarian', dir: 'ltr' },
+  { code: 'ga-IE', label: 'Gaeilge — Irish', dir: 'ltr' },
+  { code: 'it-IT', label: 'Italiano — Italian', dir: 'ltr' },
+  { code: 'lv-LV', label: 'Latviešu — Latvian', dir: 'ltr' },
+  { code: 'lt-LT', label: 'Lietuvių — Lithuanian', dir: 'ltr' },
+  { code: 'mt-MT', label: 'Malti — Maltese', dir: 'ltr' },
+  { code: 'pl-PL', label: 'Polski — Polish', dir: 'ltr' },
+  { code: 'pt-PT', label: 'Português — Portuguese', dir: 'ltr' },
+  { code: 'ro-RO', label: 'Română — Romanian', dir: 'ltr' },
+  { code: 'sk-SK', label: 'Slovenčina — Slovak', dir: 'ltr' },
+  { code: 'sl-SI', label: 'Slovenščina — Slovenian', dir: 'ltr' },
+  { code: 'es-ES', label: 'Español — Spanish', dir: 'ltr' },
+  { code: 'sv-SE', label: 'Svenska — Swedish', dir: 'ltr' },
+  { code: 'en-US', label: 'English (United States)', dir: 'ltr' },
+  { code: 'en-CA', label: 'English (Canada)', dir: 'ltr' },
+  { code: 'fr-CA', label: 'Français (Canada)', dir: 'ltr' },
 ] as const;
 
 type Consent = { necessary: true; analytics: boolean; marketing: boolean };
@@ -37,7 +78,7 @@ function readConsent(): Consent | null {
 export default function InternationalExperience() {
   const { currency, setCurrency } = useCurrency();
   const [country, setCountry] = useState('US');
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguage] = useState('en-US');
   const [amount, setAmount] = useState('100');
   const [fromCurrency, setFromCurrency] = useState<CurrencyCode>('USD');
   const [toCurrency, setToCurrency] = useState<CurrencyCode>(currency);
@@ -75,7 +116,10 @@ export default function InternationalExperience() {
         setRateDate(data.time_last_update_utc ?? '');
       }).catch(() => undefined);
     const savedLanguage = localStorage.getItem('fjx-language');
+    const browserLanguage = navigator.languages?.find((candidate) => LANGUAGE_OPTIONS.some((item) => item.code.toLowerCase() === candidate.toLowerCase())) ?? navigator.language;
+    const detectedLanguage = LANGUAGE_OPTIONS.find((item) => item.code.toLowerCase() === browserLanguage.toLowerCase())?.code;
     if (savedLanguage && LANGUAGE_OPTIONS.some((item) => item.code === savedLanguage)) setLanguage(savedLanguage);
+    else if (detectedLanguage) setLanguage(detectedLanguage);
     return () => { active = false; };
   }, [setCurrency]);
 
@@ -101,6 +145,7 @@ export default function InternationalExperience() {
   function chooseCountry(code: string) {
     const selected = COUNTRIES.find((item) => item.code === code);
     if (!selected) return;
+    setLanguage(selected.locale);
     setCountry(code);
     setCurrency(selected.currency);
     localStorage.setItem('fjx-country', code);
@@ -149,7 +194,7 @@ export default function InternationalExperience() {
                 </select>
               </label>
             </div>
-            <p className="mt-2 text-xs text-charcoal-400">Language selection updates the document language and reading direction. Full translated page copy is a separate localization phase.</p>
+            <p className="mt-2 text-xs text-charcoal-400">Language and regional preferences are saved on this device. Page text is currently provided in English; translated page content must be reviewed and published separately.</p>
             {language === 'ar' && <p className="mt-2 text-sm text-charcoal-500" dir="rtl">تم تفعيل اتجاه العرض من اليمين إلى اليسار. المحتوى المترجم بالكامل قيد الإعداد.</p>}
           </div>
           <div>
