@@ -14,7 +14,7 @@ const STYLE = `
 .fjx-global-nav{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
 .fjx-global-nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:9px;color:#50585b;text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap}
 .fjx-global-nav a:hover{background:#f2f8e9;color:#202326}
-.fjx-global-nav .fjx-nav-quote{margin-left:6px;padding:10px 16px;border:1px solid #cbd4c3;border-radius:12px;font-size:14px;font-weight:650}
+.fjx-global-nav .fjx-nav-packages{margin-left:5px;padding:10px 15px;border-radius:12px;background:#b7e43b;color:#17210f;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(183,228,59,.22)}.fjx-global-nav .fjx-nav-packages:hover{background:#a9d632;color:#17210f}.fjx-global-nav .fjx-nav-quote{margin-left:6px;padding:10px 16px;border:1px solid #cbd4c3;border-radius:12px;font-size:14px;font-weight:650}
 .fjx-global-nav .fjx-nav-book{margin-left:4px;padding:10px 15px;border-radius:12px;background:#b7e43b;color:#17210f;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(183,228,59,.22)}
 .fjx-global-nav .fjx-nav-book:hover{background:#a9d632;transform:translateY(-1px)}
 .fjx-global-currency-label{display:inline-flex;align-items:center;margin:0 4px;padding:0;border:0;background:transparent}
