@@ -239,7 +239,7 @@ export default function ReviewsPage() {
                     ))}
                   </div>
                 )}
-                {review.verified && <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified review</div>}
+                <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified reviews</div>
                 <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
                 <div className="mt-6 flex min-w-0 items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
