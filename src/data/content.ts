@@ -33,6 +33,7 @@ export interface TestimonialItem {
   avatar: string;
   rating: number;
   text: string;
+  verified?: boolean;
 }
 
 export const stores: StoreItem[] = [
