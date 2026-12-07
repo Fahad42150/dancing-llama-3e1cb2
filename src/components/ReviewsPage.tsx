@@ -73,7 +73,7 @@ function formatReviewLocation(location: string | undefined) {
   return location.trim();
 }
 
-export default function ReviewsPage() {
+export default function ReviewsPage({ pageNumber = 1, pageSize = 150 }: { pageNumber?: number; pageSize?: number }) {
   // Use the build-time approved database snapshot so crawlers and the first hydrated render see the same reviews.
   const [reviews, setReviews] = useState<Review[]>(prerenderedSupabaseReviews as Review[]);
 
@@ -164,6 +164,16 @@ export default function ReviewsPage() {
     return true;
   });
 
+  const totalReviews = allVisibleReviews.length;
+  const totalPages = Math.max(1, Math.ceil(totalReviews / pageSize));
+  const currentPage = Math.min(totalPages, Math.max(1, Math.floor(pageNumber)));
+  const startIndex = (currentPage - 1) * pageSize;
+  const visibleReviews = allVisibleReviews.slice(startIndex, startIndex + pageSize);
+  const pageUrl = currentPage === 1
+    ? 'https://www.fjxstudio.com/reviews/'
+    : `https://www.fjxstudio.com/reviews/page/${currentPage}/`;
+  const pageHref = (page: number) => page === 1 ? '/reviews/' : `/reviews/page/${page}/`;
+
   // If the same full reviewer name appears on multiple cards, use the first name
   // consistently for each occurrence to avoid repeating the duplicated full name.
   const reviewerNameCounts = allVisibleReviews.reduce((counts, review) => {
@@ -181,11 +191,11 @@ export default function ReviewsPage() {
   // This describes the testimonials; it does not claim eligibility for self-serving review stars.
   const reviewStructuredData = {
     '@context': 'https://schema.org',
-    '@graph': allVisibleReviews
+    '@graph': visibleReviews
       .filter((review) => review.text.trim() && review.rating >= 1 && review.rating <= 5)
       .map((review) => ({
         '@type': 'Review',
-        '@id': `https://www.fjxstudio.com/reviews/#review-${encodeURIComponent(review.id)}`,
+        '@id': `${pageUrl}#review-${encodeURIComponent(review.id)}`,
         itemReviewed: {
           '@type': 'Organization',
           '@id': 'https://www.fjxstudio.com/#business',
@@ -215,7 +225,7 @@ export default function ReviewsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: reviewStructuredDataJson }} />
       <Navbar />
 
-      <main className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
+      <main data-total-reviews={totalReviews} data-current-page={currentPage} className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
         <header className="mx-auto mb-14 max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-400/20 px-4 py-2 text-sm font-medium text-parrot-300">
             <Star size={16} className="fill-parrot-400 text-parrot-400" />
@@ -225,12 +235,12 @@ export default function ReviewsPage() {
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
             Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.
           </p>
-          <p className="mt-4 text-sm text-charcoal-400">Showing all {allVisibleReviews.length.toLocaleString()} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
+          <p className="mt-4 text-sm text-charcoal-400">Showing {startIndex + 1}–{Math.min(startIndex + visibleReviews.length, totalReviews)} of {totalReviews.toLocaleString()} client reviews</p>
         </header>
 
         <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {allVisibleReviews.map((review) => (
+            {visibleReviews.map((review) => (
               <article key={review.id} data-review-card="true" className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
@@ -266,6 +276,22 @@ export default function ReviewsPage() {
             ))}
           </div>
         </section>
+
+        {totalPages > 1 && (
+          <nav aria-label="Review pages" className="mx-auto mt-12 flex max-w-3xl items-center justify-between gap-4">
+            {currentPage > 1 ? (
+              <a href={pageHref(currentPage - 1)} rel="prev" className="inline-flex items-center rounded-xl border border-charcoal-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-parrot-400/60 hover:text-parrot-300">
+                Previous reviews
+              </a>
+            ) : <span />}
+            <span className="text-sm text-charcoal-400">Page {currentPage} of {totalPages}</span>
+            {currentPage < totalPages ? (
+              <a href={pageHref(currentPage + 1)} rel="next" className="inline-flex items-center rounded-xl border border-charcoal-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-parrot-400/60 hover:text-parrot-300">
+                Next reviews
+              </a>
+            ) : <span />}
+          </nav>
+        )}
 
         <section className="mx-auto mt-16 max-w-4xl rounded-2xl border border-parrot-400/30 bg-charcoal-800 p-8 text-center sm:p-10" aria-labelledby="fiverr-reviews-heading">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-parrot-400/15 px-4 py-2 text-sm font-medium text-parrot-300">
