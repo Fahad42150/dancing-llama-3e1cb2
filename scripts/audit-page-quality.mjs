@@ -188,7 +188,9 @@ console.log("[page-quality-audit] " + JSON.stringify(totals));
 const metadataIssues = issues.filter((issue) => ["missing-title", "missing-meta-description", "missing-viewport", "missing-canonical", "missing-h1", "multiple-h1"].includes(issue.code));
 console.log("[page-quality-audit] metadata issue details " + JSON.stringify(metadataIssues));
 console.log("[page-quality-audit] duplicate title groups " + JSON.stringify(duplicateTitleGroups.slice(0, 20)));
-console.log("[page-quality-audit] duplicate description groups " + JSON.stringify(duplicateDescriptionGroups.slice(0, 20)));
+for (let i = 0; i < Math.min(50, duplicateDescriptionGroups.length); i += 5) {
+  console.log("[page-quality-audit] duplicate description groups " + (i + 1) + "-" + Math.min(i + 5, duplicateDescriptionGroups.length) + " " + JSON.stringify(duplicateDescriptionGroups.slice(i, i + 5)));
+}
 console.log("[page-quality-audit] duplicate canonical groups " + JSON.stringify(duplicateCanonicalGroups.slice(0, 20)));
 console.log("[page-quality-audit] schema types " + JSON.stringify(Object.fromEntries(schemaTypeCounts)) + "; invalid JSON-LD blocks: " + totals.invalidJsonLd);
 const imageDimensionExamples = issues.filter((issue) => issue.code === "image-missing-dimensions").slice(0, 25);
