@@ -17,7 +17,7 @@
     ['SI','Slovenia','EUR','sl-SI'],['ES','Spain','EUR','es-ES'],['SE','Sweden','SEK','sv-SE']
   ];
   var languages = [
-    ['en','English'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
+    ['en-US','English (US)'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
     ['bg','Bulgarian'],['hr','Croatian'],['cs','Czech'],['da','Danish'],['nl','Dutch'],['et','Estonian'],
     ['fi','Finnish'],['el','Greek'],['hu','Hungarian'],['ga','Irish'],['it','Italian'],['lv','Latvian'],
     ['lt','Lithuanian'],['mt','Maltese'],['pl','Polish'],['pt','Portuguese'],['ro','Romanian'],
@@ -25,15 +25,15 @@
   ];
   var currencies = ['USD','CAD','PKR','GBP','EUR','AUD','NZD','CZK','DKK','HUF','PLN','RON','SEK'];
   var country = localStorage.getItem('fjx-country') || 'US';
-  var language = localStorage.getItem('fjx-language') || 'en';
+  var language = localStorage.getItem('fjx-language') || 'en-US';
   var currency = localStorage.getItem('fjxstudio-display-currency') || 'USD';
   var savedCountry = localStorage.getItem('fjx-country');
   var savedLanguage = localStorage.getItem('fjx-language');
   var savedCurrency = localStorage.getItem('fjxstudio-display-currency');
 
   function applyPreferences() {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === 'ar' || language === 'ur' ? 'rtl' : 'ltr';
+    document.documentElement.lang = language === 'en' ? 'en-US' : language;
+    document.documentElement.dir = language === 'ar' || language === 'ur' || language.indexOf('ar-') === 0 || language.indexOf('ur-') === 0 ? 'rtl' : 'ltr';
     localStorage.setItem('fjx-country', country);
     localStorage.setItem('fjx-language', language);
     localStorage.setItem('fjxstudio-display-currency', currency);
@@ -83,7 +83,7 @@
     nav.appendChild(root);
 
     countrySelect.value = countries.some(function (x) { return x[0] === country; }) ? country : 'US';
-    languageSelect.value = languages.some(function (x) { return x[0] === language; }) ? language : 'en';
+    languageSelect.value = languages.some(function (x) { return x[0] === language; }) ? language : (language.indexOf('en') === 0 ? 'en-US' : 'en-US');
     currencySelect.value = currencies.indexOf(currency) >= 0 ? currency : 'USD';
 
     trigger.addEventListener('click', function () {
@@ -96,7 +96,7 @@
       var match = countries.find(function (x) { return x[0] === country; });
       if (match) {
         currency = match[2];
-        language = match[3].split('-')[0];
+        language = match[0] === 'US' ? 'en-US' : match[3].split('-')[0];
         currencySelect.value = currency;
         languageSelect.value = language;
       }
@@ -121,7 +121,7 @@
     fetch('https://ipapi.co/json/').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (data) {
       var match = countries.find(function (item) { return item[0] === data.country_code; });
       if (match && !localStorage.getItem('fjx-country')) {
-        country = match[0]; currency = match[2]; language = match[3].split('-')[0];
+        country = match[0]; currency = match[2];
         applyPreferences();
       }
     }).catch(function () {});
