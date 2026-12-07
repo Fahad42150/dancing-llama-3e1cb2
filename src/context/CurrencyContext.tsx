@@ -88,7 +88,9 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
           })
           .then((data) => {
             if (!active || !data.country_code) return;
-            setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
+            if (!window.localStorage.getItem(STORAGE_KEY)) {
+              setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
+            }
           })
           .catch(() => {
             // Keep USD as the safe default if country detection is unavailable.
