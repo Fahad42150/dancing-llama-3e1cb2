@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CURRENCY_OPTIONS, useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
-import { LANGUAGE_OPTIONS, LanguageProvider, useLanguage, type LanguageCode } from '@/context/LanguageContext';
+import { LANGUAGE_OPTIONS, type LanguageCode } from '@/context/LanguageContext';
 
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
@@ -41,7 +41,19 @@ function CurrencySelector({ compact = false }: { compact?: boolean }) {
 }
 
 function LanguageSelector({ compact = false }: { compact?: boolean }) {
-  const { language, setLanguage } = useLanguage();
+  const [language, setLanguage] = useState<LanguageCode>(() => {
+    if (typeof window === 'undefined') return 'en-US';
+    const saved = window.localStorage.getItem('fjxstudio-display-language');
+    return LANGUAGE_OPTIONS.some((option) => option.code === saved)
+      ? (saved as LanguageCode)
+      : 'en-US';
+  });
+
+  const handleChange = (nextLanguage: LanguageCode) => {
+    setLanguage(nextLanguage);
+    window.localStorage.setItem('fjxstudio-display-language', nextLanguage);
+    document.documentElement.lang = nextLanguage;
+  };
 
   return (
     <label className={compact ? 'block' : 'ml-1'}>
@@ -49,7 +61,7 @@ function LanguageSelector({ compact = false }: { compact?: boolean }) {
       <select
         aria-label="Display language"
         value={language}
-        onChange={(event) => setLanguage(event.target.value as LanguageCode)}
+        onChange={(event) => handleChange(event.target.value as LanguageCode)}
         className={compact
           ? 'w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5 text-sm font-semibold text-charcoal-800'
           : 'max-w-[132px] rounded-lg border border-charcoal-200 bg-white px-2 py-2 text-xs font-semibold text-charcoal-800'}
@@ -171,12 +183,7 @@ function NavbarContent() {
 }
 
 
-// Keep the language selector self-contained so Navbar remains safe on every
-// route and in every prerender entry point, even if a page omits the provider.
+// Navbar's language selector is self-contained and does not depend on React context.
 export default function Navbar() {
-  return (
-    <LanguageProvider>
-      <NavbarContent />
-    </LanguageProvider>
-  );
+  return <NavbarContent />;
 }
