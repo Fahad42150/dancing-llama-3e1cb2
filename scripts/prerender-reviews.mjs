@@ -70,9 +70,13 @@ try {
   );
 
   // Fail the build if any rendered review card is missing its matching JSON-LD Review entity.
-  const structuredDataMatch = markup.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
-  if (!structuredDataMatch) throw new Error('Reviews page is missing its JSON-LD structured data.');
-  const structuredData = JSON.parse(structuredDataMatch[1]);
+  const structuredDataStart = markup.indexOf('<script type="application/ld+json">');
+  const structuredDataContentStart = structuredDataStart + '<script type="application/ld+json">'.length;
+  const structuredDataEnd = markup.indexOf('</script>', structuredDataContentStart);
+  if (structuredDataStart === -1 || structuredDataEnd === -1) {
+    throw new Error('Reviews page is missing its JSON-LD structured data.');
+  }
+  const structuredData = JSON.parse(markup.slice(structuredDataContentStart, structuredDataEnd));
   const reviewEntities = Array.isArray(structuredData['@graph'])
     ? structuredData['@graph'].filter((entity) => entity['@type'] === 'Review')
     : [];
