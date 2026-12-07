@@ -23,8 +23,15 @@ const totals = {
   missingCanonical: 0, missingH1: 0, multipleH1: 0, duplicateIds: 0,
   images: 0, imagesMissingAlt: 0, imagesMissingDimensions: 0,
   videos: 0, videosMissingTitle: 0, videosMissingLazy: 0, videosWithoutResponsivePattern: 0, emptyMediaFrames: 0, imagesMissingSource: 0,
-  localMediaMissing: 0, pagesWithHorizontalOverflowRisk: 0
+  localMediaMissing: 0, pagesWithHorizontalOverflowRisk: 0,
+  duplicateTitles: 0, duplicateDescriptions: 0, duplicateCanonicals: 0,
+  jsonLdBlocks: 0, pagesWithJsonLd: 0, invalidJsonLd: 0, canonicalHostMismatch: 0
 };
+
+const titleIndex = new Map();
+const descriptionIndex = new Map();
+const canonicalIndex = new Map();
+const schemaTypeCounts = new Map();
 
 function add(file, code, detail) {
   issues.push({ page: path.relative(root, file).split(path.sep).join("/"), code, detail });
@@ -62,6 +69,51 @@ for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
   const title = (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
   const description = (html.match(/<meta\b[^>]*(?:name|property)=["'](?:description|og:description)["'][^>]*>/i) || [])[0];
+  const descriptionText = description ? attr(description, "content") || "" : "";
+  const canonical = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) || [])[1] || "";
+  const normalizedTitle = plain(title).toLocaleLowerCase();
+  const normalizedDescription = descriptionText.replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const normalizedCanonical = canonical.trim().replace(/\/$/, "").toLocaleLowerCase();
+  if (normalizedTitle) {
+    if (!titleIndex.has(normalizedTitle)) titleIndex.set(normalizedTitle, []);
+    titleIndex.get(normalizedTitle).push(file);
+  }
+  if (normalizedDescription) {
+    if (!descriptionIndex.has(normalizedDescription)) descriptionIndex.set(normalizedDescription, []);
+    descriptionIndex.get(normalizedDescription).push(file);
+  }
+  if (normalizedCanonical) {
+    if (!canonicalIndex.has(normalizedCanonical)) canonicalIndex.set(normalizedCanonical, []);
+    canonicalIndex.get(normalizedCanonical).push(file);
+    try {
+      if (new URL(canonical).origin !== "https://www.fjxstudio.com") {
+        totals.canonicalHostMismatch++;
+        add(file, "canonical-host-mismatch", canonical);
+      }
+    } catch {
+      totals.canonicalHostMismatch++;
+      add(file, "invalid-canonical-url", canonical);
+    }
+  }
+  const jsonLdScripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  if (jsonLdScripts.length) totals.pagesWithJsonLd++;
+  for (const block of jsonLdScripts) {
+    totals.jsonLdBlocks++;
+    try {
+      const parsed = JSON.parse(block[1]);
+      if (!parsed || typeof parsed !== "object" || !parsed["@context"]) {
+        throw new Error("JSON-LD must be an object or array with @context.");
+      }
+      const nodes = Array.isArray(parsed["@graph"]) ? parsed["@graph"] : [parsed];
+      for (const node of nodes) {
+        const types = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+        for (const type of types.filter(Boolean)) schemaTypeCounts.set(type, (schemaTypeCounts.get(type) || 0) + 1);
+      }
+    } catch (error) {
+      totals.invalidJsonLd++;
+      add(file, "invalid-jsonld", String(error.message || error));
+    }
+  }
   const h1 = count(html, /<h1\b/gi);
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]);
   const duplicate = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -114,12 +166,31 @@ for (const file of files) {
   }
 }
 
-const report = { generatedAt: new Date().toISOString(), totals, issueCount: issues.length, issues };
+function duplicateGroups(index) {
+  return [...index.entries()]
+    .filter(([, pages]) => pages.length > 1)
+    .map(([value, pages]) => ({ value, pages: pages.map((file) => path.relative(root, file).split(path.sep).join("/")), count: pages.length }));
+}
+const duplicateTitleGroups = duplicateGroups(titleIndex);
+const duplicateDescriptionGroups = duplicateGroups(descriptionIndex);
+const duplicateCanonicalGroups = duplicateGroups(canonicalIndex);
+totals.duplicateTitles = duplicateTitleGroups.length;
+totals.duplicateDescriptions = duplicateDescriptionGroups.length;
+totals.duplicateCanonicals = duplicateCanonicalGroups.length;
+for (const group of duplicateTitleGroups) for (const page of group.pages) add(path.join(root, page), "duplicate-title", group.value);
+for (const group of duplicateDescriptionGroups) for (const page of group.pages) add(path.join(root, page), "duplicate-meta-description", group.value);
+for (const group of duplicateCanonicalGroups) for (const page of group.pages) add(path.join(root, page), "duplicate-canonical", group.value);
+
+const report = { generatedAt: new Date().toISOString(), totals, schemaTypeCounts: Object.fromEntries(schemaTypeCounts), issueCount: issues.length, issues };
 const out = path.join(root, ".page-quality-audit.json");
 fs.writeFileSync(out, JSON.stringify(report, null, 2) + "\n");
 console.log("[page-quality-audit] " + JSON.stringify(totals));
 const metadataIssues = issues.filter((issue) => ["missing-title", "missing-meta-description", "missing-viewport", "missing-canonical", "missing-h1", "multiple-h1"].includes(issue.code));
 console.log("[page-quality-audit] metadata issue details " + JSON.stringify(metadataIssues));
+console.log("[page-quality-audit] duplicate title groups " + JSON.stringify(duplicateTitleGroups.slice(0, 20)));
+console.log("[page-quality-audit] duplicate description groups " + JSON.stringify(duplicateDescriptionGroups.slice(0, 20)));
+console.log("[page-quality-audit] duplicate canonical groups " + JSON.stringify(duplicateCanonicalGroups.slice(0, 20)));
+console.log("[page-quality-audit] schema types " + JSON.stringify(Object.fromEntries(schemaTypeCounts)) + "; invalid JSON-LD blocks: " + totals.invalidJsonLd);
 const imageDimensionExamples = issues.filter((issue) => issue.code === "image-missing-dimensions").slice(0, 25);
 console.log("[page-quality-audit] image dimension examples " + JSON.stringify(imageDimensionExamples));
 console.log("[page-quality-audit] " + issues.length + " review item(s); full report written to .page-quality-audit.json");
