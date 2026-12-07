@@ -7682,4 +7682,515 @@ export const secondVerifiedCustomerReviews: TestimonialItem[] = [
     "text": "We needed help keeping our ecommerce operations organized. Support with product data, order workflows, inventory updates, and store administration has helped make our daily processes more manageable.",
     "verified": true
   }
+,
+  {
+    "id": "verified-2-769",
+    "name": "Alden",
+    "role": "Customer Support Representative",
+    "location": "Providence, Rhode Island, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed dependable customer support to handle everyday inquiries and follow-ups. The assistance with customer communication, request tracking, and organizing support tasks has been very helpful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-770",
+    "name": "Beatrix",
+    "role": "Customer Service Representative",
+    "location": "Albuquerque, New Mexico, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed additional help responding to customer questions and managing service requests. The support has helped us keep communication organized and provide more consistent assistance.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-771",
+    "name": "Orson",
+    "role": "Customer Care Specialist",
+    "location": "Louisville, Kentucky, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted better support for customer concerns and routine inquiries. Assistance with follow-ups, order questions, and customer communication has helped us manage requests more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-772",
+    "name": "Vance",
+    "role": "Customer Support Associate",
+    "location": "Des Moines, Iowa, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed extra help managing incoming customer requests. The assistance with email responses, information updates, and tracking open inquiries has made our support workflow easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-773",
+    "name": "Elowen",
+    "role": "Customer Service Coordinator",
+    "location": "Charleston, West Virginia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Keeping customer requests organized was taking time away from other responsibilities. Support with communication, follow-ups, and coordinating service tasks has helped our team stay on track.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-774",
+    "name": "Callahan",
+    "role": "Customer Experience Specialist",
+    "location": "Sacramento, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help making customer interactions more organized and consistent. Assistance with inquiries, order updates, and follow-up communication has helped us provide a smoother customer experience.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-775",
+    "name": "Juniper",
+    "role": "Customer Service Agent",
+    "location": "Burlington, Vermont, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed support handling routine customer questions and requests. The help with email communication, order inquiries, and customer follow-ups has been a useful addition to our operations.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-776",
+    "name": "Etta",
+    "role": "Client Support Representative",
+    "location": "Oklahoma City, Oklahoma, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted reliable assistance responding to client questions and keeping requests organized. Support with communication, follow-ups, and maintaining client information has helped simplify our daily workload.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-777",
+    "name": "Gideon",
+    "role": "Order Support Specialist",
+    "location": "Boise, Idaho, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help managing customer questions about their orders. Assistance with order status updates, follow-ups, and basic issue coordination has helped us keep customers informed.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-778",
+    "name": "Maeve",
+    "role": "E-commerce Customer Support",
+    "location": "Raleigh, North Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online store needed additional customer support. Help with product questions, order inquiries, delivery updates, and customer emails has made daily store communication easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-779",
+    "name": "Linden",
+    "role": "Online Customer Service Representative",
+    "location": "Seattle, Washington, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online business needed help managing customer questions and service requests. Assistance with email communication, order inquiries, and follow-ups has helped keep our customer support organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-780",
+    "name": "Roscoe",
+    "role": "Email Support Specialist",
+    "location": "Columbus, Ohio, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed consistent support managing incoming customer emails. Help with responding to inquiries, organizing requests, and following up on unresolved questions has made our communication workflow more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-781",
+    "name": "Mavis",
+    "role": "Chat Support Representative",
+    "location": "Tucson, Arizona, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed additional assistance handling online customer conversations. Support with product questions, order updates, and routine chat inquiries has helped us manage customer communication more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-782",
+    "name": "Thatcher",
+    "role": "Non-Voice Customer Support",
+    "location": "Greenville, South Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted support with customer communication through written channels. Assistance with email inquiries, chat messages, order questions, and follow-ups has helped us keep requests organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-783",
+    "name": "Liora",
+    "role": "Inbound Customer Service Representative",
+    "location": "Kansas City, Missouri, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help managing incoming customer inquiries and service requests. The assistance with reviewing questions, providing information, and coordinating follow-ups has helped improve our daily workflow.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-784",
+    "name": "Emmett",
+    "role": "Customer Account Support",
+    "location": "Buffalo, New York, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help with customer account-related requests. Support with updating information, organizing account records, and responding to routine questions has been very useful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-785",
+    "name": "Della",
+    "role": "Customer Resolution Specialist",
+    "location": "Fort Collins, Colorado, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance keeping track of customer concerns and outstanding issues. Help with reviewing requests, coordinating follow-ups, and maintaining clear communication has made issue management easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-786",
+    "name": "Alaric",
+    "role": "Customer Service Operations Associate",
+    "location": "Birmingham, Alabama, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our customer service workload required better organization. Assistance with tracking inquiries, maintaining support records, and coordinating routine tasks has helped our operations run more smoothly.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-787",
+    "name": "Sylvie",
+    "role": "Post-Sales Support Specialist",
+    "location": "Portland, Maine, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help supporting customers after their purchases. Assistance with order follow-ups, delivery questions, product inquiries, and customer communication has helped us manage post-sale requests.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-788",
+    "name": "Quincy",
+    "role": "Customer Order Support Representative",
+    "location": "Las Vegas, Nevada, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online store needed help responding to customer order questions. Support with order confirmations, status updates, delivery inquiries, and follow-ups has helped keep customers informed.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-789",
+    "name": "Blaine",
+    "role": "Order Entry Specialist",
+    "location": "San Antonio, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help entering customer orders accurately and keeping records organized. Assistance with order details, product information, and routine data updates has made our workflow easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-790",
+    "name": "Miriam",
+    "role": "Order Entry Clerk",
+    "location": "Milwaukee, Wisconsin, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed additional support with daily order entry tasks. Help with recording customer details, checking order information, and maintaining organized records has been very useful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-791",
+    "name": "Sterling",
+    "role": "Order Data Entry Specialist",
+    "location": "Fresno, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed assistance entering and maintaining order data. Support with updating records, checking product details, and organizing order information has helped reduce our administrative workload.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-792",
+    "name": "Corinne",
+    "role": "Sales Order Entry Clerk",
+    "location": "Richmond, Virginia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted reliable help entering sales orders and maintaining accurate records. Assistance with customer information, product details, and order updates has helped keep our sales administration organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-793",
+    "name": "Dorian",
+    "role": "Customer Order Entry Specialist",
+    "location": "Omaha, Nebraska, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed support entering customer orders and reviewing the information provided. Help with order records, product details, and data updates has made daily processing more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-794",
+    "name": "Felicity",
+    "role": "Order Processing Data Entry",
+    "location": "Burlington, Vermont, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance with data entry as part of our order processing workflow. Support with recording order details, updating records, and checking information has helped us stay organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-795",
+    "name": "Harlan",
+    "role": "Sales Order Processor",
+    "location": "Little Rock, Arkansas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help managing incoming sales orders. Assistance with reviewing order details, entering information, and keeping sales records updated has been valuable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-796",
+    "name": "Maribel",
+    "role": "Purchase Order Entry Specialist",
+    "location": "San Jose, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed extra support entering purchase order information and maintaining documentation. Help with recording details, checking entries, and organizing purchase records has simplified our administrative tasks.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-797",
+    "name": "Rafferty",
+    "role": "Order Management Associate",
+    "location": "Cincinnati, Ohio, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed help managing everyday order administration. Assistance with order records, status updates, customer details, and routine coordination has helped keep our workflow consistent.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-798",
+    "name": "Tilda",
+    "role": "Order Management Specialist",
+    "location": "Spokane, Washington, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted dependable support with managing customer orders from entry through follow-up. Help with order tracking, record updates, and coordinating routine requests has made our operations easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-799",
+    "name": "Verity",
+    "role": "Order Administration Clerk",
+    "location": "Madison, Wisconsin, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed additional support with routine order administration. Assistance with maintaining order records, updating customer details, and organizing documentation has helped our team stay on track.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-800",
+    "name": "Cyrus",
+    "role": "Order Fulfillment Data Entry",
+    "location": "Reno, Nevada, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help maintaining accurate fulfillment records. Support with entering order information, updating shipment details, and organizing fulfillment data has made our workflow more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-801",
+    "name": "Lavinia",
+    "role": "Order Processing Clerk",
+    "location": "Wilmington, North Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted reliable assistance with daily order processing tasks. Help with entering order details, reviewing information, and updating records has helped reduce our administrative workload.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-802",
+    "name": "Merritt",
+    "role": "Order Input Specialist",
+    "location": "Grand Rapids, Michigan, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed support entering order information accurately. Assistance with customer details, product records, and order updates has helped keep our information organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-803",
+    "name": "Odette",
+    "role": "Data Entry Order Processor",
+    "location": "Baton Rouge, Louisiana, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed extra help with data entry and order administration. Support with recording customer orders, checking product information, and maintaining updated records has been very useful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-804",
+    "name": "Keaton",
+    "role": "Customer Order Management",
+    "location": "Anchorage, Alaska, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed assistance keeping customer orders organized. Help with order updates, customer information, status tracking, and routine follow-ups has made daily operations easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-805",
+    "name": "Nola",
+    "role": "Product Order Entry Specialist",
+    "location": "Fort Worth, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help entering product orders and maintaining accurate item information. Assistance with product details, quantities, and order records has helped us manage our workflow more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-806",
+    "name": "Ambrose",
+    "role": "Wholesale Order Entry Clerk",
+    "location": "Harrisburg, Pennsylvania, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our wholesale business needed support entering bulk customer orders. Help with product quantities, customer details, and order documentation has made our administrative process more organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-807",
+    "name": "Cleo",
+    "role": "Retail Order Entry Specialist",
+    "location": "Eugene, Oregon, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed additional assistance entering retail orders and maintaining accurate records. Support with customer information, product details, and order updates has helped simplify our daily tasks.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-808",
+    "name": "Leland",
+    "role": "Order Processing Specialist",
+    "location": "Jacksonville, Florida, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed reliable assistance managing incoming orders and keeping records updated. Support with order verification, data entry, and routine processing has helped us organize daily operations.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-809",
+    "name": "Estelle",
+    "role": "Order Processing Associate",
+    "location": "Salem, Oregon, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed extra help with everyday order processing responsibilities. Assistance with reviewing order details, updating records, and coordinating customer requests has made our workflow easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-810",
+    "name": "Benedict",
+    "role": "Order Management Coordinator",
+    "location": "Lexington, Kentucky, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed help coordinating customer orders and tracking their progress. Support with order records, status updates, and follow-up communication has helped keep everything organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-811",
+    "name": "Imogen",
+    "role": "Sales Order Processor",
+    "location": "Santa Rosa, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted assistance handling sales orders and maintaining accurate information. Help with order entry, product details, and sales record updates has been valuable to our business.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-812",
+    "name": "Dashiell",
+    "role": "Customer Order Processor",
+    "location": "Topeka, Kansas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed support processing customer orders accurately. Assistance with checking order details, updating customer records, and coordinating routine requests has helped simplify our operations.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-813",
+    "name": "Simone",
+    "role": "Order Fulfillment Specialist",
+    "location": "Charleston, South Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help organizing order fulfillment activities. Support with order records, fulfillment updates, and shipment coordination has helped us manage the process more consistently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-814",
+    "name": "Graham",
+    "role": "Order Fulfillment Coordinator",
+    "location": "Bozeman, Montana, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed additional help coordinating fulfillment tasks and order updates. Assistance with tracking orders, maintaining records, and communicating status information has been very useful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-815",
+    "name": "Paloma",
+    "role": "Order Operations Specialist",
+    "location": "Tampa, Florida, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted reliable support with daily order operations. Help with order administration, record maintenance, verification, and routine coordination has made our workflow more organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-816",
+    "name": "Ronan",
+    "role": "Order Management Representative",
+    "location": "New Haven, Connecticut, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed assistance managing customer order requests and updates. Support with order tracking, customer communication, and maintaining accurate records has helped reduce our workload.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-817",
+    "name": "Tabitha",
+    "role": "Purchase Order Processor",
+    "location": "Fargo, North Dakota, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help processing purchase orders and keeping documentation organized. Assistance with entering details, reviewing information, and updating purchase records has made our administrative work easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-818",
+    "name": "Cecily",
+    "role": "Sales Order Management",
+    "location": "Bismarck, North Dakota, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed better organization for incoming sales orders. Assistance with order entry, customer details, status updates, and sales records has helped make our daily workflow more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-819",
+    "name": "Evander",
+    "role": "E-commerce Order Processing",
+    "location": "Austin, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online store needed support managing incoming orders. Help with order verification, customer information, processing updates, and fulfillment coordination has made store administration easier.",
+    "verified": true
+  }
 ];
