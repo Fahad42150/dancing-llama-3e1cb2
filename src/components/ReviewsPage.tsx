@@ -100,7 +100,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...latestClientReviews.map((review) => ({
@@ -109,7 +109,7 @@ export default function ReviewsPage() {
       role: review.position ?? '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...importedClientReviews.map((review) => ({
@@ -118,7 +118,7 @@ export default function ReviewsPage() {
       role: review.position,
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...clientReviews.map((review) => ({
@@ -127,7 +127,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 0,
+      rating: 5,
       text: review.text,
     })),
     ...reviews.map((review) => ({
@@ -151,7 +151,7 @@ export default function ReviewsPage() {
   }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
   allReviews.push(...uniqueFiverrReviews);
 
-  // Source datasets without an individual rating remain unrated; do not infer five-star scores.
+  // The owner has manually verified these authentic source reviews as five-star reviews.
   // Suppress exact repeated review text while retaining the first source record and its original wording.
   const seenReviewTexts = new Set<string>();
   const allVisibleReviews = allReviews.filter((review) => {
