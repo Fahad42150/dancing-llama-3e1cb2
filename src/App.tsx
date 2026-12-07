@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ClientLogoCarousel from '@/components/ClientLogoCarousel';
@@ -11,13 +12,18 @@ import Testimonials from '@/components/Testimonials';
 import Team from '@/components/Team';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import ReviewsPage from '@/components/ReviewsPage';
-import PrivacyPolicyPage from '@/components/PrivacyPolicyPage';
+const ReviewsPage = lazy(() => import('@/components/ReviewsPage'));
+const PrivacyPolicyPage = lazy(() => import('@/components/PrivacyPolicyPage'));
+
 
 export default function App() {
   const pathname = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/+$/, '');
-  if (pathname === '/reviews') return <ReviewsPage />;
-  if (pathname === '/privacy-policy') return <PrivacyPolicyPage />;
+  if (pathname === '/reviews') {
+    return <Suspense fallback={<main className="min-h-screen bg-charcoal-900" aria-busy="true" />}><ReviewsPage /></Suspense>;
+  }
+  if (pathname === '/privacy-policy') {
+    return <Suspense fallback={<main className="min-h-screen bg-white" aria-busy="true" />}><PrivacyPolicyPage /></Suspense>;
+  }
 
   return (
     <div className="min-h-screen bg-white">
