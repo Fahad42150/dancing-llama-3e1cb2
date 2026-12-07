@@ -10,7 +10,7 @@ function collect(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) collect(file);
-    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) files.push(file);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html") && !/^(?:cd91a0d7e7a6ba0e|yandex_cd91a0d7e7a6ba0e)\.html$/i.test(entry.name)) files.push(file);
   }
 }
 collect(publicDir);
@@ -118,4 +118,6 @@ const report = { generatedAt: new Date().toISOString(), totals, issueCount: issu
 const out = path.join(root, ".page-quality-audit.json");
 fs.writeFileSync(out, JSON.stringify(report, null, 2) + "\n");
 console.log("[page-quality-audit] " + JSON.stringify(totals));
+const metadataIssues = issues.filter((issue) => ["missing-title", "missing-meta-description", "missing-viewport", "missing-canonical", "missing-h1", "multiple-h1"].includes(issue.code));
+console.log("[page-quality-audit] metadata issue details " + JSON.stringify(metadataIssues));
 console.log("[page-quality-audit] " + issues.length + " review item(s); full report written to .page-quality-audit.json");
