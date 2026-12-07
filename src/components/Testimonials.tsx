@@ -61,13 +61,15 @@ export default function Testimonials() {
       import('@/data/importedClientReviews'),
       import('@/data/clientReviews'),
       import('@/data/fiverrClientReviews'),
-    ]).then(([content, additional, latest, imported, clients, fiverr]) => {
+      import('@/data/prerenderedSupabaseReviews.json'),
+     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot]) => {
       const combined: TestimonialItem[] = [
         ...content.testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
         ...additional.additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
         ...latest.latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
         ...imported.importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
         ...clients.clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...supabaseSnapshot.default.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
       ];
 
       const existingTexts = new Set(combined.map((review) => review.text.trim().toLocaleLowerCase()));
