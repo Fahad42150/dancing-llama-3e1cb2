@@ -9,7 +9,7 @@ const app = (
   <StrictMode>
     <CurrencyProvider>
       <App />
-      <Analytics />
+      {(() => {\n        try {\n          const saved = localStorage.getItem('fjx-cookie-consent');\n          const preferences = saved ? JSON.parse(saved) : null;\n          return preferences?.analytics ? <Analytics /> : null;\n        } catch { return null; }\n      })()}
     </CurrencyProvider>
   </StrictMode>
 );
