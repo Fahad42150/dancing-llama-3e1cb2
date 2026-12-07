@@ -18,10 +18,16 @@ walk(root);
 let updated = 0;
 for (const file of files) {
   let html = fs.readFileSync(file, 'utf8');
-  if (html.includes('/fjx-international-controls.js')) continue;
   if (!/<\/body>/i.test(html)) continue;
-  html = html.replace(/<\/body>/i, '  <script defer src="/fjx-international-controls.js"></script>\n</body>');
+  const scripts = [
+    '/fjx-international-controls.js',
+    '/fjx-international-experience.js',
+  ];
+  const missing = scripts.filter((src) => !html.includes(src));
+  if (missing.length === 0) continue;
+  const tags = missing.map((src) => '  <script defer src="' + src + '"></script>').join('\n');
+  html = html.replace(/<\/body>/i, tags + '\n</body>');
   fs.writeFileSync(file, html);
   updated += 1;
 }
-console.log(`Added global international controls to ${updated} HTML entry points.`);
+console.log('Ensured shared international controls and inquiry tools on ' + updated + ' HTML entry points.');
