@@ -1,11 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
-import { clientReviews } from '@/data/clientReviews';
-import { additionalClientReviews } from '@/data/additionalClientReviews';
-import { latestClientReviews } from '@/data/latestClientReviews';
-import { importedClientReviews } from '@/data/importedClientReviews';
-import { fiverrClientReviews } from '@/data/fiverrClientReviews';
 import { useReveal } from '@/hooks/useReveal';
 
 type Review = {
@@ -37,7 +32,6 @@ function getInitials(name: string) {
 
 export default function Testimonials() {
   const { ref, isVisible } = useReveal();
-  const [reviews, setReviews] = useState<Review[]>([]);
   const carouselRef = useRef<HTMLDivElement>(null);
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -54,56 +48,16 @@ export default function Testimonials() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (!isVisible) return;
-    let active = true;
 
-    getSupabaseClient().then(async (supabase) => {
-      if (!active || !supabase) return;
-      const { data, error: fetchError } = await supabase
-        .from('reviews')
-        .select('id, name, company, rating, feedback')
-        .eq('status', 'approved')
-        .order('created_at', { ascending: false });
 
-      if (active && !fetchError && data) setReviews(data as Review[]);
-    });
-
-    return () => { active = false; };
-  }, [isVisible]);
-
-  // Keep the homepage review carousel in sync with the Reviews page:
-  // render only entries from the same existing sources, in the same order.
-  const visibleTestimonials: TestimonialItem[] = [
-    ...testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
-    ...additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
-    ...reviews.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
-  ];
-  // Apply the same exact-text deduplication used on the Reviews page so the
-  // homepage carousel does not repeat imported review copies.
-  const seenReviewTexts = new Set<string>();
-  const uniqueTestimonials = visibleTestimonials.filter((review) => {
-    const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
-    if (!key || seenReviewTexts.has(key)) return false;
-    seenReviewTexts.add(key);
-    return true;
-  });
-  const existingReviewTexts = new Set(uniqueTestimonials.map((review) =>
-    review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase(),
-  ));
-  const seenFiverrTexts = new Set<string>();
-  const homepageTestimonials: TestimonialItem[] = [
-    ...uniqueTestimonials,
-    ...fiverrClientReviews.filter((review) => {
-      const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
-      if (!key || existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
-      seenFiverrTexts.add(key);
-      return true;
-    }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text })),
-  ];
+  // Keep the homepage lightweight: show a short preview while the complete
+  // review library and its structured data remain available on /reviews/.
+  const homepageTestimonials: TestimonialItem[] = testimonials
+    .slice(0, 6)
+    .map((review) => ({
+      ...review,
+      role: review.id.startsWith('client-') ? '' : review.role,
+    }));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
