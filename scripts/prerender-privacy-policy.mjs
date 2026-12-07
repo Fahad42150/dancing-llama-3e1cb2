@@ -14,12 +14,14 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: PrivacyPolicyPage }, { CurrencyProvider }] = await Promise.all([
+  const [{ default: PrivacyPolicyPage }, { CurrencyProvider }, { LanguageProvider }] = await Promise.all([
     vite.ssrLoadModule("/src/components/PrivacyPolicyPage.tsx"),
     vite.ssrLoadModule("/src/context/CurrencyContext.tsx"),
+    vite.ssrLoadModule("/src/context/LanguageContext.tsx"),
   ]);
   const markup = renderToString(
-    createElement(CurrencyProvider, null, createElement(PrivacyPolicyPage)),
+    createElement(CurrencyProvider, null,
+      createElement(LanguageProvider, null, createElement(PrivacyPolicyPage))),
   );
   const h1Count = (markup.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) {

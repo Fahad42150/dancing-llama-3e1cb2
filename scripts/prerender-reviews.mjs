@@ -185,14 +185,16 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: ReviewsPage }, { CurrencyProvider }] = await Promise.all([
+  const [{ default: ReviewsPage }, { CurrencyProvider }, { LanguageProvider }] = await Promise.all([
     vite.ssrLoadModule('/src/components/ReviewsPage.tsx'),
     vite.ssrLoadModule('/src/context/CurrencyContext.tsx'),
+    vite.ssrLoadModule('/src/context/LanguageContext.tsx'),
   ]);
 
   const renderPage = (pageNumber) => renderToString(
     createElement(CurrencyProvider, null,
-      createElement(ReviewsPage, { pageNumber, pageSize })),
+      createElement(LanguageProvider, null,
+        createElement(ReviewsPage, { pageNumber, pageSize }))),
   );
   const firstMarkup = renderPage(1);
   const totalReviews = Number(firstMarkup.match(/data-total-reviews="(\d+)"/)?.[1] || 0);

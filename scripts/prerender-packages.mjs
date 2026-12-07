@@ -10,11 +10,13 @@ const html = await readFile(htmlPath, 'utf8');
 const vite = await createServer({ configFile: path.join(rootDir, 'vite.config.ts'), server: { middlewareMode: true }, appType: 'custom' });
 
 try {
-  const [{ default: PackagesPage }, { CurrencyProvider }] = await Promise.all([
+  const [{ default: PackagesPage }, { CurrencyProvider }, { LanguageProvider }] = await Promise.all([
     vite.ssrLoadModule('/src/components/PackagesPage.tsx'),
     vite.ssrLoadModule('/src/context/CurrencyContext.tsx'),
+    vite.ssrLoadModule('/src/context/LanguageContext.tsx'),
   ]);
-  const markup = renderToString(createElement(CurrencyProvider, null, createElement(PackagesPage)));
+  const markup = renderToString(createElement(CurrencyProvider, null,
+    createElement(LanguageProvider, null, createElement(PackagesPage))));
   const rootStart = html.indexOf('<div id="root"></div>');
   const clientEntry = html.indexOf('<script type="module" src="/src/packages.tsx"></script>');
   if (rootStart < 0 || clientEntry <= rootStart) throw new Error('Could not locate packages page root and client entry.');
