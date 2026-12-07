@@ -129,7 +129,7 @@ export const verifiedCustomerReviews: TestimonialItem[] = [
     "role": "",
     "avatar": "",
     "rating": 5,
-    "text": "The InkSoft Online Store Management support has been really helpful. Managing our merchandise catalog and keeping product information updated is no longer such a time- consuming task.",
+    "text": "The InkSoft Online Store Management support has been really helpful. Managing our merchandise catalog and keeping product information updated is no longer such a time-consuming task.",
     "verified": true
   },
   {
@@ -599,7 +599,7 @@ export const verifiedCustomerReviews: TestimonialItem[] = [
     "role": "",
     "avatar": "",
     "rating": 5,
-    "text": "Great experience with InkSoft Customer Support. We needed help managing different store- related tasks, and the communication was clear and professional throughout.",
+    "text": "Great experience with InkSoft Customer Support. We needed help managing different store-related tasks, and the communication was clear and professional throughout.",
     "verified": true
   },
   {
@@ -649,7 +649,7 @@ export const verifiedCustomerReviews: TestimonialItem[] = [
     "role": "",
     "avatar": "",
     "rating": 5,
-    "text": "Very pleased with the InkSoft Sales Support service. Keeping product information and store- related sales tasks organized is now much easier for our business.",
+    "text": "Very pleased with the InkSoft Sales Support service. Keeping product information and store-related sales tasks organized is now much easier for our business.",
     "verified": true
   },
   {
