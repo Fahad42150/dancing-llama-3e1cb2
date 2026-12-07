@@ -17,6 +17,4 @@ for (const item of REQUIRED_URLS) {
   sitemap = sitemap.replace('</urlset>', `${entry}</urlset>`);
   console.log('[required-sitemap] Added ' + item.url);
 }
-await fs.writeFile(SITEMAP_PATH, sitemap); else {
-  console.log('[privacy-sitemap] Privacy Policy URL already exists in sitemap.');
-}
+await fs.writeFile(SITEMAP_PATH, sitemap);
