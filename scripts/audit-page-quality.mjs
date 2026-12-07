@@ -40,6 +40,7 @@ const titleIndex = new Map();
 const descriptionIndex = new Map();
 const canonicalIndex = new Map();
 const schemaTypeCounts = new Map();
+const imageDimensionSrcCounts = new Map();
 
 function add(file, code, detail) {
   issues.push({ page: path.relative(root, file).split(path.sep).join("/"), code, detail });
@@ -148,6 +149,8 @@ for (const file of files) {
     if (alt === null) { totals.imagesMissingAlt++; add(file, "image-missing-alt", src || "Image without src"); }
     if (!/\bwidth=/i.test(img) || !/\bheight=/i.test(img)) {
       totals.imagesMissingDimensions++;
+      const dimensionKey = src || "Image without src";
+      imageDimensionSrcCounts.set(dimensionKey, (imageDimensionSrcCounts.get(dimensionKey) || 0) + 1);
       add(file, "image-missing-dimensions", src || "Image without intrinsic dimensions; review layout shift.");
     }
     if (src && !mediaExists(src, file)) { totals.localMediaMissing++; add(file, "missing-local-media", src); }
@@ -203,4 +206,7 @@ console.log("[page-quality-audit] duplicate canonical groups " + JSON.stringify(
 console.log("[page-quality-audit] schema types " + JSON.stringify(Object.fromEntries(schemaTypeCounts)) + "; invalid JSON-LD blocks: " + totals.invalidJsonLd);
 const imageDimensionExamples = issues.filter((issue) => issue.code === "image-missing-dimensions").slice(0, 25);
 console.log("[page-quality-audit] image dimension examples " + JSON.stringify(imageDimensionExamples));
+const topImageDimensionSources = [...imageDimensionSrcCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 50).map(([src, count]) => ({ src, count }));
+console.log("[page-quality-audit] unique images missing dimensions " + imageDimensionSrcCounts.size + "; most common sources " + JSON.stringify(topImageDimensionSources));
+console.log("[page-quality-audit] duplicate ID pages " + JSON.stringify(issues.filter((issue) => issue.code === "duplicate-ids")));
 console.log("[page-quality-audit] " + issues.length + " review item(s); full report written to .page-quality-audit.json");
