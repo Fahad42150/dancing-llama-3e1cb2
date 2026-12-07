@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight, BadgeCheck } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -62,13 +62,15 @@ export default function Testimonials() {
       import('@/data/clientReviews'),
       import('@/data/fiverrClientReviews'),
       import('@/data/prerenderedSupabaseReviews.json'),
-     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot]) => {
+      import('@/data/verifiedCustomerReviews'),
+     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot, verified]) => {
       const combined: TestimonialItem[] = [
         ...content.testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
         ...additional.additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
         ...latest.latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
         ...imported.importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
         ...clients.clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...verified.verifiedCustomerReviews,
         ...supabaseSnapshot.default.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
       ];
 
@@ -300,6 +302,7 @@ function TestimonialCard({
           <Star key={i} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
         ))}
       </div>
+      {testimonial.verified && <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified review</div>}
       <p className="text-sm leading-relaxed text-charcoal-200">"{testimonial.text}"</p>
       <div className="mt-6 flex min-w-0 items-center gap-4">
         {testimonial.avatar && !avatarFailed ? (
