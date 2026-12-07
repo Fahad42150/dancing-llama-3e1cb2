@@ -254,8 +254,8 @@ export default function Testimonials() {
           </button>
         </div>
         <div ref={carouselRef} aria-label="Client review carousel" className="homepage-review-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {(completeTestimonials.length ? completeTestimonials.slice(0, visibleReviewCount) : homepageTestimonials.length ? homepageTestimonials : []).map((testimonial, idx) => (
-            <div key={testimonial.id} data-review-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
+          {(completeTestimonials.length > 0 ? completeTestimonials.slice(0, visibleReviewCount) : homepageTestimonials).map((testimonial, idx) => (
+            <div key={testimonial.id} data-review-card="true" className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
               <TestimonialCard testimonial={testimonial} index={idx} />
             </div>
           ))}
