@@ -107,10 +107,11 @@ function makePageHtml(pageNumber, markup, totalPages) {
   output = output.replace(jsonLdPattern,
     '<script type="application/ld+json">' + JSON.stringify(webPageSchema).replace(/</g, '\\u003c') + '</script>');
 
-  const rootStart = output.indexOf('<div id="root"></div>');
+  const rootStart = output.indexOf('<div id="root"');
   const clientEntry = output.indexOf('<script type="module" src="/src/reviews.tsx"></script>');
-  if (rootStart === -1 || clientEntry === -1 || clientEntry <= rootStart) {
-    throw new Error('Could not locate the reviews root and client entry in reviews/index.html');
+  const rootClose = clientEntry === -1 ? -1 : output.lastIndexOf('</div>', clientEntry);
+  if (rootStart === -1 || clientEntry === -1 || rootClose <= rootStart) {
+    throw new Error('Could not locate the reviews root wrapper and client entry in reviews/index.html');
   }
   output = output.slice(0, rootStart) +
     '<div id="root" data-prerendered="true">' + markup + '</div>\n    ' +
