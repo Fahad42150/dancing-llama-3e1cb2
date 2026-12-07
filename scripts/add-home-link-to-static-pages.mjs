@@ -96,6 +96,29 @@ function isExcludedPage(file, html = "") {
   return /(?:^|-)(?:inksoft|chipply|ordermygear|printavo|shopify|woocommerce|wordpress|ecommerce|virtual|assistant|bookkeeping|social-media|data-entry|inventory|order-management|product-upload|product-catalog|website|digital-marketing|seo|facebook|instagram|youtube|pinterest|tiktok|quickbooks|xero|email-management|customer-service|lead-generation|administrative|executive-assistant|team-store|store-setup|store-management|product-listing|online-store|marketing|startup|remote-support|small-business-bookkeeping|service|services|catalog|support|management|setup)(?:-|$)/.test(slug);
 }
 
+async function updateHeaderOnly(file) {
+  let html = await fs.readFile(file, 'utf8');
+  if (!/<body\b/i.test(html)) return;
+
+  if (!html.includes('id="fjx-global-layout-style"')) {
+    html = html.replace(/<\/head>/i, '<style id="fjx-global-layout-style">' + STYLE + '</style></head>');
+  }
+
+  // Specialized service, blog and article pages keep their own body and footer,
+  // but use the same responsive navigation as the homepage.
+  if (/<header\b/i.test(html)) html = replaceBlock(html, 'header', NAV);
+  else html = html.replace(/<body\b[^>]*>/i, '$&' + NAV);
+
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-nav["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+
+  if (!html.includes('id="fjx-global-layout-script"')) {
+    html = html.replace(/<\/body>/i, SCRIPT + '</body>');
+  }
+
+  await fs.writeFile(file, html);
+}
+
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -103,7 +126,8 @@ async function walk(dir) {
     if (entry.isDirectory()) await walk(full);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && full !== path.join(ROOT, 'index.html') && !entry.name.toLowerCase().startsWith('yandex_')) {
       const html = await fs.readFile(full, 'utf8');
-      if (!isExcludedPage(full, html)) await update(full);
+      if (isExcludedPage(full, html)) await updateHeaderOnly(full);
+      else await update(full);
     }
   }
 }
