@@ -75,7 +75,7 @@ try {
   if (rootStart === -1 || clientEntry === -1 || clientEntry <= rootStart) {
     throw new Error('Could not locate the portfolio root and client entry in portfolio/index.html.');
   }
-  const prerenderedRoot = '<div id="root" data-prerendered="true">' + markup + jsonLd + '</div>\\n    ';
+  const prerenderedRoot = '<div id="root" data-prerendered="true">' + markup + jsonLd + '</div>' + String.fromCharCode(10) + '    ';
   const output = html.slice(0, rootStart) + prerenderedRoot + html.slice(clientEntry);
   await writeFile(htmlPath, output);
   console.log('Prerendered all ' + renderedCards + ' portfolio cards and validated their names, categories and descriptions.');
