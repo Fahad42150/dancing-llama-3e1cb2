@@ -65,10 +65,10 @@ function replaceMeta(html, key, value, content) {
   const pattern = new RegExp('<meta\\b(?=[^>]*\\b' + key + '=["\\']' + escapedValue + '["\\'])[^>]*>', 'i');
   const safeContent = escapeHtml(content);
   return html.replace(pattern, (tag) => {
-    if (/\\bcontent\\s*=\\s*(["'])[\\s\\S]*?\\1/i.test(tag)) {
-      return tag.replace(/\\bcontent\\s*=\\s*(["'])[\\s\\S]*?\\1/i, 'content="' + safeContent + '"');
+    if (/\bcontent\s*=\s*(["'])[\s\S]*?\1/i.test(tag)) {
+      return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i, 'content="' + safeContent + '"');
     }
-    return tag.replace(/\\s*\\/?$/, '') + ' content="' + safeContent + '">';
+    return tag.replace(/\s*\/?$/, '') + ' content="' + safeContent + '">';
   });
 }
 function makePageHtml(pageNumber, markup, totalPages) {
@@ -83,20 +83,20 @@ function makePageHtml(pageNumber, markup, totalPages) {
     : 'Read page ' + pageNumber + ' of ' + totalPages + ' of FJX Studio client reviews about InkSoft store setup, eCommerce management and product catalog support.';
 
   let output = htmlTemplate;
-  output = output.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i, '<title>' + escapeHtml(title) + '</title>');
+  output = output.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
   output = replaceMeta(output, 'name', 'description', description);
   output = replaceMeta(output, 'property', 'og:title', title);
   output = replaceMeta(output, 'property', 'og:description', description);
   output = replaceMeta(output, 'property', 'og:url', canonical);
   output = replaceMeta(output, 'name', 'twitter:title', title);
   output = replaceMeta(output, 'name', 'twitter:description', description);
-  output = output.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/i,
+  output = output.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i,
     '<link rel="canonical" href="' + canonical + '" />');
-  output = output.replace(/<link\\b(?=[^>]*\\brel=["']alternate["'])[^>]*>\\s*/gi, '');
+  output = output.replace(/<link\b(?=[^>]*\brel=["']alternate["'])[^>]*>\s*/gi, '');
   output = output.replace('<link rel="canonical" href="' + canonical + '" />',
-    '<link rel="canonical" href="' + canonical + '" />\\n    <link rel="alternate" hreflang="en" href="' + canonical + '" />\\n    <link rel="alternate" hreflang="x-default" href="' + canonical + '" />');
+    '<link rel="canonical" href="' + canonical + '" />\n    <link rel="alternate" hreflang="en" href="' + canonical + '" />\n    <link rel="alternate" hreflang="x-default" href="' + canonical + '" />');
 
-  const jsonLdPattern = /<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/i;
+  const jsonLdPattern = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i;
   const jsonLdMatch = output.match(jsonLdPattern);
   if (!jsonLdMatch) throw new Error('Reviews HTML template is missing its WebPage JSON-LD.');
   const webPageSchema = JSON.parse(jsonLdMatch[1]);
@@ -113,7 +113,7 @@ function makePageHtml(pageNumber, markup, totalPages) {
     throw new Error('Could not locate the reviews root and client entry in reviews/index.html');
   }
   output = output.slice(0, rootStart) +
-    '<div id="root" data-prerendered="true">' + markup + '</div>\\n    ' +
+    '<div id="root" data-prerendered="true">' + markup + '</div>\n    ' +
     output.slice(clientEntry);
 
   const byteLength = Buffer.byteLength(output, 'utf8');
@@ -160,21 +160,21 @@ function validateReviewMarkup(markup, pageNumber, globalIds) {
 
 async function updateSitemap(totalPages) {
   let sitemap = await readFile(sitemapPath, 'utf8');
-  sitemap = sitemap.replace(/<url\\b[^>]*>[\\s\\S]*?<\\/url>/gi, (block) => {
-    const loc = (block.match(/<loc>([\\s\\S]*?)<\\/loc>/i) || [])[1] || '';
-    return /https:\\/\\/www\\.fjxstudio\\.com\\/reviews\\/page\\/\\d+\\//i.test(loc) ? '' : block;
+  sitemap = sitemap.replace(/<url\b[^>]*>[\s\S]*?<\/url>/gi, (block) => {
+    const loc = (block.match(/<loc>([\s\S]*?)<\/loc>/i) || [])[1] || '';
+    return /https:\/\/www\.fjxstudio\.com\/reviews\/page\/\d+\//i.test(loc) ? '' : block;
   });
   const entries = [];
   for (let pageNumber = 2; pageNumber <= totalPages; pageNumber++) {
     const url = siteOrigin + '/reviews/page/' + pageNumber + '/';
     entries.push('  <url><loc>' + url + '</loc></url>');
   }
-  sitemap = sitemap.replace('</urlset>', entries.join('\\n') + '\\n</urlset>');
+  sitemap = sitemap.replace('</urlset>', entries.join('\n') + '\n</urlset>');
   await writeFile(sitemapPath, sitemap);
 }
 
 const approvedReviews = await fetchApprovedReviews();
-await writeFile(generatedReviewsPath, JSON.stringify(approvedReviews, null, 2) + '\\n');
+await writeFile(generatedReviewsPath, JSON.stringify(approvedReviews, null, 2) + '\n');
 await rm(generatedPagesDir, { recursive: true, force: true });
 
 const vite = await createServer({
@@ -194,7 +194,7 @@ try {
       createElement(ReviewsPage, { pageNumber, pageSize })),
   );
   const firstMarkup = renderPage(1);
-  const totalReviews = Number(firstMarkup.match(/data-total-reviews="(\\d+)"/)?.[1] || 0);
+  const totalReviews = Number(firstMarkup.match(/data-total-reviews="(\d+)"/)?.[1] || 0);
   if (!totalReviews) throw new Error('Could not determine the total number of reviews from the prerendered page.');
   const totalPages = Math.ceil(totalReviews / pageSize);
   const globalReviewIds = new Set();
