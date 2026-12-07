@@ -10,7 +10,7 @@ let sitemap = await fs.readFile(SITEMAP_PATH, 'utf8');
 
 for (const item of REQUIRED_URLS) {
   if (sitemap.includes(`<loc>${item.url}</loc>`)) continue;
-  const entry = `  <url><loc>${item.url}</loc><changefreq>${item.changefreq}</changefreq><priority>${item.priority}</priority></url>\\n`;
+  const entry = `  <url><loc>${item.url}</loc><changefreq>${item.changefreq}</changefreq><priority>${item.priority}</priority></url>\n`;
   if (!sitemap.includes('</urlset>')) {
     throw new Error('Sitemap is missing its closing </urlset> tag.');
   }
