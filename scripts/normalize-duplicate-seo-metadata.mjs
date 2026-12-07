@@ -109,7 +109,7 @@ function uniqueTitle(file, html) {
   const base = heading || current;
   let descriptor = info.isWatch ? "Video" : info.isBlog ? "Blog Guide" :
     info.market === "Canada" ? "Canada" : info.market === "the USA" ? "USA" :
-    info.isBest ? info.shortSlug : info.slugLabel;
+    info.isBest ? info.shortSlug.split(" ").slice(-2).join(" ") : info.slugLabel;
   descriptor = trimWords(descriptor || "FJX Studio", 22);
   const brand = " | FJX Studio";
   const suffix = " | " + descriptor;
@@ -128,7 +128,7 @@ function uniqueDescription(file, html) {
   } else if (info.market === "Canada") {
     value = "FJX Studio provides " + heading + " support for businesses in Canada. Explore tasks, workflows and service scope.";
   } else if (info.isBest) {
-    value = "Explore " + heading + " service options with FJX Studio. Compare scope and workflows for " + trimWords(info.slugLabel, 38) + ".";
+    value = "Explore " + trimWords(info.shortSlug, 38) + " service options with FJX Studio. Learn about scope, workflows and support for online businesses.";
   } else {
     value = "Learn about " + heading + " and how FJX Studio supports eCommerce and business operations.";
   }
