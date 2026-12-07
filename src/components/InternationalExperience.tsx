@@ -24,8 +24,7 @@ const LANGUAGE_OPTIONS = [
 
 type Consent = { necessary: true; analytics: boolean; marketing: boolean };
 
-function readConsent(): Consent | null {
-  try {
+function readConsent(): Consent | null {\n  if (typeof window === 'undefined') return null;\n  try {
     const saved = localStorage.getItem('fjx-cookie-consent');
     return saved ? JSON.parse(saved) as Consent : null;
   } catch {
