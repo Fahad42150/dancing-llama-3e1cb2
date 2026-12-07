@@ -49,6 +49,7 @@ type GeoResponse = {
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<CurrencyCode>('USD');
+  const [locale, setLocale] = useState('en');
   const [rates, setRates] = useState<Partial<Record<CurrencyCode, number>>>({ USD: 1 });
   const [ratesReady, setRatesReady] = useState(false);
 
@@ -56,6 +57,16 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     let active = true;
     let timeoutHandle: number | undefined;
     let idleHandle: number | undefined;
+
+    const syncInternationalPreferences = (event?: Event) => {
+      const detail = (event as CustomEvent<{ currency?: string; language?: string }> | undefined)?.detail;
+      const storedCurrency = detail?.currency ?? window.localStorage.getItem(STORAGE_KEY);
+      const storedLocale = detail?.language ?? window.localStorage.getItem('fjx-language-locale') ?? window.localStorage.getItem('fjx-language');
+      if (CURRENCY_OPTIONS.some((option) => option.code === storedCurrency)) setCurrencyState(storedCurrency as CurrencyCode);
+      if (storedLocale) setLocale(storedLocale);
+    };
+    syncInternationalPreferences();
+    window.addEventListener('fjx:international-preferences-changed', syncInternationalPreferences);
 
     const savedCurrency = window.localStorage.getItem(STORAGE_KEY);
     const validSavedCurrency = CURRENCY_OPTIONS.some((option) => option.code === savedCurrency);
@@ -111,6 +122,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
     return () => {
       active = false;
+      window.removeEventListener('fjx:international-preferences-changed', syncInternationalPreferences);
       if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle);
       if (timeoutHandle !== undefined) window.clearTimeout(timeoutHandle);
     };
@@ -129,13 +141,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       const rate = rates[currency];
       const displayCurrency = rate ? currency : 'USD';
       const convertedAmount = rate ? amountInUsd * rate : amountInUsd;
-      return new Intl.NumberFormat('en', {
+      return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: displayCurrency,
         maximumFractionDigits: displayCurrency === 'PKR' ? 0 : 2,
       }).format(convertedAmount);
     },
-  }), [currency, rates, ratesReady, setCurrency]);
+  }), [currency, locale, rates, ratesReady, setCurrency]);
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
 }
