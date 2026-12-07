@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Quote, Star } from 'lucide-react';
+import { BadgeCheck, Quote, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Portfolio from '@/components/Portfolio';
@@ -9,6 +9,7 @@ import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
 import { fiverrClientReviews } from '@/data/fiverrClientReviews';
+import { verifiedCustomerReviews } from '@/data/verifiedCustomerReviews';
 import prerenderedSupabaseReviews from '@/data/prerenderedSupabaseReviews.json';
 
 type Review = {
@@ -130,6 +131,7 @@ export default function ReviewsPage() {
       rating: 5,
       text: review.text,
     })),
+    ...verifiedCustomerReviews,
     ...reviews.map((review) => ({
       id: review.id,
       name: review.name,
@@ -237,6 +239,7 @@ export default function ReviewsPage() {
                     ))}
                   </div>
                 )}
+                {review.verified && <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified review</div>}
                 <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
                 <div className="mt-6 flex min-w-0 items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parrot-400/20 font-display text-sm font-bold text-parrot-300 ring-2 ring-parrot-400/30" aria-hidden="true">
