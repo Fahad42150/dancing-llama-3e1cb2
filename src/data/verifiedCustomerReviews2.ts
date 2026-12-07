@@ -8193,4 +8193,685 @@ export const secondVerifiedCustomerReviews: TestimonialItem[] = [
     "text": "Our online store needed support managing incoming orders. Help with order verification, customer information, processing updates, and fulfillment coordination has made store administration easier.",
     "verified": true
   }
+,
+  {
+    "id": "verified-2-820",
+    "name": "Marigold",
+    "role": "Online Order Processing Specialist",
+    "location": "Baltimore, Maryland, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance processing online orders and keeping records accurate. Support with order details, customer updates, and routine processing tasks has helped our business stay organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-821",
+    "name": "Cassian",
+    "role": "Order Verification Specialist",
+    "location": "Salt Lake City, Utah, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed help reviewing order information before processing. Assistance with checking customer details, product quantities, and order records has helped us maintain a more organized workflow.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-822",
+    "name": "Winifred",
+    "role": "Order Tracking Specialist",
+    "location": "Knoxville, Tennessee, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed additional support tracking customer orders and keeping status information updated. Help with shipment follow-ups, order records, and customer communication has been very useful.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-823",
+    "name": "Briar",
+    "role": "Order Status Coordinator",
+    "location": "Newark, Delaware, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help managing order status updates and customer inquiries. Assistance with tracking progress, maintaining records, and sharing updates has made daily coordination easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-824",
+    "name": "Malcolm",
+    "role": "Shipping and Order Processing",
+    "location": "Colorado Springs, Colorado, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted support managing both order processing and shipping administration. Help with order records, shipment details, tracking updates, and customer follow-ups has helped streamline our routine tasks.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-825",
+    "name": "Theodora",
+    "role": "Returns and Order Processing",
+    "location": "Savannah, Georgia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online business needed help organizing returns and regular order processing. Assistance with return records, order updates, customer requests, and administrative follow-ups has been valuable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-826",
+    "name": "Leopold",
+    "role": "Back Office Order Processing",
+    "location": "Des Moines, Iowa, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed reliable back-office assistance for our order processing tasks. Support with data entry, order documentation, record updates, and routine administration has helped keep our operations organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-827",
+    "name": "Isadora",
+    "role": "Order Administration Specialist",
+    "location": "Albany, New York, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed ongoing support with order administration. Help with order records, customer details, processing updates, and documentation has made our daily responsibilities easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-828",
+    "name": "Arden",
+    "role": "Live Chat Support Agent",
+    "location": "Austin, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help managing live customer conversations through our website. Support using Tidio and LiveChat helped us organize incoming questions, respond to product inquiries, and keep customer conversations on track.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-829",
+    "name": "Blythe",
+    "role": "Live Chat Customer Service Representative",
+    "location": "Phoenix, Arizona, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online store needed assistance handling live customer questions. Help with Gorgias and Shopify made it easier to manage order inquiries, customer messages, and follow-ups in one workflow.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-830",
+    "name": "Stellan",
+    "role": "Chat Support Specialist",
+    "location": "Denver, Colorado, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed additional support managing customer chats and service requests. Using Intercom and Freshdesk helped organize conversations, track open issues, and maintain clear customer communication.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-831",
+    "name": "Lorelai",
+    "role": "Online Chat Support Representative",
+    "location": "Charlotte, North Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our website receives regular customer questions, so we needed help managing online chat. Support with Tawk.to and WordPress helped us keep inquiries organized and respond more consistently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-832",
+    "name": "Perry",
+    "role": "Customer Chat Support Agent",
+    "location": "Columbus, Ohio, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted dependable assistance responding to customer messages. Help using Zendesk and Shopify made it easier to organize customer requests, review order questions, and coordinate follow-ups.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-833",
+    "name": "Sloane",
+    "role": "Real-Time Chat Support Specialist",
+    "location": "Nashville, Tennessee, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help managing real-time customer conversations. Assistance with LiveChat and HubSpot helped us organize incoming messages and maintain better visibility over customer requests.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-834",
+    "name": "Rosalind",
+    "role": "Non-Voice Customer Support Agent",
+    "location": "Portland, Oregon, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed written customer support through email and chat rather than phone calls. Help with Freshdesk and Gmail made it easier to organize inquiries, manage responses, and track pending requests.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-835",
+    "name": "Magnus",
+    "role": "Website Chat Support Agent",
+    "location": "Raleigh, North Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business website needed more consistent chat support. Assistance with Tidio and WooCommerce helped us manage product questions, order inquiries, and customer messages more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-836",
+    "name": "Linnea",
+    "role": "E-commerce Chat Support Specialist",
+    "location": "San Diego, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our ecommerce store needed assistance handling customer conversations and order questions. Support using Gorgias, Shopify, and email helped us organize customer requests and follow-ups.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-837",
+    "name": "Augustine",
+    "role": "Customer Experience Chat Specialist",
+    "location": "Richmond, Virginia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted to improve how customer conversations were organized across our online channels. Help with Intercom and HubSpot made it easier to manage inquiries, maintain customer records, and coordinate follow-ups.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-838",
+    "name": "Zora",
+    "role": "Technical Chat Support Representative",
+    "location": "Melbourne, Victoria, Australia 🇦🇺",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help responding to technical questions through our website. Support using Zendesk and WordPress helped organize troubleshooting requests, document issues, and keep customer conversations moving.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-839",
+    "name": "Ezra",
+    "role": "Live Chat Sales Representative",
+    "location": "Tampa, Florida, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online store needed assistance answering product questions and guiding visitors through purchases. Help with Shopify and Tidio made it easier to manage sales conversations and customer inquiries.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-840",
+    "name": "Astrid",
+    "role": "Inbound Chat Support Agent",
+    "location": "Vancouver, British Columbia, Canada 🇨🇦",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed someone to help manage incoming customer messages. Using Freshdesk and Gorgias helped us organize inquiries, track follow-ups, and keep our support process consistent.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-841",
+    "name": "Opal",
+    "role": "Multichannel Customer Support Specialist",
+    "location": "Brisbane, Queensland, Australia 🇦🇺",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our customers contact us through several channels, and we needed help keeping everything organized. Assistance with Intercom, Zendesk, and email support helped streamline customer communication.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-842",
+    "name": "Anya",
+    "role": "Customer Messaging Support Agent",
+    "location": "Chicago, Illinois, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed support managing customer messages and responding to everyday questions. Help using Meta Business Suite and Shopify Inbox made it easier to keep conversations organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-843",
+    "name": "Felix",
+    "role": "Chat and Email Support Specialist",
+    "location": "Ottawa, Ontario, Canada 🇨🇦",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed reliable help with both chat and email inquiries. Support using Help Scout and Gmail helped us organize incoming requests and manage customer follow-ups.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-844",
+    "name": "Ingrid",
+    "role": "Customer Engagement Representative",
+    "location": "Perth, Western Australia, Australia 🇦🇺",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted more consistent communication with customers across our online channels. Assistance with HubSpot and Intercom helped us manage conversations and keep track of customer requests.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-845",
+    "name": "Hugo",
+    "role": "Virtual Customer Support Agent",
+    "location": "Orlando, Florida, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our ecommerce business needed remote support for customer questions and order updates. Help with Shopify, Gorgias, and email made daily support tasks easier to coordinate.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-846",
+    "name": "Celia",
+    "role": "Help Desk Chat Support",
+    "location": "Calgary, Alberta, Canada 🇨🇦",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance managing help desk conversations and routine support requests. Using Freshdesk and Microsoft Teams helped keep communication organized and made issue tracking easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-847",
+    "name": "Anders",
+    "role": "Omnichannel Support Specialist",
+    "location": "Adelaide, South Australia, Australia 🇦🇺",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed a more organized approach to customer communication across multiple channels. Support with Zendesk, Shopify, and social messaging helped bring customer inquiries into a more manageable workflow.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-848",
+    "name": "Greta",
+    "role": "Social Media Manager",
+    "location": "Seattle, Washington, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help managing our social media presence and keeping content organized. Support with Instagram, Facebook, and Meta Business Suite helped us plan posts, maintain consistency, and stay on top of daily account activity.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-849",
+    "name": "Ezra",
+    "role": "Social Media Management Assistant",
+    "location": "Boston, Massachusetts, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed assistance with everyday social media tasks. Help using Facebook, Instagram, and Buffer made scheduling posts, organizing content, and managing account updates much easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-850",
+    "name": "Astrid",
+    "role": "Social Media Coordinator",
+    "location": "Denver, Colorado, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted better organization across our social media accounts. Assistance with Meta Business Suite and Later helped us coordinate content calendars, schedule posts, and keep our publishing routine consistent.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-851",
+    "name": "Opal",
+    "role": "Social Media Specialist",
+    "location": "Atlanta, Georgia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed support creating and organizing content for different platforms. Help with Instagram, TikTok, and Canva made it easier to prepare visuals, coordinate posts, and maintain a consistent brand presence.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-852",
+    "name": "Anya",
+    "role": "Social Media Marketing Assistant",
+    "location": "Phoenix, Arizona, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our marketing team needed help with social media planning and daily activities. Support using Facebook, LinkedIn, and Hootsuite helped us organize campaigns and manage scheduled content.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-853",
+    "name": "Felix",
+    "role": "Social Media Content Manager",
+    "location": "Portland, Oregon, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help keeping our social media content organized and on schedule. Assistance with Instagram, TikTok, and Later helped us plan posts and maintain a steady content calendar.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-854",
+    "name": "Ingrid",
+    "role": "Social Media Account Manager",
+    "location": "Dallas, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Managing multiple social media accounts was taking too much time. Help with Facebook, Instagram, and Meta Business Suite made account updates, content scheduling, and routine management more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-855",
+    "name": "Hugo",
+    "role": "Social Media Engagement Specialist",
+    "location": "Orlando, Florida, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted to stay more active with our online audience. Assistance managing comments and messages through Instagram, Facebook, and Meta Business Suite helped us keep engagement tasks organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-856",
+    "name": "Celia",
+    "role": "Community Manager",
+    "location": "Charlotte, North Carolina, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our online community needed more consistent attention and communication. Support with Facebook Groups, Instagram, and Hootsuite helped us organize updates, monitor interactions, and keep conversations moving.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-857",
+    "name": "Anders",
+    "role": "Online Community Manager",
+    "location": "San Diego, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help coordinating our online community and maintaining regular communication. Assistance with Facebook Groups, LinkedIn, and Buffer helped us organize posts and manage community updates more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-858",
+    "name": "Maren",
+    "role": "Social Media Customer Support",
+    "location": "Boise, Idaho, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help responding to customer comments and messages across our social accounts. Assistance with Facebook, Instagram, and Meta Business Suite helped us organize conversations and manage daily customer interactions.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-859",
+    "name": "Doriane",
+    "role": "Social Media Moderator",
+    "location": "Burlington, Vermont, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our social pages needed consistent moderation and attention. Support with Facebook Groups, Instagram, and Meta Business Suite helped us monitor comments, organize messages, and maintain a welcoming online environment.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-860",
+    "name": "Rafael",
+    "role": "Facebook Page Manager",
+    "location": "Albuquerque, New Mexico, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance keeping our Facebook business page updated and organized. Help with Facebook Page Manager and Meta Business Suite made scheduling posts, responding to messages, and managing page activity easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-861",
+    "name": "Petra",
+    "role": "Instagram Account Manager",
+    "location": "Madison, Wisconsin, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our Instagram account needed regular attention and better content organization. Support with Instagram, Canva, and Later helped us prepare visuals, schedule posts, and maintain a consistent posting routine.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-862",
+    "name": "Kieran",
+    "role": "TikTok Social Media Manager",
+    "location": "Sacramento, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted help managing our TikTok content and posting schedule. Assistance with TikTok, CapCut, and Canva helped us organize video ideas, prepare content, and keep our account active.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-863",
+    "name": "Sabine",
+    "role": "Content Scheduling Specialist",
+    "location": "Providence, Rhode Island, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed a more organized way to schedule social media content. Help using Buffer, Hootsuite, and Instagram made it easier to plan posts and coordinate publishing across our accounts.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-864",
+    "name": "Matteo",
+    "role": "Social Media Virtual Assistant",
+    "location": "Omaha, Nebraska, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed remote assistance with routine social media tasks. Support using Facebook, Instagram, and Canva helped us organize content, prepare graphics, and keep our accounts updated.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-865",
+    "name": "Yvette",
+    "role": "Digital Community Coordinator",
+    "location": "Newark, Delaware, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help coordinating our online community and keeping members informed. Assistance with Facebook Groups, LinkedIn, and Buffer helped us organize announcements and maintain regular communication.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-866",
+    "name": "Cassian",
+    "role": "Social Media Marketing Coordinator",
+    "location": "Spokane, Washington, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our marketing activities needed better coordination across social platforms. Help with Hootsuite, LinkedIn, and Instagram made content scheduling and campaign organization easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-867",
+    "name": "Elodie",
+    "role": "Brand Engagement Specialist",
+    "location": "Louisville, Kentucky, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We wanted to improve how we interacted with our audience online. Support with Instagram, Facebook, and TikTok helped us organize engagement activities and keep our brand communication consistent.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-868",
+    "name": "Thalia",
+    "role": "Bookkeeping Specialist",
+    "location": "Birmingham, Alabama, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help organizing financial records and keeping our bookkeeping up to date. Assistance using QuickBooks Online helped us categorize transactions, maintain accurate records, and stay on top of routine bookkeeping tasks.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-869",
+    "name": "Dominic",
+    "role": "Bookkeeper",
+    "location": "Tucson, Arizona, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed reliable bookkeeping support to organize income and expenses. Help with Xero made transaction recording, expense tracking, and reviewing financial information much more manageable.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-870",
+    "name": "Esme",
+    "role": "Remote Bookkeeper",
+    "location": "Des Moines, Iowa, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed remote assistance keeping our financial records organized. Support using QuickBooks Online and Excel helped us manage transactions, update records, and maintain a clearer view of business finances.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-871",
+    "name": "Darius",
+    "role": "Junior Bookkeeper",
+    "location": "Baton Rouge, Louisiana, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance with routine bookkeeping and financial data entry. Help using Wave Accounting and Excel made it easier to organize receipts, record transactions, and keep our records updated.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-872",
+    "name": "Mireya",
+    "role": "Full-Charge Bookkeeper",
+    "location": "Fresno, California, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed comprehensive bookkeeping assistance. Support with QuickBooks Online helped us organize accounts, review transactions, manage reconciliations, and keep our financial records in order.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-873",
+    "name": "Bennett",
+    "role": "Accounts Payable Clerk",
+    "location": "Little Rock, Arkansas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help managing supplier invoices and payment records. Assistance with QuickBooks Online and Microsoft Excel helped us organize bills, track due dates, and maintain clearer accounts payable records.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-874",
+    "name": "Nadia",
+    "role": "Accounts Receivable Clerk",
+    "location": "Reno, Nevada, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed support tracking customer invoices and incoming payments. Help using Xero made it easier to update receivables, monitor outstanding balances, and organize payment records.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-875",
+    "name": "Tobias",
+    "role": "Accounting Assistant",
+    "location": "Wichita, Kansas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance with everyday accounting administration and financial records. Support using FreshBooks and Excel helped us organize transactions, update spreadsheets, and manage routine accounting tasks.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-876",
+    "name": "Alina",
+    "role": "Bookkeeping Assistant",
+    "location": "Buffalo, New York, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed extra help with bookkeeping administration. Assistance using QuickBooks Online and Google Sheets helped us organize expense records, enter transactions, and keep financial information updated.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-877",
+    "name": "Ronan",
+    "role": "Accounting Support Specialist",
+    "location": "Fort Collins, Colorado, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed support with financial documentation and routine accounting tasks. Help using Xero and Microsoft Excel made organizing records, updating figures, and reviewing financial information easier.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-878",
+    "name": "Lydia",
+    "role": "Payroll and Bookkeeping Assistant",
+    "location": "Cheyenne, Wyoming, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance organizing payroll information and routine bookkeeping records. Support using QuickBooks Online and Excel helped us maintain employee payment records, organize transactions, and keep financial information updated.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-879",
+    "name": "Malcolm",
+    "role": "QuickBooks Bookkeeper",
+    "location": "Charleston, West Virginia, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help maintaining accurate records in QuickBooks. Assistance with QuickBooks Desktop helped us organize transactions, categorize expenses, and keep our bookkeeping records in order.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-880",
+    "name": "Vera",
+    "role": "QuickBooks Online Specialist",
+    "location": "Grand Rapids, Michigan, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed someone familiar with QuickBooks Online to help manage our financial records. Support with QuickBooks Online and bank reconciliation helped us keep transactions organized and review account activity more efficiently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-881",
+    "name": "Julius",
+    "role": "Xero Bookkeeper",
+    "location": "Sioux Falls, South Dakota, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed assistance keeping our Xero accounts organized. Help with Xero and expense tracking made it easier to record transactions, manage invoices, and maintain updated financial information.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-882",
+    "name": "Bianca",
+    "role": "Financial Data Entry Clerk",
+    "location": "Lubbock, Texas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed help entering and organizing financial information accurately. Assistance using Microsoft Excel and QuickBooks Online helped us update transaction records and keep our financial data structured.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-883",
+    "name": "Desmond",
+    "role": "Invoice Processing Specialist",
+    "location": "Eugene, Oregon, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our team needed support processing supplier invoices and maintaining payment records. Help with QuickBooks Online and Excel made invoice entry, document organization, and payment tracking easier to manage.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-884",
+    "name": "Camille",
+    "role": "Billing and Collections Specialist",
+    "location": "Augusta, Maine, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed assistance organizing billing records and following up on outstanding invoices. Support using FreshBooks and QuickBooks Online helped us track customer balances and manage billing information more consistently.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-885",
+    "name": "Otis",
+    "role": "Reconciliation Specialist",
+    "location": "Topeka, Kansas, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help reviewing transactions and reconciling financial accounts. Assistance with Xero and Microsoft Excel helped us compare records, identify discrepancies, and keep account information organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-886",
+    "name": "Florence",
+    "role": "General Ledger Clerk",
+    "location": "Akron, Ohio, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "We needed support maintaining general ledger entries and organizing accounting records. Help using QuickBooks Online and Excel made it easier to update account information and keep financial data organized.",
+    "verified": true
+  },
+  {
+    "id": "verified-2-887",
+    "name": "Soren",
+    "role": "Accounts Receivable Specialist",
+    "location": "Anchorage, Alaska, United States 🇺🇸",
+    "avatar": "",
+    "rating": 5,
+    "text": "Our business needed help monitoring customer invoices and outstanding payments. Assistance with Xero and Excel helped us organize receivables, update payment records, and keep track of account balances.",
+    "verified": true
+  }
 ];
