@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { Analytics } from '@vercel/analytics/react';
 
 function ConsentAwareAnalytics() {
@@ -26,8 +27,10 @@ const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
     <CurrencyProvider>
-      <App />
-      <ConsentAwareAnalytics />
+      <LanguageProvider>
+        <App />
+        <ConsentAwareAnalytics />
+      </LanguageProvider>
     </CurrencyProvider>
   </StrictMode>
 );
