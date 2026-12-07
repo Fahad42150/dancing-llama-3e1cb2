@@ -18,6 +18,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         reviews: fileURLToPath(new URL('./reviews/index.html', import.meta.url)),
+        portfolio: fileURLToPath(new URL('./portfolio/index.html', import.meta.url)),
         privacyPolicy: fileURLToPath(new URL('./privacy-policy/index.html', import.meta.url)),
         usaCanadaTeamStore: fileURLToPath(
           new URL('./usa-canada-team-store-setup-management/index.html', import.meta.url),

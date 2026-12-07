@@ -63,7 +63,7 @@ function stripTags(value) {
 }
 
 async function readPortfolioProjects() {
-  const html = await fs.readFile(path.join(ROOT, "portfolio", "index.html"), "utf8");
+  const html = await fs.readFile(path.resolve("scripts/data/portfolio-source.html"), "utf8");
   const projects = [];
   for (const match of html.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)) {
     const card = match[1];
