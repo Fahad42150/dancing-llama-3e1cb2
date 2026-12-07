@@ -58,8 +58,8 @@ function replaceMeta(html, key, value, nextValue) {
   const re = new RegExp("<meta\\b(?=[^>]*\\b" + key + "\\s*=\\s*[\"']" + value + "[\"'])[^>]*>", "gi");
   const safe = escapeHtml(nextValue).replace(/"/g, "&quot;");
   return html.replace(re, (tag) => {
-    if (/\bcontent\s*=\\s*(["'])[\s\S]*?\\1/i.test(tag)) {
-      return tag.replace(/\bcontent\s*=\\s*(["'])[\s\S]*?\\1/i, 'content="' + safe + '"');
+    if (/\bcontent\s*=\s*(["'])[\s\S]*?\1/i.test(tag)) {
+      return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i, 'content="' + safe + '"');
     }
     return tag;
   });
