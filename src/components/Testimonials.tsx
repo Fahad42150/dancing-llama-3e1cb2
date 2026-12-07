@@ -82,14 +82,28 @@ export default function Testimonials() {
     ...clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
     ...reviews.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
   ];
-  const existingReviewTexts = new Set(visibleTestimonials.map((review) => review.text.trim().toLocaleLowerCase()));
-  const seenFiverrTexts = new Set<string>();
-  visibleTestimonials.push(...fiverrClientReviews.filter((review) => {
-    const key = review.text.trim().toLocaleLowerCase();
-    if (existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
-    seenFiverrTexts.add(key);
+  // Apply the same exact-text deduplication used on the Reviews page so the
+  // homepage carousel does not repeat imported review copies.
+  const seenReviewTexts = new Set<string>();
+  const uniqueTestimonials = visibleTestimonials.filter((review) => {
+    const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+    if (!key || seenReviewTexts.has(key)) return false;
+    seenReviewTexts.add(key);
     return true;
-  }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text })));
+  });
+  const existingReviewTexts = new Set(uniqueTestimonials.map((review) =>
+    review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase(),
+  ));
+  const seenFiverrTexts = new Set<string>();
+  const homepageTestimonials: TestimonialItem[] = [
+    ...uniqueTestimonials,
+    ...fiverrClientReviews.filter((review) => {
+      const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+      if (!key || existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
+      seenFiverrTexts.add(key);
+      return true;
+    }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text })),
+  ];
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -231,7 +245,7 @@ export default function Testimonials() {
           </button>
         </div>
         <div ref={carouselRef} aria-label="Client review carousel" className="homepage-review-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {visibleTestimonials.map((testimonial, idx) => (
+          {homepageTestimonials.map((testimonial, idx) => (
             <div key={testimonial.id} data-review-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
               <TestimonialCard testimonial={testimonial} index={idx} />
             </div>

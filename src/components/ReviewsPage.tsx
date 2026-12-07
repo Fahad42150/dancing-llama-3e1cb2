@@ -228,11 +228,11 @@ export default function ReviewsPage() {
         <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {allVisibleReviews.map((review, index) => (
-              <article key={review.id} hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
+              <article key={review.id} data-review-card="true" hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                    {Array.from({ length: Math.round(review.rating) }).map((_, index) => (
+                    {Array.from({ length: review.rating }).map((_, index) => (
                       <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
                     ))}
                   </div>
