@@ -77,6 +77,7 @@ export function StoreCard({
 
   return (
     <article
+      data-portfolio-card-content="true"
       ref={ref}
       className={`group reveal flex flex-col overflow-hidden rounded-2xl border border-charcoal-100 bg-white shadow-soft transition-all duration-500 hover:shadow-card-hover hover:-translate-y-1 ${
         isVisible ? 'is-visible' : ''
