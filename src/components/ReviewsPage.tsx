@@ -166,8 +166,39 @@ export default function ReviewsPage() {
     return name.trim().split(/\s+/)[0] || name;
   };
 
+  // Publish structured data for the genuine review records already rendered on this page.
+  // This describes the testimonials; it does not claim eligibility for self-serving review stars.
+  const reviewStructuredData = {
+    '@context': 'https://schema.org',
+    '@graph': allVisibleReviews
+      .filter((review) => review.text.trim() && review.rating >= 1 && review.rating <= 5)
+      .map((review) => ({
+        '@type': 'Review',
+        '@id': `https://www.fjxstudio.com/reviews/#review-${encodeURIComponent(review.id)}`,
+        itemReviewed: {
+          '@type': 'Organization',
+          '@id': 'https://www.fjxstudio.com/#business',
+          name: 'FJX Studio',
+          url: 'https://www.fjxstudio.com/',
+        },
+        author: {
+          '@type': 'Person',
+          name: review.name,
+        },
+        reviewBody: review.text,
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: review.rating,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      })),
+  };
+  const reviewStructuredDataJson = JSON.stringify(reviewStructuredData).replace(/</g, '\\\\u003c');
+
   return (
     <div className="min-h-screen bg-charcoal-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: reviewStructuredDataJson }} />
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
