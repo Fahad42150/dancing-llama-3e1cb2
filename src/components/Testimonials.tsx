@@ -63,7 +63,8 @@ export default function Testimonials() {
       import('@/data/fiverrClientReviews'),
       import('@/data/prerenderedSupabaseReviews.json'),
       import('@/data/verifiedCustomerReviews'),
-     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot, verified]) => {
+      import('@/data/verifiedCustomerReviews2'),
+     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot, verified, verified2]) => {
       const combined: TestimonialItem[] = [
         ...content.testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
         ...additional.additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
@@ -71,6 +72,7 @@ export default function Testimonials() {
         ...imported.importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
         ...clients.clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
         ...verified.verifiedCustomerReviews,
+        ...verified2.secondVerifiedCustomerReviews,
         ...supabaseSnapshot.default.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
       ];
 

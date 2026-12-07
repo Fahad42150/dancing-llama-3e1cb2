@@ -10,6 +10,7 @@ import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
 import { fiverrClientReviews } from '@/data/fiverrClientReviews';
 import { verifiedCustomerReviews } from '@/data/verifiedCustomerReviews';
+import { secondVerifiedCustomerReviews } from '@/data/verifiedCustomerReviews2';
 import prerenderedSupabaseReviews from '@/data/prerenderedSupabaseReviews.json';
 
 type Review = {
@@ -132,6 +133,7 @@ export default function ReviewsPage() {
       text: review.text,
     })),
     ...verifiedCustomerReviews,
+    ...secondVerifiedCustomerReviews,
     ...reviews.map((review) => ({
       id: review.id,
       name: review.name,
