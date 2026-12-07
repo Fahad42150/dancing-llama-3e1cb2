@@ -9,6 +9,7 @@ import { additionalClientReviews } from '@/data/additionalClientReviews';
 import { latestClientReviews } from '@/data/latestClientReviews';
 import { importedClientReviews } from '@/data/importedClientReviews';
 import { fiverrClientReviews } from '@/data/fiverrClientReviews';
+import prerenderedSupabaseReviews from '@/data/prerenderedSupabaseReviews.json';
 
 type Review = {
   id: string;
@@ -71,7 +72,8 @@ function formatReviewLocation(location: string | undefined) {
 }
 
 export default function ReviewsPage() {
-  const [reviews, setReviews] = useState<Review[]>([]);
+  // Use the build-time approved database snapshot so crawlers and the first hydrated render see the same reviews.
+  const [reviews, setReviews] = useState<Review[]>(prerenderedSupabaseReviews as Review[]);
   const [visibleReviewCount, setVisibleReviewCount] = useState(48);
 
   useEffect(() => {
