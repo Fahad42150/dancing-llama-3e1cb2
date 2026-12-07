@@ -1,0 +1,19 @@
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import ReviewsPage from './components/ReviewsPage';
+import { CurrencyProvider } from './context/CurrencyContext';
+
+const root = document.getElementById('root')!;
+const app = (
+  <StrictMode>
+    <CurrencyProvider>
+      <ReviewsPage />
+    </CurrencyProvider>
+  </StrictMode>
+);
+
+if (root.hasAttribute('data-prerendered')) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

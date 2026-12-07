@@ -26,7 +26,7 @@ try {
     throw new Error("Expected exactly one Privacy Policy H1 in prerendered HTML; found " + h1Count + ".");
   }
   const rootStart = html.indexOf('<div id="root"></div>');
-  const clientEntry = html.indexOf('<script type="module" src="/src/main.tsx"></script>');
+  const clientEntry = html.indexOf('<script type="module" src="/src/privacy-policy.tsx"></script>');
   if (rootStart === -1 || clientEntry === -1 || clientEntry <= rootStart) {
     throw new Error("Could not locate the privacy-policy root and client entry.");
   }

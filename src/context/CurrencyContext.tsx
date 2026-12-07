@@ -46,43 +46,65 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let timeoutHandle: number | undefined;
+    let idleHandle: number | undefined;
 
     const savedCurrency = window.localStorage.getItem(STORAGE_KEY);
     const validSavedCurrency = CURRENCY_OPTIONS.some((option) => option.code === savedCurrency);
 
     if (validSavedCurrency) {
       setCurrencyState(savedCurrency as CurrencyCode);
-    } else {
-      fetch('https://ipapi.co/json/')
-        .then((response) => {
-          if (!response.ok) throw new Error('Country lookup failed');
-          return response.json() as Promise<GeoResponse>;
-        })
-        .then((data) => {
-          if (!active || !data.country_code) return;
-          setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
-        })
-        .catch(() => {
-          // Keep USD as the safe default if country detection is unavailable.
-        });
     }
 
-    fetch('https://open.er-api.com/v6/latest/USD')
-      .then((response) => {
-        if (!response.ok) throw new Error('Exchange-rate lookup failed');
-        return response.json() as Promise<ExchangeRateResponse>;
-      })
-      .then((data) => {
-        if (!active || data.result !== 'success' || !data.rates) return;
-        setRates(data.rates);
-        setRatesReady(true);
-      })
-      .catch(() => {
-        // If rates are unavailable, keep displaying the original USD price.
-      });
+    // Currency enrichment is non-essential for first paint. Start external
+    // lookups only when the browser is idle, keeping them off the critical path.
+    const loadCurrencyData = () => {
+      if (!active) return;
+
+      if (!validSavedCurrency) {
+        fetch('https://ipapi.co/json/')
+          .then((response) => {
+            if (!response.ok) throw new Error('Country lookup failed');
+            return response.json() as Promise<GeoResponse>;
+          })
+          .then((data) => {
+            if (!active || !data.country_code) return;
+            setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
+          })
+          .catch(() => {
+            // Keep USD as the safe default if country detection is unavailable.
+          });
+      }
+
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then((response) => {
+          if (!response.ok) throw new Error('Exchange-rate lookup failed');
+          return response.json() as Promise<ExchangeRateResponse>;
+        })
+        .then((data) => {
+          if (!active || data.result !== 'success' || !data.rates) return;
+          setRates(data.rates);
+          setRatesReady(true);
+        })
+        .catch(() => {
+          // If rates are unavailable, keep displaying the original USD price.
+        });
+    };
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      idleHandle = idleWindow.requestIdleCallback(loadCurrencyData, { timeout: 8000 });
+    } else {
+      timeoutHandle = window.setTimeout(loadCurrencyData, 3500);
+    }
 
     return () => {
       active = false;
+      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle);
+      if (timeoutHandle !== undefined) window.clearTimeout(timeoutHandle);
     };
   }, []);
 

@@ -96,7 +96,7 @@ try {
   }
   console.log('Validated ' + reviewCardCount + ' rendered review cards against ' + reviewEntities.length + ' complete JSON-LD Review entities.');
   const rootStart = html.indexOf('<div id="root">');
-  const clientEntry = html.indexOf('<script type="module" src="/src/main.tsx"></script>');
+  const clientEntry = html.indexOf('<script type="module" src="/src/reviews.tsx"></script>');
   if (rootStart === -1 || clientEntry === -1 || clientEntry <= rootStart) {
     throw new Error('Could not locate the reviews root and client entry in reviews/index.html');
   }

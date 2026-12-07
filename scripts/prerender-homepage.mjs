@@ -22,16 +22,16 @@ try {
     createElement(CurrencyProvider, null, createElement(App)),
   );
 
-  // The homepage testimonial carousel must contain its complete local review
-  // dataset in the initial HTML, not only after React executes in the browser.
+  // Keep the homepage review preview compact; the full review collection is
+  // prerendered independently on /reviews/.
   const h1Count = (markup.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) {
     throw new Error('Expected exactly one homepage H1 in prerendered HTML; found ' + h1Count + '.');
   }
 
   const reviewCardCount = (markup.match(/data-review-card/g) || []).length;
-  if (reviewCardCount < 1000) {
-    throw new Error('Expected the complete homepage review collection in prerendered HTML; found ' + reviewCardCount + ' cards.');
+  if (reviewCardCount < 1 || reviewCardCount > 9) {
+    throw new Error('Expected a compact homepage preview of 1–9 review cards; found ' + reviewCardCount + '.');
   }
 
   const rootStart = html.indexOf('<div id="root"></div>');
@@ -43,7 +43,7 @@ try {
   const prerenderedRoot = '<div id="root" data-prerendered="true">' + markup + '</div>\n    ';
   const output = html.slice(0, rootStart) + prerenderedRoot + html.slice(clientEntry);
   await writeFile(htmlPath, output);
-  console.log('Prerendered the homepage, including ' + reviewCardCount + ' testimonial cards, into index.html.');
+  console.log('Prerendered the homepage with a compact ' + reviewCardCount + '-card testimonial preview into index.html.');
 } finally {
   await vite.close();
 }
