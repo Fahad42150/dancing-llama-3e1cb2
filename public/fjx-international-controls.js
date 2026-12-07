@@ -17,7 +17,7 @@
     ['SI','Slovenia','EUR','sl-SI'],['ES','Spain','EUR','es-ES'],['SE','Sweden','SEK','sv-SE']
   ];
   var languages = [
-    ['en-US','English (US)'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
+    ['en-US','English (US)'],['en-CA','English (Canada)'],['fr','French'],['de','German'],['es','Spanish'],['ar','Arabic'],['ur','Urdu'],
     ['bg','Bulgarian'],['hr','Croatian'],['cs','Czech'],['da','Danish'],['nl','Dutch'],['et','Estonian'],
     ['fi','Finnish'],['el','Greek'],['hu','Hungarian'],['ga','Irish'],['it','Italian'],['lv','Latvian'],
     ['lt','Lithuanian'],['mt','Maltese'],['pl','Polish'],['pt','Portuguese'],['ro','Romanian'],
@@ -30,6 +30,13 @@
   var savedCountry = localStorage.getItem('fjx-country');
   var savedLanguage = localStorage.getItem('fjx-language');
   var savedCurrency = localStorage.getItem('fjxstudio-display-currency');
+  var isCanadaLandingPage = /^\/virtual-assistant-canada\/?$/i.test(window.location.pathname);
+  var hasLegacyUsDefaults = savedCountry === 'US' && savedLanguage === 'en-US' && savedCurrency === 'USD';
+  if (isCanadaLandingPage && (!savedCountry && !savedLanguage && !savedCurrency || hasLegacyUsDefaults)) {
+    country = 'CA';
+    language = 'en-CA';
+    currency = 'CAD';
+  }
 
   document.documentElement.lang = language === 'en' ? 'en-US' : language;
   document.documentElement.dir = language === 'ar' || language === 'ur' || language.indexOf('ar-') === 0 || language.indexOf('ur-') === 0 ? 'rtl' : 'ltr';
@@ -99,7 +106,7 @@
       var match = countries.find(function (x) { return x[0] === country; });
       if (match) {
         currency = match[2];
-        language = match[0] === 'US' ? 'en-US' : match[3].split('-')[0];
+        language = match[0] === 'US' ? 'en-US' : (match[0] === 'CA' ? 'en-CA' : match[3].split('-')[0]);
         currencySelect.value = currency;
         languageSelect.value = language;
       }
