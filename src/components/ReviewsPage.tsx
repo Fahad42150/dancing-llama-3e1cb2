@@ -194,7 +194,7 @@ export default function ReviewsPage() {
         },
       })),
   };
-  const reviewStructuredDataJson = JSON.stringify(reviewStructuredData).replace(/</g, '\\\\u003c');
+  const reviewStructuredDataJson = JSON.stringify(reviewStructuredData).replace(/</g, '\\u003c');
 
   return (
     <div className="min-h-screen bg-charcoal-900">
