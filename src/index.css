@@ -117,3 +117,12 @@ pre { max-width: 100%; overflow-x: auto; }
   opacity: 1;
   transform: none;
 }
+
+
+/* Baseline right-to-left support for the Arabic locale. */
+html[dir="rtl"] body { direction: rtl; }
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select { text-align: start; }
