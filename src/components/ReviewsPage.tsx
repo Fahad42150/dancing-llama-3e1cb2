@@ -194,6 +194,9 @@ export default function ReviewsPage() {
           name: review.name,
         },
         reviewBody: review.text,
+        ...(fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl
+          ? { url: fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl }
+          : {}),
         reviewRating: {
           '@type': 'Rating',
           ratingValue: review.rating,
@@ -229,7 +232,7 @@ export default function ReviewsPage() {
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                    {Array.from({ length: review.rating }).map((_, index) => (
+                    {Array.from({ length: Math.round(review.rating) }).map((_, index) => (
                       <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
                     ))}
                   </div>
@@ -242,6 +245,16 @@ export default function ReviewsPage() {
                   <div className="min-w-0 break-words">
                     <div className="font-semibold text-white break-words">{getDisplayName(review.name)}</div>
                     {review.role && <div className="text-xs text-charcoal-400 break-words">{review.role}</div>}
+                    {review.role === 'Fiverr review' && fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl && (
+                      <a
+                        href={fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block text-xs text-parrot-300 underline underline-offset-2 hover:text-parrot-200"
+                      >
+                        View original Fiverr source
+                      </a>
+                    )}
                     {review.location && <div className="mt-0.5 text-xs text-charcoal-500 break-words">{formatReviewLocation(review.location)}</div>}
                   </div>
                 </div>
