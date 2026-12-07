@@ -76,7 +76,6 @@ function formatReviewLocation(location: string | undefined) {
 export default function ReviewsPage() {
   // Use the build-time approved database snapshot so crawlers and the first hydrated render see the same reviews.
   const [reviews, setReviews] = useState<Review[]>(prerenderedSupabaseReviews as Review[]);
-  const [visibleReviewCount, setVisibleReviewCount] = useState(48);
 
   useEffect(() => {
     // The reviews page already declares its title and description in reviews/index.html.
@@ -226,13 +225,13 @@ export default function ReviewsPage() {
           <p className="mt-5 text-lg leading-relaxed text-charcoal-300">
             Read client feedback about working with FJX Studio on InkSoft store setup, eCommerce store management, product uploads and product catalog support. These testimonials help prospective clients understand the services and project support we provide.
           </p>
-          <p className="mt-4 text-sm text-charcoal-400">Showing {Math.min(visibleReviewCount, allVisibleReviews.length).toLocaleString()} of {allVisibleReviews.length.toLocaleString()} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
+          <p className="mt-4 text-sm text-charcoal-400">Showing all {allVisibleReviews.length.toLocaleString()} client {allVisibleReviews.length === 1 ? 'review' : 'reviews'}</p>
         </header>
 
         <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {allVisibleReviews.map((review, index) => (
-              <article key={review.id} data-review-card="true" hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
+              <article key={review.id} data-review-card="true" className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
                   <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
@@ -266,17 +265,7 @@ export default function ReviewsPage() {
               </article>
             ))}
           </div>
-          {visibleReviewCount < allVisibleReviews.length && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                onClick={() => setVisibleReviewCount((count) => Math.min(count + 48, allVisibleReviews.length))}
-                className="rounded-xl bg-parrot-400 px-6 py-3 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300"
-              >
-                Show More Reviews ({(allVisibleReviews.length - visibleReviewCount).toLocaleString()} remaining)
-              </button>
-            </div>
-          )}
+}
         </section>
 
         <section className="mx-auto mt-16 max-w-4xl rounded-2xl border border-parrot-400/30 bg-charcoal-800 p-8 text-center sm:p-10" aria-labelledby="fiverr-reviews-heading">
