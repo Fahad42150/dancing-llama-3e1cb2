@@ -155,7 +155,7 @@ export default function ReviewsPage() {
   // Suppress exact repeated review text while retaining the first source record and its original wording.
   const seenReviewTexts = new Set<string>();
   const allVisibleReviews = allReviews.filter((review) => {
-    const key = review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+    const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
     if (!key || seenReviewTexts.has(key)) return false;
     seenReviewTexts.add(key);
     return true;
