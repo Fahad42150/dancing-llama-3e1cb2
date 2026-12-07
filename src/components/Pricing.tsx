@@ -34,6 +34,9 @@ export default function Pricing() {
           <a href="#contact" onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3.5 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
             Discuss Your Requirements <ArrowRight size={18} />
           </a>
+          <a href="/packages/" className="mt-4 inline-flex items-center gap-2 rounded-xl border border-charcoal-300 bg-white px-6 py-3.5 font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
+            View Pricing Packages <ArrowRight size={18} />
+          </a>
         </div>
       </div>
     </section>
