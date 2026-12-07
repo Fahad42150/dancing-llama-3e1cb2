@@ -62,7 +62,7 @@ function escapeHtml(value) {
 }
 function replaceMeta(html, key, value, content) {
   const escapedValue = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp('<meta\\b(?=[^>]*\\b' + key + '=["\\']' + escapedValue + '["\\'])[^>]*>', 'i');
+  const pattern = new RegExp(`<meta\\b(?=[^>]*\\b${key}=["']${escapedValue}["'])[^>]*>`, 'i');
   const safeContent = escapeHtml(content);
   return html.replace(pattern, (tag) => {
     if (/\bcontent\s*=\s*(["'])[\s\S]*?\1/i.test(tag)) {
