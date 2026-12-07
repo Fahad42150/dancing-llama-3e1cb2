@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CURRENCY_OPTIONS, useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
-import { LANGUAGE_OPTIONS, useLanguage, type LanguageCode } from '@/context/LanguageContext';
+import { LANGUAGE_OPTIONS, LanguageProvider, useLanguage, type LanguageCode } from '@/context/LanguageContext';
 
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
@@ -62,7 +62,7 @@ function LanguageSelector({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export default function Navbar() {
+function NavbarContent() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -167,5 +167,16 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+
+// Keep the language selector self-contained so Navbar remains safe on every
+// route and in every prerender entry point, even if a page omits the provider.
+export default function Navbar() {
+  return (
+    <LanguageProvider>
+      <NavbarContent />
+    </LanguageProvider>
   );
 }
