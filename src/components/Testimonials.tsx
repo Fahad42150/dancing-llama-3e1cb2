@@ -86,19 +86,19 @@ export default function Testimonials() {
   // homepage carousel does not repeat imported review copies.
   const seenReviewTexts = new Set<string>();
   const uniqueTestimonials = visibleTestimonials.filter((review) => {
-    const key = review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+    const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
     if (!key || seenReviewTexts.has(key)) return false;
     seenReviewTexts.add(key);
     return true;
   });
   const existingReviewTexts = new Set(uniqueTestimonials.map((review) =>
-    review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase(),
+    review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase(),
   ));
   const seenFiverrTexts = new Set<string>();
   const homepageTestimonials: TestimonialItem[] = [
     ...uniqueTestimonials,
     ...fiverrClientReviews.filter((review) => {
-      const key = review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+      const key = review.text.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
       if (!key || existingReviewTexts.has(key) || seenFiverrTexts.has(key)) return false;
       seenFiverrTexts.add(key);
       return true;
