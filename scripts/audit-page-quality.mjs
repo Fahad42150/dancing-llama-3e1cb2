@@ -120,4 +120,6 @@ fs.writeFileSync(out, JSON.stringify(report, null, 2) + "\n");
 console.log("[page-quality-audit] " + JSON.stringify(totals));
 const metadataIssues = issues.filter((issue) => ["missing-title", "missing-meta-description", "missing-viewport", "missing-canonical", "missing-h1", "multiple-h1"].includes(issue.code));
 console.log("[page-quality-audit] metadata issue details " + JSON.stringify(metadataIssues));
+const imageDimensionExamples = issues.filter((issue) => issue.code === "image-missing-dimensions").slice(0, 25);
+console.log("[page-quality-audit] image dimension examples " + JSON.stringify(imageDimensionExamples));
 console.log("[page-quality-audit] " + issues.length + " review item(s); full report written to .page-quality-audit.json");
