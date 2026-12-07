@@ -14,12 +14,14 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: App }, { CurrencyProvider }] = await Promise.all([
+  const [{ default: App }, { CurrencyProvider }, { LanguageProvider }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/context/CurrencyContext.tsx'),
+    vite.ssrLoadModule('/src/context/LanguageContext.tsx'),
   ]);
   const markup = renderToString(
-    createElement(CurrencyProvider, null, createElement(App)),
+    createElement(CurrencyProvider, null,
+      createElement(LanguageProvider, null, createElement(App))),
   );
 
   // Keep the homepage review preview compact; the full review collection is
