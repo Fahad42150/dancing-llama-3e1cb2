@@ -74,6 +74,7 @@ function parseSvg(buffer) {
   if (!svg) return null;
   const get = (name) => {
     const raw = attr(svg, name);
+    if (!raw || raw.includes("%")) return null;
     const value = Number.parseFloat(raw);
     return Number.isFinite(value) && value > 0 ? Math.round(value) : null;
   };
@@ -100,8 +101,7 @@ function readDimensions(file) {
       result = parseWebp(buffer);
     } else if (buffer.length >= 4 && buffer[0] === 0xff && buffer[1] === 0xd8) {
       result = parseJpeg(buffer);
-    } else if (buffer.length >= 5 && buffer.toString("utf8", 0, 5).toLowerCase() === "<?xml" ||
-               buffer.toString("utf8", 0, 4).toLowerCase() === "<svg") {
+    } else if (buffer.length >= 4 && buffer.toString("utf8", 0, Math.min(buffer.length, 4096)).includes("<svg")) {
       result = parseSvg(buffer);
     }
     if (!result || !result.width || !result.height) result = null;
@@ -161,12 +161,13 @@ for (const file of htmlFiles) {
     if (/\bwidth\s*=/i.test(tag) && /\bheight\s*=/i.test(tag)) return tag;
     const src = attr(tag, "src");
     let dimensions = null;
-    if (resolvedSourceCache.has(src)) {
-      dimensions = resolvedSourceCache.get(src);
+    const sourceCacheKey = path.dirname(file) + "|" + src;
+    if (resolvedSourceCache.has(sourceCacheKey)) {
+      dimensions = resolvedSourceCache.get(sourceCacheKey);
     } else {
       const localFile = resolveLocalImage(file, src);
       dimensions = localFile ? readDimensions(localFile) : null;
-      resolvedSourceCache.set(src, dimensions);
+      resolvedSourceCache.set(sourceCacheKey, dimensions);
     }
     if (!dimensions) {
       if (src && !/^(?:data:|https?:|\/\/)/i.test(src)) skippedLocalImages++;
