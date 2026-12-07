@@ -194,6 +194,9 @@ export default function ReviewsPage() {
           name: review.name,
         },
         reviewBody: review.text,
+        ...(fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl
+          ? { url: fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl }
+          : {}),
         reviewRating: {
           '@type': 'Rating',
           ratingValue: review.rating,
@@ -228,10 +231,23 @@ export default function ReviewsPage() {
               <article key={review.id} hidden={index >= visibleReviewCount} className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
-                  <div className="mb-4 flex gap-0.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                    {Array.from({ length: review.rating }).map((_, index) => (
-                      <Star key={index} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
-                    ))}
+                  <div className="mb-4 flex items-center gap-2" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                    <span className="flex gap-0.5" aria-hidden="true">
+                      {Array.from({ length: 5 }).map((_, index) => {
+                        const fillPercent = Math.max(0, Math.min(1, review.rating - index)) * 100;
+                        return (
+                          <span key={index} className="relative inline-flex">
+                            <Star size={16} className="text-charcoal-600" />
+                            <Star
+                              size={16}
+                              className="absolute inset-0 fill-parrot-400 text-parrot-400"
+                              style={{ clipPath: `inset(0 ${100 - fillPercent}% 0 0)` }}
+                            />
+                          </span>
+                        );
+                      })}
+                    </span>
+                    <span className="text-xs text-charcoal-400">{review.rating.toFixed(1)}/5</span>
                   </div>
                 )}
                 <p className="text-sm leading-relaxed text-charcoal-200">“{review.text}”</p>
@@ -242,6 +258,16 @@ export default function ReviewsPage() {
                   <div className="min-w-0 break-words">
                     <div className="font-semibold text-white break-words">{getDisplayName(review.name)}</div>
                     {review.role && <div className="text-xs text-charcoal-400 break-words">{review.role}</div>}
+                    {review.role === 'Fiverr review' && fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl && (
+                      <a
+                        href={fiverrClientReviews.find((sourceReview) => sourceReview.id === review.id)?.gigUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block text-xs text-parrot-300 underline underline-offset-2 hover:text-parrot-200"
+                      >
+                        View original Fiverr source
+                      </a>
+                    )}
                     {review.location && <div className="mt-0.5 text-xs text-charcoal-500 break-words">{formatReviewLocation(review.location)}</div>}
                   </div>
                 </div>
