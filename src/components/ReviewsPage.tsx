@@ -109,7 +109,7 @@ export default function ReviewsPage() {
       role: review.position ?? '',
       location: review.location,
       avatar: '',
-      rating: 5,
+      rating: 0,
       text: review.text,
     })),
     ...importedClientReviews.map((review) => ({
@@ -118,7 +118,7 @@ export default function ReviewsPage() {
       role: review.position,
       location: review.location,
       avatar: '',
-      rating: 5,
+      rating: 0,
       text: review.text,
     })),
     ...clientReviews.map((review) => ({
@@ -127,7 +127,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 5,
+      rating: 0,
       text: review.text,
     })),
     ...reviews.map((review) => ({
