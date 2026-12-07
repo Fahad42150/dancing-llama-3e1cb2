@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
@@ -25,6 +25,9 @@ function getInitials(name: string) {
 export default function Testimonials() {
   const { ref, isVisible } = useReveal();
   const carouselRef = useRef<HTMLDivElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const [completeTestimonials, setCompleteTestimonials] = useState<TestimonialItem[]>([]);
+  const [visibleReviewCount, setVisibleReviewCount] = useState(6);
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
     if (!carousel) return;
@@ -42,14 +45,74 @@ export default function Testimonials() {
 
 
 
-  // Keep the homepage lightweight: show a short preview while the complete
-  // review library and its structured data remain available on /reviews/.
-  const homepageTestimonials: TestimonialItem[] = testimonials
-    .slice(0, 6)
-    .map((review) => ({
-      ...review,
-      role: review.id.startsWith('client-') ? '' : review.role,
-    }));
+  // Start with six server-rendered cards. Load the full review library only
+  // when this section approaches the viewport, then append cards in small
+  // batches as visitors move through the horizontal carousel.
+  const homepageTestimonials: TestimonialItem[] = testimonials.slice(0, 6).map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role }));
+
+  useEffect(() => {
+    if (!isVisible || completeTestimonials.length > 0) return;
+    let cancelled = false;
+
+    Promise.all([
+      import('@/data/content'),
+      import('@/data/additionalClientReviews'),
+      import('@/data/latestClientReviews'),
+      import('@/data/importedClientReviews'),
+      import('@/data/clientReviews'),
+      import('@/data/fiverrClientReviews'),
+      import('@/data/prerenderedSupabaseReviews.json'),
+     ]).then(([content, additional, latest, imported, clients, fiverr, supabaseSnapshot]) => {
+      const combined: TestimonialItem[] = [
+        ...content.testimonials.map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role })),
+        ...additional.additionalClientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...latest.latestClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position ?? '', location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...imported.importedClientReviews.map((review) => ({ id: review.id, name: review.name, role: review.position, location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...clients.clientReviews.map((review) => ({ id: review.id, name: review.name, role: '', location: review.location, avatar: '', rating: 5, text: review.text })),
+        ...supabaseSnapshot.default.map((review) => ({ id: review.id, name: review.name, role: '', avatar: '', rating: review.rating, text: review.feedback })),
+      ];
+
+      const existingTexts = new Set(combined.map((review) => review.text.trim().toLocaleLowerCase()));
+      const seenFiverr = new Set<string>();
+      for (const review of fiverr.fiverrClientReviews) {
+        const key = review.text.trim().toLocaleLowerCase();
+        if (!key || existingTexts.has(key) || seenFiverr.has(key)) continue;
+        seenFiverr.add(key);
+        combined.push({ id: review.id, name: review.name, role: 'Fiverr review', location: review.location, avatar: '', rating: review.rating, text: review.text });
+      }
+
+      const seen = new Set<string>();
+      const unique = combined.filter((review) => {
+        const key = review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      if (!cancelled) {
+        setCompleteTestimonials(unique);
+        setVisibleReviewCount(Math.min(18, unique.length));
+      }
+    }).catch((error) => {
+      console.error('Could not load the complete homepage review collection.', error);
+    });
+
+    return () => { cancelled = true; };
+  }, [isVisible, completeTestimonials.length]);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const sentinel = loadMoreRef.current;
+    if (!carousel || !sentinel || visibleReviewCount >= completeTestimonials.length) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisibleReviewCount((current) => Math.min(current + 24, completeTestimonials.length));
+      }
+    }, { root: carousel, rootMargin: '0px 420px 0px 0px', threshold: 0 });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [completeTestimonials, visibleReviewCount]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -191,11 +254,14 @@ export default function Testimonials() {
           </button>
         </div>
         <div ref={carouselRef} aria-label="Client review carousel" className="homepage-review-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {homepageTestimonials.map((testimonial, idx) => (
-            <div key={testimonial.id} data-review-card className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
+          {(completeTestimonials.length > 0 ? completeTestimonials.slice(0, visibleReviewCount) : homepageTestimonials).map((testimonial, idx) => (
+            <div key={testimonial.id} data-review-card="true" className="basis-full min-w-0 shrink-0 snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]">
               <TestimonialCard testimonial={testimonial} index={idx} />
             </div>
           ))}
+          {completeTestimonials.length > visibleReviewCount && (
+            <div ref={loadMoreRef} aria-hidden="true" className="h-px w-px shrink-0 basis-px" />
+          )}
         </div>
         <div className="mt-8 sm:mt-10 text-center">
           <a
