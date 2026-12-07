@@ -8,6 +8,13 @@ export const CURRENCY_OPTIONS = [
   { code: 'EUR', label: 'EUR — Euro' },
   { code: 'AUD', label: 'AUD — Australian Dollar' },
   { code: 'NZD', label: 'NZD — New Zealand Dollar' },
+  { code: 'BGN', label: 'BGN — Bulgarian Lev (historical reference)' },
+  { code: 'CZK', label: 'CZK — Czech Koruna' },
+  { code: 'DKK', label: 'DKK — Danish Krone' },
+  { code: 'HUF', label: 'HUF — Hungarian Forint' },
+  { code: 'PLN', label: 'PLN — Polish Złoty' },
+  { code: 'RON', label: 'RON — Romanian Leu' },
+  { code: 'SEK', label: 'SEK — Swedish Krona' },
 ] as const;
 
 export type CurrencyCode = (typeof CURRENCY_OPTIONS)[number]['code'];
@@ -28,6 +35,7 @@ const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
   NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR',
   GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
   LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR',
+  BG: 'EUR', CZ: 'CZK', DK: 'DKK', HU: 'HUF', PL: 'PLN', RO: 'RON', SE: 'SEK',
 };
 
 type ExchangeRateResponse = {
