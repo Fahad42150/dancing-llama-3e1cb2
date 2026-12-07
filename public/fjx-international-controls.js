@@ -31,6 +31,9 @@
   var savedLanguage = localStorage.getItem('fjx-language');
   var savedCurrency = localStorage.getItem('fjxstudio-display-currency');
 
+  document.documentElement.lang = language === 'en' ? 'en-US' : language;
+  document.documentElement.dir = language === 'ar' || language === 'ur' || language.indexOf('ar-') === 0 || language.indexOf('ur-') === 0 ? 'rtl' : 'ltr';
+
   function applyPreferences() {
     document.documentElement.lang = language === 'en' ? 'en-US' : language;
     document.documentElement.dir = language === 'ar' || language === 'ur' || language.indexOf('ar-') === 0 || language.indexOf('ur-') === 0 ? 'rtl' : 'ltr';
