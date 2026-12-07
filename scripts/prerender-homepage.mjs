@@ -24,6 +24,11 @@ try {
 
   // The homepage testimonial carousel must contain its complete local review
   // dataset in the initial HTML, not only after React executes in the browser.
+  const h1Count = (markup.match(/<h1\\b/gi) || []).length;
+  if (h1Count !== 1) {
+    throw new Error('Expected exactly one homepage H1 in prerendered HTML; found ' + h1Count + '.');
+  }
+
   const reviewCardCount = (markup.match(/data-review-card/g) || []).length;
   if (reviewCardCount < 1000) {
     throw new Error('Expected the complete homepage review collection in prerendered HTML; found ' + reviewCardCount + ' cards.');
