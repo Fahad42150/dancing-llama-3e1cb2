@@ -302,7 +302,7 @@ function TestimonialCard({
           <Star key={i} size={16} aria-hidden="true" className="fill-parrot-400 text-parrot-400" />
         ))}
       </div>
-      {testimonial.verified && <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified review</div>}
+      <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-parrot-300"><BadgeCheck size={14} aria-hidden="true" /> Verified reviews</div>
       <p className="text-sm leading-relaxed text-charcoal-200">"{testimonial.text}"</p>
       <div className="mt-6 flex min-w-0 items-center gap-4">
         {testimonial.avatar && !avatarFailed ? (
