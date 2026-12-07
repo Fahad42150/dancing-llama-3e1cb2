@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CURRENCY_OPTIONS, useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
+import { LANGUAGE_OPTIONS, useLanguage, type LanguageCode } from '@/context/LanguageContext';
 
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
@@ -33,6 +34,28 @@ function CurrencySelector({ compact = false }: { compact?: boolean }) {
       >
         {CURRENCY_OPTIONS.map((option) => (
           <option key={option.code} value={option.code}>{option.code}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function LanguageSelector({ compact = false }: { compact?: boolean }) {
+  const { language, setLanguage } = useLanguage();
+
+  return (
+    <label className={compact ? 'block' : 'ml-1'}>
+      <span className="sr-only">Display language</span>
+      <select
+        aria-label="Display language"
+        value={language}
+        onChange={(event) => setLanguage(event.target.value as LanguageCode)}
+        className={compact
+          ? 'w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5 text-sm font-semibold text-charcoal-800'
+          : 'max-w-[132px] rounded-lg border border-charcoal-200 bg-white px-2 py-2 text-xs font-semibold text-charcoal-800'}
+      >
+        {LANGUAGE_OPTIONS.map((option) => (
+          <option key={option.code} value={option.code}>{option.label}</option>
         ))}
       </select>
     </label>
@@ -105,6 +128,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <LanguageSelector />
           <CurrencySelector />
           <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="ml-2 rounded-xl border border-charcoal-300 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
             Get a Quote
@@ -125,6 +149,10 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <div className="px-4 py-2">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal-500">Display language</div>
+              <LanguageSelector compact />
+            </div>
             <div className="px-4 py-2">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal-500">Display currency</div>
               <CurrencySelector compact />
