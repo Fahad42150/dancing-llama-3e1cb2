@@ -17,15 +17,18 @@ try {
   const [
     { default: PortfolioPage },
     { CurrencyProvider },
+    { LanguageProvider },
     { stores },
   ] = await Promise.all([
     vite.ssrLoadModule('/src/components/PortfolioPage.tsx'),
     vite.ssrLoadModule('/src/context/CurrencyContext.tsx'),
+    vite.ssrLoadModule('/src/context/LanguageContext.tsx'),
     vite.ssrLoadModule('/src/data/content.ts'),
   ]);
 
   const markup = renderToString(
-    createElement(CurrencyProvider, null, createElement(PortfolioPage)),
+    createElement(CurrencyProvider, null,
+      createElement(LanguageProvider, null, createElement(PortfolioPage))),
   );
   const renderedCards = (markup.match(/data-portfolio-card-content="true"/g) || []).length;
   if (stores.length === 0 || renderedCards !== stores.length) {
