@@ -127,7 +127,7 @@ for (const block of blocks) {
   }
 }
 
-const expectedPages = [...collectIndexHtml(PUBLIC)];
+const expectedPages = [...collectIndexHtml(PUBLIC), ...collectIndexHtml(path.join(ROOT, 'reviews/page'))];
 for (const relative of EXTRA_HTML) {
   const file = path.join(ROOT, relative);
   if (fs.existsSync(file) && !expectedPages.includes(file)) expectedPages.push(file);
@@ -150,6 +150,15 @@ for (const file of expectedPages) {
     }
   }
 }
+const reviewHtmlFiles = [path.join(ROOT, 'reviews/index.html'), ...collectIndexHtml(path.join(ROOT, 'reviews/page'))];
+const oversizedReviewPages = reviewHtmlFiles
+  .filter(file => fs.existsSync(file))
+  .map(file => ({ file, bytes: fs.statSync(file).size }))
+  .filter(item => item.bytes > 1_800_000);
+for (const item of oversizedReviewPages) {
+  problems.push("Review HTML exceeds the 1.8 MB safety budget for Googlebot: " +
+    path.relative(ROOT, item.file) + " (" + item.bytes + " bytes).");
+}
 const missingFromSitemap = [...expectedCanonicals].filter(url => !sitemapUrls.has(url));
 if (missingFromSitemap.length) {
   problems.push(missingFromSitemap.length + " indexable canonical page(s) are missing from sitemap. Examples: " + missingFromSitemap.slice(0, 10).join(", "));
@@ -163,6 +172,8 @@ console.log("[crawlability-audit] " + JSON.stringify({
   missingFromSitemap: missingFromSitemap.length,
   noindexPagesExcluded: noindexPages,
   noindexPagesInSitemap: sitemapNoindex,
+  reviewHtmlPages: reviewHtmlFiles.length,
+  oversizedReviewPages: oversizedReviewPages.length,
   unresolvedSitemapUrls: unresolvedUrls,
   criticalIssueCount: problems.length,
 }));
