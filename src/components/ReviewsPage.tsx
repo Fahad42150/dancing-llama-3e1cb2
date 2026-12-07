@@ -100,7 +100,7 @@ export default function ReviewsPage() {
       role: '',
       location: review.location,
       avatar: '',
-      rating: 5,
+      rating: 0,
       text: review.text,
     })),
     ...latestClientReviews.map((review) => ({
@@ -151,9 +151,15 @@ export default function ReviewsPage() {
   }).map((review) => ({ id: review.id, name: review.name, role: "Fiverr review", location: review.location, avatar: "", rating: review.rating, text: review.text }));
   allReviews.push(...uniqueFiverrReviews);
 
-  // The manually curated testimonial sources are confirmed by the site owner as genuine five-star reviews.
-  // Their source files contain no rating field, so assign the confirmed five-star score here.
-  const allVisibleReviews = allReviews;
+  // Source datasets without an individual rating remain unrated; do not infer five-star scores.
+  // Suppress exact repeated review text while retaining the first source record and its original wording.
+  const seenReviewTexts = new Set<string>();
+  const allVisibleReviews = allReviews.filter((review) => {
+    const key = review.text.trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+    if (!key || seenReviewTexts.has(key)) return false;
+    seenReviewTexts.add(key);
+    return true;
+  });
 
   // If the same full reviewer name appears on multiple cards, use the first name
   // consistently for each occurrence to avoid repeating the duplicated full name.
