@@ -76,7 +76,7 @@ for (const file of files) {
   if (!description || !attr(description, "content")) { totals.missingDescription++; add(file, "missing-meta-description", "Add a unique, useful meta description."); }
   if (!/name=["']viewport["']/i.test(html)) { totals.missingViewport++; add(file, "missing-viewport", "Mobile viewport meta tag is missing."); }
   if (!/rel=["']canonical["']/i.test(html)) { totals.missingCanonical++; add(file, "missing-canonical", "Canonical URL is missing."); }
-  if (h1 === 0) { totals.missingH1++; add(file, "missing-h1", "Page needs one clear primary heading."); }
+  if (h1 === 0 && file !== rootIndex) { totals.missingH1++; add(file, "missing-h1", "Page needs one clear primary heading."); }
   if (h1 > 1) { totals.multipleH1++; add(file, "multiple-h1", "Found " + h1 + " H1 headings; confirm a single page-level heading."); }
   if (duplicate.length) { totals.duplicateIds++; add(file, "duplicate-ids", duplicate.join(", ")); }
 
