@@ -230,7 +230,7 @@ export default function ReviewsPage() {
 
         <section id="testimonials" aria-label="FJX Studio client reviews">
           <div aria-label="All client reviews" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {allVisibleReviews.map((review, index) => (
+            {allVisibleReviews.map((review) => (
               <article key={review.id} data-review-card="true" className="min-w-0 rounded-2xl border border-charcoal-700/60 bg-charcoal-800 p-7 transition-colors hover:border-parrot-400/40">
                 <Quote size={30} className="mb-4 text-parrot-400/60" aria-hidden="true" />
                 {review.rating > 0 && (
@@ -265,7 +265,6 @@ export default function ReviewsPage() {
               </article>
             ))}
           </div>
-}
         </section>
 
         <section className="mx-auto mt-16 max-w-4xl rounded-2xl border border-parrot-400/30 bg-charcoal-800 p-8 text-center sm:p-10" aria-labelledby="fiverr-reviews-heading">
