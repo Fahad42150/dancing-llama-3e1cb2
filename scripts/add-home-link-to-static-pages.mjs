@@ -98,16 +98,28 @@ function isExcludedPage(file, html = "") {
 
 async function updateHeaderOnly(file) {
   let html = await fs.readFile(file, 'utf8');
-  if (!/<body\\b/i.test(html)) return;
+  if (!/<body\b/i.test(html)) return;
 
   if (!html.includes('id="fjx-global-layout-style"')) {
-    html = html.replace(/<\\/head>/i, '<style id="fjx-global-layout-style">' + STYLE + '</style></head>');
+    html = html.replace(/<\/head>/i, '<style id="fjx-global-layout-style">' + STYLE + '</style></head>');
   }
 
   // Specialized service, blog and article pages keep their own body and footer,
   // but use the same responsive navigation as the homepage.
-  if (/<header\\b/i.test(html)) html = replaceBlock(html, 'header', NAV);
-  else html = html.replace(/<body\\b[^>]*>/i, 'async function walk(dir) {' + NAV);
+  if (/<header\b/i.test(html)) html = replaceBlock(html, 'header', NAV);
+  else html = html.replace(/<body\b[^>]*>/i, '$&' + NAV);
+
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+  html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-nav["'])[^>]*>[\s\S]*?<\/a>/gi, '');
+
+  if (!html.includes('id="fjx-global-layout-script"')) {
+    html = html.replace(/<\/body>/i, SCRIPT + '</body>');
+  }
+
+  await fs.writeFile(file, html);
+}
+
+async function walk(dir) {' + NAV);
 
   html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-sitewide["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
   html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-nav["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
