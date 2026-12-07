@@ -7,6 +7,7 @@ const socialLinks = [
 
 const footerLinks = [
   { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Pricing Packages', href: '/packages/' },
   { label: 'Services', href: '#services' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
