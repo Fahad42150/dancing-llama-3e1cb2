@@ -148,7 +148,7 @@ export default function InternationalExperience() {
                 </select>
               </label>
             </div>
-            {language === 'ar' && <p className="mt-2 text-sm text-charcoal-500" dir="rtl">تم تفعيل اتجاه العرض من اليمين إلى اليسار. المحتوى المترجم بالكامل قيد الإعداد.</p>}
+            <p className="mt-2 text-xs text-charcoal-400">Language selection updates the document language and reading direction. Full translated page copy is a separate localization phase.</p>\n            {language === 'ar' && <p className="mt-2 text-sm text-charcoal-500" dir="rtl">تم تفعيل اتجاه العرض من اليمين إلى اليسار. المحتوى المترجم بالكامل قيد الإعداد.</p>}
           </div>
           <div>
             <h2 className="font-display text-lg font-bold text-charcoal-900">Currency converter</h2>
