@@ -68,6 +68,29 @@ try {
   const markup = renderToString(
     createElement(CurrencyProvider, null, createElement(ReviewsPage)),
   );
+
+  // Fail the build if any rendered review card is missing its matching JSON-LD Review entity.
+  const structuredDataMatch = markup.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  if (!structuredDataMatch) throw new Error('Reviews page is missing its JSON-LD structured data.');
+  const structuredData = JSON.parse(structuredDataMatch[1]);
+  const reviewEntities = Array.isArray(structuredData['@graph'])
+    ? structuredData['@graph'].filter((entity) => entity['@type'] === 'Review')
+    : [];
+  const reviewCardCount = (markup.match(/data-review-card="true"/g) || []).length;
+  if (reviewCardCount === 0 || reviewEntities.length !== reviewCardCount) {
+    throw new Error('Review schema mismatch: ' + reviewCardCount + ' rendered cards vs ' + reviewEntities.length + ' JSON-LD Review entities.');
+  }
+  const reviewEntityIds = reviewEntities.map((review) => review['@id']);
+  if (reviewEntityIds.some((id) => !id) || new Set(reviewEntityIds).size !== reviewEntityIds.length) {
+    throw new Error('Review JSON-LD contains a missing or duplicate @id.');
+  }
+  for (const review of reviewEntities) {
+    const rating = Number(review.reviewRating?.ratingValue);
+    if (!review.reviewBody?.trim() || !review.author?.name?.trim() || !Number.isFinite(rating) || rating < 1 || rating > 5) {
+      throw new Error('Review JSON-LD contains an incomplete review or invalid rating: ' + review['@id']);
+    }
+  }
+  console.log('Validated ' + reviewCardCount + ' rendered review cards against ' + reviewEntities.length + ' complete JSON-LD Review entities.');
   const rootStart = html.indexOf('<div id="root">');
   const clientEntry = html.indexOf('<script type="module" src="/src/main.tsx"></script>');
   if (rootStart === -1 || clientEntry === -1 || clientEntry <= rootStart) {
