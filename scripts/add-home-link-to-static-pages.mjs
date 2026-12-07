@@ -119,18 +119,6 @@ async function updateHeaderOnly(file) {
   await fs.writeFile(file, html);
 }
 
-async function walk(dir) {' + NAV);
-
-  html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-sitewide["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
-  html = html.replace(/<a\\b(?=[^>]*\\bid=["']fjx-book-now-nav["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
-
-  if (!html.includes('id="fjx-global-layout-script"')) {
-    html = html.replace(/<\\/body>/i, SCRIPT + '</body>');
-  }
-
-  await fs.writeFile(file, html);
-}
-
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
