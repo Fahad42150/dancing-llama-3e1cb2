@@ -112,15 +112,21 @@ async function updateHeaderOnly(file) {
   html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi, '');
   html = html.replace(/<a\b(?=[^>]*\bid=["']fjx-book-now-nav["'])[^>]*>[\s\S]*?<\/a>/gi, '');
 
-  // Specialized service, blog and article pages retain their own footer markup.
-  // Add a consistent Privacy Policy destination without replacing their footer content.
-  const existingFooter = html.match(/<footer\b[\s\S]*?<\/footer>/i);
-  if (existingFooter && !/href=["']\/privacy-policy\/?["']/i.test(existingFooter[0])) {
-    const footerWithPrivacy = existingFooter[0].replace(
-      /<\/footer>/i,
-      '<div class="fjx-privacy-footer-link" style="margin-top:18px;padding-top:14px;border-top:1px solid #e8e9e7;text-align:center"><a href="/privacy-policy/" style="color:#687078;text-decoration:none;font-size:13px">Privacy Policy</a></div></footer>',
-    );
-    html = html.replace(existingFooter[0], footerWithPrivacy);
+  // Put Privacy Policy directly in each specialized footer's visible navigation list.
+  // Remove the earlier standalone placement so the link is not clipped or visually detached.
+  const footerMatch = html.match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
+  if (footerMatch) {
+    let footer = footerMatch[0].replace(/<div[^>]*class=["'][^"']*fjx-privacy-footer-link[^"']*["'][^>]*>[\\s\\S]*?<\\/div>/gi, '');
+    if (!/href=["']\\/privacy-policy\\/?["']/i.test(footer)) {
+      const footerNav = footer.match(/<ul\\b[^>]*class=["'][^"']*(?:footer-links|footer-nav|footer-navigation|footer-menu)[^"']*["'][^>]*>[\\s\\S]*?<\\/ul>/i);
+      if (footerNav) {
+        const updatedNav = footerNav[0].replace(/<\\/ul>/i, '<li><a href="/privacy-policy/">Privacy Policy</a></li></ul>');
+        footer = footer.replace(footerNav[0], updatedNav);
+      } else {
+        footer = footer.replace(/<\\/footer>/i, '<div class="fjx-privacy-footer-link" style="display:block!important;visibility:visible!important;opacity:1!important;margin:18px auto!important;padding:14px!important;text-align:center!important"><a href="/privacy-policy/" style="display:inline-block!important;color:#687078!important;text-decoration:underline!important;font-size:14px!important">Privacy Policy</a></div></footer>');
+      }
+    }
+    html = html.replace(footerMatch[0], footer);
   }
 
   if (!html.includes('id="fjx-global-layout-script"')) {
