@@ -4,10 +4,12 @@ import ReviewsPage from './components/ReviewsPage';
 import { CurrencyProvider } from './context/CurrencyContext';
 
 const root = document.getElementById('root')!;
+const pageMatch = window.location.pathname.match(/^\/reviews\/page\/(\d+)\/?$/);
+const pageNumber = pageMatch ? Number(pageMatch[1]) : 1;
 const app = (
   <StrictMode>
     <CurrencyProvider>
-      <ReviewsPage />
+      <ReviewsPage pageNumber={pageNumber} />
     </CurrencyProvider>
   </StrictMode>
 );
