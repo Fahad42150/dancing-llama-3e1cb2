@@ -1,15 +1,33 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { Analytics } from '@vercel/analytics/react';
+
+function ConsentAwareAnalytics() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const saved = localStorage.getItem('fjx-cookie-consent');
+        setEnabled(Boolean(saved && JSON.parse(saved).analytics === true));
+      } catch {
+        setEnabled(false);
+      }
+    };
+    sync();
+    window.addEventListener('fjx:consent-updated', sync);
+    return () => window.removeEventListener('fjx:consent-updated', sync);
+  }, []);
+  return enabled ? <Analytics /> : null;
+}
 
 const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
     <CurrencyProvider>
       <App />
-      {(() => {\n        try {\n          const saved = localStorage.getItem('fjx-cookie-consent');\n          const preferences = saved ? JSON.parse(saved) : null;\n          return preferences?.analytics ? <Analytics /> : null;\n        } catch { return null; }\n      })()}
+      <ConsentAwareAnalytics />
     </CurrencyProvider>
   </StrictMode>
 );
