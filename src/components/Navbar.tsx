@@ -12,7 +12,6 @@ const navLinks = [
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Packages', href: '/packages/' },
   { label: 'Reviews', href: '#testimonials' },
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
@@ -102,7 +101,7 @@ export default function Navbar() {
         </a>
         <div className="hidden items-center gap-1 xl:flex">
           {navLinks.map((link) => (
-            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className={link.href === '/packages/' ? 'rounded-xl bg-parrot-400 px-4 py-2 text-sm font-bold text-charcoal-900 transition-colors hover:bg-parrot-500' : 'rounded-lg px-3 py-2 text-sm font-medium text-charcoal-600 transition-colors hover:bg-parrot-50 hover:text-charcoal-900'}>
+            <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-600 transition-colors hover:bg-parrot-50 hover:text-charcoal-900">
               {link.label}
             </a>
           ))}
@@ -122,7 +121,7 @@ export default function Navbar() {
         <div id="mobile-navigation" className="mx-4 mt-3 rounded-2xl border border-charcoal-100 bg-white p-4 shadow-card xl:hidden">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className={link.href === '/packages/' ? 'rounded-xl bg-parrot-400 px-4 py-3 text-center text-sm font-bold text-charcoal-900' : 'rounded-lg px-4 py-3 text-sm font-medium text-charcoal-700 transition-colors hover:bg-parrot-50'}>
+              <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal-700 transition-colors hover:bg-parrot-50">
                 {link.label}
               </a>
             ))}
