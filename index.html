@@ -13,7 +13,7 @@
           try {
             var saved = localStorage.getItem('fjx-cookie-consent');
             var consent = saved ? JSON.parse(saved) : null;
-            if (!consent || consent.analytics !== true) return;
+            if (!consent || consent.analytics !== true || consent.marketing !== true) return;
           } catch (_) { return; }
           loaded = true;
           window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
