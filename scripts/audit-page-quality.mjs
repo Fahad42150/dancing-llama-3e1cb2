@@ -18,6 +18,7 @@ const rootIndex = path.join(root, "index.html");
 if (fs.existsSync(rootIndex)) files.push(rootIndex);
 for (const relative of [
   "reviews/index.html",
+  "portfolio/index.html",
   "privacy-policy/index.html",
   "usa-canada-team-store-setup-management/index.html",
 ]) {
