@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { TestimonialItem } from '@/data/content';
+import { testimonials, type TestimonialItem } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
 async function getSupabaseClient() {
@@ -48,7 +48,7 @@ export default function Testimonials() {
   // Start with six server-rendered cards. Load the full review library only
   // when this section approaches the viewport, then append cards in small
   // batches as visitors move through the horizontal carousel.
-  const [homepageTestimonials, setHomepageTestimonials] = useState<TestimonialItem[]>([]);
+  const homepageTestimonials: TestimonialItem[] = testimonials.slice(0, 6).map((review) => ({ ...review, role: review.id.startsWith('client-') ? '' : review.role }));
 
   useEffect(() => {
     if (!isVisible || completeTestimonials.length > 0) return;
@@ -88,7 +88,6 @@ export default function Testimonials() {
       });
 
       if (!cancelled) {
-        setHomepageTestimonials(unique.slice(0, 6));
         setCompleteTestimonials(unique);
         setVisibleReviewCount(Math.min(18, unique.length));
       }
