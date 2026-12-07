@@ -3,14 +3,6 @@ import { Star, Quote, Send, CheckCircle2, MessageSquarePlus, X, ChevronLeft, Che
 import { testimonials, type TestimonialItem } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
-type Review = {
-  id: string;
-  name: string;
-  company: string | null;
-  rating: number;
-  feedback: string;
-};
-
 async function getSupabaseClient() {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
