@@ -177,6 +177,10 @@ for (const group of descriptionGroups) {
 const remainingTitles = duplicateGroups(titleOf);
 const remainingDescriptions = duplicateGroups((html) => metaContent(html, "name", "description") || metaContent(html, "property", "og:description"));
 if (remainingTitles.length || remainingDescriptions.length) {
+  const titleDetails = remainingTitles.map((group) => group.map((file) => path.relative(root, file).split(path.sep).join("/")));
+  const descriptionDetails = remainingDescriptions.map((group) => group.map((file) => path.relative(root, file).split(path.sep).join("/")));
+  console.log("[seo-metadata-normalizer] remaining title groups " + JSON.stringify(titleDetails));
+  console.log("[seo-metadata-normalizer] remaining description groups " + JSON.stringify(descriptionDetails));
   throw new Error("Duplicate SEO metadata remains after normalization: " +
     remainingTitles.length + " title group(s), " + remainingDescriptions.length + " description group(s).");
 }
