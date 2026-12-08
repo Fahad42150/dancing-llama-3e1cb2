@@ -17,7 +17,15 @@ function walk(dir) {
 walk(root);
 
 let updated = 0;
+let homepageSkipped = false;
 for (const file of htmlFiles) {
+  const relative = path.relative(root, file).split(path.sep).join('/');
+  // The React homepage is intentionally excluded: do not inject styles or sections into it.
+  if (relative === 'index.html') {
+    homepageSkipped = true;
+    continue;
+  }
+
   let html = fs.readFileSync(file, 'utf8');
   if (!/<[/]body>/i.test(html)) continue;
   let changed = false;
@@ -40,4 +48,4 @@ for (const file of htmlFiles) {
     updated += 1;
   }
 }
-console.log('Applied the shared FJX theme and international page tools to ' + updated + ' HTML entry points.');
+console.log('Applied shared international tools to ' + updated + ' non-homepage HTML entry points. Homepage skipped: ' + homepageSkipped + '.');
