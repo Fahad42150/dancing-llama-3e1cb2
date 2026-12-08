@@ -43,8 +43,8 @@ export default function Footer() {
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-charcoal-500">
               We design, build, and manage stunning eCommerce experiences for
-              the USA and Canadian markets. Eight years of proven results across
-              Shopify, WooCommerce, InkSoft, and more.
+              the USA and Canadian markets. Supporting eCommerce businesses since 2014 across Shopify,
+              WooCommerce, InkSoft, and more.
             </p>
             <div className="mt-6 flex gap-3">
               {socialLinks.map((social) => {
