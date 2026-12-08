@@ -77,8 +77,10 @@
         '<label class="flex items-center justify-between gap-4"><span><span class="block font-semibold text-charcoal-800">Marketing and chat</span><span class="text-xs text-charcoal-500">Enables optional marketing and chat services.</span></span><input id="fjx-form-marketing" type="checkbox"></label></div>' +
         '<div class="mt-6 flex flex-wrap justify-end gap-2"><button id="fjx-form-cancel" class="rounded-lg border border-charcoal-300 px-4 py-2 text-sm">Cancel</button><button id="fjx-form-save" class="rounded-lg bg-charcoal-900 px-4 py-2 text-sm font-semibold text-white">Save preferences</button></div></div></div>';
 
+    var pricing = document.querySelector('#pricing');
     var footer = document.querySelector('footer');
-    if (footer && footer.parentNode) footer.parentNode.insertBefore(root, footer);
+    if (pricing && pricing.parentNode) pricing.parentNode.insertBefore(root, pricing.nextSibling);
+    else if (footer && footer.parentNode) footer.parentNode.insertBefore(root, footer);
     else document.body.appendChild(root);
 
     function option(select, value, label) {
