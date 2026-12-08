@@ -1,4 +1,5 @@
 /* FJX Studio shared design system — aligned with the homepage palette and typography. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 :root {
   --fjx-ink: #171717;
   --fjx-muted: #525252;
