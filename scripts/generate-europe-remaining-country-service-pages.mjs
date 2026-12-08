@@ -50,7 +50,7 @@ const countries = [
   ["United Kingdom","united-kingdom","English","Shopify, WooCommerce, Amazon.co.uk, eBay, Etsy, TikTok Shop, Royal Mail and Evri workflows","ecommerce management UK;product catalogue management;virtual assistant services","UK English product records, GBP pricing, UK marketplace listing fields, VAT-related source data supplied by the client and domestic carrier updates"],
   ["Vatican City","vatican-city","Italian","Shopify, WooCommerce, Amazon.it, eBay.it and Italian-language retail workflows","gestione e-commerce;gestione catalogo prodotti;assistente virtuale","Italian-language product information, EUR pricing and cross-border fulfilment workflows coordinated through Italian service providers"]
 ].map(([name, slug, language, platforms, terms, context]) => ({
-  name, slug, language, platforms, terms: terms.split(";"), context
+  name, slug, language, adjective: language.split(" and ")[0].split(",")[0], platforms, terms: terms.split(";"), context
 }));
 
 const serviceNames = {
@@ -79,7 +79,7 @@ function localizePage(source, country, serviceSlug) {
 
   const replacements = [
     ["Germany", country.name],
-    ["German", country.language],
+    ["German", country.adjective],
     ["Deutschland", country.name],
     ["German-market", country.name + "-market"],
     ["German businesses", "businesses in " + country.name],
@@ -91,7 +91,7 @@ function localizePage(source, country, serviceSlug) {
   // Remove Germany-only systems and replace them with tools relevant to the target market.
   const localPlatforms = country.platforms;
   for (const brand of ["Shopware","OTTO Market","Kaufland.de","Billbee","JTL-Wawi","plentymarkets","Xentral","willhaben","eBay.de","Amazon.de"]) {
-    html = replaceAllLiteral(html, brand, localPlatforms);
+    html = replaceAllLiteral(html, brand, replacementPlatform);
   }
 
   const title = service + " Services in " + country.name + " | FJX Studio";
