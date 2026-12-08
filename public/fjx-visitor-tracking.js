@@ -31,7 +31,7 @@
   }
 
   function safeText(value, max) {
-    return String(value || '').replace(/\\s+/g, ' ').trim().slice(0, max);
+    return String(value || '').replace(/\s+/g, ' ').trim().slice(0, max);
   }
 
   function record(type, data) {
