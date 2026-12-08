@@ -26,7 +26,7 @@ const services = [
     primary: "E-Commerce Management Services France",
     secondary: ["gestion e-commerce France","prestataire e-commerce France","gestion boutique en ligne","externaliser gestion e-commerce"],
     platforms: ["PrestaShop","Shopify","WooCommerce","Adobe Commerce","Amazon.fr","Cdiscount","Fnac Darty","ManoMano"],
-    local: "For French stores, the workflow can account for French-language product fields, EUR price updates, VAT-related data supplied by the client, shipping-status communication and marketplace-specific listing templates. OTTO Market and Kaufland.de are included only when the client already has an eligible seller account and the task is supported by the platform.",
+    local: "For French stores, the workflow can account for French-language product fields, EUR price updates, VAT-related data supplied by the client, shipping-status communication and marketplace-specific listing templates. Fnac Darty and Cdiscount are included only when the client already has an eligible seller account and the task is supported by the platform.",
     cards: [
       ["Storefront administration", "Maintain approved page content, collections, product visibility, navigation details and routine store updates across the agreed French-market storefront."],
       ["Catalog and listing operations", "Update supplied French product titles, descriptions, attributes, images, SKUs and variants in the store or marketplace fields available to your team."],
@@ -34,13 +34,13 @@ const services = [
       ["Operational checks and reporting", "Use checklists to review agreed records, flag missing information and provide concise progress reports for recurring tasks."]
     ],
     steps: [
-      ["Review your French sales channels", "Confirm whether your workflow uses Shopware, Shopify, WooCommerce, Amazon.de, eBay.de, OTTO Market or Kaufland.de, and identify the records FJX Studio may access."],
+      ["Review your French sales channels", "Confirm whether your workflow uses Shopware, Shopify, WooCommerce, Amazon.fr, eBay.fr, Fnac Darty or Cdiscount, and identify the records FJX Studio may access."],
       ["Agree fields, approvals and handoffs", "Document the source of truth for product data, EUR prices, stock values, order statuses and customer communications before updates begin."],
       ["Run the agreed operations checklist", "Complete authorized updates, check the affected records and escalate pricing, tax, fulfillment or customer decisions that require your approval."]
     ],
     faqs: [
       ["Can FJX Studio manage a French online shop remotely?", "Yes. FJX Studio can provide remote administrative support for a business operating an online shop in France. Access, working hours, task volume and approval responsibilities are agreed before work begins."],
-      ["Which French e-commerce platforms can you support?", "Projects may involve Shopware, Shopify, WooCommerce, Magento / Adobe Commerce and seller platforms such as Amazon.de, eBay.de, OTTO Market or Kaufland.de. The exact scope depends on your account and available platform features."],
+      ["Which French e-commerce platforms can you support?", "Projects may involve Shopware, Shopify, WooCommerce, Magento / Adobe Commerce and seller platforms such as Amazon.fr, eBay.fr, Fnac Darty or Cdiscount. The exact scope depends on your account and available platform features."],
       ["Can you make pricing, VAT or fulfillment decisions?", "We can enter client-approved values and organize records. Your business or qualified adviser remains responsible for pricing, tax treatment, legal compliance, payment decisions and fulfillment commitments."]
     ]
   },
@@ -82,7 +82,7 @@ const services = [
     primary: "E-commerce Order Management France",
     secondary: ["gestion commandes e-commerce","traitement commandes boutique en ligne","suivi commandes e-commerce","externaliser préparation administrative commandes"],
     platforms: ["PrestaShop","Shopify","WooCommerce","Amazon Seller Central","Cdiscount","Mirakl","Boxtal","Sendcloud"],
-    local: "French-market workflows may involve order references, customer correspondence in French, EUR order totals, shipping-carrier status information and handoffs to fulfillment teams. Billbee, JTL-Wawi and plentymarkets are relevant options where they are already part of your business workflow.",
+    local: "French-market workflows may involve order references, customer correspondence in French, EUR order totals, shipping-carrier status information and handoffs to fulfillment teams. Sellsy, Odoo and Axonaut are relevant options where they are already part of your business workflow.",
     cards: [
       ["Order data review", "Check agreed order fields, customer details, item quantities, shipping information and missing data against the source order."],
       ["Status monitoring and updates", "Maintain approved order statuses and tracking references in the store or operations tool, following your documented rules."],
@@ -95,9 +95,9 @@ const services = [
       ["Reconcile open exceptions", "Share outstanding orders, missing details, delayed shipments and decisions that need your team's review."]
     ],
     faqs: [
-      ["Can you process orders from French marketplaces?", "We can assist with supported administrative order tasks in accounts such as Amazon Seller Central and eBay.de, subject to permissions and marketplace rules."],
+      ["Can you process orders from French marketplaces?", "We can assist with supported administrative order tasks in accounts such as Amazon Seller Central and eBay.fr, subject to permissions and marketplace rules."],
       ["Do you handle customer payments or refunds?", "No. FJX Studio can organize order information and prepare exception notes, but payment handling, refund approval and financial decisions remain with your authorized business team."],
-      ["Can you work with Billbee or JTL-Wawi?", "We can assess administrative workflows in Billbee and JTL-Wawi when your business already uses them and provides the required access and instructions."]
+      ["Can you work with Sellsy or Odoo?", "We can assess administrative workflows in Sellsy and Odoo when your business already uses them and provides the required access and instructions."]
     ]
   },
   {
@@ -152,7 +152,7 @@ const services = [
     ],
     faqs: [
       ["Can I hire a remote e-commerce virtual assistant in France?", "FJX Studio offers remote support to businesses operating in France. The service is delivered remotely, with responsibilities and communication windows agreed before engagement."],
-      ["Can your assistant work with Shopware and Amazon.de?", "We can assess administrative tasks in Shopware and Amazon Seller Central, along with other supported platforms, based on account access and the requested workflow."],
+      ["Can your assistant work with Shopware and Amazon.fr?", "We can assess administrative tasks in Shopware and Amazon Seller Central, along with other supported platforms, based on account access and the requested workflow."],
       ["Can you respond to French customer emails?", "We can sort, tag and prepare responses using client-approved templates. Customer-facing French replies should be reviewed by a qualified French-speaking team member unless native-language coverage is expressly agreed."]
     ]
   },
@@ -194,7 +194,7 @@ const services = [
     primary: "Social Media Management Services France",
     secondary: ["community management entreprise","gestion réseaux sociaux entreprise","community manager freelance France","gestion Instagram entreprise"],
     platforms: ["Instagram","Facebook","LinkedIn","TikTok","Pinterest","YouTube","Google Business Profile","Meta Business Suite"],
-    local: "French retail research by the IHK-ibi Handel study identifies Google Business Profile, Instagram and Facebook among widely used business communication and marketing channels; email marketing and WhatsApp also appear in the mix. Channel selection should follow your audience rather than a generic platform checklist. We can coordinate content in your approved French-language workflow.",
+    local: "French retail research by the For French businesses, channel choice should reflect the target audience, sector and existing engagement. Instagram, Facebook, LinkedIn, TikTok and Google Business Profile can each support different customer journeys; we prioritize channels based on your goals rather than assuming every platform is necessary. Channel selection should follow your audience rather than a generic platform checklist. We can coordinate content in your approved French-language workflow.",
     cards: [
       ["Content calendar administration", "Organize campaign dates, post topics, supplied creative assets, captions and approval status in a shared calendar."],
       ["Post preparation and scheduling", "Format approved copy and media for the selected channels and schedule posts using the tools and permissions available."],
@@ -216,13 +216,13 @@ const services = [
     slug: "bookkeeping-services",
     name: "Bookkeeping Services",
     title: "Bookkeeping Support Services France | FJX Studio",
-    description: "Remote bookkeeping administration for French businesses: receipt organization, invoice data entry and preparation of records for review in DATEV, Lexware Office and sevdesk.",
+    description: "Remote bookkeeping administration for French businesses: receipt organization, invoice data entry and preparation of records for review in Pennylane, Sage and EBP.",
     h1: "Bookkeeping Support Services for Businesses in France",
     intro: "FJX Studio can help French businesses organize routine bookkeeping administration, including invoice data entry, receipt sorting, document naming and preparation of records for review by the business or its appointed French tax professional. We clearly separate administrative support from regulated tax advice and reserved accounting services.",
     primary: "Bookkeeping Services France",
     secondary: ["service de saisie comptable","pré-comptabilité externalisée","gestion factures fournisseurs","assistance comptable entreprise"],
     platforms: ["Pennylane","Sage","EBP","Cegid","Indy","Excel","Google Drive"],
-    local: "French bookkeeping workflows often involve invoices, receipts, supplier records, payment references and documentation prepared for a Steuerberater or other qualified professional. FJX Studio can organize source documents and enter data within an agreed administrative scope; the client and qualified French adviser determine tax coding, VAT treatment, filing and statutory compliance.",
+    local: "French bookkeeping workflows often involve invoices, receipts, supplier records, payment references and documentation prepared for a expert-comptable or other qualified professional. FJX Studio can organize source documents and enter data within an agreed administrative scope; the client and qualified French adviser determine tax coding, VAT treatment, filing and statutory compliance.",
     cards: [
       ["Receipt and invoice organization", "Sort supplied purchase and sales documents by date, supplier, reference and agreed folder structure."],
       ["Bookkeeping data entry", "Enter approved document details into client-authorized tools or spreadsheets and flag missing or inconsistent information."],
@@ -236,17 +236,17 @@ const services = [
     ],
     faqs: [
       ["Can FJX Studio provide bookkeeping support in France?", "We can assess administrative tasks such as document organization, invoice data entry and record preparation. The exact scope must comply with French legal requirements and the applicable limits on bookkeeping assistance."],
-      ["Can you work in DATEV, Lexware Office or sevdesk?", "We can assess permitted data-entry and document-organization tasks in the tools your business already uses, subject to access, training and the agreed scope."],
-      ["Do you provide French tax advice or file VAT returns?", "No. FJX Studio does not present this service as French tax advice or a substitute for a Steuerberater. Tax classification, VAT advice, statutory accounts and tax filings must be handled by appropriately qualified professionals."]
+      ["Can you work in Pennylane, Sage or EBP?", "We can assess permitted data-entry and document-organization tasks in the tools your business already uses, subject to access, training and the agreed scope."],
+      ["Do you provide French tax advice or file VAT returns?", "No. FJX Studio does not present this service as French tax advice or a substitute for a expert-comptable. Tax classification, VAT advice, statutory accounts and tax filings must be handled by appropriately qualified professionals."]
     ]
   },
   {
     slug: "accounting-support",
     name: "Accounting Support",
     title: "Accounting Administrative Support France | FJX Studio",
-    description: "Accounting administration support for French companies: invoice records, reconciliations preparation, document control and finance workflow assistance with DATEV and Lexware Office.",
+    description: "Accounting administration support for French companies: invoice records, reconciliations preparation, document control and finance workflow assistance with Pennylane and Sage.",
     h1: "Accounting Administrative Support for French Businesses",
-    intro: "FJX Studio provides remote administrative assistance around finance records and accounting workflows for businesses in France. We can organize source documents, maintain invoice trackers, prepare reconciliation support files and coordinate information for your internal finance team or appointed Steuerberater.",
+    intro: "FJX Studio provides remote administrative assistance around finance records and accounting workflows for businesses in France. We can organize source documents, maintain invoice trackers, prepare reconciliation support files and coordinate information for your internal finance team or appointed expert-comptable.",
     primary: "Accounting Support Services France",
     secondary: ["assistance administrative comptabilité","support administratif financier","gestion comptes clients fournisseurs","assistant comptable externalisé"],
     platforms: ["Pennylane","Sage","EBP","Cegid","Sellsy","Excel","Microsoft 365"],
@@ -278,7 +278,7 @@ const services = [
     primary: "Inventory Update Services France",
     secondary: ["mise à jour stock e-commerce","mise à jour inventaire boutique en ligne","gestion quantités produits","synchronisation stock marketplace"],
     platforms: ["PrestaShop","Shopify","WooCommerce","Odoo","Cegid","Amazon Seller Central","Cdiscount","Mirakl"],
-    local: "French multichannel sellers may maintain stock records in JTL-Wawi, Billbee or plentymarkets and publish availability to Shopware, Shopify or marketplaces. FJX Studio can apply approved quantities and status changes, while your business retains responsibility for physical stock counts, safety stock rules and overselling decisions.",
+    local: "French multichannel sellers may maintain stock records in Odoo, Sellsy or Axonaut and publish availability to Shopware, Shopify or marketplaces. FJX Studio can apply approved quantities and status changes, while your business retains responsibility for physical stock counts, safety stock rules and overselling decisions.",
     cards: [
       ["Stock quantity updates", "Enter approved quantity changes in the correct product, variant or location records."],
       ["SKU and variant corrections", "Update client-supplied SKU, EAN, size and color references and flag duplicate or mismatched records."],
@@ -286,13 +286,13 @@ const services = [
       ["Cross-channel update checks", "Compare selected store and marketplace records against the designated source and report discrepancies."]
     ],
     steps: [
-      ["Identify the inventory source of truth", "Confirm whether quantities come from JTL-Wawi, Billbee, plentymarkets, a warehouse export or an approved spreadsheet."],
+      ["Identify the inventory source of truth", "Confirm whether quantities come from Odoo, Sellsy, Axonaut, a warehouse export or an approved spreadsheet."],
       ["Apply authorized changes", "Update the specified records and channels using the agreed field mapping and platform permissions."],
       ["Check and report differences", "Review sample records or agreed batches and flag synchronization delays, duplicate SKUs and unexpected stock values."]
     ],
     faqs: [
       ["Can you update inventory across multiple French sales channels?", "We can assist with approved updates across supported accounts and tools. Automated synchronization depends on the integrations already configured and is not assumed as part of manual update support."],
-      ["Can you work with JTL-Wawi or Billbee?", "We can assess data-entry and stock-record tasks in JTL-Wawi or Billbee when those tools are already part of your workflow and access is provided."],
+      ["Can you work with Odoo or Sellsy?", "We can assess data-entry and stock-record tasks in Odoo or Sellsy when those tools are already part of your workflow and access is provided."],
       ["Do you perform physical stock counts?", "No. FJX Studio provides remote administrative inventory support. Physical counts, warehouse handling and final stock adjustments based on warehouse reality remain with your team or logistics partner."]
     ]
   },
@@ -306,7 +306,7 @@ const services = [
     primary: "Inventory Management Support France",
     secondary: ["gestion des stocks e-commerce","suivi inventaire multicanal","assistance gestion des stocks","suivi niveaux de stock"],
     platforms: ["Odoo","Axonaut","Sellsy","Sage","PrestaShop","Shopify","Amazon Seller Central","Excel"],
-    local: "For French multichannel operations, the inventory workflow may connect an ERP or merchandise-management tool such as JTL-Wawi, plentymarkets or Xentral with Shopware, Shopify and marketplace accounts. We work from the system your team identifies as authoritative and do not make procurement or warehouse decisions independently.",
+    local: "For French multichannel operations, the inventory workflow may connect an ERP or merchandise-management tool such as Odoo, Axonaut or Xentral with Shopware, Shopify and marketplace accounts. We work from the system your team identifies as authoritative and do not make procurement or warehouse decisions independently.",
     cards: [
       ["Stock monitoring and exception lists", "Review agreed stock reports, identify negative or unusually low quantities and prepare exceptions for your team's review."],
       ["Reorder-list preparation", "Organize product identifiers, current stock, client-defined thresholds and supplier references into a reorder worksheet."],
@@ -319,7 +319,7 @@ const services = [
       ["Coordinate follow-up and closeout", "Track responses, record approved corrections and provide a summary of unresolved inventory issues."]
     ],
     faqs: [
-      ["Can you support multichannel inventory management in France?", "Yes. We can provide remote administrative support around selected records in JTL-Wawi, plentymarkets, Xentral, Billbee, Shopware, Shopify and marketplaces where the client has access."],
+      ["Can you support multichannel inventory management in France?", "Yes. We can provide remote administrative support around selected records in Odoo, Axonaut, Xentral, Sellsy, Shopware, Shopify and marketplaces where the client has access."],
       ["Can you decide when my business should reorder stock?", "We can prepare reorder lists using thresholds and rules you provide. Purchasing decisions, supplier commitments and stock policies remain with your business."],
       ["Can you connect my ERP and online store?", "This page covers inventory administration and reporting. New integrations, API connections and automated synchronization require a separate technical assessment."]
     ]
