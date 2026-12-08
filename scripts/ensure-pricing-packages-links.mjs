@@ -25,8 +25,8 @@ function findMatchingClose(html, tagName, openingEnd) {
   let depth = 1;
   let match;
   while ((match = tagPattern.exec(html))) {
-    if (/^<\\//.test(match[0])) depth -= 1;
-    else if (!/\\/\\s*>$/.test(match[0])) depth += 1;
+    if (match[0].startsWith('</')) depth -= 1;
+    else if (!match[0].endsWith('/>')) depth += 1;
     if (depth === 0) return { start: match.index, end: tagPattern.lastIndex };
   }
   return null;
