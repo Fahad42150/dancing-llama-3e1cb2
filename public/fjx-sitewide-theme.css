@@ -12,7 +12,7 @@
 }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { font-family: var(--fjx-body-font); color: var(--fjx-ink); background: #fff; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4, h5, h6 { font-family: var(--fjx-display-font); color: var(--fjx-ink); text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--fjx-display-font); text-wrap: balance; }
 p, li { text-wrap: pretty; }
 img, picture, video, iframe, svg, canvas { max-width: 100%; }
 img { height: auto; }
