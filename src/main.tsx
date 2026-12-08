@@ -11,7 +11,8 @@ function ConsentAwareAnalytics() {
     const sync = () => {
       try {
         const saved = localStorage.getItem('fjx-cookie-consent');
-        setEnabled(Boolean(saved && JSON.parse(saved).analytics === true));
+        const consent = saved ? JSON.parse(saved) : null;
+        setEnabled(Boolean(consent && consent.policyVersion === '1.1' && consent.analytics === true));
       } catch {
         setEnabled(false);
       }
