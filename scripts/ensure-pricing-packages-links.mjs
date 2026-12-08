@@ -3,10 +3,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve('public');
 const BUTTON = '<div class="fjx-price-more-wrap"><a class="fjx-price-cta fjx-price-more" href="/packages/">View More Pricing →</a></div>';
-const STYLE = `<style id="fjx-view-pricing-packages-style">
-.fjx-price-more-wrap{margin-top:12px}
-.fjx-price-more{display:inline-block;margin-top:0!important}
-</style>`;
+const STYLE = '<style id="fjx-view-pricing-packages-style">\n.fjx-price-more-wrap{margin-top:12px}\n.fjx-price-more{display:inline-block;margin-top:0!important}\n</style>';
 
 let footerUpdated = 0;
 let pricingUpdated = 0;
@@ -50,9 +47,8 @@ async function updateFile(file) {
       return section;
     }
 
-    // For older pricing layouts, place the new CTA directly inside the pricing card.
-    const cardClose = section.search(/<\/div>\s*<\/div>\s*<\/section>\s*$/i);
-    if (cardClose >= 0) {
+    // For older pricing layouts, place the new CTA at the end of the pricing section.
+    if (/<\/div>\s*<\/div>\s*<\/section>\s*$/i.test(section)) {
       section = section.replace(/<\/section>\s*$/i, BUTTON + '</section>');
       pricingUpdated += 1;
     }
@@ -67,4 +63,4 @@ async function updateFile(file) {
 }
 
 await walk(ROOT);
-console.log(`[pricing-packages-links] Added footer links to ${footerUpdated} pages and pricing-section buttons to ${pricingUpdated} pages.`);
+console.log('[pricing-packages-links] Added footer links to ' + footerUpdated + ' pages and pricing-section buttons to ' + pricingUpdated + ' pages.');
