@@ -78,18 +78,19 @@ function localizePage(source, country, serviceSlug) {
   let html = source;
 
   const replacements = [
+    ["German online retailers", "online retailers in " + country.name],
+    ["German businesses", "businesses in " + country.name],
+    ["German-market", country.name + " market"],
+    ["Germany (remote support)", country.name + " (remote support)"],
     ["Germany", country.name],
     ["German", country.adjective],
-    ["Deutschland", country.name],
-    ["German-market", country.name + "-market"],
-    ["German businesses", "businesses in " + country.name],
-    ["German online retailers", "online retailers in " + country.name],
-    ["Germany (remote support)", country.name + " (remote support)"]
+    ["Deutschland", country.name]
   ];
   for (const [from, to] of replacements) html = replaceAllLiteral(html, from, to);
 
   // Remove Germany-only systems and replace them with tools relevant to the target market.
   const localPlatforms = country.platforms;
+  const replacementPlatform = country.platforms.split(",")[0].trim();
   for (const brand of ["Shopware","OTTO Market","Kaufland.de","Billbee","JTL-Wawi","plentymarkets","Xentral","willhaben","eBay.de","Amazon.de"]) {
     html = replaceAllLiteral(html, brand, replacementPlatform);
   }
