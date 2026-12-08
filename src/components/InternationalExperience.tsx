@@ -63,18 +63,6 @@ const LANGUAGE_OPTIONS = [
   { code: 'fr-CA', label: 'Français (Canada)', dir: 'ltr' },
 ] as const;
 
-type Consent = { necessary: true; analytics: boolean; marketing: boolean };
-
-function readConsent(): Consent | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const saved = localStorage.getItem('fjx-cookie-consent');
-    return saved ? JSON.parse(saved) as Consent : null;
-  } catch {
-    return null;
-  }
-}
-
 export default function InternationalExperience() {
   const { currency, setCurrency } = useCurrency();
   const [country, setCountry] = useState('US');
@@ -84,10 +72,6 @@ export default function InternationalExperience() {
   const [toCurrency, setToCurrency] = useState<CurrencyCode>(currency);
   const [rates, setRates] = useState<Partial<Record<CurrencyCode, number>>>({ USD: 1 });
   const [rateDate, setRateDate] = useState('');
-  const [consent, setConsent] = useState<Consent | null>(() => readConsent());
-  const [showPreferences, setShowPreferences] = useState(false);
-  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
-  const [marketingAllowed, setMarketingAllowed] = useState(false);
   const [inquiryStatus, setInquiryStatus] = useState('');
 
   useEffect(() => {
@@ -149,13 +133,6 @@ export default function InternationalExperience() {
     setCountry(code);
     setCurrency(selected.currency);
     localStorage.setItem('fjx-country', code);
-  }
-
-  function saveConsent(next: Consent) {
-    localStorage.setItem('fjx-cookie-consent', JSON.stringify(next));
-    setConsent(next);
-    setShowPreferences(false);
-    window.dispatchEvent(new CustomEvent('fjx:consent-updated', { detail: next }));
   }
 
   function submitInquiry(event: FormEvent<HTMLFormElement>) {
@@ -244,42 +221,6 @@ export default function InternationalExperience() {
         </div>
       </section>
 
-      <section id="privacy-controls" className="mx-auto max-w-7xl px-6 py-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-charcoal-100 p-5">
-          <div><h2 className="font-semibold text-charcoal-900">Privacy and cookie preferences</h2><p className="mt-1 text-sm text-charcoal-500">Review or change your optional cookie choices at any time.</p></div>
-          <button type="button" onClick={() => { const current = consent ?? { necessary: true, analytics: false, marketing: false }; setAnalyticsAllowed(current.analytics); setMarketingAllowed(current.marketing); setShowPreferences(true); }} className="rounded-lg border border-charcoal-300 px-4 py-2 text-sm font-semibold">Manage preferences</button>
-        </div>
-      </section>
-
-      {!consent && !showPreferences && (
-        <div role="dialog" aria-label="Cookie consent" aria-modal="false" className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-charcoal-200 bg-white p-5 shadow-2xl">
-          <h2 className="font-display text-lg font-bold text-charcoal-900">Your privacy choices</h2>
-          <p className="mt-2 text-sm leading-6 text-charcoal-600">We use necessary storage for site functionality. With your permission, analytics and marketing technologies may help us understand visits and support the website. You can accept, reject optional cookies, or customize your choices.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button onClick={() => saveConsent({ necessary: true, analytics: true, marketing: true })} className="rounded-lg bg-charcoal-900 px-4 py-2.5 text-sm font-semibold text-white">Accept all</button>
-            <button onClick={() => saveConsent({ necessary: true, analytics: false, marketing: false })} className="rounded-lg border border-charcoal-300 px-4 py-2.5 text-sm font-semibold">Reject optional</button>
-            <button onClick={() => setShowPreferences(true)} className="rounded-lg border border-charcoal-300 px-4 py-2.5 text-sm font-semibold">Customize</button>
-          </div>
-        </div>
-      )}
-
-      {showPreferences && (
-        <div role="dialog" aria-label="Cookie preference settings" aria-modal="true" className="fixed inset-0 z-[110] flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-            <h2 className="font-display text-xl font-bold text-charcoal-900">Cookie preferences</h2>
-            <p className="mt-2 text-sm text-charcoal-600">Necessary storage is always enabled. Choose whether to allow optional categories.</p>
-            <div className="mt-5 space-y-4">
-              <div className="flex items-center justify-between"><div><p className="font-semibold text-charcoal-800">Necessary</p><p className="text-xs text-charcoal-500">Required for core site functions.</p></div><span className="text-sm font-semibold">Always on</span></div>
-              <label className="flex items-center justify-between gap-4"><span><span className="block font-semibold text-charcoal-800">Analytics</span><span className="text-xs text-charcoal-500">Helps us understand site usage.</span></span><input type="checkbox" checked={analyticsAllowed} onChange={(event) => setAnalyticsAllowed(event.target.checked)} /></label>
-              <label className="flex items-center justify-between gap-4"><span><span className="block font-semibold text-charcoal-800">Marketing and chat</span><span className="text-xs text-charcoal-500">Enables optional marketing and chat services.</span></span><input type="checkbox" checked={marketingAllowed} onChange={(event) => setMarketingAllowed(event.target.checked)} /></label>
-            </div>
-            <div className="mt-6 flex flex-wrap justify-end gap-2">
-              <button onClick={() => setShowPreferences(false)} className="rounded-lg border border-charcoal-300 px-4 py-2 text-sm">Cancel</button>
-              <button onClick={() => saveConsent({ necessary: true, analytics: analyticsAllowed, marketing: marketingAllowed })} className="rounded-lg bg-charcoal-900 px-4 py-2 text-sm font-semibold text-white">Save preferences</button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
