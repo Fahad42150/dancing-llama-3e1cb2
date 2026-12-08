@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CURRENCY_OPTIONS, useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
-import { LANGUAGE_OPTIONS, type LanguageCode } from '@/context/LanguageContext';
 
 const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
@@ -17,62 +15,6 @@ const navLinks = [
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ];
-
-function CurrencySelector({ compact = false }: { compact?: boolean }) {
-  const { currency, setCurrency } = useCurrency();
-
-  return (
-    <label className={compact ? 'block' : 'ml-1'}>
-      <span className="sr-only">Display currency</span>
-      <select
-        aria-label="Display currency"
-        value={currency}
-        onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
-        className={compact
-          ? 'w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5 text-sm font-semibold text-charcoal-800'
-          : 'max-w-[88px] rounded-lg border border-charcoal-200 bg-white px-2 py-2 text-xs font-semibold text-charcoal-800'}
-      >
-        {CURRENCY_OPTIONS.map((option) => (
-          <option key={option.code} value={option.code}>{option.code}</option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
-function LanguageSelector({ compact = false }: { compact?: boolean }) {
-  const [language, setLanguage] = useState<LanguageCode>(() => {
-    if (typeof window === 'undefined') return 'en-US';
-    const saved = window.localStorage.getItem('fjxstudio-display-language');
-    return LANGUAGE_OPTIONS.some((option) => option.code === saved)
-      ? (saved as LanguageCode)
-      : 'en-US';
-  });
-
-  const handleChange = (nextLanguage: LanguageCode) => {
-    setLanguage(nextLanguage);
-    window.localStorage.setItem('fjxstudio-display-language', nextLanguage);
-    document.documentElement.lang = nextLanguage;
-  };
-
-  return (
-    <label className={compact ? 'block' : 'ml-1'}>
-      <span className="sr-only">Display language</span>
-      <select
-        aria-label="Display language"
-        value={language}
-        onChange={(event) => handleChange(event.target.value as LanguageCode)}
-        className={compact
-          ? 'w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5 text-sm font-semibold text-charcoal-800'
-          : 'max-w-[132px] rounded-lg border border-charcoal-200 bg-white px-2 py-2 text-xs font-semibold text-charcoal-800'}
-      >
-        {LANGUAGE_OPTIONS.map((option) => (
-          <option key={option.code} value={option.code}>{option.label}</option>
-        ))}
-      </select>
-    </label>
-  );
-}
 
 function NavbarContent() {
   const [scrolled, setScrolled] = useState(false);
@@ -140,8 +82,6 @@ function NavbarContent() {
               {link.label}
             </a>
           ))}
-          <LanguageSelector />
-          <CurrencySelector />
           <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="ml-2 rounded-xl border border-charcoal-300 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
             Get a Quote
           </a>
@@ -161,14 +101,6 @@ function NavbarContent() {
                 {link.label}
               </a>
             ))}
-            <div className="px-4 py-2">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal-500">Display language</div>
-              <LanguageSelector compact />
-            </div>
-            <div className="px-4 py-2">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoal-500">Display currency</div>
-              <CurrencySelector compact />
-            </div>
             <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="mt-2 rounded-xl border border-charcoal-300 px-4 py-3 text-center text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
               Get a Quote
             </a>
@@ -183,7 +115,6 @@ function NavbarContent() {
 }
 
 
-// Navbar's language selector is self-contained and does not depend on React context.
 export default function Navbar() {
   return <NavbarContent />;
 }
