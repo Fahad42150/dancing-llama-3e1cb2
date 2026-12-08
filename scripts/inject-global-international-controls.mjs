@@ -22,8 +22,8 @@ for (const file of htmlFiles) {
   if (!/<[/]body>/i.test(html)) continue;
   let changed = false;
 
-  if (/<head[^>]*>/i.test(html) && !html.includes('/fjx-sitewide-theme.css')) {
-    html = html.replace(/<head[^>]*>/i, (head) => head + '\n  <link rel="stylesheet" href="/fjx-sitewide-theme.css">');
+  if (/<[/]head>/i.test(html) && !html.includes('/fjx-sitewide-theme.css')) {
+    html = html.replace(/<[/]head>/i, '  <link rel="stylesheet" href="/fjx-sitewide-theme.css">\n</head>');
     changed = true;
   }
 
