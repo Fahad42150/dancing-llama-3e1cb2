@@ -4,7 +4,7 @@ export const CURRENCY_OPTIONS = [
   { code: 'USD', label: 'USD — US Dollar' },
   { code: 'CAD', label: 'CAD — Canadian Dollar' },
   { code: 'PKR', label: 'PKR — Pakistani Rupee' },
-  { code: 'GBP', label: 'GBP — British Pound' },
+  { code: 'GBP', label: 'GBP — British Pound (£)' },
   { code: 'EUR', label: 'EUR — Euro' },
   { code: 'AUD', label: 'AUD — Australian Dollar' },
   { code: 'NZD', label: 'NZD — New Zealand Dollar' },
