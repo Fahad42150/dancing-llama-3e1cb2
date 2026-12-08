@@ -84,6 +84,14 @@
     var eventData = { element: target.tagName.toLowerCase(), label: label };
     if (href && href.charAt(0) === '/' && href.indexOf('//') !== 0) eventData.destination_path = href.split('?')[0].slice(0, 300);
     record('click', eventData);
+
+    // Count high-intent booking-link clicks as marketing conversions only when
+    // the visitor has separately opted into marketing cookies. This is a click,
+    // not a claim that an appointment was successfully booked.
+    var consent = getConsent();
+    if (consent && consent.marketing === true && href && /calendar\\.app\\.google/i.test(href)) {
+      record('marketing_conversion', { conversion: 'booking_link_click', label: label });
+    }
   }, true);
 
   document.addEventListener('submit', function (event) {
