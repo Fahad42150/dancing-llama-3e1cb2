@@ -25,25 +25,25 @@ async function updateFile(file) {
 
   let html = await fs.readFile(file, 'utf8');
   const original = html;
-  const footerMatch = html.match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
-  if (footerMatch && !/href=["']\\/packages\\/?["']/i.test(footerMatch[0])) {
+  const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/i);
+  if (footerMatch && !/href=["']\/packages\/?["']/i.test(footerMatch[0])) {
     let footer = footerMatch[0];
-    const navMatch = footer.match(/<ul\\b[^>]*>[\\s\\S]*?<\\/ul>/i);
-    if (navMatch) footer = footer.replace(navMatch[0], navMatch[0].replace(/<\\/ul>/i, '<li><a href="/packages/">Pricing Packages</a></li></ul>'));
-    else footer = footer.replace(/<\\/footer>/i, '<div class="fjx-pricing-packages-footer-link"><a href="/packages/">Pricing Packages</a></div></footer>');
+    const navMatch = footer.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/i);
+    if (navMatch) footer = footer.replace(navMatch[0], navMatch[0].replace(/<\/ul>/i, '<li><a href="/packages/">Pricing Packages</a></li></ul>'));
+    else footer = footer.replace(/<\/footer>/i, '<div class="fjx-pricing-packages-footer-link"><a href="/packages/">Pricing Packages</a></div></footer>');
     html = html.replace(footerMatch[0], footer);
     footerUpdated += 1;
   }
 
-  const pricingPattern = /<section\\b(?=[^>]*(?:id|class)=["'][^"']*(?:pricing|price)[^"']*["'])[^>]*>[\\s\\S]*?<\\/section>/gi;
+  const pricingPattern = /<section\b(?=[^>]*(?:id|class)=["'][^"']*(?:pricing|price)[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
   html = html.replace(pricingPattern, (originalSection) => {
     if (!/(?:starting at|starting price|hourly support|clear pricing|pricing for)/i.test(originalSection)) return originalSection;
 
     let section = originalSection
-      .replace(/<div class="fjx-price-more-wrap">[\\s\\S]*?<\\/div>/gi, '')
-      .replace(/<a\\b(?=[^>]*class=["'][^"']*fjx-view-pricing-packages[^"']*["'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
+      .replace(/<div class="fjx-price-more-wrap">[\s\S]*?<\/div>/gi, '')
+      .replace(/<a\b(?=[^>]*class=["'][^"']*fjx-view-pricing-packages[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, '');
 
-    const discussLink = /<a\\b(?=[^>]*(?:class=["'][^"']*fjx-price-cta[^"']*["']|>Discuss Your Requirements))[^>]*>[\\s\\S]*?<\\/a>/i;
+    const discussLink = /<a\b(?=[^>]*(?:class=["'][^"']*fjx-price-cta[^"']*["']|>Discuss Your Requirements))[^>]*>[\s\S]*?<\/a>/i;
     if (discussLink.test(section)) {
       section = section.replace(discussLink, (link) => link + BUTTON);
       pricingUpdated += 1;
@@ -51,17 +51,17 @@ async function updateFile(file) {
     }
 
     // For older pricing layouts, place the new CTA directly inside the pricing card.
-    const cardClose = section.search(/<\\/div>\\s*<\\/div>\\s*<\\/section>\\s*$/i);
+    const cardClose = section.search(/<\/div>\s*<\/div>\s*<\/section>\s*$/i);
     if (cardClose >= 0) {
-      section = section.replace(/<\\/section>\\s*$/i, BUTTON + '</section>');
+      section = section.replace(/<\/section>\s*$/i, BUTTON + '</section>');
       pricingUpdated += 1;
     }
     return section;
   });
 
   if (html !== original) {
-    html = html.replace(/<style id="fjx-view-pricing-packages-style">[\\s\\S]*?<\\/style>/i, '');
-    if (html.includes('fjx-price-more')) html = html.replace(/<\\/head>/i, STYLE + '\\n</head>');
+    html = html.replace(/<style id="fjx-view-pricing-packages-style">[\s\S]*?<\/style>/i, '');
+    if (html.includes('fjx-price-more')) html = html.replace(/<\/head>/i, STYLE + '\n</head>');
     await fs.writeFile(file, html, 'utf8');
   }
 }
