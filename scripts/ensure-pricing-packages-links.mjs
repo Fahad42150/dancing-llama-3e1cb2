@@ -33,36 +33,35 @@ function findMatchingClose(html, tagName, openingEnd) {
 }
 
 function isPricingContainer(openingTag, innerHtml) {
-  const attrs = [...openingTag.matchAll(/\\b(id|class)\\s*=\\s*(["'])(.*?)\\2/gi)];
+  const attrs = [...openingTag.matchAll(/\b(id|class)\s*=\s*(["'])(.*?)\2/gi)];
   const values = attrs.map(match => match[3].toLowerCase());
   const namedPricing = values.some(value =>
-    /(?:^|[\\s_-])pricing(?:$|[\\s_-])/.test(value) ||
-    /(?:^|[\\s_-])price-section(?:$|[\\s_-])/.test(value) ||
+    /(?:^|[\s_-])pricing(?:$|[\s_-])/.test(value) ||
+    /(?:^|[\s_-])price-section(?:$|[\s_-])/.test(value) ||
     /^(?:price|pricing)$/.test(value)
   );
   if (namedPricing) return true;
 
-  // Catch pricing blocks whose template lacks a semantic id/class.
   return /(?:starting at|starting price|hourly rate|hourly support)/i.test(innerHtml) &&
-    /(?:\\$|usd|per hour|\\/\\s*hour)/i.test(innerHtml);
+    /(?:\$|usd|per hour|\/\s*hour)/i.test(innerHtml);
 }
 
 async function updateFile(file) {
   let html = await fs.readFile(file, 'utf8');
   const original = html;
 
-  const footerMatch = html.match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
-  if (footerMatch && !/href=["']\\/packages\\/?["']/i.test(footerMatch[0])) {
+  const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/i);
+  if (footerMatch && !/href=["']\/packages\/?["']/i.test(footerMatch[0])) {
     let footer = footerMatch[0];
-    const navMatch = footer.match(/<ul\\b[^>]*>[\\s\\S]*?<\\/ul>/i);
-    if (navMatch) footer = footer.replace(navMatch[0], navMatch[0].replace(/<\\/ul>/i, '<li><a href="/packages/">Pricing Packages</a></li></ul>'));
-    else footer = footer.replace(/<\\/footer>/i, '<div class="fjx-pricing-packages-footer-link"><a href="/packages/">Pricing Packages</a></div></footer>');
+    const navMatch = footer.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/i);
+    if (navMatch) footer = footer.replace(navMatch[0], navMatch[0].replace(/<\/ul>/i, '<li><a href="/packages/">Pricing Packages</a></li></ul>'));
+    else footer = footer.replace(/<\/footer>/i, '<div class="fjx-pricing-packages-footer-link"><a href="/packages/">Pricing Packages</a></div></footer>');
     html = html.replace(footerMatch[0], footer);
     footerUpdated += 1;
   }
 
   const containers = [];
-  const openingPattern = /<(section|div)\\b[^>]*>/gi;
+  const openingPattern = /<(section|div)\b[^>]*>/gi;
   let opening;
   while ((opening = openingPattern.exec(html))) {
     const tagName = opening[1].toLowerCase();
@@ -74,10 +73,14 @@ async function updateFile(file) {
     }
   }
 
-  // Process from the end so edits do not invalidate earlier offsets.
-  for (const container of containers.reverse()) {
+  // Keep only outermost pricing containers to avoid duplicate buttons in nested wrappers.
+  const outermost = containers.filter(container =>
+    !containers.some(other => other.start < container.start && other.end >= container.end)
+  );
+
+  for (const container of outermost.reverse()) {
     const inner = html.slice(container.contentStart, container.closeStart);
-    const existingCtas = [...inner.matchAll(/<a\\b(?=[^>]*href=["']\\/packages\\/?["'])[^>]*>[\\s\\S]*?<\\/a>/gi)];
+    const existingCtas = [...inner.matchAll(/<a\b(?=[^>]*href=["']\/packages\/?["'])[^>]*>[\s\S]*?<\/a>/gi)];
     const hasCorrectCta = /data-fjx-pricing-packages-cta=["']true["']/.test(inner);
     if (hasCorrectCta) {
       pricingSectionsAlreadyCorrect += 1;
