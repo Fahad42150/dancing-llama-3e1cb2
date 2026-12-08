@@ -154,6 +154,7 @@
       } else {
         document.body.appendChild(reviewSection);
         if (portfolioSection) document.body.appendChild(portfolioSection);
+        if (pricingSection) document.body.appendChild(pricingSection);
       }
       attachControls();
     })
