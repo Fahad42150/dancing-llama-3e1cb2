@@ -19,19 +19,19 @@ walk(root);
 let updated = 0;
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
-  if (!/<\\/body>/i.test(html)) continue;
+  if (!/<[/]body>/i.test(html)) continue;
   let changed = false;
 
-  if (/<head(?:\\s[^>]*)?>/i.test(html) && !html.includes('/fjx-sitewide-theme.css')) {
-    html = html.replace(/<head((?:\\s[^>]*)?)>/i, '<head$1>\\n  <link rel="stylesheet" href="/fjx-sitewide-theme.css">');
+  if (/<head[^>]*>/i.test(html) && !html.includes('/fjx-sitewide-theme.css')) {
+    html = html.replace(/<head[^>]*>/i, (head) => head + '\n  <link rel="stylesheet" href="/fjx-sitewide-theme.css">');
     changed = true;
   }
 
   const scripts = ['/fjx-international-controls.js', '/fjx-international-experience.js'];
   const missing = scripts.filter((src) => !html.includes(src));
   if (missing.length) {
-    const tags = missing.map((src) => '  <script defer src="' + src + '"></script>').join('\\n');
-    html = html.replace(/<\\/body>/i, tags + '\\n</body>');
+    const tags = missing.map((src) => '  <script defer src="' + src + '"></script>').join('\n');
+    html = html.replace(/<[/]body>/i, tags + '\n</body>');
     changed = true;
   }
 
