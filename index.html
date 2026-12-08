@@ -2,30 +2,7 @@
 <html lang="en">
   <head>
     <!-- Google Tag Manager is loaded only after analytics consent. -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      (function () {
-        var loaded = false;
-        function loadGtm() {
-          if (loaded) return;
-          try {
-            var saved = localStorage.getItem('fjx-cookie-consent');
-            var consent = saved ? JSON.parse(saved) : null;
-            if (!consent || consent.analytics !== true || consent.marketing !== true) return;
-          } catch (_) { return; }
-          loaded = true;
-          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var script = document.createElement('script');
-          script.async = true;
-          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PCWRXFMS';
-          document.head.appendChild(script);
-        }
-        window.addEventListener('load', function () { window.setTimeout(loadGtm, 1500); }, { once: true });
-        window.addEventListener('fjx:consent-updated', loadGtm);
-      })();
-    </script>
+    
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Remote InkSoft store management, product catalog updates and eCommerce virtual assistant support for apparel businesses in the USA and Canada." />
@@ -110,36 +87,14 @@
       ]
     }
     </script>
+      <script defer src="/fjx-cookie-consent.js"></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   
 <!-- Load live chat only after the visitor enables marketing/chat cookies. -->
-<script>
-(function () {
-  var loaded = false;
-  function loadChat() {
-    if (loaded) return;
-    try {
-      var saved = localStorage.getItem('fjx-cookie-consent');
-      var consent = saved ? JSON.parse(saved) : null;
-      if (!consent || consent.marketing !== true) return;
-    } catch (_) { return; }
-    loaded = true;
-    window.Tawk_API = window.Tawk_API || {};
-    window.Tawk_LoadStart = new Date();
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://embed.tawk.to/6afdc8e5723f713cce6b7ad0/1k7nlhgh1';
-    script.charset = 'UTF-8';
-    script.setAttribute('crossorigin', '*');
-    document.head.appendChild(script);
-  }
-  window.addEventListener('load', function () { window.setTimeout(loadChat, 1500); }, { once: true });
-  window.addEventListener('fjx:consent-updated', loadChat);
-})();
-</script>
+
 
 
 
