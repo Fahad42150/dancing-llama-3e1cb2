@@ -157,9 +157,7 @@
       '#fjx-cookie-options{display:none;margin:10px 0;padding:9px 0;border-top:1px solid #e6ebe2;border-bottom:1px solid #e6ebe2}',
       '#fjx-cookie-options label{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;color:#394238}',
       '#fjx-cookie-options input{width:15px;height:15px;accent-color:#6b9b36}',
-      '#fjx-cookie-preferences-launcher{position:fixed;right:18px;bottom:18px;z-index:2147483000;min-height:44px;padding:0 14px;border:1px solid #d4ddce;border-radius:999px;background:#fff;color:#293128;font:700 12px Arial,Helvetica,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.16);cursor:pointer}',
-      '#fjx-cookie-preferences-launcher:focus-visible,#fjx-cookie-actions button:focus-visible{outline:3px solid #416c25;outline-offset:3px}',
-      '@media(max-width:520px){#fjx-cookie-panel{bottom:10px;width:calc(100vw - 20px);padding:14px}#fjx-cookie-actions button{flex:1 1 42%}#fjx-cookie-preferences-launcher{right:10px;bottom:10px;max-width:48vw;white-space:normal;line-height:1.2}}'
+      '@media(max-width:520px){#fjx-cookie-panel{bottom:10px;width:calc(100vw - 20px);padding:14px}#fjx-cookie-actions button{flex:1 1 42%}}'
     ].join('');
     document.head.appendChild(style);
 
@@ -253,14 +251,14 @@
       finish(analytics.checked, marketing.checked, 'customized');
     });
 
-    var launcher = document.createElement('button');
-    launcher.id = 'fjx-cookie-preferences-launcher';
-    launcher.type = 'button';
-    launcher.textContent = 'Privacy & Cookie Preferences';
-    launcher.setAttribute('aria-label', 'Reopen privacy and cookie preferences');
-    launcher.setAttribute('aria-controls', 'fjx-cookie-panel');
-    launcher.addEventListener('click', openPreferences);
-    document.body.appendChild(launcher);
+    // Cookie preferences are reopened from the Cookie Settings link on the Privacy Policy page.
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('#fjx-open-cookie-preferences')) {
+        event.preventDefault();
+        openPreferences();
+      }
+    });
 
     if (!previousConsent) {
       panel.hidden = false;
