@@ -4,8 +4,8 @@
   var CONSENT_KEY = 'fjx-cookie-consent';
   var CONSENT_COOKIE = 'fjx_cookie_consent';
   var VISITOR_KEY = 'fjx-consent-visitor-id';
-  var POLICY_VERSION = '1.0';
-  var CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
+  var POLICY_VERSION = '1.1';
+  var CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
   var SUPABASE_URL = 'https://olqkgonzcpcxfsbgciqb.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rRiz9nDBII1oxYOnbSairw_HcdHk4ed';
   var GTM_ID = 'GTM-PCWRXFMS';
@@ -24,8 +24,15 @@
   }
 
   function normalizeConsent(value) {
-    if (!value || typeof value.analytics !== 'boolean' || typeof value.marketing !== 'boolean') return null;
-    return { necessary: true, analytics: value.analytics, marketing: value.marketing };
+    if (!value || value.policyVersion !== POLICY_VERSION ||
+        typeof value.analytics !== 'boolean' || typeof value.marketing !== 'boolean') return null;
+    return {
+      necessary: true,
+      analytics: value.analytics,
+      marketing: value.marketing,
+      policyVersion: POLICY_VERSION,
+      updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : null
+    };
   }
 
   function readConsent() {
@@ -46,7 +53,7 @@
     var cookie = CONSENT_COOKIE + '=' + encodeURIComponent(serialized) +
       '; Path=/; Max-Age=' + CONSENT_MAX_AGE + '; SameSite=Lax';
     if (window.location.protocol === 'https:') cookie += '; Secure';
-    if (/(^|\\.)fjxstudio\\.com$/i.test(window.location.hostname)) cookie += '; Domain=.fjxstudio.com';
+    if (/(^|\.)fjxstudio\.com$/i.test(window.location.hostname)) cookie += '; Domain=.fjxstudio.com';
     document.cookie = cookie;
   }
 
@@ -71,7 +78,8 @@
 
   function activateOptionalScripts(consent) {
     if (!consent) return;
-    if (consent.analytics && !document.querySelector('[data-fjx-gtm]')) {
+    // The GTM container may contain both analytics and marketing tags, so require both choices.
+    if (consent.analytics && consent.marketing && !document.querySelector('[data-fjx-gtm]')) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       var gtm = document.createElement('script');
@@ -93,20 +101,9 @@
     }
   }
 
-  function saveConsent(analytics, marketing, action) {
-    var consent = {
-      necessary: true,
-      analytics: Boolean(analytics),
-      marketing: Boolean(marketing),
-      updatedAt: new Date().toISOString()
-    };
-    persistConsent(consent);
-    window.dispatchEvent(new Event('fjx:consent-updated'));
-    activateOptionalScripts(consent);
-
+  function logConsent(consent, action) {
     var consentStatus = action === 'accepted_all' ? 'accepted' :
       action === 'rejected_optional' ? 'rejected' : 'customized';
-
     var record = {
       visitor_id: getVisitorId(),
       consent_status: consentStatus,
@@ -115,7 +112,8 @@
       marketing_cookies: consent.marketing,
       preferences: {
         action: action,
-        page_path: window.location.pathname
+        page_path: window.location.pathname,
+        policy_version: POLICY_VERSION
       },
       consent_version: POLICY_VERSION,
       source: 'website'
@@ -155,14 +153,16 @@
       '#fjx-cookie-options{display:none;margin:10px 0;padding:9px 0;border-top:1px solid #e6ebe2;border-bottom:1px solid #e6ebe2}',
       '#fjx-cookie-options label{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;color:#394238}',
       '#fjx-cookie-options input{width:15px;height:15px;accent-color:#6b9b36}',
-      '@media(max-width:520px){#fjx-cookie-panel{bottom:10px;width:calc(100vw - 20px);padding:14px}#fjx-cookie-actions button{flex:1 1 42%}}'
+      '#fjx-cookie-preferences-launcher{position:fixed;right:18px;bottom:18px;z-index:2147483000;min-height:44px;padding:0 14px;border:1px solid #d4ddce;border-radius:999px;background:#fff;color:#293128;font:700 12px Arial,Helvetica,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.16);cursor:pointer}',
+      '#fjx-cookie-preferences-launcher:focus-visible,#fjx-cookie-actions button:focus-visible{outline:3px solid #416c25;outline-offset:3px}',
+      '@media(max-width:520px){#fjx-cookie-panel{bottom:10px;width:calc(100vw - 20px);padding:14px}#fjx-cookie-actions button{flex:1 1 42%}#fjx-cookie-preferences-launcher{right:10px;bottom:10px;max-width:48vw;white-space:normal;line-height:1.2}}'
     ].join('');
     document.head.appendChild(style);
 
     var root = document.createElement('div');
     root.id = 'fjx-cookie-consent-root';
     root.innerHTML =
-      '<section id="fjx-cookie-panel" role="region" aria-label="Cookie consent" hidden>' +
+      '<section id="fjx-cookie-panel" role="dialog" aria-label="Cookie consent preferences" aria-modal="false" hidden>' +
       '<h2>We value your privacy</h2>' +
       '<p>We use necessary cookies to run this website. With your permission, analytics and marketing cookies help us improve the site and provide relevant services. You can accept or reject optional cookies. Read our <a href="/privacy-policy/">Privacy Policy</a>.</p>' +
       '<div id="fjx-cookie-options">' +
@@ -178,7 +178,6 @@
       '</div></section>';
     document.body.appendChild(root);
 
-    // Sitewide floating consultation CTA (replaces the removed cookie-preferences launcher).
     if (!document.getElementById('fjx-floating-book-now')) {
       var bookNow = document.createElement('a');
       bookNow.id = 'fjx-floating-book-now';
@@ -199,14 +198,42 @@
     var marketing = document.getElementById('fjx-cookie-marketing');
     var customize = document.getElementById('fjx-cookie-customize');
     var save = document.getElementById('fjx-cookie-save');
+    var previousConsent = readConsent();
 
-    function closePanel() {
-      panel.hidden = true;
+    function openPreferences() {
+      var current = readConsent();
+      analytics.checked = Boolean(current && current.analytics);
+      marketing.checked = Boolean(current && current.marketing);
+      options.style.display = 'block';
+      customize.hidden = true;
+      save.hidden = false;
+      panel.hidden = false;
+      save.focus();
     }
 
     function finish(analyticsChoice, marketingChoice, action) {
-      saveConsent(analyticsChoice, marketingChoice, action);
-      closePanel();
+      var before = readConsent();
+      var consent = {
+        necessary: true,
+        analytics: Boolean(analyticsChoice),
+        marketing: Boolean(marketingChoice),
+        policyVersion: POLICY_VERSION,
+        updatedAt: new Date().toISOString()
+      };
+      persistConsent(consent);
+      logConsent(consent, action);
+
+      // Reload after a changed choice so previously loaded third-party code is not
+      // left running in the current document. On reload, only permitted tags load.
+      var changed = !before || before.analytics !== consent.analytics || before.marketing !== consent.marketing;
+      if (changed && before) {
+        window.location.reload();
+        return;
+      }
+
+      window.dispatchEvent(new Event('fjx:consent-updated'));
+      activateOptionalScripts(consent);
+      panel.hidden = true;
     }
 
     document.getElementById('fjx-cookie-accept').addEventListener('click', function () {
@@ -216,20 +243,29 @@
       finish(false, false, 'rejected_optional');
     });
     customize.addEventListener('click', function () {
-      options.style.display = 'block';
-      customize.hidden = true;
-      save.hidden = false;
+      openPreferences();
     });
     save.addEventListener('click', function () {
       finish(analytics.checked, marketing.checked, 'customized');
     });
 
-    var consent = readConsent();
-    if (!consent) {
+    var launcher = document.createElement('button');
+    launcher.id = 'fjx-cookie-preferences-launcher';
+    launcher.type = 'button';
+    launcher.textContent = 'Privacy & Cookie Preferences';
+    launcher.setAttribute('aria-label', 'Reopen privacy and cookie preferences');
+    launcher.setAttribute('aria-controls', 'fjx-cookie-panel');
+    launcher.addEventListener('click', openPreferences);
+    document.body.appendChild(launcher);
+
+    if (!previousConsent) {
       panel.hidden = false;
+      options.style.display = 'none';
+      customize.hidden = false;
+      save.hidden = true;
     } else {
       panel.hidden = true;
-      activateOptionalScripts(consent);
+      activateOptionalScripts(previousConsent);
     }
   }
 
