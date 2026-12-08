@@ -24,11 +24,11 @@ export default function App() {
         <Services />
         <Portfolio />
         <Pricing />
+        <InternationalExperience />
         <ClientLogoCarousel />
         <Testimonials />
         <Team />
         <Contact />
-        <InternationalExperience />
       </main>
       <Footer />
     </div>
