@@ -384,16 +384,13 @@ const services = [
 
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-const slugTitle = value => value.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 const card = (heading, copy) => '<article class="item"><h3>' + esc(heading) + '</h3><p class="muted">' + esc(copy) + '</p></article>';
 const grid = items => '<div class="grid">' + items.map(item => card(item[0], item[1])).join("") + '</div>';
 const linkCards = services.map(service => '<a class="service-card" href="/europe/germany/' + service.slug + '/"><span>' + esc(service.name + " in Germany") + '</span><span class="arrow" aria-hidden="true">→</span></a>').join("");
-const relatedLinks = services.map(service => '<a href="/europe/germany/' + service.slug + '/">' + esc(service.name + ' Germany') + '</a>').join("");
 
 function pageMain(service) {
   const keywordList = [service.primary, ...service.secondary].map(esc).join(", ");
-  const platformList = service.platforms.map(p => '<li>' + esc(p) + '</li>').join("");
-  const faqs = service.faqs.map(([q, a]) => card(q, a)).join("");
+    const faqs = service.faqs.map(([q, a]) => card(q, a)).join("");
   const related = services.filter(s => s.slug !== service.slug).slice(0, 6)
     .map(s => '<a class="service-card" href="/europe/germany/' + s.slug + '/"><span>' + esc(s.name + ' in Germany') + '</span><span class="arrow" aria-hidden="true">→</span></a>').join("");
   return '<main>' +
