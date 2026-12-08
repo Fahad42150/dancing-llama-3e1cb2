@@ -104,14 +104,21 @@
     window.dispatchEvent(new Event('fjx:consent-updated'));
     activateOptionalScripts(consent);
 
+    var consentStatus = action === 'accepted_all' ? 'accepted' :
+      action === 'rejected_optional' ? 'rejected' : 'customized';
+
     var record = {
       visitor_id: getVisitorId(),
-      consent_action: action,
+      consent_status: consentStatus,
       necessary_cookies: true,
       analytics_cookies: consent.analytics,
       marketing_cookies: consent.marketing,
-      policy_version: POLICY_VERSION,
-      page_path: window.location.pathname
+      preferences: {
+        action: action,
+        page_path: window.location.pathname
+      },
+      consent_version: POLICY_VERSION,
+      source: 'website'
     };
 
     fetch(SUPABASE_URL + '/rest/v1/cookie_consent_logs', {
