@@ -123,7 +123,7 @@
       source: 'website'
     };
 
-    fetch(SUPABASE_URL + '/rest/v1/cookie_consent_logs', {
+    return fetch(SUPABASE_URL + '/rest/v1/cookie_consent_logs', {
       method: 'POST',
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -223,19 +223,23 @@
         updatedAt: new Date().toISOString()
       };
       persistConsent(consent);
-      logConsent(consent, action);
-
-      // Reload after a changed choice so previously loaded third-party code is not
-      // left running in the current document. On reload, only permitted tags load.
-      var changed = !before || before.analytics !== consent.analytics || before.marketing !== consent.marketing;
-      if (changed && before) {
-        window.location.reload();
-        return;
-      }
-
-      window.dispatchEvent(new Event('fjx:consent-updated'));
-      activateOptionalScripts(consent);
-      panel.hidden = true;
+      // Save the consent record before enabling event tracking. The visitor-events
+      // RLS policy checks the latest consent row for this visitor.
+      logConsent(consent, action).then(function () {
+        // Reload after a changed choice so previously loaded third-party code is not
+        // left running in the current document. On reload, only permitted tags load.
+        var changed = !before || before.analytics !== consent.analytics || before.marketing !== consent.marketing;
+        if (changed && before) {
+          window.location.reload();
+          return;
+        }
+        window.dispatchEvent(new Event('fjx:consent-updated'));
+        activateOptionalScripts(consent);
+        panel.hidden = true;
+      }).catch(function (error) {
+        console.error('[FJX cookie consent] Could not confirm consent before tracking:', error);
+        panel.hidden = true;
+      });
     }
 
     document.getElementById('fjx-cookie-accept').addEventListener('click', function () {
