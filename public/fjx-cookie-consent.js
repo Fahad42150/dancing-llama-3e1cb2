@@ -136,6 +136,7 @@
       if (!response.ok) throw new Error('Consent log returned HTTP ' + response.status);
     }).catch(function (error) {
       console.error('[FJX cookie consent] Could not save consent record:', error);
+      throw error;
     });
   }
 
