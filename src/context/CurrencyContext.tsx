@@ -29,23 +29,12 @@ type CurrencyContextValue = {
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = 'fjxstudio-display-currency';
 
-const COUNTRY_CURRENCY: Record<string, CurrencyCode> = {
-  US: 'USD', CA: 'CAD', PK: 'PKR', GB: 'GBP', AU: 'AUD', NZ: 'NZD',
-  IE: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR',
-  NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR',
-  GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
-  LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR',
-  BG: 'EUR', CZ: 'CZK', DK: 'DKK', HU: 'HUF', PL: 'PLN', RO: 'RON', SE: 'SEK',
-};
 
 type ExchangeRateResponse = {
   result?: string;
   rates?: Partial<Record<CurrencyCode, number>>;
 };
 
-type GeoResponse = {
-  country_code?: string;
-};
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<CurrencyCode>('USD');
@@ -79,23 +68,6 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     // lookups only when the browser is idle, keeping them off the critical path.
     const loadCurrencyData = () => {
       if (!active) return;
-
-      if (!validSavedCurrency) {
-        fetch('https://ipapi.co/json/')
-          .then((response) => {
-            if (!response.ok) throw new Error('Country lookup failed');
-            return response.json() as Promise<GeoResponse>;
-          })
-          .then((data) => {
-            if (!active || !data.country_code) return;
-            if (!window.localStorage.getItem(STORAGE_KEY)) {
-              setCurrencyState(COUNTRY_CURRENCY[data.country_code.toUpperCase()] ?? 'USD');
-            }
-          })
-          .catch(() => {
-            // Keep USD as the safe default if country detection is unavailable.
-          });
-      }
 
       fetch('https://open.er-api.com/v6/latest/USD')
         .then((response) => {
