@@ -207,7 +207,7 @@ const services = [
       ["Schedule, monitor and report", "Prepare approved content, maintain the calendar and summarize activity while escalating customer or reputation issues."]
     ],
     faqs: [
-      ["Which social platforms should a French business prioritize?", "It depends on the audience. IHK-ibi retail research highlights Google Business Profile, Instagram and Facebook as important channels, while LinkedIn, YouTube, TikTok and others may suit specific sectors."],
+      ["Which social platforms should a French business prioritize?", "It depends on the audience, sector and existing engagement. Instagram and Facebook may support consumer-facing brands, LinkedIn can suit B2B services, and TikTok, YouTube or Pinterest may fit specific products. Google Business Profile is relevant when local discovery matters."],
       ["Can you create French social media posts?", "We can format and schedule copy and creative assets supplied or approved by your team. Native French copywriting and proofreading should be assigned to a qualified French-language reviewer."],
       ["Do you run paid advertising campaigns?", "This page covers organic content operations and page administration. Paid media buying, budget decisions and campaign optimization require a separately agreed scope."]
     ]
