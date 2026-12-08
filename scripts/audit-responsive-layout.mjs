@@ -83,7 +83,8 @@ try {
           const screenshotDir = path.resolve("artifacts/screenshots");
           fs.mkdirSync(screenshotDir, { recursive: true });
           await page.screenshot({ path: path.join(screenshotDir, safeRoute + "-" + width + ".png"), fullPage: true });
-        }\n        results.push({ url, width, status: response?.status() ?? null, issues });
+        }
+        results.push({ url, width, status: response?.status() ?? null, issues });
       } catch (error) {
         results.push({ url, width, status: null, issues: [{ type: "navigation-or-render-error", message: String(error).slice(0, 500) }] });
       }
