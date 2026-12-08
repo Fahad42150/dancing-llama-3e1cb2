@@ -73,25 +73,27 @@ export default function InternationalExperience() {
   const [rates, setRates] = useState<Partial<Record<CurrencyCode, number>>>({ USD: 1 });
   const [rateDate, setRateDate] = useState('');
   const [inquiryStatus, setInquiryStatus] = useState('');
+  const [timeZone, setTimeZone] = useState('');
 
   useEffect(() => {
     let active = true;
-    const storedCountry = localStorage.getItem('fjx-country');
-    if (storedCountry && COUNTRIES.some((item) => item.code === storedCountry)) {
-      setCountry(storedCountry);
-    } else {
-      fetch('https://ipapi.co/json/')
-        .then((response) => response.ok ? response.json() : Promise.reject())
-        .then((data: { country_code?: string }) => {
-          if (!active || !data.country_code) return;
-          const match = COUNTRIES.find((item) => item.code === data.country_code);
-          if (match) {
-            setCountry(match.code);
-            setCurrency(match.currency);
-            localStorage.setItem('fjx-country', match.code);
-          }
-        }).catch(() => undefined);
-    }
+
+    const syncPreferences = (event?: Event) => {
+      const detail = (event as CustomEvent<{ country?: string; language?: string }> | undefined)?.detail;
+      const storedCountry = detail?.country ?? localStorage.getItem('fjx-country');
+      const storedLanguage = detail?.language ?? localStorage.getItem('fjx-language');
+
+      if (storedCountry && COUNTRIES.some((item) => item.code === storedCountry)) {
+        setCountry(storedCountry);
+      }
+      if (storedLanguage && LANGUAGE_OPTIONS.some((item) => item.code === storedLanguage)) {
+        setLanguage(storedLanguage);
+      }
+    };
+
+    syncPreferences();
+    window.addEventListener('fjx:international-preferences-changed', syncPreferences);
+
     fetch('https://open.er-api.com/v6/latest/USD')
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data: { result?: string; rates?: Partial<Record<CurrencyCode, number>>; time_last_update_utc?: string }) => {
@@ -99,13 +101,22 @@ export default function InternationalExperience() {
         setRates(data.rates);
         setRateDate(data.time_last_update_utc ?? '');
       }).catch(() => undefined);
+
     const savedLanguage = localStorage.getItem('fjx-language');
     const browserLanguage = navigator.languages?.find((candidate) => LANGUAGE_OPTIONS.some((item) => item.code.toLowerCase() === candidate.toLowerCase())) ?? navigator.language;
     const detectedLanguage = LANGUAGE_OPTIONS.find((item) => item.code.toLowerCase() === browserLanguage.toLowerCase())?.code;
     if (savedLanguage && LANGUAGE_OPTIONS.some((item) => item.code === savedLanguage)) setLanguage(savedLanguage);
     else if (detectedLanguage) setLanguage(detectedLanguage);
-    return () => { active = false; };
-  }, [setCurrency]);
+
+    return () => {
+      active = false;
+      window.removeEventListener('fjx:international-preferences-changed', syncPreferences);
+    };
+  }, []);
+
+  useEffect(() => {
+    setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Not available');
+  }, []);
 
   useEffect(() => {
     const selected = LANGUAGE_OPTIONS.find((item) => item.code === language);
@@ -205,7 +216,7 @@ export default function InternationalExperience() {
           <div>
             <h2 className="font-display text-2xl font-extrabold text-charcoal-900">International project inquiry</h2>
             <p className="mt-3 text-sm leading-6 text-charcoal-600">Tell us what you need and include your country and preferred contact details. Your email application will open with the inquiry prepared for sales@fjxstudio.com.</p>
-            <p className="mt-4 text-sm text-charcoal-600">Your local timezone: <strong>{Intl.DateTimeFormat().resolvedOptions().timeZone}</strong></p>
+            <p className="mt-4 text-sm text-charcoal-600">Your local timezone: <strong>{timeZone || 'Detecting…'}</strong></p>
             <p className="mt-1 text-xs text-charcoal-500">Displayed using your browser's timezone setting.</p>
           </div>
           <form onSubmit={submitInquiry} className="grid gap-3 sm:grid-cols-2">
