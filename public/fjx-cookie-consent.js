@@ -180,7 +180,7 @@
       bookNow.rel = 'noopener noreferrer';
       bookNow.textContent = 'Book Now';
       bookNow.setAttribute('aria-label', 'Book a consultation with FJX Studio');
-      bookNow.style.cssText = 'position:fixed;right:22px;bottom:22px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#9fe870;color:#1d2818;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease';
+      bookNow.style.cssText = 'position:fixed;left:22px;bottom:22px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#9fe870;color:#1d2818;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease';
       bookNow.addEventListener('mouseenter', function () { bookNow.style.transform = 'translateY(-2px)'; bookNow.style.boxShadow = '0 8px 22px rgba(0,0,0,.25)'; });
       bookNow.addEventListener('mouseleave', function () { bookNow.style.transform = 'none'; bookNow.style.boxShadow = '0 5px 18px rgba(0,0,0,.22)'; });
       document.body.appendChild(bookNow);
