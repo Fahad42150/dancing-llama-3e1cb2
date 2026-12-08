@@ -34,11 +34,15 @@ async function ensureConsentScript(file) {
     block.toLowerCase().includes('googletagmanager.com') ? '' : block,
   );
 
-  if (!/src=["']\/fjx-cookie-consent\.js["']/i.test(html)) {
-    const tag = '    <script defer src="/fjx-cookie-consent.js"></script>\n';
-    if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, tag + '</head>');
+  const trackingTag = '    <script defer src="/fjx-visitor-tracking.js"></script>\n';
+  if (!/src=["']\/fjx-cookie-consent\.js["']/i.test(html) || !/src=["']\/fjx-visitor-tracking\.js["']/i.test(html)) {
+    const tags = [
+      !/src=["']\/fjx-cookie-consent\.js["']/i.test(html) ? '    <script defer src="/fjx-cookie-consent.js"></script>\n' : '',
+      !/src=["']\/fjx-visitor-tracking\.js["']/i.test(html) ? trackingTag : ''
+    ].join('');
+    if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, tags + '</head>');
     else if (/<body\b[^>]*>/i.test(html)) {
-      html = html.replace(/<body\b[^>]*>/i, (match) => match + '\n' + tag);
+      html = html.replace(/<body\b[^>]*>/i, (match) => match + '\n' + tags);
     }
   }
 
