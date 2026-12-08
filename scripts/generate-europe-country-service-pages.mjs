@@ -465,7 +465,7 @@ let directory = fs.readFileSync(SERVICES, "utf8");
 const sectionId = "fjx-europe-germany-service-cards";
 const directorySection = '<section id="' + sectionId + '" class="section band"><div class="wrap"><p class="eyebrow">European service pages</p><h2>Remote Services for Businesses in Germany</h2><p class="lead">Explore individual FJX Studio service pages for German-market e-commerce operations, bookkeeping administration, social media and virtual assistant support.</p><div class="grid">' + linkCards + '</div></div></section>';
 if (directory.includes('id="' + sectionId + '"')) {
-  directory = directory.replace(new RegExp('<section id="' + sectionId + '"[\\\\s\\\\S]*?<\\\\/section>', "i"), directorySection);
+  directory = directory.replace(new RegExp('<section id="' + sectionId + '"[\\s\\S]*?<\\/section>', "i"), directorySection);
 } else {
   directory = directory.replace(/<\/main>/i, directorySection + "\n</main>");
 }
