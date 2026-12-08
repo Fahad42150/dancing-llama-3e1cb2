@@ -33,6 +33,24 @@
     ".fjx-shared-project-link{display:inline-flex;align-self:flex-start;margin-top:15px;padding:10px 14px;border-radius:9px;background:#202326;color:#fff;text-decoration:none;font-size:13px;font-weight:750}",
     ".fjx-shared-project-link:hover{background:#9fe870;color:#17210f}",
     ".fjx-shared-portfolio-more a{display:inline-flex;padding:13px 22px;border-radius:10px;background:#9fe870;color:#17210f;text-decoration:none;font-size:14px;font-weight:850}",
+    ".fjx-shared-pricing{background:#f2fbe9;color:#202326;padding:clamp(56px,7vw,88px) 0;font-family:Inter,Arial,sans-serif}",
+    ".fjx-shared-pricing-grid{width:min(1120px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1.35fr .8fr;gap:40px;align-items:center}",
+    ".fjx-shared-pricing-kicker{display:inline-flex;margin:0 0 16px;padding:9px 16px;border-radius:999px;background:#fff;color:#527d25;font-size:14px;font-weight:700}",
+    ".fjx-shared-pricing-title{margin:0;color:#202326;font-size:clamp(30px,4vw,42px);font-weight:850;line-height:1.15;letter-spacing:-.03em}",
+    ".fjx-shared-pricing-intro{max-width:650px;margin:16px 0 0;color:#626b70;font-size:17px;line-height:1.7}",
+    ".fjx-shared-pricing-card{padding:32px;border:1px solid #cfe8b8;border-radius:24px;background:#fff;box-shadow:0 8px 26px rgba(32,35,38,.06)}",
+    ".fjx-shared-pricing-label{margin:0;color:#626b70;font-size:14px;font-weight:700}",
+    ".fjx-shared-pricing-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:8px 0 0;color:#202326}",
+    ".fjx-shared-pricing-rate strong{font-size:clamp(42px,5vw,56px);font-weight:850;letter-spacing:-.04em;line-height:1.1}",
+    ".fjx-shared-pricing-rate span{color:#626b70;font-size:14px;font-weight:700}",
+    ".fjx-shared-pricing-note{margin:14px 0 0;color:#626b70;font-size:13px;line-height:1.65}",
+    ".fjx-shared-pricing-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}",
+    ".fjx-shared-pricing-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:750}",
+    ".fjx-shared-pricing-primary{background:#9fe870;color:#17210f}",
+    ".fjx-shared-pricing-primary:hover{background:#8bd65e}",
+    ".fjx-shared-pricing-secondary{border:1px solid #cbd2c7;background:#fff;color:#303833}",
+    ".fjx-shared-pricing-secondary:hover{border-color:#82bd50;background:#f6fbed}",
+    "@media(max-width:760px){.fjx-shared-pricing-grid{width:calc(100% - 30px);grid-template-columns:minmax(0,1fr);gap:26px}.fjx-shared-pricing-card{padding:25px}.fjx-shared-pricing-intro{font-size:16px}}",
     "@media(max-width:900px){.fjx-shared-review-item,.fjx-shared-project-item{flex-basis:calc(50% - 12px)}}",
     "@media(max-width:600px){.fjx-shared-inner{width:calc(100% - 30px)}.fjx-shared-section{padding:42px 0}.fjx-shared-track{gap:16px}.fjx-shared-review-item,.fjx-shared-project-item{flex-basis:100%}.fjx-shared-review-card{min-height:220px}.fjx-shared-project-image{height:220px}}",
     "@media(prefers-reduced-motion:reduce){.fjx-shared-track{scroll-behavior:auto}}"
@@ -106,10 +124,33 @@
           }).join("") + '</div><div class="fjx-shared-portfolio-more"><a href="/portfolio/">View More Projects</a></div></div>';
       }
 
+      // Replace legacy per-page pricing blocks with one shared homepage-style section.
+      var pagePath = window.location.pathname.replace(/\\/+$/, "") || "/";
+      if (pagePath !== "/packages") {
+        document.querySelectorAll("section#pricing,section.fjx-price-section,section:has(.fjx-price-wrap),section:has([data-fjx-pricing-section])").forEach(function (node) { node.remove(); });
+        document.querySelectorAll("section,div").forEach(function (node) {
+          if (node.closest("footer") || node.id === "fjx-global-pricing" || node.querySelector("section,div")) return;
+          var text = (node.textContent || "").toLowerCase();
+          if (text.includes("starting at") && (text.includes("$30") || text.includes("30.00")) && (text.includes("per hour") || text.includes("/ hour") || text.includes("/hour"))) {
+            var parentSection = node.closest("section");
+            if (parentSection) parentSection.remove();
+          }
+        });
+        var pricingSection = document.createElement("section");
+        pricingSection.id = "fjx-global-pricing";
+        pricingSection.className = "fjx-shared-pricing";
+        pricingSection.setAttribute("aria-label", "FJX Studio hourly pricing");
+        pricingSection.setAttribute("data-fjx-pricing-section", "true");
+        pricingSection.innerHTML =
+          '<div class="fjx-shared-pricing-grid"><div><p class="fjx-shared-pricing-kicker">Straightforward hourly support</p><h2 class="fjx-shared-pricing-title">Clear Pricing for Reliable Store Support</h2><p class="fjx-shared-pricing-intro">Get flexible eCommerce and virtual assistant support with a clear hourly starting rate. We confirm the project scope, workload and required access before work begins.</p></div>' +
+          '<div class="fjx-shared-pricing-card"><p class="fjx-shared-pricing-label">Starting at</p><div class="fjx-shared-pricing-rate"><strong>$30.00</strong><span>/ hour</span></div><p class="fjx-shared-pricing-note">Approximate local-currency equivalent. Base rate: US$30/hour. Final proposals and invoices are quoted in USD.</p><div class="fjx-shared-pricing-actions"><a class="fjx-shared-pricing-primary" href="/#contact">Discuss Your Requirements</a><a class="fjx-shared-pricing-secondary" href="/packages/">View Pricing Packages</a></div></div></div>';
+      }
+
       var footer = document.querySelector("footer");
       if (footer && footer.parentNode) {
         footer.parentNode.insertBefore(reviewSection, footer);
         if (portfolioSection) footer.parentNode.insertBefore(portfolioSection, footer);
+        if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
       } else {
         document.body.appendChild(reviewSection);
         if (portfolioSection) document.body.appendChild(portfolioSection);
