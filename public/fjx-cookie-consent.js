@@ -25,13 +25,17 @@
 
   function normalizeConsent(value) {
     if (!value || value.policyVersion !== POLICY_VERSION ||
-        typeof value.analytics !== 'boolean' || typeof value.marketing !== 'boolean') return null;
+        typeof value.analytics !== 'boolean' || typeof value.marketing !== 'boolean' ||
+        typeof value.updatedAt !== 'string') return null;
+    var updatedAt = Date.parse(value.updatedAt);
+    if (!Number.isFinite(updatedAt) || updatedAt > Date.now() + 300000 ||
+        Date.now() - updatedAt > CONSENT_MAX_AGE * 1000) return null;
     return {
       necessary: true,
       analytics: value.analytics,
       marketing: value.marketing,
       policyVersion: POLICY_VERSION,
-      updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : null
+      updatedAt: value.updatedAt
     };
   }
 
