@@ -1,7 +1,7 @@
 import { Facebook, Instagram, ArrowUp } from 'lucide-react';
 
 const socialLinks = [
-  { icon: Facebook, href: 'https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer', label: 'Facebook' },
+  { icon: Facebook, href: 'https://www.facebook.com/freelancerecomwebonlinestoremangerVA', label: 'Facebook' },
   { icon: Instagram, href: 'https://www.instagram.com/inksoftonlinestorefreelancer/', label: 'Instagram' },
 ];
 
