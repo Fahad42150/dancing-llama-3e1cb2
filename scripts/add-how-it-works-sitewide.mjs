@@ -50,22 +50,22 @@ function collectHtml(directory, files = []) {
 }
 
 function insertBeforeFooter(html, block) {
-  const footer = /<footer\\b/i.exec(html);
-  if (footer) return html.slice(0, footer.index) + block + "\\n" + html.slice(footer.index);
+  const footer = /<footer\b/i.exec(html);
+  if (footer) return html.slice(0, footer.index) + block + "\n" + html.slice(footer.index);
   const mainClose = html.toLowerCase().lastIndexOf("</main>");
-  if (mainClose >= 0) return html.slice(0, mainClose) + block + "\\n" + html.slice(mainClose);
-  return html.replace(/<\\/body\\s*>/i, block + "\\n</body>");
+  if (mainClose >= 0) return html.slice(0, mainClose) + block + "\n" + html.slice(mainClose);
+  return html.replace(/<\/body\s*>/i, block + "\\n</body>");
 }
 
 let updated = 0;
 for (const file of collectHtml(path.resolve("public"))) {
   let html = fs.readFileSync(file, "utf8");
-  if (!/<\\/body\\s*>/i.test(html)) continue;
+  if (!/<\/body\s*>/i.test(html)) continue;
   const start = html.indexOf('<section id="fjx-how-it-works"');
   if (start >= 0) {
-    const end = html.indexOf("</style>", start);
     const sectionEnd = html.indexOf("</section>", start);
-    const blockEnd = end >= 0 && (sectionEnd < 0 || end < sectionEnd) ? end + "</style>".length : sectionEnd + "</section>".length;
+    const styleEnd = html.indexOf("</style>", sectionEnd);
+    const blockEnd = styleEnd >= 0 ? styleEnd + "</style>".length : sectionEnd + "</section>".length;
     if (blockEnd > start) html = html.slice(0, start) + html.slice(blockEnd);
   }
   html = insertBeforeFooter(html, section);
