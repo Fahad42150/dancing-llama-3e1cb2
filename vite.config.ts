@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,13 +18,21 @@ const reviewPageInputs = existsSync(reviewPagesDirectory)
     )
   : {};
 
-
 function sitewideSectionsInjector() {
   return {
     name: 'fjx-sitewide-sections-injector',
     closeBundle() {
       const outputDirectory = path.resolve(process.cwd(), 'dist');
       if (!existsSync(outputDirectory)) return;
+
+      // Give the shared script a content-derived URL so browsers and edge caches
+      // cannot keep serving an older version after its contents change.
+      const sectionsScriptPath = path.resolve(process.cwd(), 'public', 'fjx-sitewide-sections.js');
+      const sectionsScriptVersion = existsSync(sectionsScriptPath)
+        ? createHash('sha256').update(readFileSync(sectionsScriptPath)).digest('hex').slice(0, 12)
+        : 'unversioned';
+      const sectionsScriptTag = `  <script defer src="/fjx-sitewide-sections.js?v=${sectionsScriptVersion}"></script>\n`;
+      const sectionsScriptPattern = /<script\b[^>]*src=["'][^"']*\/fjx-sitewide-sections\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>\s*/i;
 
       function injectIntoHtml(directory) {
         for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -58,10 +67,12 @@ function sitewideSectionsInjector() {
             else html = styleTag + html;
           }
 
-          if (!html.includes('/fjx-sitewide-sections.js')) {
-            const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\n';
-            if (html.includes('</body>')) html = html.replace('</body>', scriptTag + '</body>');
-            else html += '\n' + scriptTag;
+          // Replace any existing unversioned/old-version reference, or add the script.
+          if (sectionsScriptPattern.test(html)) {
+            html = html.replace(sectionsScriptPattern, sectionsScriptTag);
+          } else if (!html.includes('/fjx-sitewide-sections.js')) {
+            if (html.includes('</body>')) html = html.replace('</body>', sectionsScriptTag + '</body>');
+            else html += '\n' + sectionsScriptTag;
           }
 
           writeFileSync(filePath, html, 'utf8');
