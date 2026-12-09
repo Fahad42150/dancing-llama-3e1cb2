@@ -78,6 +78,9 @@ function localizePage(source, country, serviceSlug) {
   let html = source;
 
   const replacements = [
+    ["English businesses", "businesses in " + country.name],
+    ["English online shops", "online shops in " + country.name],
+    ["English market", country.name + " market"],
     ["German online retailers", "online retailers in " + country.name],
     ["German businesses", "businesses in " + country.name],
     ["German-market", country.name + " market"],
@@ -121,11 +124,15 @@ function localizePage(source, country, serviceSlug) {
     '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
 
   const terms = country.terms.map(term => esc(term + " " + country.name)).join(" · ");
-  const localSection = '<section class="section band" aria-label="Local search and platform context"><div class="wrap">' +
-    '<h2>' + esc(service) + ' in ' + esc(country.name) + ': Local Platforms and Search Terms</h2>' +
-    '<p class="muted">Relevant local platforms and workflows may include ' + esc(localPlatforms) + '. Support is limited to the tools, account access and features available to your business.</p>' +
-    '<p class="muted">Local search language and related phrases: ' + terms + '.</p>' +
-    '<p class="muted">Country-specific workflow context: ' + esc(country.context) + '. We provide remote administrative support; your business and qualified local advisers retain responsibility for legal, tax, payment, regulatory and commercial decisions.</p>' +
+  const platformCards = localPlatforms.split(",").map(name => name.trim()).filter(Boolean);
+  const platformSection = '<section class="section band"><div class="wrap"><h2>Platforms and Tools for Businesses in ' + esc(country.name) + '</h2>' +
+    '<p class="muted">We can work within the store and marketplace accounts your business already uses. The agreed task list depends on your subscription, account permissions and available platform features.</p>' +
+    '<div class="grid">' + platformCards.map(name => '<article class="item"><h3>' + esc(name) + '</h3><p class="muted">Administrative support for approved product, catalog, order or storefront tasks in your existing ' + esc(name) + ' account.</p></article>').join("") + '</div></div></section>';
+  html = html.replace(/<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to German Businesses<\/h2>[\s\S]*?<\/section>/i, platformSection);
+  const localSection = '<section class="section band" aria-label="Local operating context"><div class="wrap">' +
+    '<h2>Local e-commerce workflows in ' + esc(country.name) + '</h2>' +
+    '<p class="muted">' + esc(country.context) + '</p>' +
+    '<p class="muted">FJX Studio provides remote administrative support. We work from information and instructions supplied by your team; legal, tax, payment, regulatory and commercial decisions remain with your business and its qualified advisers.</p>' +
     '</div></section>';
   html = html.replace(/<\/main>/i, localSection + "</main>");
   html = html.replace(/href="\/europe\/germany\//g, 'href="/europe/' + country.slug + '/');
