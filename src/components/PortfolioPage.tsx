@@ -26,7 +26,7 @@ export default function PortfolioPage() {
           </p>
         </header>
 
-        <section aria-label="All portfolio projects" className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <section id="portfolio" aria-label="All portfolio projects" className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {stores.map((store, index) => (
             <div key={store.id} className="min-w-0">
               <StoreCard store={store} index={index} />

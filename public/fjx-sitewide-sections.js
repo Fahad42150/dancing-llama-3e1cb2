@@ -33,6 +33,19 @@
     ".fjx-shared-project-link{display:inline-flex;align-self:flex-start;margin-top:15px;padding:10px 14px;border-radius:9px;background:#202326;color:#fff;text-decoration:none;font-size:13px;font-weight:750}",
     ".fjx-shared-project-link:hover{background:#9fe870;color:#17210f}",
     ".fjx-shared-portfolio-more a{display:inline-flex;padding:13px 22px;border-radius:10px;background:#9fe870;color:#17210f;text-decoration:none;font-size:14px;font-weight:850}",
+    ".fjx-shared-how{background:#f4fcef;color:#171717;padding:clamp(46px,6vw,76px) 0;font-family:Inter,Arial,sans-serif}",
+    ".fjx-shared-how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}",
+    ".fjx-shared-how-card{padding:22px;border:1px solid #e1ead9;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(23,23,23,.035)}",
+    ".fjx-shared-how-number{display:grid;width:42px;height:42px;place-items:center;margin-bottom:16px;border-radius:12px;background:#b7e43b;color:#17210f;font-size:14px;font-weight:850}",
+    ".fjx-shared-how-card h3{margin:0 0 8px;color:#171717;font-size:18px;font-weight:800}",
+    ".fjx-shared-how-card p{margin:0;color:#596158;font-size:14px;line-height:1.7}",
+    ".fjx-shared-how-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:24px;border-radius:16px;background:#202326;color:#fff}",
+    ".fjx-shared-how-cta h3{margin:0 0 6px;color:#fff;font-size:19px;font-weight:800}.fjx-shared-how-cta p{margin:0;color:#e1e5dc;font-size:14px;line-height:1.6}",
+    ".fjx-shared-how-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
+    ".fjx-shared-how-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:11px;background:#b7e43b;color:#17210f!important;font-size:14px;font-weight:800;text-decoration:none}",
+    ".fjx-shared-how-actions a:last-child{background:transparent;color:#fff!important;text-decoration:underline;text-underline-offset:4px}",
+    "@media(max-width:900px){.fjx-shared-how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+    "@media(max-width:600px){.fjx-shared-how-grid{grid-template-columns:1fr}.fjx-shared-how-card{padding:19px}.fjx-shared-how-cta{align-items:flex-start;flex-direction:column;padding:20px}.fjx-shared-how-actions{align-items:flex-start;flex-direction:column;gap:13px}}",
     ".fjx-shared-pricing{background:#f2fbe9;color:#202326;padding:clamp(56px,7vw,88px) 0;font-family:Inter,Arial,sans-serif}",
     ".fjx-shared-pricing-grid{width:min(1120px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1.35fr .8fr;gap:40px;align-items:center}",
     ".fjx-shared-pricing-kicker{display:inline-flex;margin:0 0 16px;padding:9px 16px;border-radius:999px;background:#fff;color:#527d25;font-size:14px;font-weight:700}",
@@ -85,12 +98,13 @@
     .then(function (data) {
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       var isPortfolioPage = pagePath === "/portfolio";
+      var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
       document.querySelectorAll("section.fjx-reviews-section,section:has(.fjx-review-grid),#fjx-global-reviews").forEach(function (node) { node.remove(); });
       document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio:has(.fjx-global-project-grid)").forEach(function (node) { node.remove(); });
 
       var reviews = Array.isArray(data.reviews) ? data.reviews : [];
       var reviewSection = document.createElement("section");
-      reviewSection.id = "fjx-global-reviews";
+      reviewSection.id = "testimonials";
       reviewSection.className = "fjx-shared-section";
       reviewSection.style.background = "#202326";
       reviewSection.style.color = "#fff";
@@ -124,6 +138,19 @@
           }).join("") + '</div><div class="fjx-shared-portfolio-more"><a href="/portfolio/">View More Projects</a></div></div>';
       }
 
+      var howSection = document.createElement("section");
+      howSection.id = "fjx-how-it-works";
+      howSection.className = "fjx-shared-section fjx-shared-how";
+      howSection.setAttribute("aria-label", "How FJX Studio works");
+      howSection.innerHTML =
+        '<div class="fjx-shared-inner"><p class="fjx-shared-kicker" style="color:#5c8e2b">A straightforward process</p><h2 class="fjx-shared-title">How It Works</h2><p class="fjx-shared-intro" style="color:#525a50;opacity:1">From the first conversation to dependable day-to-day support, we make getting started with FJX Studio clear and simple.</p>' +
+        '<div class="fjx-shared-how-grid">' +
+        '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">01</span><h3>Discover</h3><p>Tell us about your business, your goals and the support you need. We learn about your workflow, platforms and priorities.</p></article>' +
+        '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">02</span><h3>Plan</h3><p>We discuss the scope, agree on the tasks and outline a practical approach that fits your requirements.</p></article>' +
+        '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">03</span><h3>Get to Work</h3><p>Our team carries out the agreed eCommerce, online store or virtual assistant tasks with clear communication along the way.</p></article>' +
+        '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">04</span><h3>Review &amp; Support</h3><p>We review completed work with you, make agreed refinements and provide ongoing support according to your project arrangement.</p></article>' +
+        '</div><div class="fjx-shared-how-cta"><div><h3>Ready to talk about your project?</h3><p>Share what you need and we’ll help you plan the next step.</p></div><div class="fjx-shared-how-actions"><a href="/contact/">Get in Touch</a><a href="https://calendar.app.google/S23mhjJCcXo7M2HE7" target="_blank" rel="noopener noreferrer">Book a Consultation</a></div></div></div>';
+
       // Replace legacy per-page pricing blocks with one shared homepage-style section.
       var pagePath = window.location.pathname.replace(/\\/+$/, "") || "/";
       if (pagePath !== "/packages") {
@@ -137,7 +164,7 @@
           }
         });
         var pricingSection = document.createElement("section");
-        pricingSection.id = "fjx-global-pricing";
+        pricingSection.id = "pricing";
         pricingSection.className = "fjx-shared-pricing";
         pricingSection.setAttribute("aria-label", "FJX Studio hourly pricing");
         pricingSection.setAttribute("data-fjx-pricing-section", "true");
@@ -148,15 +175,33 @@
 
       var footer = document.querySelector("footer");
       if (footer && footer.parentNode) {
-        footer.parentNode.insertBefore(reviewSection, footer);
         if (portfolioSection) footer.parentNode.insertBefore(portfolioSection, footer);
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
+        footer.parentNode.insertBefore(howSection, footer);
+        if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
       } else {
-        document.body.appendChild(reviewSection);
+        if (!isReviewsPage) document.body.appendChild(reviewSection);
         if (portfolioSection) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
+        document.body.appendChild(howSection);
       }
       attachControls();
+      document.querySelectorAll('a[href="#portfolio"],a[href="#pricing"],a[href="#testimonials"],a[href="/portfolio/"],a[href="/reviews/"],a[href="/#pricing"],a[href="/#testimonials"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          var raw = link.getAttribute("href") || "";
+          var targetId = raw.indexOf("portfolio") >= 0 ? "portfolio" : (raw.indexOf("pricing") >= 0 ? "pricing" : "testimonials");
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          event.preventDefault();
+          history.replaceState(null, "", "#" + targetId);
+          target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        });
+      });
+      if (window.location.hash) {
+        var initialTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (initialTarget) initialTarget.scrollIntoView({ block: "start" });
+      }
+      window.dispatchEvent(new Event("fjx:sitewide-sections-ready"));
     })
     .catch(function (error) { console.error("[FJX sitewide sections]", error); });
 })();

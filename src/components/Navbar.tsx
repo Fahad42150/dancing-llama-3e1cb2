@@ -29,6 +29,7 @@ function NavbarContent() {
 
   const navigate = (href: string) => {
     setMobileOpen(false);
+    if (href === '/portfolio/' && window.location.pathname !== '/') href = '#portfolio';
     if (href === '/') {
       if (window.location.pathname === '/' && document.querySelector('#home')) {
         window.history.replaceState(null, '', '/');
@@ -56,15 +57,18 @@ function NavbarContent() {
       return;
     }
 
-    const fallback: Record<string, string> = {
-      '#about': '/about-us/#about',
-      '#portfolio': '/portfolio/#portfolio',
-      '#pricing': '/#pricing',
-      '#testimonials': '/reviews/#testimonials',
-      '#team': '/about-us/#team',
-      '#contact': '/#contact',
+    // Preserve the current route for section navigation. Sitewide sections on
+    // static pages are rendered asynchronously and resolve this hash afterward.
+    window.history.replaceState(null, '', href);
+    const retryScroll = () => {
+      const pendingTarget = document.querySelector(href);
+      if (pendingTarget) pendingTarget.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
     };
-    window.location.href = fallback[href] ?? '/';
+    retryScroll();
+    window.addEventListener('fjx:sitewide-sections-ready', retryScroll, { once: true });
   };
 
   return (
