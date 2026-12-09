@@ -66,6 +66,8 @@
     "@media(max-width:760px){.fjx-shared-pricing-grid{width:calc(100% - 30px);grid-template-columns:minmax(0,1fr);gap:26px}.fjx-shared-pricing-card{padding:25px}.fjx-shared-pricing-intro{font-size:16px}}",
     "@media(max-width:900px){.fjx-shared-review-item,.fjx-shared-project-item{flex-basis:calc(50% - 12px)}}",
     "@media(max-width:600px){.fjx-shared-inner{width:calc(100% - 30px)}.fjx-shared-section{padding:42px 0}.fjx-shared-track{gap:16px}.fjx-shared-review-item,.fjx-shared-project-item{flex-basis:100%}.fjx-shared-review-card{min-height:220px}.fjx-shared-project-image{height:220px}}",
+    "@media(max-width:900px){.fjx-shared-portfolio .fjx-shared-project-item{flex-basis:calc(50% - 16px)}}",
+    "@media(max-width:600px){.fjx-shared-portfolio .fjx-shared-project-item{flex-basis:100%}}",
     "@media(prefers-reduced-motion:reduce){.fjx-shared-track{scroll-behavior:auto}}"
   ].join("");
   document.head.appendChild(style);
@@ -107,7 +109,8 @@
         var track = document.querySelector('[data-fjx-shared-track="' + kind + '"]');
         if (!track) return;
         var card = track.querySelector(".fjx-shared-review-item,.fjx-shared-project-item");
-        track.scrollBy({ left: (Number(button.getAttribute("data-direction")) || 1) * (card ? card.getBoundingClientRect().width + 24 : track.clientWidth), behavior: "smooth" });
+        var trackGap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        track.scrollBy({ left: (Number(button.getAttribute("data-direction")) || 1) * (card ? card.getBoundingClientRect().width + trackGap : track.clientWidth), behavior: "smooth" });
       });
     });
   }
