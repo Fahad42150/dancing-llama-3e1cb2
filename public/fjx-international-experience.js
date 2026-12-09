@@ -67,15 +67,7 @@
       '<section id="privacy-controls" class="mx-auto max-w-7xl px-6 py-8"><div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-charcoal-100 p-5">' +
         '<div><h2 class="font-semibold text-charcoal-900">Privacy and cookie preferences</h2><p class="mt-1 text-sm text-charcoal-500">Review or change your optional cookie choices at any time.</p></div>' +
         '<button id="fjx-form-manage-cookies" type="button" class="rounded-lg border border-charcoal-300 px-4 py-2 text-sm font-semibold">Manage preferences</button></div></section>' +
-      '<div id="fjx-form-cookie-banner" role="dialog" aria-label="Cookie consent" aria-modal="false" class="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-charcoal-200 bg-white p-5 shadow-2xl" hidden>' +
-        '<h2 class="font-display text-lg font-bold text-charcoal-900">Your privacy choices</h2><p class="mt-2 text-sm leading-6 text-charcoal-600">We use necessary storage for site functionality. With your permission, analytics and marketing technologies may help us understand visits and support the website. You can accept, reject optional cookies, or customize your choices.</p>' +
-        '<div class="mt-4 flex flex-wrap gap-2"><button id="fjx-form-accept" class="rounded-lg bg-charcoal-900 px-4 py-2.5 text-sm font-semibold text-white">Accept all</button><button id="fjx-form-reject" class="rounded-lg border border-charcoal-300 px-4 py-2.5 text-sm font-semibold">Reject optional</button><button id="fjx-form-customize" class="rounded-lg border border-charcoal-300 px-4 py-2.5 text-sm font-semibold">Customize</button></div></div>' +
-      '<div id="fjx-form-cookie-modal" role="dialog" aria-label="Cookie preference settings" aria-modal="true" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/40 p-4" hidden><div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">' +
-        '<h2 class="font-display text-xl font-bold text-charcoal-900">Cookie preferences</h2><p class="mt-2 text-sm text-charcoal-600">Necessary storage is always enabled. Choose whether to allow optional categories.</p>' +
-        '<div class="mt-5 space-y-4"><div class="flex items-center justify-between"><div><p class="font-semibold text-charcoal-800">Necessary</p><p class="text-xs text-charcoal-500">Required for core site functions.</p></div><span class="text-sm font-semibold">Always on</span></div>' +
-        '<label class="flex items-center justify-between gap-4"><span><span class="block font-semibold text-charcoal-800">Analytics</span><span class="text-xs text-charcoal-500">Helps us understand site usage.</span></span><input id="fjx-form-analytics" type="checkbox"></label>' +
-        '<label class="flex items-center justify-between gap-4"><span><span class="block font-semibold text-charcoal-800">Marketing and chat</span><span class="text-xs text-charcoal-500">Enables optional marketing and chat services.</span></span><input id="fjx-form-marketing" type="checkbox"></label></div>' +
-        '<div class="mt-6 flex flex-wrap justify-end gap-2"><button id="fjx-form-cancel" class="rounded-lg border border-charcoal-300 px-4 py-2 text-sm">Cancel</button><button id="fjx-form-save" class="rounded-lg bg-charcoal-900 px-4 py-2 text-sm font-semibold text-white">Save preferences</button></div></div></div>';
+      '';
 
     var pricing = document.querySelector('#pricing');
     var footer = document.querySelector('footer');
@@ -140,18 +132,11 @@
       window.location.href='mailto:sales@fjxstudio.com?subject='+encodeURIComponent(subject||'Website project inquiry')+'&body='+body;
     });
 
-    function readConsent(){try{return JSON.parse(localStorage.getItem('fjx-cookie-consent')||'null');}catch(_){return null;}}
-    var banner=root.querySelector('#fjx-form-cookie-banner'),modal=root.querySelector('#fjx-form-cookie-modal');
-    var analytics=root.querySelector('#fjx-form-analytics'),marketing=root.querySelector('#fjx-form-marketing');
-    function saveConsent(value){localStorage.setItem('fjx-cookie-consent',JSON.stringify(value));banner.hidden=true;modal.hidden=true;window.dispatchEvent(new CustomEvent('fjx:consent-updated',{detail:value}));}
-    function openModal(){var saved=readConsent()||{analytics:false,marketing:false};analytics.checked=saved.analytics===true;marketing.checked=saved.marketing===true;modal.hidden=false;}
-    root.querySelector('#fjx-form-manage-cookies').addEventListener('click',openModal);
-    root.querySelector('#fjx-form-accept').addEventListener('click',function(){saveConsent({necessary:true,analytics:true,marketing:true});});
-    root.querySelector('#fjx-form-reject').addEventListener('click',function(){saveConsent({necessary:true,analytics:false,marketing:false});});
-    root.querySelector('#fjx-form-customize').addEventListener('click',function(){banner.hidden=true;openModal();});
-    root.querySelector('#fjx-form-cancel').addEventListener('click',function(){modal.hidden=true;});
-    root.querySelector('#fjx-form-save').addEventListener('click',function(){saveConsent({necessary:true,analytics:analytics.checked,marketing:marketing.checked});});
-    banner.hidden=!!readConsent();
+    // Delegate preference management to the single consent manager that logs choices to Supabase.
+    root.querySelector('#fjx-form-manage-cookies').addEventListener('click',function(){
+      var customize=document.getElementById('fjx-cookie-customize');
+      if(customize) customize.click();
+    });
     apply();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
