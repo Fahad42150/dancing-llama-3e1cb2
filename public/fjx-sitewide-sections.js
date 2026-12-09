@@ -69,6 +69,28 @@
     "@media(prefers-reduced-motion:reduce){.fjx-shared-track{scroll-behavior:auto}}"
   ].join("");
   document.head.appendChild(style);
+  var teamStyle = document.createElement("style");
+  teamStyle.id = "fjx-shared-team-style";
+  teamStyle.textContent = [
+    ".fjx-shared-team{background:rgba(242,251,233,.72);color:#202326;padding:clamp(64px,8vw,104px) 0;font-family:Inter,Arial,sans-serif}",
+    ".fjx-shared-team .fjx-shared-inner{width:min(1120px,calc(100% - 40px));margin:0 auto}",
+    ".fjx-shared-team-header{max-width:680px;margin:0 auto 48px;text-align:center}",
+    ".fjx-shared-team-kicker{display:inline-flex;align-items:center;margin:0 0 16px;padding:9px 16px;border-radius:999px;background:#fff;color:#527d25;font-size:14px;font-weight:700;box-shadow:0 2px 12px rgba(23,23,23,.05)}",
+    ".fjx-shared-team-title{margin:0;color:#202326;font-size:clamp(30px,4vw,42px);font-weight:850;line-height:1.15;letter-spacing:-.03em}",
+    ".fjx-shared-team-intro{margin:16px auto 0;color:#626b70;font-size:17px;line-height:1.7}",
+    ".fjx-shared-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(860px,100%);margin:0 auto}",
+    ".fjx-shared-team-card{overflow:hidden;padding:26px;border:1px solid #e4e9df;border-radius:24px;background:#fff;box-shadow:0 8px 28px rgba(23,23,23,.055);transition:transform .25s,box-shadow .25s}",
+    ".fjx-shared-team-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(23,23,23,.1)}",
+    ".fjx-shared-team-photo{display:flex;height:256px;align-items:center;justify-content:center;overflow:hidden;margin:0 0 24px;border-radius:18px;background:linear-gradient(135deg,#f8fbf5,#e3f2dc)}",
+    ".fjx-shared-team-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}",
+    ".fjx-shared-team-card:nth-child(2) .fjx-shared-team-photo img{object-fit:cover;object-position:center}",
+    ".fjx-shared-team-role{display:inline-flex;margin:0 0 12px;padding:7px 12px;border-radius:999px;background:#f4fcef;color:#527d25;font-size:12px;font-weight:750}",
+    ".fjx-shared-team-name{margin:0;color:#202326;font-size:25px;font-weight:800;line-height:1.25}",
+    ".fjx-shared-team-description{margin:12px 0 0;color:#626b70;font-size:14px;line-height:1.85}",
+    "@media(max-width:650px){.fjx-shared-team{padding:52px 0}.fjx-shared-team .fjx-shared-inner{width:calc(100% - 30px)}.fjx-shared-team-header{margin-bottom:30px}.fjx-shared-team-grid{grid-template-columns:1fr;gap:18px}.fjx-shared-team-card{padding:20px}.fjx-shared-team-photo{height:240px}.fjx-shared-team-intro{font-size:15px}}",
+    "@media(prefers-reduced-motion:reduce){.fjx-shared-team-card{transition:none}}"
+  ].join("");
+  document.head.appendChild(teamStyle);
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
@@ -173,6 +195,31 @@
           '<div class="fjx-shared-pricing-card"><p class="fjx-shared-pricing-label">Starting at</p><div class="fjx-shared-pricing-rate"><strong>$30.00</strong><span>/ hour</span></div><p class="fjx-shared-pricing-note">Approximate local-currency equivalent. Base rate: US$30/hour. Final proposals and invoices are quoted in USD.</p><div class="fjx-shared-pricing-actions"><a class="fjx-shared-pricing-primary" href="/#contact">Discuss Your Requirements</a><a class="fjx-shared-pricing-secondary" href="/packages/">View Pricing Packages</a></div></div></div>';
       }
 
+      var teamSection = null;
+      var teamExcludedPaths = ["/", "/reviews", "/portfolio", "/packages", "/privacy-policy", "/contact", "/about-us"];
+      var isServicePageForTeam = pagePath !== "/" && !teamExcludedPaths.some(function (excluded) {
+        return pagePath === excluded || pagePath.indexOf(excluded + "/") === 0;
+      }) && !/^\/(articles|blog)(\/|$)/.test(pagePath);
+      if (isServicePageForTeam) {
+        document.querySelectorAll("section#team,section[data-fjx-team-section]").forEach(function (node) { node.remove(); });
+        document.querySelectorAll("section").forEach(function (node) {
+          var heading = node.querySelector("h2");
+          var headingText = heading ? (heading.textContent || "").trim().toLowerCase() : "";
+          if (headingText === "our team" || headingText === "meet the people behind fjx") node.remove();
+        });
+        teamSection = document.createElement("section");
+        teamSection.id = "team";
+        teamSection.className = "fjx-shared-team";
+        teamSection.setAttribute("data-fjx-team-section", "true");
+        teamSection.setAttribute("aria-label", "Meet the FJX Studio team");
+        teamSection.innerHTML =
+          '<div class="fjx-shared-inner"><div class="fjx-shared-team-header"><p class="fjx-shared-team-kicker">Meet the People Behind FJX</p><h2 class="fjx-shared-team-title">Our Team</h2><p class="fjx-shared-team-intro">A dedicated team focused on practical eCommerce support, clear communication and lasting client relationships.</p></div>' +
+          '<div class="fjx-shared-team-grid">' +
+          '<article class="fjx-shared-team-card"><div class="fjx-shared-team-photo"><img src="/fahad-team-portrait.webp" alt="Fahad, Owner at FJX Studio" loading="lazy" decoding="async"></div><span class="fjx-shared-team-role">Owner</span><h3 class="fjx-shared-team-name">Fahad</h3><p class="fjx-shared-team-description">Fahad leads FJX Studio, guiding its day-to-day direction and commitment to dependable eCommerce store support. He works to build practical solutions, strong client relationships and a consistently high standard of service.</p></article>' +
+          '<article class="fjx-shared-team-card"><div class="fjx-shared-team-photo"><img src="/jill-miles-portrait.webp" alt="Jill Miles, USA Consultant at FJX Studio" loading="lazy" decoding="async"></div><span class="fjx-shared-team-role">USA Consultant</span><h3 class="fjx-shared-team-name">Jill Miles</h3><p class="fjx-shared-team-description">Jill Miles supports FJX Studio as a USA-based consultant, bringing local market perspective and professional guidance to client communication and project coordination.</p></article>' +
+          '</div></div>';
+      }
+
       var hasExistingHowItWorks = Array.prototype.some.call(document.querySelectorAll("h1,h2,h3"), function (heading) {
         return (heading.textContent || "").trim().toLowerCase() === "how it works";
       });
@@ -182,8 +229,10 @@
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
         if (!hasExistingHowItWorks) footer.parentNode.insertBefore(howSection, footer);
         if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
+        if (teamSection) footer.parentNode.insertBefore(teamSection, footer);
       } else {
         if (!isReviewsPage) document.body.appendChild(reviewSection);
+        if (teamSection) document.body.appendChild(teamSection);
         if (portfolioSection && !document.getElementById("fjx-homepage-portfolio")) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
         if (!hasExistingHowItWorks) document.body.appendChild(howSection);
