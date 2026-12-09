@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import config from "./europe-localization-config.json" with { type: "json" };
+const config = JSON.parse(fs.readFileSync(new URL("./europe-localization-config.json", import.meta.url), "utf8"));
 
 const ROOT = path.resolve("public");
 const SITEMAP = path.join(ROOT, "sitemap.xml");
