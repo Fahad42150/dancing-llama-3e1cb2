@@ -40,9 +40,9 @@ function sitewideSectionsInjector() {
 
           let html = readFileSync(filePath, 'utf8');
           if (html.includes('/fjx-sitewide-sections.js')) continue;
-          const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\\n';
+          const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\n';
           if (html.includes('</body>')) html = html.replace('</body>', scriptTag + '</body>');
-          else html += '\\n' + scriptTag;
+          else html += '\n' + scriptTag;
           writeFileSync(filePath, html, 'utf8');
         }
       }
