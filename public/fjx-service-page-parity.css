@@ -1,0 +1,143 @@
+/* Homepage-aligned header and palette for static service-detail pages.
+   Deliberately scoped to pages with the legacy service header; homepage is excluded. */
+body:has(header.top) {
+  --ink: #171717;
+  --muted: #525252;
+  --lime: #b7e43b;
+  --brand-lime: #b7e43b;
+  --pale: #f4fcef;
+  --line: #e8e8e8;
+  color: var(--ink);
+  background: #fff;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body:has(header.top) :where(h1,h2,h3,h4,h5,h6) {
+  color: #171717;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+
+body:has(header.top) header.top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 0 clamp(24px, calc((100vw - 1280px) / 2), 64px);
+  border-bottom: 1px solid #e8e8e8;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 1px 8px rgba(23,23,23,.035);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(header.top) header.top > .wrap {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-height: 76px;
+  margin: 0;
+}
+
+body:has(header.top) header.top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #171717;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+
+body:has(header.top) header.top .brand span {
+  color: #171717 !important;
+}
+
+body:has(header.top) header.top .brand-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 12px;
+  background: #b7e43b;
+}
+
+body:has(header.top) header.top #fjx-book-now-nav {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  z-index: auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 17px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #b7e43b !important;
+  color: #17210f !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(183,228,59,.2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body:has(header.top) header.top #fjx-book-now-nav:hover {
+  background: #a9d632 !important;
+  color: #17210f !important;
+}
+
+body:has(header.top) :where(.cta,button,.button,.btn,input[type="submit"],input[type="button"],a[role="button"]) {
+  border-radius: 12px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body:has(header.top) :where(.cta,.button,.btn,input[type="submit"],input[type="button"],a[role="button"]) {
+  border-color: transparent !important;
+  background-color: #b7e43b !important;
+  color: #17210f !important;
+}
+
+body:has(header.top) :where(.cta:hover,.button:hover,.btn:hover,input[type="submit"]:hover,input[type="button"]:hover,a[role="button"]:hover) {
+  background-color: #a9d632 !important;
+  color: #17210f !important;
+}
+
+body:has(header.top) .band {
+  background-color: #f4fcef;
+}
+
+body:has(header.top) :where(.item,.card,.hero-image) {
+  border-color: #e8e8e8;
+}
+
+@media (max-width: 640px) {
+  body:has(header.top) header.top {
+    min-height: 68px;
+    padding: 0 20px;
+  }
+  body:has(header.top) header.top > .wrap {
+    min-height: 68px;
+  }
+  body:has(header.top) header.top .brand {
+    font-size: 20px;
+  }
+  body:has(header.top) header.top .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  body:has(header.top) header.top #fjx-book-now-nav {
+    min-height: 40px;
+    padding: 9px 13px !important;
+    font-size: 13px !important;
+  }
+}

@@ -35,14 +35,26 @@ function sitewideSectionsInjector() {
           if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
 
           const relativePath = path.relative(outputDirectory, filePath).split(path.sep).join('/');
-          // Homepage and dedicated portfolio gallery already render their own portfolio.
+          // Never alter the homepage. It renders its own header, theme, and portfolio.
           if (relativePath === 'index.html') continue;
 
           let html = readFileSync(filePath, 'utf8');
-          if (html.includes('/fjx-sitewide-sections.js')) continue;
-          const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\n';
-          if (html.includes('</body>')) html = html.replace('</body>', scriptTag + '</body>');
-          else html += '\n' + scriptTag;
+          const isStaticServicePage = /<header\b[^>]*class=["'][^"']*\btop\b[^"']*["']/i.test(html);
+
+          // The static service templates use their own header markup. Load the
+          // parity layer only on those pages so unrelated static pages are untouched.
+          if (isStaticServicePage && !html.includes('/fjx-service-page-parity.css')) {
+            const styleTag = '  <link rel="stylesheet" href="/fjx-service-page-parity.css" />\n';
+            if (html.includes('</head>')) html = html.replace('</head>', styleTag + '</head>');
+            else html = styleTag + html;
+          }
+
+          if (!html.includes('/fjx-sitewide-sections.js')) {
+            const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\n';
+            if (html.includes('</body>')) html = html.replace('</body>', scriptTag + '</body>');
+            else html += '\n' + scriptTag;
+          }
+
           writeFileSync(filePath, html, 'utf8');
         }
       }
