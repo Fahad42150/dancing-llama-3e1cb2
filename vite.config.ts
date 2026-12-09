@@ -39,13 +39,13 @@ function sitewideSectionsInjector() {
           if (relativePath === 'index.html') continue;
 
           let html = readFileSync(filePath, 'utf8');
-          const hasPageHeader = /<header\\b/i.test(html);
-          const isStaticServicePage = /<header\\b[^>]*class=["'][^"']*\\btop\\b[^"']*["']/i.test(html);
+          const hasPageHeader = /<header\b/i.test(html);
+          const isStaticServicePage = /<header\b[^>]*class=["'][^"']*\btop\b[^"']*["']/i.test(html);
 
           // Reset unintended top whitespace on every static page with a site header.
           // The React homepage is explicitly excluded above and remains unchanged.
           if (hasPageHeader && !html.includes('/fjx-header-spacing.css')) {
-            const spacingTag = '  <link rel="stylesheet" href="/fjx-header-spacing.css" />\\n';
+            const spacingTag = '  <link rel="stylesheet" href="/fjx-header-spacing.css" />\n';
             if (html.includes('</head>')) html = html.replace('</head>', spacingTag + '</head>');
             else html = spacingTag + html;
           }
@@ -53,7 +53,7 @@ function sitewideSectionsInjector() {
           // The static service templates use their own header markup. Load the
           // parity layer only on those pages so unrelated static pages are untouched.
           if (isStaticServicePage && !html.includes('/fjx-service-page-parity.css')) {
-            const styleTag = '  <link rel="stylesheet" href="/fjx-service-page-parity.css" />\\n';
+            const styleTag = '  <link rel="stylesheet" href="/fjx-service-page-parity.css" />\n';
             if (html.includes('</head>')) html = html.replace('</head>', styleTag + '</head>');
             else html = styleTag + html;
           }
