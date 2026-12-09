@@ -174,7 +174,7 @@
         '</div><div class="fjx-shared-how-cta"><div><h3>Ready to talk about your project?</h3><p>Share what you need and we’ll help you plan the next step.</p></div><div class="fjx-shared-how-actions"><a href="/contact/">Get in Touch</a><a href="https://calendar.app.google/S23mhjJCcXo7M2HE7" target="_blank" rel="noopener noreferrer">Book a Consultation</a></div></div></div>';
 
       // Replace legacy per-page pricing blocks with one shared homepage-style section.
-      var pagePath = window.location.pathname.replace(/\\/+$/, "") || "/";
+      var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       if (pagePath !== "/packages") {
         document.querySelectorAll("section").forEach(function (node) { if (node.id === "pricing" || node.classList.contains("fjx-price-section") || node.querySelector(".fjx-price-wrap,[data-fjx-pricing-section]")) node.remove(); });
         document.querySelectorAll("section,div").forEach(function (node) {
