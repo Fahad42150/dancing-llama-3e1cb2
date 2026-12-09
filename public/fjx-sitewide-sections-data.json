@@ -1,0 +1,82 @@
+{
+  "projects": [
+    {
+      "name": "WU Softball",
+      "category": "Sports Team Store",
+      "description": "A team merchandise storefront organized for supporters, players and families.",
+      "image": "/portfolio/wu-softball.webp",
+      "imageAlt": "WU Softball InkSoft online store",
+      "liveUrl": "https://stores.inksoft.com/wusoftball/shop/home"
+    },
+    {
+      "name": "DBG Basketball",
+      "category": "Sports Team Store",
+      "description": "A basketball merchandise store with a clear product range and team-focused shopping experience.",
+      "image": "/portfolio/dbg-basketball.webp",
+      "imageAlt": "DBG Basketball online store",
+      "liveUrl": "https://shop.arelistores.com/dbg_basketball/shop/home"
+    },
+    {
+      "name": "Trucker Though",
+      "category": "Print-on-Demand Store",
+      "description": "An apparel storefront supported by organized product listings and a customer-ready catalog.",
+      "image": "/portfolio/truck.webp",
+      "imageAlt": "Trucker Though apparel storefront",
+      "liveUrl": "https://stores.inksoft.com/truck/shop/"
+    },
+    {
+      "name": "Taylor Made Farm",
+      "category": "Corporate Store",
+      "description": "A branded company merchandise store with apparel products presented in a consistent storefront.",
+      "image": "/portfolio/taylormadefarm.webp",
+      "imageAlt": "Taylor Made Farm merchandise store",
+      "liveUrl": "https://stores.inksoft.com/taylormadefarm/shop/home"
+    },
+    {
+      "name": "Beth Center Ski Club",
+      "category": "Club Store",
+      "description": "A club merchandise storefront supporting apparel selection and seasonal ordering.",
+      "image": "/portfolio/bethcentercheer.webp",
+      "imageAlt": "Beth Center Ski Club store",
+      "liveUrl": "https://stores.inksoft.com/bethcentercheer/shop/home"
+    },
+    {
+      "name": "Falcon Gymnastics",
+      "category": "Fundraising Store",
+      "description": "A gymnastics team store built to make branded merchandise easy for its community to browse.",
+      "image": "/portfolio/falcon.webp",
+      "imageAlt": "Falcon Gymnastics online store",
+      "liveUrl": "https://stores.inksoft.com/FalconGymnastics/shop/home"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Theo",
+      "displayName": "Theo",
+      "role": "Owner, Areli Sportswear",
+      "rating": 5,
+      "text": "FJX Studio answered all of my questions and provided professional work and a prompt delivery. Highly recommended."
+    },
+    {
+      "name": "Frederick",
+      "displayName": "Frederick",
+      "role": "Founder, Anchor Design",
+      "rating": 5,
+      "text": "Excellent experience working with FJX! Highly recommended for InkSoft store setup and product upload services."
+    },
+    {
+      "name": "Davis",
+      "displayName": "Davis",
+      "role": "Vice President, Bee Graphics",
+      "rating": 5,
+      "text": "The InkSoft store setup was seamless. They handled everything from product catalog to the design studio. Our wholesale orders have never been easier."
+    },
+    {
+      "name": "April Sinclair",
+      "displayName": "April Sinclair",
+      "role": "Director, April Designs",
+      "rating": 5,
+      "text": "Done great job on InkSoft store setup and catalog."
+    }
+  ]
+}
