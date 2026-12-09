@@ -36,9 +36,9 @@ for (const file of walkHtml(publicDir)) {
     return anchor;
   });
 
-  html = html.replace(/<footer\\b[\\s\\S]*?<\\/footer>/gi, (footer) =>
+  html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) =>
     footer.replace(
-      /(<p\\b(?=[^>]*\\bclass=["'][^"']*\\bfjx-footer-copy\\b[^"']*["'])[^>]*>)[\\s\\S]*?(<\\/p>)/gi,
+      /(<p\b(?=[^>]*\bclass=["'][^"']*\bfjx-footer-copy\b[^"']*["'])[^>]*>)[\s\S]*?(<\/p>)/gi,
       (_match, openingTag, closingTag) => openingTag + footerReplacement + closingTag,
     ),
   );
