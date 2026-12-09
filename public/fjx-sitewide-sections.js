@@ -121,8 +121,8 @@
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       var isPortfolioPage = false;
       var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
-      document.querySelectorAll("section.fjx-reviews-section,section:has(.fjx-review-grid),#fjx-global-reviews").forEach(function (node) { node.remove(); });
-      document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio:has(.fjx-global-project-grid)").forEach(function (node) { node.remove(); });
+      document.querySelectorAll("section.fjx-reviews-section,#fjx-global-reviews").forEach(function (node) { node.remove(); });
+      document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio").forEach(function (node) { node.remove(); });
 
       var reviews = Array.isArray(data.reviews) ? data.reviews : [];
       var reviewSection = document.createElement("section");
@@ -176,7 +176,7 @@
       // Replace legacy per-page pricing blocks with one shared homepage-style section.
       var pagePath = window.location.pathname.replace(/\\/+$/, "") || "/";
       if (pagePath !== "/packages") {
-        document.querySelectorAll("section#pricing,section.fjx-price-section,section:has(.fjx-price-wrap),section:has([data-fjx-pricing-section])").forEach(function (node) { node.remove(); });
+        document.querySelectorAll("section").forEach(function (node) { if (node.id === "pricing" || node.classList.contains("fjx-price-section") || node.querySelector(".fjx-price-wrap,[data-fjx-pricing-section]")) node.remove(); });
         document.querySelectorAll("section,div").forEach(function (node) {
           if (node.closest("footer") || node.id === "fjx-global-pricing" || node.querySelector("section,div")) return;
           var text = (node.textContent || "").toLowerCase();
