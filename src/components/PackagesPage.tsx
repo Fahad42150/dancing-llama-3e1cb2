@@ -30,11 +30,11 @@ export default function PackagesPage() {
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-parrot-800"><Clock3 size={16} /> Flexible hourly support</p>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-charcoal-900 sm:text-5xl">eCommerce &amp; Virtual Assistant Packages</h1>
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-charcoal-600">Choose an hourly package for professional eCommerce store management, product catalog updates, website support and virtual assistant services. Whether you need a quick update or a larger block of dedicated help, FJX Studio offers flexible options to match your workload.</p>
-            <a href="#hourly-packages" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition hover:-translate-y-0.5 hover:bg-parrot-500">Explore Hourly Packages <ArrowRight size={18} /></a>
+            <a href="#pricing" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition hover:-translate-y-0.5 hover:bg-parrot-500">Explore Hourly Packages <ArrowRight size={18} /></a>
           </div>
         </section>
 
-        <section id="hourly-packages" className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <section id="pricing" className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
           <header className="mx-auto mb-12 max-w-3xl text-center">
             <p className="mb-3 text-sm font-bold uppercase tracking-wider text-parrot-700">Simple, transparent pricing</p>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-charcoal-900 sm:text-4xl">Choose the Right Hourly Package</h2>
