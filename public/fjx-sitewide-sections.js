@@ -121,8 +121,8 @@
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       var isPortfolioPage = false;
       var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
-      document.querySelectorAll("section.fjx-reviews-section,section:has(.fjx-review-grid),#fjx-global-reviews").forEach(function (node) { node.remove(); });
-      document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio:has(.fjx-global-project-grid)").forEach(function (node) { node.remove(); });
+      document.querySelectorAll("section.fjx-reviews-section,#fjx-global-reviews").forEach(function (node) { node.remove(); });
+      document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio").forEach(function (node) { node.remove(); });
 
       var reviews = Array.isArray(data.reviews) ? data.reviews : [];
       var reviewSection = document.createElement("section");
