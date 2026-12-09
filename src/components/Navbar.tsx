@@ -7,7 +7,7 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '#about' },
   { label: 'Services', href: '/services/' },
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Portfolio', href: '/portfolio/' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'Pricing', href: '#pricing' },
@@ -29,6 +29,7 @@ function NavbarContent() {
 
   const navigate = (href: string) => {
     setMobileOpen(false);
+    if (href === '/portfolio/' && window.location.pathname !== '/') href = '#portfolio';
     if (href === '/') {
       if (window.location.pathname === '/' && document.querySelector('#home')) {
         window.history.replaceState(null, '', '/');
