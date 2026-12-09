@@ -1,0 +1,30 @@
+/* Remove unintended top whitespace before the site header on static pages.
+   The React homepage is intentionally excluded by the build injector. */
+html {
+  margin-block-start: 0 !important;
+  padding-block-start: 0 !important;
+}
+
+body {
+  margin-block-start: 0 !important;
+  padding-block-start: 0 !important;
+}
+
+body > :first-child {
+  margin-block-start: 0 !important;
+}
+
+body > header:first-of-type,
+body > .site-header,
+body > .top {
+  margin-block-start: 0 !important;
+  inset-block-start: 0;
+}
+
+/* Keep the header flush with the top edge even when a legacy template
+   assigns a top margin or padding to its body/header wrapper. */
+body:has(> header:first-of-type),
+body:has(> .site-header),
+body:has(> .top) {
+  padding-block-start: 0 !important;
+}
