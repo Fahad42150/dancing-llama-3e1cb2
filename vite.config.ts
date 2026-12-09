@@ -36,7 +36,7 @@ function sitewideSectionsInjector() {
 
           const relativePath = path.relative(outputDirectory, filePath).split(path.sep).join('/');
           // Homepage and dedicated portfolio gallery already render their own portfolio.
-          if (relativePath === 'index.html' || relativePath === 'portfolio/index.html') continue;
+          if (relativePath === 'index.html') continue;
 
           let html = readFileSync(filePath, 'utf8');
           if (html.includes('/fjx-sitewide-sections.js')) continue;
