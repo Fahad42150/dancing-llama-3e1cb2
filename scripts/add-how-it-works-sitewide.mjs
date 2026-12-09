@@ -90,15 +90,21 @@ if (fs.existsSync(homepage)) {
     root.insertBefore(template.content, target || null);
     return true;
   }
-  if (place()) return;
   var root = document.getElementById("root");
   if (!root) return;
+  // React owns #root and can replace its children after this script runs.
+  // Observe first, then insert only after React has rendered real page content.
+  // Keep observing so a later React remount cannot permanently remove this section.
   var observer = new MutationObserver(function () {
-    if (place()) observer.disconnect();
+    place();
   });
   observer.observe(root, { childList: true, subtree: true });
+  function placeAfterRender() {
+    if (root.firstElementChild) place();
+  }
+  placeAfterRender();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", place, { once: true });
+    document.addEventListener("DOMContentLoaded", placeAfterRender, { once: true });
   }
 })();
 </script>`;
