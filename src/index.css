@@ -126,3 +126,23 @@ html[dir="rtl"] .text-right { text-align: left; }
 html[dir="rtl"] input,
 html[dir="rtl"] textarea,
 html[dir="rtl"] select { text-align: start; }
+
+/* Sitewide How It Works section */
+.fjx-how-works{width:100%;padding:clamp(46px,6vw,76px) 20px;background:#f4fcef;color:#171717;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.fjx-how-inner{width:min(1120px,100%);margin:0 auto}
+.fjx-how-eyebrow{margin:0 0 10px;color:#5c8e2b;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.fjx-how-works h2{margin:0;color:#171717;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.fjx-how-intro{max-width:720px;margin:14px 0 30px;color:#525a50;font-size:16px;line-height:1.7}
+.fjx-how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fjx-how-card{display:flex;flex-direction:column;gap:18px;min-width:0;padding:22px;border:1px solid #e1ead9;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(23,23,23,.035)}
+.fjx-how-number{display:grid;width:42px;height:42px;place-items:center;border-radius:12px;background:#b7e43b;color:#17210f;font-size:14px;font-weight:850}
+.fjx-how-card h3{margin:0 0 8px;color:#171717;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:18px;font-weight:800}
+.fjx-how-card p{margin:0;color:#596158;font-size:14px;line-height:1.7}
+.fjx-how-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:24px;border-radius:16px;background:#202326;color:#fff}
+.fjx-how-cta h3{margin:0 0 6px;color:#fff;font-size:19px;font-weight:800}
+.fjx-how-cta p{margin:0;color:#e1e5dc;font-size:14px;line-height:1.6}
+.fjx-how-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fjx-how-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:11px;background:#b7e43b;color:#17210f!important;font-size:14px;font-weight:800;text-decoration:none}
+.fjx-how-link{color:#fff!important;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.fjx-how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fjx-how-works{padding:42px 16px}.fjx-how-grid{grid-template-columns:1fr}.fjx-how-card{padding:19px}.fjx-how-cta{align-items:flex-start;flex-direction:column;padding:20px}.fjx-how-actions{align-items:flex-start;flex-direction:column;gap:13px}}

@@ -12,6 +12,7 @@ import Team from '@/components/Team';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import InternationalExperience from '@/components/InternationalExperience';
+import HowItWorks from '@/components/HowItWorks';
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Portfolio />
         <Pricing />
         <InternationalExperience />
+        <HowItWorks />
         <ClientLogoCarousel />
         <Testimonials />
         <Team />
