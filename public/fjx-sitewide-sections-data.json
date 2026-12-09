@@ -1,52 +1,1382 @@
 {
   "projects": [
     {
-      "name": "WU Softball",
-      "category": "Sports Team Store",
-      "description": "A team merchandise storefront organized for supporters, players and families.",
+      "name": "WU SOFTBALL",
+      "category": "InkSoft · Sports team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft online store setup and InkSoft product catalog management, supporting a well-organized custom apparel storefront.",
       "image": "/portfolio/wu-softball.webp",
-      "imageAlt": "WU Softball InkSoft online store",
+      "imageAlt": "WU SOFTBALL store homepage screenshot",
       "liveUrl": "https://stores.inksoft.com/wusoftball/shop/home"
     },
     {
-      "name": "DBG Basketball",
-      "category": "Sports Team Store",
-      "description": "A basketball merchandise store with a clear product range and team-focused shopping experience.",
+      "name": "DBG BASKETBALL",
+      "category": "InkSoft · Sports team",
+      "description": " The  portfolio example also connects with InkSoft online store setup, alongside InkSoft product uploads, within an InkSoft-powered merchandise store.",
       "image": "/portfolio/dbg-basketball.webp",
-      "imageAlt": "DBG Basketball online store",
+      "imageAlt": "DBG BASKETBALL store homepage screenshot",
       "liveUrl": "https://shop.arelistores.com/dbg_basketball/shop/home"
     },
     {
-      "name": "Trucker Though",
-      "category": "Print-on-Demand Store",
-      "description": "An apparel storefront supported by organized product listings and a customer-ready catalog.",
+      "name": "TRUCKER THOUGH",
+      "category": "InkSoft · Print-on-Demand",
+      "description": " Its InkSoft store workflow is relevant to InkSoft online store setup and InkSoft apparel product listings, helping keep the  merchandise catalog clear and customer-ready.",
       "image": "/portfolio/truck.webp",
-      "imageAlt": "Trucker Though apparel storefront",
+      "imageAlt": "TRUCKER THOUGH store homepage screenshot",
       "liveUrl": "https://stores.inksoft.com/truck/shop/"
     },
     {
-      "name": "Taylor Made Farm",
-      "category": "Corporate Store",
-      "description": "A branded company merchandise store with apparel products presented in a consistent storefront.",
+      "name": "TAYLOR MADE FARM",
+      "category": "InkSoft · Corporate",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft online store setup and InkSoft design studio configuration in InkSoft apparel eCommerce management.",
       "image": "/portfolio/taylormadefarm.webp",
-      "imageAlt": "Taylor Made Farm merchandise store",
+      "imageAlt": "TAYLOR MADE FARM store homepage screenshot",
       "liveUrl": "https://stores.inksoft.com/taylormadefarm/shop/home"
     },
     {
-      "name": "Beth Center Ski Club",
-      "category": "Club Store",
-      "description": "A club merchandise storefront supporting apparel selection and seasonal ordering.",
+      "name": "BETH CENTER SKI CLUB",
+      "category": "InkSoft · Club",
+      "description": " This  example adds an InkSoft search focus around InkSoft online store setup and InkSoft product variants and size/color options for custom apparel and promotional product stores.",
       "image": "/portfolio/bethcentercheer.webp",
-      "imageAlt": "Beth Center Ski Club store",
+      "imageAlt": "BETH CENTER SKI CLUB store homepage screenshot",
       "liveUrl": "https://stores.inksoft.com/bethcentercheer/shop/home"
     },
     {
-      "name": "Falcon Gymnastics",
-      "category": "Fundraising Store",
-      "description": "A gymnastics team store built to make branded merchandise easy for its community to browse.",
+      "name": "FALCON GYMNASTICS",
+      "category": "InkSoft · Fundraising",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft online store setup and InkSoft pricing matrix management in online store operations.",
       "image": "/portfolio/falcon.webp",
-      "imageAlt": "Falcon Gymnastics online store",
+      "imageAlt": "FALCON GYMNASTICS store homepage screenshot",
       "liveUrl": "https://stores.inksoft.com/FalconGymnastics/shop/home"
+    },
+    {
+      "name": "FAIRPORT CREW CLUB",
+      "category": "InkSoft · Store Activation",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft online store setup and InkSoft quantity breaks and size upcharges, supporting a well-organized custom apparel storefront.",
+      "image": "/portfolio/fairport-crew-club.webp",
+      "imageAlt": "FAIRPORT CREW CLUB store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/fairport_crew_club/shop/home"
+    },
+    {
+      "name": "RIO RANCHO BASEBALL & SOFTBALL",
+      "category": "InkSoft · Sports Store",
+      "description": " The  portfolio example also connects with InkSoft online store setup, alongside InkSoft artwork placement and product personalization, within an InkSoft-powered merchandise store.",
+      "image": "/portfolio/rio-rancho-baseball-softball.webp",
+      "imageAlt": "RIO RANCHO BASEBALL & SOFTBALL store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/rioranchobaseballsoftball/shop/home"
+    },
+    {
+      "name": "CAT TAILS PUPPY PAWS",
+      "category": "InkSoft · Community Store",
+      "description": " Its InkSoft store workflow is relevant to InkSoft online store setup and InkSoft featured product merchandising, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/portfolio/cat-tails-puppy-paws.webp",
+      "imageAlt": "CAT TAILS PUPPY PAWS store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/cat_tails_puppy_paws/shop/home"
+    },
+    {
+      "name": "FORGED",
+      "category": "InkSoft · Apparel Store",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft online store setup and InkSoft storefront navigation updates in InkSoft apparel eCommerce management.",
+      "image": "/portfolio/forged-apparel-store.webp",
+      "imageAlt": "FORGED store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/forged/shop/home"
+    },
+    {
+      "name": "WHEELING LIGHTNINGBIRDS HOCKEY",
+      "category": "InkSoft · Hockey Team",
+      "description": " This  example adds an InkSoft search focus around InkSoft online store setup and InkSoft product category organization for custom apparel and promotional product stores.",
+      "image": "/portfolio/wheeling-lightningbirds-hockey.webp",
+      "imageAlt": "WHEELING LIGHTNINGBIRDS HOCKEY store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/WheelingLightningbirdsHockey/shop/home"
+    },
+    {
+      "name": "ALBUQUERQUE FIRE RESCUE",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft online store setup and InkSoft store activation and launch checks in online store operations.",
+      "image": "/portfolio/albuquerque-fire-rescue.webp",
+      "imageAlt": "ALBUQUERQUE FIRE RESCUE store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/ABQfirerescue/shop/home"
+    },
+    {
+      "name": "Albany Law School Women’s Rugby",
+      "category": "eCommerce Project",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft online store setup and InkSoft order administration, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1z5BybR4x-qyv4OYvohRYkosFPeZOGuGg&sz=w1200",
+      "imageAlt": "Albany Law School Women’s Rugby store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/AlbanyLawSchoolWomensRugby/shop/home"
+    },
+    {
+      "name": "Baker Elementary School — Corporate Store",
+      "category": "eCommerce Project",
+      "description": " The  portfolio example also connects with InkSoft online store setup, alongside InkSoft inventory and SKU updates, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1VG7kuL3e3v-lc2SqQT5cZ9LtMs4SgmHO&sz=w1200",
+      "imageAlt": "Baker Elementary School — Corporate Store store homepage screenshot"
+    },
+    {
+      "name": "Baker Elementary School — Seasonal Store",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft online store setup and InkSoft checkout and payment settings, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=12DGFKu5kdEkkIdmky4rtRXcoPFNeVFSb&sz=w1200",
+      "imageAlt": "Baker Elementary School — Seasonal Store store homepage screenshot"
+    },
+    {
+      "name": "B&P Brothers & Sisters — Team Store",
+      "category": "eCommerce Project",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft online store setup and InkSoft shipping configuration in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1kZLiFkUv6MUE8OQ3iTPhc6dYekZHAiIp&sz=w1200",
+      "imageAlt": "B&P Brothers & Sisters — Team Store store homepage screenshot"
+    },
+    {
+      "name": "B&P Brothers & Sisters — Fundraiser",
+      "category": "eCommerce Project",
+      "description": " This  example adds an InkSoft search focus around InkSoft online store setup and InkSoft promotional product catalog setup for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1A4jI6jT0H8hOPNsKK4VR_DbuQR8XOYB6&sz=w1200",
+      "imageAlt": "B&P Brothers & Sisters — Fundraiser store homepage screenshot"
+    },
+    {
+      "name": "BC Highlands Farm",
+      "category": "eCommerce Project",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft online store setup and InkSoft team store management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1s8d4MghK3GzG1mkjM4KojHKsGEf3QQqb&sz=w1200",
+      "imageAlt": "BC Highlands Farm store homepage screenshot"
+    },
+    {
+      "name": "Boston Spurs Supporters Club",
+      "category": "InkSoft Storefront",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft online store setup and InkSoft custom apparel eCommerce support, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1J4_HgQtEdyrGyiAJeJO44cWT8ptpk-ow&sz=w1200",
+      "imageAlt": "Boston Spurs Supporters Club store homepage screenshot",
+      "liveUrl": "https://bssc.bigcartel.com/"
+    },
+    {
+      "name": "Bowling Green RFC",
+      "category": "eCommerce Project",
+      "description": " The  portfolio example also connects with InkSoft online store setup, alongside InkSoft store maintenance, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1OEXKDERC1oHjQZZZGhILBY4ovw0gNuC_&sz=w1200",
+      "imageAlt": "Bowling Green RFC store homepage screenshot"
+    },
+    {
+      "name": "Bowman Elementary School",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft online store setup and InkSoft product description writing, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1B0HM77d0VzPhpl76wV2RvDWZfrw-2_4l&sz=w1200",
+      "imageAlt": "Bowman Elementary School store homepage screenshot"
+    },
+    {
+      "name": "Boyce Middle School",
+      "category": "eCommerce Project",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft online store setup and InkSoft supplier catalog updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1CDMJV27HMoP1JinF10665fA6D7nHj2Om&sz=w1200",
+      "imageAlt": "Boyce Middle School store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/BoyceMiddleSchool/shop/home"
+    },
+    {
+      "name": "CAHS Soccer",
+      "category": "eCommerce Project",
+      "description": " This  example adds an InkSoft search focus around InkSoft online store setup and InkSoft seasonal store updates for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1jbMW6PuDeeScI0ZpH3YaYl5q_uIifYcK&sz=w1200",
+      "imageAlt": "CAHS Soccer store homepage screenshot"
+    },
+    {
+      "name": "California VFD",
+      "category": "eCommerce Project",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft online store setup and InkSoft fundraising store support in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1sq7_Om0Z1N69lmdVNaIgnjBOJmwzCq88&sz=w1200",
+      "imageAlt": "California VFD store homepage screenshot"
+    },
+    {
+      "name": "Carolinas Geographic Rugby Union",
+      "category": "eCommerce Project",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft online store setup and InkSoft online merchandise management, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1qTMXQ6zQmtPg_-yK2OljcpyVoEPUuZsk&sz=w1200",
+      "imageAlt": "Carolinas Geographic Rugby Union store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/CarolinasGeographicRugbyUnion/shop/home"
+    },
+    {
+      "name": "Community Bank",
+      "category": "eCommerce Project",
+      "description": " The  portfolio example also connects with InkSoft product catalog management, alongside InkSoft product uploads, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1jGsfkhJLf0iOnzIRRx2AvAgxPQmzzsaK&sz=w1200",
+      "imageAlt": "Community Bank store homepage screenshot"
+    },
+    {
+      "name": "Waynesburg Central Boys Basketball",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product catalog management and InkSoft apparel product listings, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1nJSQmt8eSeM-bRerbOnLNzags-cMJoJA&sz=w1200",
+      "imageAlt": "Waynesburg Central Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "Denbo Vesta 6 VFC",
+      "category": "InkSoft Storefront",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product catalog management and InkSoft design studio configuration in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1lemqnsxslhgDbTEw_BaMEan3qq6ju9vS&sz=w1200",
+      "imageAlt": "Denbo Vesta 6 VFC store homepage screenshot"
+    },
+    {
+      "name": "Duval Tides Girls High School Rugby",
+      "category": "InkSoft Storefront",
+      "description": " This  example adds an InkSoft search focus around InkSoft product catalog management and InkSoft product variants and size/color options for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1VwZNMyKg9SMEZe_vHFVYIr762dbJTbi2&sz=w1200",
+      "imageAlt": "Duval Tides Girls High School Rugby store homepage screenshot"
+    },
+    {
+      "name": "FCSD Administration",
+      "category": "Chipply Storefront",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product catalog management and InkSoft pricing matrix management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1CvrgYrNGCFuP12TMv9DF7dSmSK2ZlXif&sz=w1200",
+      "imageAlt": "FCSD Administration store homepage screenshot"
+    },
+    {
+      "name": "For the Love of Dance",
+      "category": "InkSoft Storefront",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product catalog management and InkSoft quantity breaks and size upcharges, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1SRY3vlp8xRt3mILa0MckHiq0vsvOg04M&sz=w1200",
+      "imageAlt": "For the Love of Dance store homepage screenshot"
+    },
+    {
+      "name": "Frazier Cross Country",
+      "category": "InkSoft Storefront",
+      "description": " The  portfolio example also connects with InkSoft product catalog management, alongside InkSoft artwork placement and product personalization, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=11J7UWT-XBWV3Baxa4EVy324m1zuizQ2g&sz=w1200",
+      "imageAlt": "Frazier Cross Country store homepage screenshot"
+    },
+    {
+      "name": "Haven Cheer & Dance",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product catalog management and InkSoft featured product merchandising, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1grdAlDxrtLBf6ZpdxKUEXA7Enr-5ZHZ9&sz=w1200",
+      "imageAlt": "Haven Cheer & Dance store homepage screenshot"
+    },
+    {
+      "name": "Haven Gymnastics",
+      "category": "eCommerce Project",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product catalog management and InkSoft storefront navigation updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1WomdAFHaV2V4hBvMuixWJZ_W8qQuSdMm&sz=w1200",
+      "imageAlt": "Haven Gymnastics store homepage screenshot"
+    },
+    {
+      "name": "Ink Soft Store Support",
+      "category": "InkSoft Storefront",
+      "description": " This  example adds an InkSoft search focus around InkSoft product catalog management and InkSoft product category organization for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1hNQ6DaV4EK3I9nLDnOXxW-QZhUymMxqX&sz=w1200",
+      "imageAlt": "Ink Soft Store Support store homepage screenshot"
+    },
+    {
+      "name": "JMIBL",
+      "category": "eCommerce Project",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product catalog management and InkSoft store activation and launch checks in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=14ze_9wEpAcZ3_kHDw1p3oIxNizvIs4Nb&sz=w1200",
+      "imageAlt": "JMIBL store homepage screenshot"
+    },
+    {
+      "name": "JM Wrestling",
+      "category": "Chipply Storefront",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product catalog management and InkSoft order administration, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1Uw1JGK75mEWHKp5fjDcw4WEp55osmyv8&sz=w1200",
+      "imageAlt": "JM Wrestling store homepage screenshot"
+    },
+    {
+      "name": "Keepsake Equestrian",
+      "category": "InkSoft Storefront",
+      "description": " The  portfolio example also connects with InkSoft product catalog management, alongside InkSoft inventory and SKU updates, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1Pet8L9dDnqMBaVs9TqweL-MttGeQ2CEP&sz=w1200",
+      "imageAlt": "Keepsake Equestrian store homepage screenshot"
+    },
+    {
+      "name": "Kenmore Rugby Club",
+      "category": "InkSoft Storefront",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product catalog management and InkSoft checkout and payment settings, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1AeojA1HyIMZ5ZDCERJZ5v9DhvJEqwvs8&sz=w1200",
+      "imageAlt": "Kenmore Rugby Club store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/KenmoreRugbyClub/shop/home"
+    },
+    {
+      "name": "Keystone MedLink",
+      "category": "Chipply Storefront",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product catalog management and InkSoft shipping configuration in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1_Rg7AEuyVmkerFFgQEbFTOvmQgJWZuLk&sz=w1200",
+      "imageAlt": "Keystone MedLink store homepage screenshot"
+    },
+    {
+      "name": "LH Fillies Youth Basketball",
+      "category": "InkSoft Storefront",
+      "description": " This  example adds an InkSoft search focus around InkSoft product catalog management and InkSoft promotional product catalog setup for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1XqFvAm9aVtOSUoNG8bWjr9n7K_GhzjmW&sz=w1200",
+      "imageAlt": "LH Fillies Youth Basketball store homepage screenshot"
+    },
+    {
+      "name": "Louisville Women’s RFC",
+      "category": "eCommerce Project",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product catalog management and InkSoft team store management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1aPlTTaAvbRKRUGGQBtoSYAvlpMnV0xXR&sz=w1200",
+      "imageAlt": "Louisville Women’s RFC store homepage screenshot"
+    },
+    {
+      "name": "Mike’s Boys Basketball",
+      "category": "eCommerce Project",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product catalog management and InkSoft custom apparel eCommerce support, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=12vdGIiFBLXxsjTxT9m12NfGAl227BKLk&sz=w1200",
+      "imageAlt": "Mike’s Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "Monroeville Freewheelers",
+      "category": "InkSoft Storefront",
+      "description": " The  portfolio example also connects with InkSoft product catalog management, alongside InkSoft store maintenance, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=13hog4SEOO9en33i4vw7l3aTGnmdSgk39&sz=w1200",
+      "imageAlt": "Monroeville Freewheelers store homepage screenshot"
+    },
+    {
+      "name": "Mount Rose Elementary School",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product catalog management and InkSoft product description writing, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1ZGJI2QzK7Jwnb_5U66r2eMNjHxcjzTEE&sz=w1200",
+      "imageAlt": "Mount Rose Elementary School store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/MountRoseElementarySchool/shop/home"
+    },
+    {
+      "name": "Northwest Ohio Christian Youth Camp",
+      "category": "InkSoft Storefront",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product catalog management and InkSoft supplier catalog updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=12-eKHU2fUDrb9YUnRkIbMwy-DBdYPTwb&sz=w1200",
+      "imageAlt": "Northwest Ohio Christian Youth Camp store homepage screenshot"
+    },
+    {
+      "name": "Oak Ridge Elementary",
+      "category": "eCommerce Project",
+      "description": " This  example adds an InkSoft search focus around InkSoft product catalog management and InkSoft seasonal store updates for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1upb0DdAFrFhiesEC5GRq3LuH9ZDl4RMV&sz=w1200",
+      "imageAlt": "Oak Ridge Elementary store homepage screenshot"
+    },
+    {
+      "name": "Grace Christian",
+      "category": "eCommerce Project",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product catalog management and InkSoft fundraising store support in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1Q4FlLs4Uuv1QNacJ7Q7l6h6QV8dPZBhT&sz=w1200",
+      "imageAlt": "Grace Christian store homepage screenshot"
+    },
+    {
+      "name": "PennWest California Student Government",
+      "category": "eCommerce Project",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product catalog management and InkSoft online merchandise management, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1jbOXYQ_7w1KBQk8CsDha_TS77s-YC8pA&sz=w1200",
+      "imageAlt": "PennWest California Student Government store homepage screenshot"
+    },
+    {
+      "name": "Pittsburgh Pride All Stars — Fundraising Store",
+      "category": "eCommerce Project",
+      "description": " The  portfolio example also connects with InkSoft product uploads, alongside InkSoft apparel product listings, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1eEv3Qwebc2O9gdQKTDaq3lK1V1t5_60m&sz=w1200",
+      "imageAlt": "Pittsburgh Pride All Stars — Fundraising Store store homepage screenshot"
+    },
+    {
+      "name": "Pittsburgh Pride All Stars — Spirit Wear Store",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product uploads and InkSoft design studio configuration, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1mVTMYmGqRMoXgnfTFl4SIbeHinChEgMC&sz=w1200",
+      "imageAlt": "Pittsburgh Pride All Stars — Spirit Wear Store store homepage screenshot"
+    },
+    {
+      "name": "Pittsburgh Symphony Orchestra — Store Setup",
+      "category": "InkSoft Storefront",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product uploads and InkSoft product variants and size/color options in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1gd5jHJOqtH3IM-DujHRNgm7kj82g-d5h&sz=w1200",
+      "imageAlt": "Pittsburgh Symphony Orchestra — Store Setup store homepage screenshot"
+    },
+    {
+      "name": "Pittsburgh Symphony Orchestra Employees — Employee Store",
+      "category": "InkSoft Storefront",
+      "description": " This  example adds an InkSoft search focus around InkSoft product uploads and InkSoft pricing matrix management for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1KuRrVhrg9A8B-qk9e0ynM2GElvhWGL7n&sz=w1200",
+      "imageAlt": "Pittsburgh Symphony Orchestra Employees — Employee Store store homepage screenshot"
+    },
+    {
+      "name": "Roses Rugby",
+      "category": "InkSoft Storefront",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product uploads and InkSoft quantity breaks and size upcharges in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=11NNSYn_nRjMKplvs79hKJNYmdJMU0C6V&sz=w1200",
+      "imageAlt": "Roses Rugby store homepage screenshot"
+    },
+    {
+      "name": "Rugby Showcase",
+      "category": "InkSoft Storefront",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product uploads and InkSoft artwork placement and product personalization, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1YTi2txE6aERRCoVIoeXJGLOpIf_4WQdT&sz=w1200",
+      "imageAlt": "Rugby Showcase store homepage screenshot"
+    },
+    {
+      "name": "Shayne Elementary",
+      "category": "InkSoft Storefront",
+      "description": " The  portfolio example also connects with InkSoft product uploads, alongside InkSoft featured product merchandising, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1UTvx7kKFRiGljEmnrkwg_WIAxOopPJ7l&sz=w1200",
+      "imageAlt": "Shayne Elementary store homepage screenshot"
+    },
+    {
+      "name": "Shenanigans Bar & Grille",
+      "category": "eCommerce Project",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product uploads and InkSoft storefront navigation updates, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1XNVihqs5V80fdTJ9vJ5EyaKIrqj3w9eX&sz=w1200",
+      "imageAlt": "Shenanigans Bar & Grille store homepage screenshot"
+    },
+    {
+      "name": "South Hills Dance Academy",
+      "category": "eCommerce Project",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product uploads and InkSoft product category organization in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=12COkjjkiEMq_WeS3KBz4r2Y4w0D39CWa&sz=w1200",
+      "imageAlt": "South Hills Dance Academy store homepage screenshot"
+    },
+    {
+      "name": "South Park Elementary School",
+      "category": "eCommerce Project",
+      "description": " This  example adds an InkSoft search focus around InkSoft product uploads and InkSoft store activation and launch checks for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=13PbJmfFuXKGDSsbMynOiiwU2aGb3NRNK&sz=w1200",
+      "imageAlt": "South Park Elementary School store homepage screenshot"
+    },
+    {
+      "name": "Special Olympics PA Team Fayette",
+      "category": "InkSoft Storefront",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product uploads and InkSoft order administration in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=13rksOjhac54tDQV-L6DUV1-10P-vj_wh&sz=w1200",
+      "imageAlt": "Special Olympics PA Team Fayette store homepage screenshot"
+    },
+    {
+      "name": "Greenfield Hawks",
+      "category": "InkSoft · Youth Sports",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product uploads and InkSoft inventory and SKU updates, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1xLanCHBULKiRVluPNw9aXfbTo6luF49b&sz=w1200",
+      "imageAlt": "Greenfield Hawks store homepage screenshot"
+    },
+    {
+      "name": "Baker Class Tees",
+      "category": "InkSoft · School Apparel",
+      "description": " The  portfolio example also connects with InkSoft product uploads, alongside InkSoft checkout and payment settings, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=157r12Adm4UMBlT1B8ymUybNtteh7jE8w&sz=w1200",
+      "imageAlt": "Baker Class Tees store homepage screenshot"
+    },
+    {
+      "name": "BRBPGA",
+      "category": "InkSoft · Golf Association",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product uploads and InkSoft shipping configuration, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1MKut9RsueBgwmTlUrNBjd1Hsvvf5g3R_&sz=w1200",
+      "imageAlt": "BRBPGA store homepage screenshot"
+    },
+    {
+      "name": "Community Bank Breast Cancer Awareness",
+      "category": "InkSoft · Corporate Fundraising",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product uploads and InkSoft promotional product catalog setup in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=115jlwIc6gFFE2BE-mZDWPYNOjrsv9H1e&sz=w1200",
+      "imageAlt": "Community Bank Breast Cancer Awareness store homepage screenshot"
+    },
+    {
+      "name": "Butler Community Band Orchestra",
+      "category": "InkSoft · Community Music",
+      "description": " This  example adds an InkSoft search focus around InkSoft product uploads and InkSoft team store management for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1Y0Vg1IPyU0K9k0FP3Kzxla3N9JfmelbE&sz=w1200",
+      "imageAlt": "Butler Community Band Orchestra store homepage screenshot"
+    },
+    {
+      "name": "California High School Seniors",
+      "category": "InkSoft · School Spirit Wear",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product uploads and InkSoft custom apparel eCommerce support in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1zqUvlqCQbIsqx5Yhm77nSiuSfJqYP2Gw&sz=w1200",
+      "imageAlt": "California High School Seniors store homepage screenshot"
+    },
+    {
+      "name": "Canton Rugby",
+      "category": "InkSoft · Rugby",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product uploads and InkSoft store maintenance, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=12ct33Px1DKwBgUQq5ymU450Z8_fkimG2&sz=w1200",
+      "imageAlt": "Canton Rugby store homepage screenshot"
+    },
+    {
+      "name": "Chasing Positivity",
+      "category": "InkSoft · Brand Merchandise",
+      "description": " The  portfolio example also connects with InkSoft product uploads, alongside InkSoft product description writing, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1Bx8PX2D5w_m2io-usBkT97jv-7k3h2m2&sz=w1200",
+      "imageAlt": "Chasing Positivity store homepage screenshot"
+    },
+    {
+      "name": "East KSG",
+      "category": "InkSoft · Sports Organization",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product uploads and InkSoft supplier catalog updates, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1tva8pPaJedXTx57ntpKgkDQcWx1GH_Nm&sz=w1200",
+      "imageAlt": "East KSG store homepage screenshot"
+    },
+    {
+      "name": "Iconic Dance Company",
+      "category": "InkSoft · Dance Studio",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product uploads and InkSoft seasonal store updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1t8-9UBQpaasPVG-fsWQOZsu6EE1WiE6I&sz=w1200",
+      "imageAlt": "Iconic Dance Company store homepage screenshot"
+    },
+    {
+      "name": "Indy Reapers",
+      "category": "InkSoft · Softball Organization",
+      "description": " This  example adds an InkSoft search focus around InkSoft product uploads and InkSoft fundraising store support for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1-h2DxkWLN9ZTTlQpJz_HdtCSrR271rsq&sz=w1200",
+      "imageAlt": "Indy Reapers store homepage screenshot"
+    },
+    {
+      "name": "Laurel Highlands Girls Basketball",
+      "category": "InkSoft · Girls Basketball",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product uploads and InkSoft online merchandise management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1ZXcwKcinifqGB_NdR3lkObsjyCEraPRb&sz=w1200",
+      "imageAlt": "Laurel Highlands Girls Basketball store homepage screenshot"
+    },
+    {
+      "name": "IUP Men\\",
+      "category": "InkSoft · College Rugby",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft apparel product listings and InkSoft design studio configuration, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1c2ZsGb3uKcg51PoBd3BQnjntLdbD9T-R&sz=w1200",
+      "imageAlt": "IUP Men\\ store homepage screenshot"
+    },
+    {
+      "name": "Lady Panthers Xtreme Softball",
+      "category": "InkSoft · Softball",
+      "description": " The  portfolio example also connects with InkSoft apparel product listings, alongside InkSoft product variants and size/color options, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=13yZvnV2J8-wKzgvjczukvpu7xKBw0-1Z&sz=w1200",
+      "imageAlt": "Lady Panthers Xtreme Softball store homepage screenshot"
+    },
+    {
+      "name": "Midstate Football",
+      "category": "InkSoft · Football",
+      "description": " Its InkSoft store workflow is relevant to InkSoft apparel product listings and InkSoft pricing matrix management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1pM1H_3ztm3gSxQapFQYgnZ1hJm5ZlEGs&sz=w1200",
+      "imageAlt": "Midstate Football store homepage screenshot"
+    },
+    {
+      "name": "OVO Elite Basketball",
+      "category": "InkSoft · Basketball",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft apparel product listings and InkSoft quantity breaks and size upcharges in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=199bEYMRq0xrrvcGoc6M-wDF8DOzRYi4a&sz=w1200",
+      "imageAlt": "OVO Elite Basketball store homepage screenshot"
+    },
+    {
+      "name": "Rebel Fastpitch",
+      "category": "InkSoft · Fastpitch Softball",
+      "description": " This  example adds an InkSoft search focus around InkSoft apparel product listings and InkSoft artwork placement and product personalization for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=16Z-cv4zGQV_5-dI8g1LE0YKSesIreT38&sz=w1200",
+      "imageAlt": "Rebel Fastpitch store homepage screenshot"
+    },
+    {
+      "name": "Red Raiderz Football",
+      "category": "InkSoft · Football",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft apparel product listings and InkSoft featured product merchandising in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1_AZ53pPgYGK1Ku9t9vkBagxaZo2mMliF&sz=w1200",
+      "imageAlt": "Red Raiderz Football store homepage screenshot"
+    },
+    {
+      "name": "Ringgold Elementary School South",
+      "category": "InkSoft · Elementary School",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft apparel product listings and InkSoft storefront navigation updates, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=125r9BdP8E0EzB0heraiUvO5cfLBlRIv9&sz=w1200",
+      "imageAlt": "Ringgold Elementary School South store homepage screenshot"
+    },
+    {
+      "name": "Rock Springs Tigers",
+      "category": "InkSoft · School Athletics",
+      "description": " The  portfolio example also connects with InkSoft apparel product listings, alongside InkSoft product category organization, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1qQjrmwjSEbnU06KQukxJvaiYd492SR51&sz=w1200",
+      "imageAlt": "Rock Springs Tigers store homepage screenshot"
+    },
+    {
+      "name": "Albany Law Review",
+      "category": "InkSoft · Law School",
+      "description": " Its InkSoft store workflow is relevant to InkSoft apparel product listings and InkSoft store activation and launch checks, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1UkDC8wh-bWYl9kAdeC-z9-oNoFGY3Zfa&sz=w1200",
+      "imageAlt": "Albany Law Review store homepage screenshot"
+    },
+    {
+      "name": "Albert Gallatin Volleyball",
+      "category": "InkSoft · Volleyball",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft apparel product listings and InkSoft order administration in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1S03j84ZMEnsc7B0i-oNudID3enFCynFm&sz=w1200",
+      "imageAlt": "Albert Gallatin Volleyball store homepage screenshot"
+    },
+    {
+      "name": "Apex VBC Predators",
+      "category": "InkSoft · Volleyball Club",
+      "description": " This  example adds an InkSoft search focus around InkSoft apparel product listings and InkSoft inventory and SKU updates for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=15ubsEz3-QWqIUhSW-4snJgsRgFe68vvo&sz=w1200",
+      "imageAlt": "Apex VBC Predators store homepage screenshot"
+    },
+    {
+      "name": "Ashley Elementary School",
+      "category": "InkSoft · Elementary School",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft apparel product listings and InkSoft checkout and payment settings in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1vNLwD_BG2ay0MKFqDAgzQccENWn1g9te&sz=w1200",
+      "imageAlt": "Ashley Elementary School store homepage screenshot"
+    },
+    {
+      "name": "Athlete Ventures",
+      "category": "InkSoft · Athlete Organization",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft apparel product listings and InkSoft shipping configuration, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1x_cdEIRqRHeaKLGu7L7-f6TepwS2dpcm&sz=w1200",
+      "imageAlt": "Athlete Ventures store homepage screenshot"
+    },
+    {
+      "name": "Cecil Township Fire Department",
+      "category": "InkSoft · Fire Department",
+      "description": " The  portfolio example also connects with InkSoft apparel product listings, alongside InkSoft promotional product catalog setup, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1m76agPy4VKIUwlEq999phMntsSrVQLnb&sz=w1200",
+      "imageAlt": "Cecil Township Fire Department store homepage screenshot"
+    },
+    {
+      "name": "Charleroi Harvest Bounty",
+      "category": "InkSoft · School Community Fundraiser",
+      "description": " Its InkSoft store workflow is relevant to InkSoft apparel product listings and InkSoft team store management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1NZ5VbZjx2Ns5S5V91S3PPkbG--V5w6B0&sz=w1200",
+      "imageAlt": "Charleroi Harvest Bounty store homepage screenshot"
+    },
+    {
+      "name": "Conestoga Football",
+      "category": "InkSoft · School Football",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft apparel product listings and InkSoft custom apparel eCommerce support in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1RAJPVoePZcNO6qZR0suLlWgk5M5FBXrH&sz=w1200",
+      "imageAlt": "Conestoga Football store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/conestogaxctf"
+    },
+    {
+      "name": "Crescent City Blue",
+      "category": "InkSoft · Team Apparel",
+      "description": " This  example adds an InkSoft search focus around InkSoft apparel product listings and InkSoft store maintenance for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=14lD81onEVdtJWLjASwrzPmje9a2vn6RR&sz=w1200",
+      "imageAlt": "Crescent City Blue store homepage screenshot"
+    },
+    {
+      "name": "Denver Black Ice Rugby",
+      "category": "InkSoft · Women\\",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft apparel product listings and InkSoft product description writing in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1dvKbUBzuCmBdnWxrn2YYSSkODPDt_bXQ&sz=w1200",
+      "imageAlt": "Denver Black Ice Rugby store homepage screenshot"
+    },
+    {
+      "name": "eCommerce Virtual Assistant",
+      "category": "InkSoft · ECommerce Services",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft apparel product listings and InkSoft supplier catalog updates, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1BzWYCO1kCohPwjQDjVTj18-jJ9H7_A4N&sz=w1200",
+      "imageAlt": "eCommerce Virtual Assistant store homepage screenshot"
+    },
+    {
+      "name": "Elliott West End Athletic Association",
+      "category": "InkSoft · Youth Athletics",
+      "description": " The  portfolio example also connects with InkSoft apparel product listings, alongside InkSoft seasonal store updates, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1ThArbQ7XlFs_3rrwbLHTm496Z0dX41dm&sz=w1200",
+      "imageAlt": "Elliott West End Athletic Association store homepage screenshot"
+    },
+    {
+      "name": "Erick Bearcats",
+      "category": "InkSoft · School Athletics",
+      "description": " Its InkSoft store workflow is relevant to InkSoft apparel product listings and InkSoft fundraising store support, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1Hnk9BnAPeIB-H_u0nIhuPQYFwn-Niu8F&sz=w1200",
+      "imageAlt": "Erick Bearcats store homepage screenshot"
+    },
+    {
+      "name": "Hickory Apple Festival",
+      "category": "InkSoft · Community Festival",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft apparel product listings and InkSoft online merchandise management in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=11QGyabA8KSYLLTmY3KDX-IqWLjmhNnFs&sz=w1200",
+      "imageAlt": "Hickory Apple Festival store homepage screenshot"
+    },
+    {
+      "name": "Highland Farm",
+      "category": "InkSoft · Farm Merchandise",
+      "description": " This  example adds an InkSoft search focus around InkSoft design studio configuration and InkSoft product variants and size/color options for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1cJTqvg9WKP4GgFqmN7aghhrF5dC6tr2J&sz=w1200",
+      "imageAlt": "Highland Farm store homepage screenshot"
+    },
+    {
+      "name": "InkSoft Store Creation",
+      "category": "InkSoft · InkSoft Store Setup",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft design studio configuration and InkSoft pricing matrix management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1rHYgzpo11srpT9Z4lI1ARuTDyL0Jl7qi&sz=w1200",
+      "imageAlt": "InkSoft Store Creation store homepage screenshot"
+    },
+    {
+      "name": "InkSoft Store Product Upload",
+      "category": "InkSoft · InkSoft Product Uploads",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft design studio configuration and InkSoft quantity breaks and size upcharges, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1YzNP4j9SmhAeqChDeY69DSLP84pGu4U5&sz=w1200",
+      "imageAlt": "InkSoft Store Product Upload store homepage screenshot"
+    },
+    {
+      "name": "IUP Association for Student Development",
+      "category": "InkSoft · Student Organization",
+      "description": " The  portfolio example also connects with InkSoft design studio configuration, alongside InkSoft artwork placement and product personalization, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1kOlVweahbiX8VeSaqfPE_jbZYsyHS3dQ&sz=w1200",
+      "imageAlt": "IUP Association for Student Development store homepage screenshot"
+    },
+    {
+      "name": "JackPrint Signage and Promotional Products",
+      "category": "InkSoft · Print And Promotional Products",
+      "description": " Its InkSoft store workflow is relevant to InkSoft design studio configuration and InkSoft featured product merchandising, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1Mn7s74z7jzeOvy5zD3OYlWqiRIDxucHS&sz=w1200",
+      "imageAlt": "JackPrint Signage and Promotional Products store homepage screenshot"
+    },
+    {
+      "name": "Marlins Baseball",
+      "category": "InkSoft · Baseball",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft design studio configuration and InkSoft storefront navigation updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1UAX4iKfzx4MClx-OumenhnTpjDeF8uFk&sz=w1200",
+      "imageAlt": "Marlins Baseball store homepage screenshot"
+    },
+    {
+      "name": "NOAASHIP",
+      "category": "InkSoft · Organization Apparel",
+      "description": " This  example adds an InkSoft search focus around InkSoft design studio configuration and InkSoft product category organization for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1DTLXI6G87paLHAZuW6yLLlon9nIWmLxl&sz=w1200",
+      "imageAlt": "NOAASHIP store homepage screenshot"
+    },
+    {
+      "name": "North Buffalo Ninja Rugby",
+      "category": "InkSoft · Rugby",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft design studio configuration and InkSoft store activation and launch checks in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1BJbY0bhuU_uxkHclC4eX0GhBiUVwfWrw&sz=w1200",
+      "imageAlt": "North Buffalo Ninja Rugby store homepage screenshot"
+    },
+    {
+      "name": "Orchard Park Youth Rugby Club",
+      "category": "InkSoft · Youth Rugby",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft design studio configuration and InkSoft order administration, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1Mz1EFjx3knFh3B2zsaGcUnNyQSkG4f-_&sz=w1200",
+      "imageAlt": "Orchard Park Youth Rugby Club store homepage screenshot"
+    },
+    {
+      "name": "Resurrection Lutheran Preschool",
+      "category": "InkSoft · Preschool",
+      "description": " The  portfolio example also connects with InkSoft design studio configuration, alongside InkSoft inventory and SKU updates, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1MIWxji1oMuJvyuJBHY2GbcuS1PaEg2_x&sz=w1200",
+      "imageAlt": "Resurrection Lutheran Preschool store homepage screenshot"
+    },
+    {
+      "name": "Ringer Gold Soccer",
+      "category": "InkSoft · Soccer",
+      "description": " Its InkSoft store workflow is relevant to InkSoft design studio configuration and InkSoft checkout and payment settings, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1ByHIM8d5C3yGnpdcAAC1WfT56ZYyccyt&sz=w1200",
+      "imageAlt": "Ringer Gold Soccer store homepage screenshot"
+    },
+    {
+      "name": "Rise Above Dance Academy",
+      "category": "InkSoft · Dance Academy",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft design studio configuration and InkSoft shipping configuration in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1lN55I4fSiyPFWu3T3f3b_thdxddp1QNR&sz=w1200",
+      "imageAlt": "Rise Above Dance Academy store homepage screenshot"
+    },
+    {
+      "name": "Rose Rugby",
+      "category": "InkSoft · Rugby",
+      "description": " This  example adds an InkSoft search focus around InkSoft design studio configuration and InkSoft promotional product catalog setup for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1ugYRIawiccX80jioGAhBddnMdfP0WSw8&sz=w1200",
+      "imageAlt": "Rose Rugby store homepage screenshot"
+    },
+    {
+      "name": "Rossview Elementary School",
+      "category": "InkSoft · Elementary School",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft design studio configuration and InkSoft team store management in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1n5Nj8IgeMvIWKYQpg-sj1wxVMHR3MgCj&sz=w1200",
+      "imageAlt": "Rossview Elementary School store homepage screenshot"
+    },
+    {
+      "name": "San Diego Surfers Women\\",
+      "category": "InkSoft · Women\\",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft design studio configuration and InkSoft custom apparel eCommerce support, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1wYCpCW0n_db5RFqHdytgAIUv5vO476qb&sz=w1200",
+      "imageAlt": "San Diego Surfers Women\\ store homepage screenshot",
+      "liveUrl": "https://stores.inksoft.com/SanDiegoSurfersWomensRugby/shop/home"
+    },
+    {
+      "name": "Souderton Area Community Aquatics",
+      "category": "InkSoft · Aquatics",
+      "description": " The  portfolio example also connects with InkSoft design studio configuration, alongside InkSoft store maintenance, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1WlonxRQQiZHjHoSbyvPPz6lfHUg4f0nZ&sz=w1200",
+      "imageAlt": "Souderton Area Community Aquatics store homepage screenshot"
+    },
+    {
+      "name": "South Hills Catholic Athletics",
+      "category": "InkSoft · School Athletics",
+      "description": " Its InkSoft store workflow is relevant to InkSoft design studio configuration and InkSoft product description writing, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1NjS1btjepmSa6WjWVcphdplALM47HK4F&sz=w1200",
+      "imageAlt": "South Hills Catholic Athletics store homepage screenshot"
+    },
+    {
+      "name": "St Sebastian Regional Catholic",
+      "category": "InkSoft · Catholic School",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft design studio configuration and InkSoft supplier catalog updates in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=11Lm8R3kv0F9gclNhHUBMkoCyj5y9W_qn&sz=w1200",
+      "imageAlt": "St Sebastian Regional Catholic store homepage screenshot"
+    },
+    {
+      "name": "Tippy Toes Dance",
+      "category": "InkSoft · Dance Studio",
+      "description": " This  example adds an InkSoft search focus around InkSoft design studio configuration and InkSoft seasonal store updates for custom apparel and promotional product stores.",
+      "image": "https://drive.google.com/thumbnail?id=1hlZOqfHKHOYBvNHz7cff0_uSZWYKBex-&sz=w1200",
+      "imageAlt": "Tippy Toes Dance store homepage screenshot"
+    },
+    {
+      "name": "Trinity Girls Youth Basketball",
+      "category": "InkSoft · Youth Basketball",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft design studio configuration and InkSoft fundraising store support in online store operations.",
+      "image": "https://drive.google.com/thumbnail?id=1R97CmYM0N7Rpd8Iv7L83RX8uGCYplMeE&sz=w1200",
+      "imageAlt": "Trinity Girls Youth Basketball store homepage screenshot"
+    },
+    {
+      "name": "Union Elementary Dolphins",
+      "category": "InkSoft · Elementary School",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft design studio configuration and InkSoft online merchandise management, supporting a well-organized custom apparel storefront.",
+      "image": "https://drive.google.com/thumbnail?id=1B8dqerlbaT6NOOFut_kq4T6jpUp0KJin&sz=w1200",
+      "imageAlt": "Union Elementary Dolphins store homepage screenshot"
+    },
+    {
+      "name": "Uniontown",
+      "category": "InkSoft · Community Apparel",
+      "description": " The  portfolio example also connects with InkSoft product variants and size/color options, alongside InkSoft pricing matrix management, within an InkSoft-powered merchandise store.",
+      "image": "https://drive.google.com/thumbnail?id=1b87IZTRRbUoqgnuBfCt294UtMui1lXG-&sz=w1200",
+      "imageAlt": "Uniontown store homepage screenshot"
+    },
+    {
+      "name": "Washington Marching Band",
+      "category": "InkSoft · Marching Band",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product variants and size/color options and InkSoft quantity breaks and size upcharges, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "https://drive.google.com/thumbnail?id=1u1NpBHvs0mLqGW41hT2HDz5WVP1YB-x0&sz=w1200",
+      "imageAlt": "Washington Marching Band store homepage screenshot"
+    },
+    {
+      "name": "Yough Band",
+      "category": "InkSoft · School Marching Band",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product variants and size/color options and InkSoft artwork placement and product personalization in InkSoft apparel eCommerce management.",
+      "image": "https://drive.google.com/thumbnail?id=1ifVqn8aU6VvvEjVhfkjTXvGQNvjE-WfV&sz=w1200",
+      "imageAlt": "Yough Band store homepage screenshot"
+    },
+    {
+      "name": "147 EARS",
+      "category": "InkSoft · Organization Store",
+      "description": " This  example adds an InkSoft search focus around InkSoft product variants and size/color options and InkSoft featured product merchandising for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/147EARS.webp",
+      "imageAlt": "147 EARS store homepage screenshot"
+    },
+    {
+      "name": "Alex E Paris Contracting Co",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product variants and size/color options and InkSoft storefront navigation updates in online store operations.",
+      "image": "/images/portfolio/AlexEParisContractingCo.webp",
+      "imageAlt": "Alex E Paris Contracting Co store homepage screenshot"
+    },
+    {
+      "name": "Avella Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product variants and size/color options and InkSoft product category organization, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/AvellaBoysBasketball.webp",
+      "imageAlt": "Avella Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "Baldwin Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " The  portfolio example also connects with InkSoft product variants and size/color options, alongside InkSoft store activation and launch checks, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/BaldwinBoysBasketball.webp",
+      "imageAlt": "Baldwin Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "Belle Vernon Bowling",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product variants and size/color options and InkSoft order administration, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/BelleVernonBowling.webp",
+      "imageAlt": "Belle Vernon Bowling store homepage screenshot"
+    },
+    {
+      "name": "Bentworth Girls Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product variants and size/color options and InkSoft inventory and SKU updates in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/BentworthGirlsBasketball.webp",
+      "imageAlt": "Bentworth Girls Basketball store homepage screenshot"
+    },
+    {
+      "name": "CORE Natural Resources",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " This  example adds an InkSoft search focus around InkSoft product variants and size/color options and InkSoft checkout and payment settings for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/CORENaturalResources.webp",
+      "imageAlt": "CORE Natural Resources store homepage screenshot"
+    },
+    {
+      "name": "Charleroi Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product variants and size/color options and InkSoft shipping configuration in online store operations.",
+      "image": "/images/portfolio/CharleroiBoysBasketball.webp",
+      "imageAlt": "Charleroi Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "Columbia Rhinos RFC",
+      "category": "InkSoft · Organization Store",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product variants and size/color options and InkSoft promotional product catalog setup, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/ColumbiaRhinosRFC.webp",
+      "imageAlt": "Columbia Rhinos RFC store homepage screenshot"
+    },
+    {
+      "name": "Communities In Schools WV",
+      "category": "InkSoft · School & Education",
+      "description": " The  portfolio example also connects with InkSoft product variants and size/color options, alongside InkSoft team store management, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/CommunitiesInSchoolsWV.webp",
+      "imageAlt": "Communities In Schools WV store homepage screenshot"
+    },
+    {
+      "name": "Community Aid",
+      "category": "InkSoft · Organization Store",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product variants and size/color options and InkSoft custom apparel eCommerce support, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/CommunityAid.webp",
+      "imageAlt": "Community Aid store homepage screenshot"
+    },
+    {
+      "name": "Doylestown Rugby Academy",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft product variants and size/color options and InkSoft store maintenance in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/DoylestownRugbyAcademy.webp",
+      "imageAlt": "Doylestown Rugby Academy store homepage screenshot"
+    },
+    {
+      "name": "Freedom Track Field",
+      "category": "InkSoft · Sports Team",
+      "description": " This  example adds an InkSoft search focus around InkSoft product variants and size/color options and InkSoft product description writing for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/FreedomTrackField.webp",
+      "imageAlt": "Freedom Track Field store homepage screenshot"
+    },
+    {
+      "name": "Gainesville Hogs Rugby Club",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft product variants and size/color options and InkSoft supplier catalog updates in online store operations.",
+      "image": "/images/portfolio/GainesvilleHogsRugbyClub.webp",
+      "imageAlt": "Gainesville Hogs Rugby Club store homepage screenshot"
+    },
+    {
+      "name": "Geibel Catholic Varsity Cheer",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft product variants and size/color options and InkSoft seasonal store updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/GeibelCatholicVarsityCheer.webp",
+      "imageAlt": "Geibel Catholic Varsity Cheer store homepage screenshot"
+    },
+    {
+      "name": "Hampstead Dance Academy",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " The  portfolio example also connects with InkSoft product variants and size/color options, alongside InkSoft fundraising store support, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/HampsteadDanceAcademy.webp",
+      "imageAlt": "Hampstead Dance Academy store homepage screenshot"
+    },
+    {
+      "name": "Lou Henry Elementary",
+      "category": "InkSoft · School & Education",
+      "description": " Its InkSoft store workflow is relevant to InkSoft product variants and size/color options and InkSoft online merchandise management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/LouHenryElementary.webp",
+      "imageAlt": "Lou Henry Elementary store homepage screenshot"
+    },
+    {
+      "name": "Mapletown Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft pricing matrix management and InkSoft quantity breaks and size upcharges in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/MapletownBasketball.webp",
+      "imageAlt": "Mapletown Basketball store homepage screenshot"
+    },
+    {
+      "name": "Mc Keesport Area High School",
+      "category": "InkSoft · School & Education",
+      "description": " This  example adds an InkSoft search focus around InkSoft pricing matrix management and InkSoft artwork placement and product personalization for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/McKeesportAreaHighSchool.webp",
+      "imageAlt": "Mc Keesport Area High School store homepage screenshot"
+    },
+    {
+      "name": "Mon Valley Smoke Baseball",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft pricing matrix management and InkSoft featured product merchandising in online store operations.",
+      "image": "/images/portfolio/MonValleySmokeBaseball.webp",
+      "imageAlt": "Mon Valley Smoke Baseball store homepage screenshot"
+    },
+    {
+      "name": "Montour Soccer",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft pricing matrix management and InkSoft storefront navigation updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/MontourSoccer.webp",
+      "imageAlt": "Montour Soccer store homepage screenshot"
+    },
+    {
+      "name": "Morgantown HS Marching Band",
+      "category": "InkSoft · Organization Store",
+      "description": " The  portfolio example also connects with InkSoft pricing matrix management, alongside InkSoft product category organization, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/MorgantownHSMarchingBand.webp",
+      "imageAlt": "Morgantown HS Marching Band store homepage screenshot"
+    },
+    {
+      "name": "Mudsock Youth Rugby",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft pricing matrix management and InkSoft store activation and launch checks, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/MudsockYouthRugby.webp",
+      "imageAlt": "Mudsock Youth Rugby store homepage screenshot"
+    },
+    {
+      "name": "NOAA Milford Lab",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft pricing matrix management and InkSoft order administration in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/NOAAMilfordLab.webp",
+      "imageAlt": "NOAA Milford Lab store homepage screenshot"
+    },
+    {
+      "name": "NOAA Ship Oscar Elton Sette",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " This  example adds an InkSoft search focus around InkSoft pricing matrix management and InkSoft inventory and SKU updates for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/NOAAShipOscarEltonSette.webp",
+      "imageAlt": "NOAA Ship Oscar Elton Sette store homepage screenshot"
+    },
+    {
+      "name": "North Pitt United Rugby Club",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft pricing matrix management and InkSoft checkout and payment settings in online store operations.",
+      "image": "/images/portfolio/NorthPittUnitedRugbyClub.webp",
+      "imageAlt": "North Pitt United Rugby Club store homepage screenshot"
+    },
+    {
+      "name": "Ohio Cyber Academy",
+      "category": "InkSoft · School & Education",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft pricing matrix management and InkSoft shipping configuration, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/OhioCyberAcademy.webp",
+      "imageAlt": "Ohio Cyber Academy store homepage screenshot"
+    },
+    {
+      "name": "Outlaws Softball",
+      "category": "InkSoft · Sports Team",
+      "description": " The  portfolio example also connects with InkSoft pricing matrix management, alongside InkSoft promotional product catalog setup, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/OutlawsSoftball.webp",
+      "imageAlt": "Outlaws Softball store homepage screenshot"
+    },
+    {
+      "name": "PA Lions Baseball",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft pricing matrix management and InkSoft team store management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/PALionsBaseball.webp",
+      "imageAlt": "PA Lions Baseball store homepage screenshot"
+    },
+    {
+      "name": "Patti Eisenhauer Dance Center",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft pricing matrix management and InkSoft custom apparel eCommerce support in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/PattiEisenhauerDanceCente.webp",
+      "imageAlt": "Patti Eisenhauer Dance Center store homepage screenshot"
+    },
+    {
+      "name": "PennWest California Medieval",
+      "category": "InkSoft · Organization Store",
+      "description": " This  example adds an InkSoft search focus around InkSoft pricing matrix management and InkSoft store maintenance for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/PennWestCalMedieva.webp",
+      "imageAlt": "PennWest California Medieval store homepage screenshot"
+    },
+    {
+      "name": "PennWest California Medieval Store",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft pricing matrix management and InkSoft product description writing in online store operations.",
+      "image": "/images/portfolio/PennWestCalMedieval.webp",
+      "imageAlt": "PennWest California Medieval Store store homepage screenshot"
+    },
+    {
+      "name": "Performance Precast",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft pricing matrix management and InkSoft supplier catalog updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/PerformancePrecast.webp",
+      "imageAlt": "Performance Precast store homepage screenshot"
+    },
+    {
+      "name": "Phoenix Specialty",
+      "category": "InkSoft · Organization Store",
+      "description": " The  portfolio example also connects with InkSoft pricing matrix management, alongside InkSoft seasonal store updates, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/PhoenixSpecialty.webp",
+      "imageAlt": "Phoenix Specialty store homepage screenshot"
+    },
+    {
+      "name": "Pickerington Central LAX",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft pricing matrix management and InkSoft fundraising store support, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/PickeringtonCentralLAX.webp",
+      "imageAlt": "Pickerington Central LAX store homepage screenshot"
+    },
+    {
+      "name": "Resurrection Lutheran Preschool",
+      "category": "InkSoft · School & Education",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft pricing matrix management and InkSoft online merchandise management in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/ResurrectionLutheranPreschool.webp",
+      "imageAlt": "Resurrection Lutheran Preschool store homepage screenshot"
+    },
+    {
+      "name": "SF Girls Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " This  example adds an InkSoft search focus around InkSoft quantity breaks and size upcharges and InkSoft artwork placement and product personalization for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/SFGirlsBasketball.webp",
+      "imageAlt": "SF Girls Basketball store homepage screenshot"
+    },
+    {
+      "name": "South Hills Dance Academy",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft quantity breaks and size upcharges and InkSoft featured product merchandising in online store operations.",
+      "image": "/images/portfolio/SouthHillsDanceAcademy.webp",
+      "imageAlt": "South Hills Dance Academy store homepage screenshot"
+    },
+    {
+      "name": "Stephen C Foster Elementary School",
+      "category": "InkSoft · School & Education",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft quantity breaks and size upcharges and InkSoft storefront navigation updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/StephenCFosterElementarySchool.webp",
+      "imageAlt": "Stephen C Foster Elementary School store homepage screenshot"
+    },
+    {
+      "name": "Tempests Rugby Champs",
+      "category": "InkSoft · Sports Team",
+      "description": " The  portfolio example also connects with InkSoft quantity breaks and size upcharges, alongside InkSoft product category organization, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/TempestsRugbyChamps.webp",
+      "imageAlt": "Tempests Rugby Champs store homepage screenshot"
+    },
+    {
+      "name": "The Next Step Dance Studio",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " Its InkSoft store workflow is relevant to InkSoft quantity breaks and size upcharges and InkSoft store activation and launch checks, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/TheNextStepDanceStudio.webp",
+      "imageAlt": "The Next Step Dance Studio store homepage screenshot"
+    },
+    {
+      "name": "Three Ring Eventing",
+      "category": "InkSoft · Equestrian",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft quantity breaks and size upcharges and InkSoft order administration in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/ThreeRingEventing.webp",
+      "imageAlt": "Three Ring Eventing store homepage screenshot"
+    },
+    {
+      "name": "Trinity Lutheran School Marysville",
+      "category": "InkSoft · School & Education",
+      "description": " This  example adds an InkSoft search focus around InkSoft quantity breaks and size upcharges and InkSoft inventory and SKU updates for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/TrinityLutheranSchoolMarysville.webp",
+      "imageAlt": "Trinity Lutheran School Marysville store homepage screenshot"
+    },
+    {
+      "name": "Trinity Swimming",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft quantity breaks and size upcharges and InkSoft checkout and payment settings in online store operations.",
+      "image": "/images/portfolio/TrinitySwimming.webp",
+      "imageAlt": "Trinity Swimming store homepage screenshot"
+    },
+    {
+      "name": "Uniontown YMCA Swim Team",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft quantity breaks and size upcharges and InkSoft shipping configuration, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/UniontownYMCASwimTeam.webp",
+      "imageAlt": "Uniontown YMCA Swim Team store homepage screenshot"
+    },
+    {
+      "name": "Upper St Clair Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " The  portfolio example also connects with InkSoft quantity breaks and size upcharges, alongside InkSoft promotional product catalog setup, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/UpperStClairBasketball.webp",
+      "imageAlt": "Upper St Clair Basketball store homepage screenshot"
+    },
+    {
+      "name": "Viper Owners Association",
+      "category": "InkSoft · Organization Store",
+      "description": " Its InkSoft store workflow is relevant to InkSoft quantity breaks and size upcharges and InkSoft team store management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/ViperOwnersAssoc.webp",
+      "imageAlt": "Viper Owners Association store homepage screenshot"
+    },
+    {
+      "name": "Warner Middle School Wrestling",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft quantity breaks and size upcharges and InkSoft custom apparel eCommerce support in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/WarnerMiddleSchoolWrestling.webp",
+      "imageAlt": "Warner Middle School Wrestling store homepage screenshot"
+    },
+    {
+      "name": "Wellington Wizards Rugby Club",
+      "category": "InkSoft · Sports Team",
+      "description": " This  example adds an InkSoft search focus around InkSoft quantity breaks and size upcharges and InkSoft store maintenance for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/WellingtonWizardsRugbyClub.webp",
+      "imageAlt": "Wellington Wizards Rugby Club store homepage screenshot"
+    },
+    {
+      "name": "West Greene Baseball",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft quantity breaks and size upcharges and InkSoft product description writing in online store operations.",
+      "image": "/images/portfolio/WestGreeneBaseball.webp",
+      "imageAlt": "West Greene Baseball store homepage screenshot"
+    },
+    {
+      "name": "Bethel Park Swim and Dive",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft quantity breaks and size upcharges and InkSoft supplier catalog updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/bethelparkswimanddive.webp",
+      "imageAlt": "Bethel Park Swim and Dive store homepage screenshot"
+    },
+    {
+      "name": "blackdiamond",
+      "category": "InkSoft · Organization Store",
+      "description": " The  portfolio example also connects with InkSoft quantity breaks and size upcharges, alongside InkSoft seasonal store updates, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/blackdiamond.webp",
+      "imageAlt": "blackdiamond store homepage screenshot"
+    },
+    {
+      "name": "B.O.S. Performance Stables",
+      "category": "InkSoft · Equestrian",
+      "description": " Its InkSoft store workflow is relevant to InkSoft quantity breaks and size upcharges and InkSoft fundraising store support, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/bosprestables.webp",
+      "imageAlt": "B.O.S. Performance Stables store homepage screenshot"
+    },
+    {
+      "name": "Calvary Chapel Brownsville",
+      "category": "InkSoft · Community Organization",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft quantity breaks and size upcharges and InkSoft online merchandise management in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/calvarychapelbrownsville.webp",
+      "imageAlt": "Calvary Chapel Brownsville store homepage screenshot"
+    },
+    {
+      "name": "connorsgroup",
+      "category": "InkSoft · Organization Store",
+      "description": " This  example adds an InkSoft search focus around InkSoft artwork placement and product personalization and InkSoft featured product merchandising for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/connorsgroup.webp",
+      "imageAlt": "connorsgroup store homepage screenshot"
+    },
+    {
+      "name": "corestore",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft artwork placement and product personalization and InkSoft storefront navigation updates in online store operations.",
+      "image": "/images/portfolio/corestore.webp",
+      "imageAlt": "corestore store homepage screenshot"
+    },
+    {
+      "name": "crewscontrol",
+      "category": "InkSoft · Organization Store",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft artwork placement and product personalization and InkSoft product category organization, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/crewscontrol.webp",
+      "imageAlt": "crewscontrol store homepage screenshot"
+    },
+    {
+      "name": "dancemasterspa",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " The  portfolio example also connects with InkSoft artwork placement and product personalization, alongside InkSoft store activation and launch checks, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/dancemasterspa.webp",
+      "imageAlt": "dancemasterspa store homepage screenshot"
+    },
+    {
+      "name": "FC Girls Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft artwork placement and product personalization and InkSoft order administration, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/fcgirlsbasketball.webp",
+      "imageAlt": "FC Girls Basketball store homepage screenshot"
+    },
+    {
+      "name": "fortcherryfootball",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft artwork placement and product personalization and InkSoft inventory and SKU updates in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/fortcherryfootball.webp",
+      "imageAlt": "fortcherryfootball store homepage screenshot"
+    },
+    {
+      "name": "ironsenergy",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " This  example adds an InkSoft search focus around InkSoft artwork placement and product personalization and InkSoft checkout and payment settings for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/ironsenergy.webp",
+      "imageAlt": "ironsenergy store homepage screenshot"
+    },
+    {
+      "name": "jennmar",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft artwork placement and product personalization and InkSoft shipping configuration in online store operations.",
+      "image": "/images/portfolio/jennmar.webp",
+      "imageAlt": "jennmar store homepage screenshot"
+    },
+    {
+      "name": "jetpacdance",
+      "category": "InkSoft · Dance & Performing Arts",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft artwork placement and product personalization and InkSoft promotional product catalog setup, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/jetpacdance.webp",
+      "imageAlt": "jetpacdance store homepage screenshot"
+    },
+    {
+      "name": "komatsu",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " The  portfolio example also connects with InkSoft artwork placement and product personalization, alongside InkSoft team store management, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/komatsu.webp",
+      "imageAlt": "komatsu store homepage screenshot"
+    },
+    {
+      "name": "MCG Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " Its InkSoft store workflow is relevant to InkSoft artwork placement and product personalization and InkSoft custom apparel eCommerce support, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/mcgboysbasketball.webp",
+      "imageAlt": "MCG Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "MCG Wrestling",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft artwork placement and product personalization and InkSoft store maintenance in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/mcgwrestling.webp",
+      "imageAlt": "MCG Wrestling store homepage screenshot"
+    },
+    {
+      "name": "Mike's Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " This  example adds an InkSoft search focus around InkSoft artwork placement and product personalization and InkSoft product description writing for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/mikesboysbasketball.webp",
+      "imageAlt": "Mike's Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "mokesmartialarts",
+      "category": "InkSoft · Organization Store",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft artwork placement and product personalization and InkSoft supplier catalog updates in online store operations.",
+      "image": "/images/portfolio/mokesmartialarts.webp",
+      "imageAlt": "mokesmartialarts store homepage screenshot"
+    },
+    {
+      "name": "nighthawksbaseball",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft artwork placement and product personalization and InkSoft seasonal store updates, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/nighthawksbaseball.webp",
+      "imageAlt": "nighthawksbaseball store homepage screenshot"
+    },
+    {
+      "name": "tjyouthwrestling",
+      "category": "InkSoft · Sports Team",
+      "description": " The  portfolio example also connects with InkSoft artwork placement and product personalization, alongside InkSoft fundraising store support, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/tjyouthwrestling.webp",
+      "imageAlt": "tjyouthwrestling store homepage screenshot"
+    },
+    {
+      "name": "trinityeast",
+      "category": "InkSoft · Organization Store",
+      "description": " Its InkSoft store workflow is relevant to InkSoft artwork placement and product personalization and InkSoft online merchandise management, helping keep the  merchandise catalog clear and customer-ready.",
+      "image": "/images/portfolio/trinityeast.webp",
+      "imageAlt": "trinityeast store homepage screenshot"
+    },
+    {
+      "name": "trinitygirlsbasketball",
+      "category": "InkSoft · Sports Team",
+      "description": " Alongside its existing store details,  highlights the value of InkSoft featured product merchandising and InkSoft storefront navigation updates in InkSoft apparel eCommerce management.",
+      "image": "/images/portfolio/trinitygirlsbasketball.webp",
+      "imageAlt": "trinitygirlsbasketball store homepage screenshot"
+    },
+    {
+      "name": "videotekconstruction",
+      "category": "InkSoft · Organization & Corporate",
+      "description": " This  example adds an InkSoft search focus around InkSoft featured product merchandising and InkSoft product category organization for custom apparel and promotional product stores.",
+      "image": "/images/portfolio/videotekconstruction.webp",
+      "imageAlt": "videotekconstruction store homepage screenshot"
+    },
+    {
+      "name": "wchswrestling",
+      "category": "InkSoft · Sports Team",
+      "description": " For visitors researching InkSoft services,  provides a portfolio context for InkSoft featured product merchandising and InkSoft store activation and launch checks in online store operations.",
+      "image": "/images/portfolio/wchswrestling.webp",
+      "imageAlt": "wchswrestling store homepage screenshot"
+    },
+    {
+      "name": "WG Boys Basketball",
+      "category": "InkSoft · Sports Team",
+      "description": " For , the related InkSoft eCommerce focus also includes InkSoft featured product merchandising and InkSoft order administration, supporting a well-organized custom apparel storefront.",
+      "image": "/images/portfolio/wgboysbasketball.webp",
+      "imageAlt": "WG Boys Basketball store homepage screenshot"
+    },
+    {
+      "name": "WU Education",
+      "category": "InkSoft · School & Education",
+      "description": " The  portfolio example also connects with InkSoft featured product merchandising, alongside InkSoft inventory and SKU updates, within an InkSoft-powered merchandise store.",
+      "image": "/images/portfolio/wueducation.webp",
+      "imageAlt": "WU Education store homepage screenshot"
     }
   ],
   "reviews": [

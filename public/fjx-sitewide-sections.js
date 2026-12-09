@@ -23,16 +23,16 @@
     ".fjx-shared-review-more,.fjx-shared-portfolio-more{display:flex;justify-content:center;margin-top:28px}",
     ".fjx-shared-review-more a{display:inline-flex;padding:12px 22px;border:1px solid #9fe870;border-radius:11px;color:#c8f4aa;text-decoration:none;font-size:14px;font-weight:750}",
     ".fjx-shared-review-more a:hover{background:#9fe870;color:#17210f}.fjx-shared-fiverr-link{display:inline-block;margin-left:12px;color:#a9e77d;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:650}.fjx-shared-portfolio{background:#fff;color:#202326}",
-    ".fjx-shared-portfolio .fjx-shared-intro{color:#626b70;opacity:1}",
-    ".fjx-shared-project-card{height:100%;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e6e9e2;border-radius:18px;background:#fff;box-shadow:0 8px 26px rgba(32,35,38,.06)}",
-    ".fjx-shared-project-image{display:block;width:100%;height:190px;object-fit:cover;object-position:top;background:#f2f5ef}",
-    ".fjx-shared-project-body{display:flex;flex:1;flex-direction:column;padding:19px}",
+    ".fjx-shared-portfolio .fjx-shared-inner{width:min(1280px,calc(100% - 48px))}.fjx-shared-portfolio .fjx-shared-header{max-width:672px;margin:0 0 32px}.fjx-shared-portfolio .fjx-shared-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 16px;border-radius:999px;background:#f4fcef;color:#478c24;font-size:14px;letter-spacing:0;text-transform:none}.fjx-shared-portfolio .fjx-shared-title{color:#171717;font-size:clamp(30px,4vw,38px);font-weight:850}.fjx-shared-portfolio .fjx-shared-intro{margin-top:16px;color:#525252;opacity:1;font-size:18px;line-height:1.65}.fjx-shared-portfolio .fjx-shared-controls{gap:12px;margin-bottom:20px}.fjx-shared-portfolio .fjx-shared-controls button{width:44px;height:44px;border-color:#d1d1d1;color:#2e2e2e;font-size:23px}.fjx-shared-portfolio .fjx-shared-track{gap:32px;padding-bottom:16px}.fjx-shared-portfolio .fjx-shared-project-item{flex-basis:calc(33.333% - 21.34px)}",
+    ".fjx-shared-project-card{height:100%;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e8e8e8;border-radius:16px;background:#fff;box-shadow:0 2px 20px rgba(23,23,23,.06);transition:transform .5s,box-shadow .5s}.fjx-shared-project-card:hover{transform:translateY(-4px);box-shadow:0 12px 50px rgba(23,23,23,.14)}",
+    ".fjx-shared-project-image{display:block;width:100%;height:224px;object-fit:cover;object-position:top;background:#f2f5ef;transition:transform .7s}.fjx-shared-project-card:hover .fjx-shared-project-image{transform:scale(1.05)}",
+    ".fjx-shared-project-body{display:flex;flex:1;flex-direction:column;padding:24px}",
     ".fjx-shared-project-category{margin:0 0 7px;color:#638d2c;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}",
-    ".fjx-shared-project-name{margin:0 0 8px;color:#202326;font-size:19px;font-weight:800;line-height:1.3}",
-    ".fjx-shared-project-description{flex:1;margin:0;color:#626b70;font-size:13px;line-height:1.65}",
-    ".fjx-shared-project-link{display:inline-flex;align-self:flex-start;margin-top:15px;padding:10px 14px;border-radius:9px;background:#202326;color:#fff;text-decoration:none;font-size:13px;font-weight:750}",
-    ".fjx-shared-project-link:hover{background:#9fe870;color:#17210f}",
-    ".fjx-shared-portfolio-more a{display:inline-flex;padding:13px 22px;border-radius:10px;background:#9fe870;color:#17210f;text-decoration:none;font-size:14px;font-weight:850}",
+    ".fjx-shared-project-name{margin:0;color:#171717;font-size:20px;font-weight:800;line-height:1.3}",
+    ".fjx-shared-project-description{flex:1;margin:8px 0 0;color:#525252;font-size:14px;line-height:1.65}",
+    ".fjx-shared-project-link{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;margin-top:20px;padding:12px 18px;border-radius:12px;background:#171717;color:#fff;text-decoration:none;font-size:14px;font-weight:700;transition:background .2s,color .2s}",
+    ".fjx-shared-project-link:hover{background:#9fe870;color:#171717}",
+    ".fjx-shared-portfolio-more a{display:inline-flex;align-items:center;gap:8px;padding:16px 28px;border-radius:12px;background:#9fe870;color:#171717;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 8px 30px rgba(159,232,112,.3);transition:transform .2s,background .2s}.fjx-shared-portfolio-more a:hover{transform:translateY(-2px);background:#7bd44a}",
     ".fjx-shared-how{background:#f4fcef;color:#171717;padding:clamp(46px,6vw,76px) 0;font-family:Inter,Arial,sans-serif}",
     ".fjx-shared-how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}",
     ".fjx-shared-how-card{padding:22px;border:1px solid #e1ead9;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(23,23,23,.035)}",
@@ -97,7 +97,7 @@
     })
     .then(function (data) {
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
-      var isPortfolioPage = pagePath === "/portfolio";
+      var isPortfolioPage = false;
       var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
       document.querySelectorAll("section.fjx-reviews-section,section:has(.fjx-review-grid),#fjx-global-reviews").forEach(function (node) { node.remove(); });
       document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio:has(.fjx-global-project-grid)").forEach(function (node) { node.remove(); });
@@ -122,14 +122,14 @@
         }).join("") + '</div><div class="fjx-shared-review-more"><a href="/reviews/">Show More Reviews</a></div></div>';
 
       var portfolioSection = null;
-      if (!isPortfolioPage) {
+      {
         var projects = Array.isArray(data.projects) ? data.projects : [];
         portfolioSection = document.createElement("section");
-        portfolioSection.id = "portfolio";
+        portfolioSection.id = "fjx-homepage-portfolio";
         portfolioSection.className = "fjx-shared-section fjx-shared-portfolio";
         portfolioSection.setAttribute("aria-label", "FJX Studio portfolio");
         portfolioSection.innerHTML =
-          '<div class="fjx-shared-inner"><p class="fjx-shared-kicker">Our Portfolio</p><h2 class="fjx-shared-title">InkSoft Stores We Have Worked On</h2><p class="fjx-shared-intro">Explore the portfolio of InkSoft storefront and eCommerce catalog projects. Each example links to its customer-facing store when a live destination is available.</p>' +
+          '<div class="fjx-shared-inner"><div class="fjx-shared-header"><p class="fjx-shared-kicker"><span aria-hidden="true">▣</span> Our Portfolio</p><h2 class="fjx-shared-title">InkSoft Stores We\'ve Worked On</h2><p class="fjx-shared-intro">A selection of InkSoft store projects involving product uploads, catalog organization, storefront setup and product customization. Open each example to view the customer-facing store; project scope varies by client.</p></div>' +
           controls("portfolio") + '<div class="fjx-shared-track" data-fjx-shared-track="portfolio" aria-label="Portfolio project carousel">' +
           projects.map(function (project) {
             return '<div class="fjx-shared-project-item"><article class="fjx-shared-project-card"><img class="fjx-shared-project-image" src="' + esc(project.image) + '" alt="' + esc(project.imageAlt || project.name) + '" loading="lazy" decoding="async"><div class="fjx-shared-project-body"><p class="fjx-shared-project-category">' + esc(project.category) + '</p><h3 class="fjx-shared-project-name">' + esc(project.name) + '</h3><p class="fjx-shared-project-description">' + esc(project.description) + '</p>' +
@@ -178,13 +178,13 @@
       });
       var footer = document.querySelector("footer");
       if (footer && footer.parentNode) {
-        if (portfolioSection && !document.getElementById("portfolio")) footer.parentNode.insertBefore(portfolioSection, footer);
+        if (portfolioSection && !document.getElementById("fjx-homepage-portfolio")) footer.parentNode.insertBefore(portfolioSection, footer);
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
         if (!hasExistingHowItWorks) footer.parentNode.insertBefore(howSection, footer);
         if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
       } else {
         if (!isReviewsPage) document.body.appendChild(reviewSection);
-        if (portfolioSection && !document.getElementById("portfolio")) document.body.appendChild(portfolioSection);
+        if (portfolioSection && !document.getElementById("fjx-homepage-portfolio")) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
         if (!hasExistingHowItWorks) document.body.appendChild(howSection);
       }
