@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,13 +18,21 @@ const reviewPageInputs = existsSync(reviewPagesDirectory)
     )
   : {};
 
-
 function sitewideSectionsInjector() {
   return {
     name: 'fjx-sitewide-sections-injector',
     closeBundle() {
       const outputDirectory = path.resolve(process.cwd(), 'dist');
       if (!existsSync(outputDirectory)) return;
+
+      // Give the shared script a content-derived URL so browsers and edge caches
+      // cannot keep serving an older version after its contents change.
+      const sectionsScriptPath = path.resolve(process.cwd(), 'public', 'fjx-sitewide-sections.js');
+      const sectionsScriptVersion = existsSync(sectionsScriptPath)
+        ? createHash('sha256').update(readFileSync(sectionsScriptPath)).digest('hex').slice(0, 12)
+        : 'unversioned';
+      const sectionsScriptTag = `  <script defer src="/fjx-sitewide-sections.js?v=${sectionsScriptVersion}"></script>\n`;
+      const sectionsScriptPattern = /<script\\b[^>]*src=["'][^"']*\\/fjx-sitewide-sections\\.js(?:\\?[^"']*)?["'][^>]*>\\s*<\\/script>\\s*/i;
 
       function injectIntoHtml(directory) {
         for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -39,13 +48,13 @@ function sitewideSectionsInjector() {
           if (relativePath === 'index.html') continue;
 
           let html = readFileSync(filePath, 'utf8');
-          const hasPageHeader = /<header\b/i.test(html);
-          const isStaticServicePage = /<header\b[^>]*class=["'][^"']*\btop\b[^"']*["']/i.test(html);
+          const hasPageHeader = /<header\\b/i.test(html);
+          const isStaticServicePage = /<header\\b[^>]*class=["'][^"']*\\btop\\b[^"']*["']/i.test(html);
 
           // Reset unintended top whitespace on every static page with a site header.
           // The React homepage is explicitly excluded above and remains unchanged.
           if (hasPageHeader && !html.includes('/fjx-header-spacing.css')) {
-            const spacingTag = '  <link rel="stylesheet" href="/fjx-header-spacing.css" />\n';
+            const spacingTag = '  <link rel="stylesheet" href="/fjx-header-spacing.css" />\\n';
             if (html.includes('</head>')) html = html.replace('</head>', spacingTag + '</head>');
             else html = spacingTag + html;
           }
@@ -53,15 +62,17 @@ function sitewideSectionsInjector() {
           // The static service templates use their own header markup. Load the
           // parity layer only on those pages so unrelated static pages are untouched.
           if (isStaticServicePage && !html.includes('/fjx-service-page-parity.css')) {
-            const styleTag = '  <link rel="stylesheet" href="/fjx-service-page-parity.css" />\n';
+            const styleTag = '  <link rel="stylesheet" href="/fjx-service-page-parity.css" />\\n';
             if (html.includes('</head>')) html = html.replace('</head>', styleTag + '</head>');
             else html = styleTag + html;
           }
 
-          if (!html.includes('/fjx-sitewide-sections.js')) {
-            const scriptTag = '  <script defer src="/fjx-sitewide-sections.js"></script>\n';
-            if (html.includes('</body>')) html = html.replace('</body>', scriptTag + '</body>');
-            else html += '\n' + scriptTag;
+          // Replace any existing unversioned/old-version reference, or add the script.
+          if (sectionsScriptPattern.test(html)) {
+            html = html.replace(sectionsScriptPattern, sectionsScriptTag);
+          } else if (!html.includes('/fjx-sitewide-sections.js')) {
+            if (html.includes('</body>')) html = html.replace('</body>', sectionsScriptTag + '</body>');
+            else html += '\\n' + sectionsScriptTag;
           }
 
           writeFileSync(filePath, html, 'utf8');
