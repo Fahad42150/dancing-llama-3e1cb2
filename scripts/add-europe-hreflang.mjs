@@ -17,12 +17,12 @@ function pageUrl(country, locale, service) {
 }
 function writeAlternates(file, links) {
   let html = fs.readFileSync(file, "utf8");
-  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i);
-  if (!canonical || !/<\\/head>/i.test(html)) throw new Error("Missing canonical or </head> in " + file);
-  const tags = links.map(([locale, url]) => '<link rel="alternate" hreflang="' + locale + '" href="' + url + '" />').join("\\n");
-  html = html.replace(/<link\\b(?=[^>]*\\brel=["']alternate["'])(?=[^>]*\\bhreflang=["'][^"']+["'])[^>]*>\\s*/gi, "");
-  const currentCanonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i);
-  html = html.replace(currentCanonical[0], currentCanonical[0] + "\\n" + tags);
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+  if (!canonical || !/<\/head>/i.test(html)) throw new Error("Missing canonical or </head> in " + file);
+  const tags = links.map(([locale, url]) => '<link rel="alternate" hreflang="' + locale + '" href="' + url + '" />').join("\n");
+  html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>\s*/gi, "");
+  const currentCanonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+  html = html.replace(currentCanonical[0], currentCanonical[0] + "\n" + tags);
   fs.writeFileSync(file, html);
 }
 for (const [country, locales] of Object.entries(config.countries)) {
@@ -37,15 +37,15 @@ for (const [country, locales] of Object.entries(config.countries)) {
     for (const locale of available) {
       const file = pagePath(country, locale, service);
       const html = fs.readFileSync(file, "utf8");
-      const lang = html.match(/<html\\b[^>]*\\blang=["']([^"']+)["']/i)?.[1];
+      const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];
       if (lang !== locale) throw new Error("Expected <html lang=\"" + locale + "\"> in " + file + "; found " + (lang || "no lang attribute"));
-      const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i)?.[1];
+      const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1];
       if (canonical !== pageUrl(country, locale, service)) throw new Error("Localized canonical mismatch in " + file);
       writeAlternates(file, links);
       localizedPages++;
       const loc = pageUrl(country, locale, service);
       if (!sitemap.includes("<loc>" + loc + "</loc>")) {
-        sitemap = sitemap.replace("</urlset>", "<url><loc>" + loc + "</loc><lastmod>" + today + "</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\\n</urlset>");
+        sitemap = sitemap.replace("</urlset>", "<url><loc>" + loc + "</loc><lastmod>" + today + "</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>");
       }
     }
     clusters++;
