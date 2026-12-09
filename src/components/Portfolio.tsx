@@ -95,10 +95,21 @@ export function StoreCard({
             onError={() => setImageFailed(true)}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-charcoal-900 px-6 text-center">
-            <ShoppingBag size={36} className="text-parrot-400" aria-hidden="true" />
-            <span className="font-display text-2xl font-extrabold tracking-tight text-white">
+          <div
+            role="img"
+            aria-label={` portfolio preview`}
+            className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-parrot-900 px-6 text-center"
+          >
+            <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full border border-white/10" />
+            <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full border border-parrot-400/20" />
+            <div className="relative mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-parrot-400/30 bg-white/10 text-parrot-300">
+              <ShoppingBag size={28} aria-hidden="true" />
+            </div>
+            <span className="relative max-w-full font-display text-xl font-extrabold tracking-tight text-white">
               {store.name}
+            </span>
+            <span className="relative mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-parrot-200">
+              {store.category}
             </span>
           </div>
         )}
