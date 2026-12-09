@@ -390,7 +390,6 @@ const grid = items => '<div class="grid">' + items.map(item => card(item[0], ite
 const linkCards = services.map(service => '<a class="service-card" href="/europe/france/' + service.slug + '/"><span>' + esc(service.name + " in France") + '</span><span class="arrow" aria-hidden="true">→</span></a>').join("");
 
 function pageMain(service) {
-  const keywordList = [service.primary, ...service.secondary].map(esc).join(", ");
     const faqs = service.faqs.map(([q, a]) => card(q, a)).join("");
   const related = services.filter(s => s.slug !== service.slug).slice(0, 6)
     .map(s => '<a class="service-card" href="/europe/france/' + s.slug + '/"><span>' + esc(s.name + ' in France') + '</span><span class="arrow" aria-hidden="true">→</span></a>').join("");
@@ -400,7 +399,7 @@ function pageMain(service) {
     '<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to French Businesses</h2><p class="muted">We work with the systems your business already uses. The exact deliverables depend on account permissions, available platform features and the approved project scope.</p><div class="grid">' + service.platforms.map(p => card(p, 'Support is limited to the features and administrative workflows available in your existing ' + p + ' account.')).join("") + '</div></div></section>' +
     '<section class="section"><div class="wrap"><h2>How Our ' + esc(service.name) + ' Support Works</h2>' + grid(service.steps) + '</div></section>' +
     '<section class="section band"><div class="wrap"><h2>Local Workflow Considerations for France</h2><p class="muted">' + esc(COUNTRY.localContext) + '</p><p class="muted">' + esc(service.local) + '</p><p class="muted">' + esc(COUNTRY.trustNote) + '</p></div></section>' +
-    '<section class="section"><div class="wrap"><h2>Frequently Asked Questions</h2><div class="grid">' + faqs + '</div><p class="muted">Primary search topic: ' + esc(service.primary) + '. Related search phrases include ' + keywordList + '.</p><a class="cta" href="#contact">Request a Service Discussion</a></div></section>' +
+    '<section class="section"><div class="wrap"><h2>Frequently Asked Questions</h2><div class="grid">' + faqs + '</div><a class="cta" href="#contact">Request a Service Discussion</a></div></section>' +
     '<section class="section band"><div class="wrap"><h2>Explore Other FJX Studio Services in France</h2><p class="muted">If your workflow spans more than one area, explore the related country-specific service pages.</p><div class="grid">' + related + '</div></div></section>' +
     '<section aria-label="About FJX Studio" style="padding:44px 0;border-top:1px solid #e6e9e2;background:#fff"><div style="width:min(1100px,calc(100% - 40px));margin:0 auto"><p style="margin:0 0 8px;color:#63831e;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">About FJX Studio</p><h2 style="margin:0 0 12px;color:#202326;font-size:clamp(24px,3vw,32px);line-height:1.2">Remote e-commerce and business operations support</h2><p style="margin:0;color:#626b70;line-height:1.75">FJX Studio provides remote operational and administrative support. For businesses serving France, project scope, communication windows, platform permissions and approval responsibilities are agreed before work begins.</p></div></section>' +
     '</main>';
