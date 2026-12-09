@@ -3,7 +3,7 @@ import path from "node:path";
 
 const marker = 'id="fjx-how-it-works"';
 const section = `
-<section id="fjx-how-it-works" class="fjx-how-it-works" aria-labelledby="fjx-how-title">
+<section id="fjx-how-it-works" class="fjx-how-works" aria-labelledby="fjx-how-title">
   <div class="fjx-how-inner">
     <p class="fjx-how-eyebrow">A straightforward process</p>
     <h2 id="fjx-how-title">How It Works</h2>
@@ -18,8 +18,8 @@ const section = `
   </div>
 </section>
 <style>
-.fjx-how-works{width:100%;padding:clamp(46px,6vw,76px) 20px;background:#f4fcef;color:#171717;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.fjx-how-inner{width:min(1120px,100%);margin:0 auto}
+.fjx-how-works{width:100%;padding:clamp(46px,6vw,76px) 0;background:#f4fcef;color:#171717;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.fjx-how-inner{width:min(100% - 40px,1120px);margin:0 auto}
 .fjx-how-eyebrow{margin:0 0 10px;color:#5c8e2b;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .fjx-how-works h2{margin:0;color:#171717;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
 .fjx-how-intro{max-width:720px;margin:14px 0 30px;color:#525a50;font-size:16px;line-height:1.7}
@@ -35,7 +35,10 @@ const section = `
 .fjx-how-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:11px;background:#b7e43b;color:#17210f!important;font-size:14px;font-weight:800;text-decoration:none}
 .fjx-how-link{color:#fff!important;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.fjx-how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fjx-how-works{padding:42px 16px}.fjx-how-grid{grid-template-columns:1fr}.fjx-how-card{padding:19px}.fjx-how-cta{align-items:flex-start;flex-direction:column;padding:20px}.fjx-how-actions{align-items:flex-start;flex-direction:column;gap:13px}}
+@media(min-width:1440px){.fjx-how-inner{width:min(100% - 64px,1200px)}}
+@media(max-width:720px){.fjx-how-inner{width:calc(100% - 32px)}}
+@media(max-width:420px){.fjx-how-inner{width:calc(100% - 28px)}}
+@media(max-width:600px){.fjx-how-works{padding-block:42px}.fjx-how-grid{grid-template-columns:1fr}.fjx-how-card{padding:19px}.fjx-how-cta{align-items:flex-start;flex-direction:column;padding:20px}.fjx-how-actions{align-items:flex-start;flex-direction:column;gap:13px}}
 @media(prefers-reduced-motion:reduce){.fjx-how-works *{scroll-behavior:auto!important;transition:none!important}}
 </style>`;
 
