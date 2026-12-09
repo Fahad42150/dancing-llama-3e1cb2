@@ -54,7 +54,7 @@ function insertBeforeFooter(html, block) {
   if (footer) return html.slice(0, footer.index) + block + "\n" + html.slice(footer.index);
   const mainClose = html.toLowerCase().lastIndexOf("</main>");
   if (mainClose >= 0) return html.slice(0, mainClose) + block + "\n" + html.slice(mainClose);
-  return html.replace(/<\/body\s*>/i, block + "\\n</body>");
+  return html.replace(/<\/body\s*>/i, block + "\n</body>");
 }
 
 let updated = 0;
@@ -85,11 +85,9 @@ if (fs.existsSync(homepage)) {
     if (!root || root.querySelector("#fjx-how-it-works")) return !!(root && root.querySelector("#fjx-how-it-works"));
     var template = document.createElement("template");
     template.innerHTML = sectionMarkup.trim();
-    var section = template.content.firstElementChild;
-    if (!section) return false;
+    if (!template.content.firstElementChild) return false;
     var target = root.querySelector("#services, [id*='services'], #fjx-global-reviews, #contact, footer");
-    if (target) root.insertBefore(section, target);
-    else root.appendChild(section);
+    root.insertBefore(template.content, target || null);
     return true;
   }
   if (place()) return;
@@ -105,7 +103,7 @@ if (fs.existsSync(homepage)) {
 })();
 </script>`;
   if (!html.includes("fjx-how-it-works-homepage-runtime")) {
-    html = html.replace("</body>", '<!-- fjx-how-it-works-homepage-runtime -->\\n' + runtime + "\\n</body>");
+    html = html.replace("</body>", '<!-- fjx-how-it-works-homepage-runtime -->\\n' + runtime + "\n</body>");
     fs.writeFileSync(homepage, html, "utf8");
   }
 }
