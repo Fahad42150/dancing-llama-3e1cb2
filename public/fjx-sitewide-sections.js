@@ -98,6 +98,7 @@
     .then(function (data) {
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       var isPortfolioPage = pagePath === "/portfolio";
+      var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
       document.querySelectorAll("section.fjx-reviews-section,section:has(.fjx-review-grid),#fjx-global-reviews").forEach(function (node) { node.remove(); });
       document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio:has(.fjx-global-project-grid)").forEach(function (node) { node.remove(); });
 
@@ -177,9 +178,9 @@
         if (portfolioSection) footer.parentNode.insertBefore(portfolioSection, footer);
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
         footer.parentNode.insertBefore(howSection, footer);
-        footer.parentNode.insertBefore(reviewSection, footer);
+        if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
       } else {
-        document.body.appendChild(reviewSection);
+        if (!isReviewsPage) document.body.appendChild(reviewSection);
         if (portfolioSection) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
         document.body.appendChild(howSection);
