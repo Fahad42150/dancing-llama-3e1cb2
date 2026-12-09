@@ -173,17 +173,20 @@
           '<div class="fjx-shared-pricing-card"><p class="fjx-shared-pricing-label">Starting at</p><div class="fjx-shared-pricing-rate"><strong>$30.00</strong><span>/ hour</span></div><p class="fjx-shared-pricing-note">Approximate local-currency equivalent. Base rate: US$30/hour. Final proposals and invoices are quoted in USD.</p><div class="fjx-shared-pricing-actions"><a class="fjx-shared-pricing-primary" href="/#contact">Discuss Your Requirements</a><a class="fjx-shared-pricing-secondary" href="/packages/">View Pricing Packages</a></div></div></div>';
       }
 
+      var hasExistingHowItWorks = Array.prototype.some.call(document.querySelectorAll("h1,h2,h3"), function (heading) {
+        return (heading.textContent || "").trim().toLowerCase() === "how it works";
+      });
       var footer = document.querySelector("footer");
       if (footer && footer.parentNode) {
-        if (portfolioSection) footer.parentNode.insertBefore(portfolioSection, footer);
+        if (portfolioSection && !document.getElementById("portfolio")) footer.parentNode.insertBefore(portfolioSection, footer);
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
-        footer.parentNode.insertBefore(howSection, footer);
+        if (!hasExistingHowItWorks) footer.parentNode.insertBefore(howSection, footer);
         if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
       } else {
         if (!isReviewsPage) document.body.appendChild(reviewSection);
-        if (portfolioSection) document.body.appendChild(portfolioSection);
+        if (portfolioSection && !document.getElementById("portfolio")) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
-        document.body.appendChild(howSection);
+        if (!hasExistingHowItWorks) document.body.appendChild(howSection);
       }
       attachControls();
       document.querySelectorAll('a[href="#portfolio"],a[href="#pricing"],a[href="#testimonials"],a[href="/portfolio/"],a[href="/reviews/"],a[href="/#pricing"],a[href="/#testimonials"]').forEach(function (link) {
