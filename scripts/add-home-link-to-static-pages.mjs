@@ -114,9 +114,9 @@ async function updateHeaderOnly(file) {
 
   // Put Privacy Policy directly in each specialized footer's visible navigation list.
   // Remove the earlier standalone placement so the link is not clipped or visually detached.
-  const footerMatch = html.match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
+  const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/i);
   if (footerMatch) html = html.replace(footerMatch[0], FOOTER);
-  else html = html.replace(/<\\/body>/i, FOOTER + '</body>');
+  else html = html.replace(/<\/body>/i, FOOTER + '</body>');
 
   if (!html.includes('id="fjx-global-layout-script"')) {
     html = html.replace(/<\/body>/i, SCRIPT + '</body>');
