@@ -118,6 +118,12 @@ pre { max-width: 100%; overflow-x: auto; }
   transform: none;
 }
 
+/* Keep all 194 cards on the full portfolio page visible, including before scroll observers hydrate. */
+.portfolio-page-grid [data-portfolio-card-content="true"] {
+  opacity: 1;
+  transform: none;
+}
+
 
 /* Baseline right-to-left support for the Arabic locale. */
 html[dir="rtl"] body { direction: rtl; }
