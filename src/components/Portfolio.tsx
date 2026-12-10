@@ -68,9 +68,11 @@ export default function Portfolio() {
 export function StoreCard({
   store,
   index,
+  reveal = true,
 }: {
   store: (typeof stores)[number];
   index: number;
+  reveal?: boolean;
 }) {
   const { ref, isVisible } = useReveal();
   const [imageFailed, setImageFailed] = useState(false);
@@ -78,11 +80,11 @@ export function StoreCard({
   return (
     <article
       data-portfolio-card-content="true"
-      ref={ref}
-      className={`group reveal flex flex-col overflow-hidden rounded-2xl border border-charcoal-100 bg-white shadow-soft transition-all duration-500 hover:shadow-card-hover hover:-translate-y-1 ${
-        isVisible ? 'is-visible' : ''
+      ref={reveal ? ref : undefined}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-charcoal-100 bg-white shadow-soft transition-all duration-500 hover:shadow-card-hover hover:-translate-y-1 ${
+        reveal ? `reveal ${isVisible ? 'is-visible' : ''}` : ''
       }`}
-      style={{ transitionDelay: `${index * 80}ms` }}
+      style={reveal ? { transitionDelay: `${index * 80}ms` } : undefined}
     >
       {/* Screenshot */}
       <div className="relative h-56 overflow-hidden">
