@@ -122,10 +122,10 @@
     })
     .then(function (data) {
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
-      var isPortfolioPage = false;
+      var isPortfolioPage = pagePath === "/portfolio";
       var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
       document.querySelectorAll("section.fjx-reviews-section,#fjx-global-reviews").forEach(function (node) { node.remove(); });
-      document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio").forEach(function (node) { node.remove(); });
+      if (!isPortfolioPage) { document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio").forEach(function (node) { node.remove(); }); }
 
       var reviews = Array.isArray(data.reviews) ? data.reviews : [];
       var reviewSection = document.createElement("section");
@@ -228,7 +228,7 @@
       });
       var footer = document.querySelector("footer");
       if (footer && footer.parentNode) {
-        if (portfolioSection && !document.getElementById("fjx-homepage-portfolio")) footer.parentNode.insertBefore(portfolioSection, footer);
+        if (portfolioSection && !isPortfolioPage && !document.getElementById("fjx-homepage-portfolio")) footer.parentNode.insertBefore(portfolioSection, footer);
         if (pricingSection) footer.parentNode.insertBefore(pricingSection, footer);
         if (!hasExistingHowItWorks) footer.parentNode.insertBefore(howSection, footer);
         if (!isReviewsPage) footer.parentNode.insertBefore(reviewSection, footer);
@@ -236,7 +236,7 @@
       } else {
         if (!isReviewsPage) document.body.appendChild(reviewSection);
         if (teamSection) document.body.appendChild(teamSection);
-        if (portfolioSection && !document.getElementById("fjx-homepage-portfolio")) document.body.appendChild(portfolioSection);
+        if (portfolioSection && !isPortfolioPage && !document.getElementById("fjx-homepage-portfolio")) document.body.appendChild(portfolioSection);
         if (pricingSection) document.body.appendChild(pricingSection);
         if (!hasExistingHowItWorks) document.body.appendChild(howSection);
       }
