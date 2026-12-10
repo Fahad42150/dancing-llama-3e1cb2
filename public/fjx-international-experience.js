@@ -32,6 +32,8 @@
     var country = localStorage.getItem('fjx-country') || 'US';
     var language = localStorage.getItem('fjx-language') || 'en-US';
     var currency = localStorage.getItem('fjxstudio-display-currency') || 'USD';
+    if (!countries.some(function (item) { return item[0] === country; })) country = 'US';
+    if (currencies.indexOf(currency) < 0) currency = 'USD';
     var root = document.createElement('div');
     root.id = 'fjx-global-international-experience';
     root.innerHTML =
