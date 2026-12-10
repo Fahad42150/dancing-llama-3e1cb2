@@ -226,10 +226,18 @@ async function ensureAboutPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About FJX Studio | eCommerce Store Management &amp; Virtual Assistant Services</title>
-<meta name="description" content="Learn about FJX Studio, providing eCommerce store management, product catalog and SKU management, and virtual assistant services across the USA and Canada since 2014.">
+<title>About FJX Studio | eCommerce Store Management Since 2014</title>
+<meta name="description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.fjxstudio.com/about-us/">
-<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="FJX Studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About FJX Studio | eCommerce Store Management Since 2014">
+<meta property="og:description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
+<meta property="og:url" content="https://www.fjxstudio.com/about-us/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About FJX Studio | eCommerce Store Management Since 2014">
+<meta name="twitter:description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
 </head>
 <body>
 <main>
