@@ -7,7 +7,7 @@
     window.__fjxInternationalExperienceMounted = true;
 
     var countries = [
-      ['US','United States','USD','en-US'],['CA','Canada','CAD','en-CA'],['PK','Pakistan','PKR','ur-PK'],
+      ['US','United States','USD','en-US'],['CA','Canada','CAD','en-CA'],
       ['GB','United Kingdom','GBP','en-GB'],['AU','Australia','AUD','en-AU'],['NZ','New Zealand','NZD','en-NZ'],
       ['AT','Austria','EUR','de-AT'],['BE','Belgium','EUR','nl-BE'],['BG','Bulgaria','EUR','bg-BG'],
       ['HR','Croatia','EUR','hr-HR'],['CY','Cyprus','EUR','el-CY'],['CZ','Czechia','CZK','cs-CZ'],
@@ -26,7 +26,7 @@
       ['lt','Lithuanian'],['mt','Maltese'],['pl','Polish'],['pt','Portuguese'],['ro','Romanian'],
       ['sk','Slovak'],['sl','Slovenian'],['sv','Swedish']
     ];
-    var currencies = ['USD','CAD','PKR','GBP','EUR','AUD','NZD','CZK','DKK','HUF','PLN','RON','SEK'];
+    var currencies = ['USD','CAD','GBP','EUR','AUD','NZD','CZK','DKK','HUF','PLN','RON','SEK'];
     var rates = { USD: 1 };
     var rateDate = '';
     var country = localStorage.getItem('fjx-country') || 'US';
