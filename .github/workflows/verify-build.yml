@@ -1,6 +1,17 @@
 name: Verify production build and responsive layouts
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "scripts/**"
+      - "public/**"
+      - "packages/**"
+      - "portfolio/**"
+      - "privacy-policy/**"
+      - "usa-canada-team-store-setup-management/**"
+      - ".github/workflows/verify-build.yml"
   push:
     branches: [main]
   workflow_dispatch:
