@@ -3,7 +3,7 @@ import path from "node:path";
 
 const publicDir = path.resolve("public");
 const removedSlugs = new Set(["best-virtual-assistant-belay-virtual-assistant-usa-canada","best-virtual-assistant-myoutdesk-pricing-usa-canada","best-virtual-assistant-myoutdesk-virtual-assistant-usa-canada","best-virtual-assistant-wishup-virtual-assistant-usa-canada","best-virtual-assistant-fancy-hands-virtual-assistant-usa-canada","best-websites-like-fancy-hands-services-usa-canada","best-sites-like-fancy-hands-services-usa-canada","best-virtual-assistant-time-etc-virtual-assistant-usa-canada","best-virtual-assistant-byron-virtual-assistant-usa-canada","best-virtual-assistant-wing-virtual-assistant-usa-canada","best-virtual-assistant-cyberbacker-virtual-assistant-usa-canada","best-virtual-assistant-pineapple-virtual-assistant-usa-canada","best-virtual-assistant-sphere-rocket-virtual-assistant-usa-canada","best-virtual-assistant-boldly-virtual-assistant-usa-canada","best-virtual-assistant-posh-virtual-assistant-usa-canada","best-virtual-assistant-moneypenny-virtual-assistant-usa-canada","best-virtual-assistant-the-room-virtual-assistant-usa-canada","best-virtual-assistant-ymii-virtual-assistant-usa-canada","best-virtual-assistant-woodbows-virtual-assistant-usa-canada","best-virtual-assistant-virtalent-virtual-assistant-usa-canada","best-virtual-assistant-zirtual-virtual-assistant-usa-canada","best-virtual-assistant-shepherd-virtual-assistant-usa-canada","best-virtual-assistant-viva-virtual-assistant-usa-canada","best-virtual-assistant-bruntwork-virtual-assistant-usa-canada","best-virtual-assistant-brivity-virtual-assistant-usa-canada","best-virtual-assistant-upwork-virtual-assistant-usa-canada","best-virtual-assistant-fiverr-virtual-assistant-usa-canada","best-fiverr-virtual-assistant-services-usa-canada","best-peopleperhour-virtual-assistant-services-usa-canada","best-virtual-assistant-indeed-virtual-assistant-usa-canada","best-virtual-assistant-amex-virtual-assistant-usa-canada","best-virtual-assistant-hp-virtual-assistant-usa-canada","best-virtual-assistant-apple-virtual-assistant-usa-canada","best-virtual-assistant-microsoft-virtual-assistant-usa-canada","best-virtual-assistant-google-virtual-assistant-usa-canada","best-cortana-website-services-usa-canada","best-google-assistant-website-services-usa-canada","best-google-assistant-open-website-services-usa-canada","best-google-assistant-website-integration-services-usa-canada","best-google-sites-help-guide-services-usa-canada","best-real-green-customer-assistant-website-services-usa-canada"]);
-const footerReplacement = "Supporting eCommerce businesses since 2014 across Shopify, WooCommerce, InkSoft, and more.";
+const footerReplacement = "We design, build, and manage stunning eCommerce experiences for the USA and Canadian markets. Supporting eCommerce businesses since 2014 across Shopify, WooCommerce, InkSoft, and more.";
 
 for (const slug of removedSlugs) {
   fs.rmSync(path.join(publicDir, slug), { recursive: true, force: true });
@@ -38,8 +38,8 @@ for (const file of walkHtml(publicDir)) {
 
   html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) =>
     footer.replace(
-      /Eight years of proven results(?:\s+across Shopify, WooCommerce, InkSoft, and more)?\.?/gi,
-      footerReplacement,
+      /(<p\b(?=[^>]*\bclass=["'][^"']*\bfjx-footer-copy\b[^"']*["'])[^>]*>)[\s\S]*?(<\/p>)/gi,
+      (_match, openingTag, closingTag) => openingTag + footerReplacement + closingTag,
     ),
   );
 
