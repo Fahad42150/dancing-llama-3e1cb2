@@ -305,11 +305,11 @@ async function removeHomepageFloatingBookNow() {
 await ensureContactPage();
 await ensureAboutPage();
 await walk(ROOT);
-for (const relative of ['packages', 'portfolio', 'privacy-policy', 'usa-canada-team-store-setup-management']) {
-  const directory = path.resolve(relative);
+for (const relative of ['packages/index.html', 'portfolio/index.html', 'privacy-policy/index.html', 'usa-canada-team-store-setup-management/index.html']) {
+  const file = path.resolve(relative);
   try {
-    await fs.access(directory);
-    await walk(directory);
+    await fs.access(file);
+    await updateHeaderOnly(file);
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
