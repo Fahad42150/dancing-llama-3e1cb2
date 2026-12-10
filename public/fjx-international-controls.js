@@ -4,7 +4,7 @@
   window.__fjxInternationalControlsLoaded = true;
 
   var countries = [
-    ['US','United States','USD','en-US'],['CA','Canada','CAD','en-CA'],['PK','Pakistan','PKR','ur-PK'],
+    ['US','United States','USD','en-US'],['CA','Canada','CAD','en-CA'],
     ['GB','United Kingdom','GBP','en-GB'],['AU','Australia','AUD','en-AU'],['NZ','New Zealand','NZD','en-NZ'],
     ['AT','Austria','EUR','de-AT'],['BE','Belgium','EUR','nl-BE'],['BG','Bulgaria','EUR','bg-BG'],
     ['HR','Croatia','EUR','hr-HR'],['CY','Cyprus','EUR','el-CY'],['CZ','Czechia','CZK','cs-CZ'],
@@ -19,6 +19,8 @@
   var country = localStorage.getItem('fjx-country');
   var language = localStorage.getItem('fjx-language');
   var currency = localStorage.getItem('fjxstudio-display-currency');
+  if (country === 'PK') country = 'US';
+  if (currency === 'PKR') currency = 'USD';
   var canadaPage = /^\\/virtual-assistant-canada\\/?$/i.test(window.location.pathname);
 
   function applyPreferences() {
