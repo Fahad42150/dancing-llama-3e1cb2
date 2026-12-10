@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export const CURRENCY_OPTIONS = [
   { code: 'USD', label: 'USD — US Dollar' },
   { code: 'CAD', label: 'CAD — Canadian Dollar' },
-  { code: 'PKR', label: 'PKR — Pakistani Rupee' },
   { code: 'GBP', label: 'GBP — British Pound (£)' },
   { code: 'EUR', label: 'EUR — Euro' },
   { code: 'AUD', label: 'AUD — Australian Dollar' },
@@ -118,7 +117,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: displayCurrency,
-        maximumFractionDigits: displayCurrency === 'PKR' ? 0 : 2,
+        maximumFractionDigits: 2,
       }).format(convertedAmount);
     },
   }), [currency, locale, rates, ratesReady, setCurrency]);
