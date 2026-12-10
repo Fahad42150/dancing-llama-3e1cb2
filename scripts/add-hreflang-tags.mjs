@@ -12,6 +12,21 @@ const canadianRegions = new Set([
   'newfoundland-and-labrador', 'northwest-territories', 'nova-scotia',
   'nunavut', 'ontario', 'prince-edward-island', 'quebec', 'saskatchewan', 'yukon',
 ]);
+const europeCountryCodes = new Map([
+  ['albania', 'AL'], ['andorra', 'AD'], ['austria', 'AT'], ['belarus', 'BY'],
+  ['belgium', 'BE'], ['bosnia-and-herzegovina', 'BA'], ['bulgaria', 'BG'],
+  ['croatia', 'HR'], ['czechia', 'CZ'], ['denmark', 'DK'], ['estonia', 'EE'],
+  ['finland', 'FI'], ['france', 'FR'], ['germany', 'DE'], ['greece', 'GR'],
+  ['hungary', 'HU'], ['iceland', 'IS'], ['ireland', 'IE'], ['italy', 'IT'],
+  ['latvia', 'LV'], ['liechtenstein', 'LI'], ['lithuania', 'LT'],
+  ['luxembourg', 'LU'], ['malta', 'MT'], ['moldova', 'MD'], ['monaco', 'MC'],
+  ['montenegro', 'ME'], ['netherlands', 'NL'], ['north-macedonia', 'MK'],
+  ['norway', 'NO'], ['poland', 'PL'], ['portugal', 'PT'], ['romania', 'RO'],
+  ['russia', 'RU'], ['san-marino', 'SM'], ['serbia', 'RS'], ['slovakia', 'SK'],
+  ['slovenia', 'SI'], ['spain', 'ES'], ['sweden', 'SE'], ['switzerland', 'CH'],
+  ['ukraine', 'UA'], ['united-kingdom', 'GB'], ['vatican-city', 'VA'],
+]);
+
 const usRegions = new Set([
   'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado',
   'connecticut', 'delaware', 'district-of-columbia', 'florida', 'georgia',
@@ -59,6 +74,25 @@ function getMarket(relativePath) {
 
 function desiredLinks(relativePath, canonical) {
   const normalized = relativePath.split(path.sep).join('/').toLowerCase();
+  const europeMatch = normalized.match(/^europe\/([^/]+)\/([^/]+)\/index\.html$/);
+  if (europeMatch) {
+    const serviceSlug = europeMatch[2];
+    const regionalAlternates = [];
+    for (const [countrySlug, countryCode] of europeCountryCodes) {
+      const sibling = path.join(publicDir, 'europe', countrySlug, serviceSlug, 'index.html');
+      if (fs.existsSync(sibling)) {
+        regionalAlternates.push([
+          'en-' + countryCode,
+          'https://www.fjxstudio.com/europe/' + countrySlug + '/' + serviceSlug + '/',
+        ]);
+      }
+    }
+    if (!regionalAlternates.some(([, href]) => href === canonical)) {
+      const countryCode = europeCountryCodes.get(europeMatch[1]);
+      if (countryCode) regionalAlternates.push(['en-' + countryCode, canonical]);
+    }
+    return [...regionalAlternates, ['x-default', canonical]];
+  }
 
   if (normalized === 'index.html') {
     return [
@@ -79,8 +113,6 @@ function desiredLinks(relativePath, canonical) {
   const market = getMarket(relativePath);
   if (market === 'US') return [['en-US', canonical], ['x-default', canonical]];
   if (market === 'CA') return [['en-CA', canonical], ['x-default', canonical]];
-  // General pages have one English URL, not separate US and Canadian
-  // versions. Do not assign multiple regional hreflang values to the same URL.
   return [
     ['en', canonical],
     ['x-default', canonical],
@@ -111,7 +143,9 @@ let updated = 0;
 const rootHtmlFiles = fs.readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.html') && entry.name !== 'index.html' && !/^yandex_|^cd91a0d7e7a6ba0e/i.test(entry.name))
   .map((entry) => path.join(root, entry.name));
-const htmlFiles = [path.join(root, 'index.html'), ...rootHtmlFiles, ...collectHtml(publicDir)];
+const externalHtmlFiles = ['packages', 'portfolio', 'privacy-policy', 'usa-canada-team-store-setup-management']
+  .flatMap((directory) => collectHtml(path.join(root, directory)));
+const htmlFiles = [...rootHtmlFiles, ...externalHtmlFiles, ...collectHtml(publicDir)];
 for (const file of htmlFiles) {
   if (fs.existsSync(file) && updateFile(file)) updated += 1;
 }

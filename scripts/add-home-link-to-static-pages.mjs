@@ -83,7 +83,7 @@ const projects = [
 ];
 const PORTFOLIO = '<section id="portfolio" class="fjx-global-section"><div class="fjx-global-wrap"><p class="fjx-global-kicker">Our Portfolio</p><h2>InkSoft Store Projects</h2><p class="fjx-global-intro">A selection of InkSoft store projects involving product uploads, catalog organization, storefront setup and product customization. Open an example to view the customer-facing store; project scope varies by client.</p><div class="fjx-global-project-grid">' + projects.map(p => '<article class="fjx-global-project-card"><img src="' + p[2] + '" alt="' + p[0] + ' store example" loading="lazy" decoding="async"><div class="fjx-global-project-body"><span class="fjx-global-project-category">' + p[1] + '</span><h3>' + p[0] + '</h3><p>Product setup, catalog organization and storefront content support.</p><a href="' + p[3] + '" target="_blank" rel="noopener noreferrer">View Live Store ↗</a></div></article>').join('') + '</div><div style="display:flex;justify-content:center"><a class="fjx-global-more-projects" href="/portfolio/">View More Projects</a></div></div></section>';
 
-const FOOTER = '<footer class="fjx-global-footer"><div class="fjx-global-footer-wrap"><div class="fjx-global-footer-grid"><div><a class="fjx-global-footer-brand" href="https://www.fjxstudio.com/"><span style="display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:9px;background:#9fe870;color:#17210f">FJ</span>FJX <span>Studio</span></a><p class="fjx-global-footer-copy">We design, build, and manage eCommerce experiences for the USA and Canadian markets. Eight years of experience across Shopify, WooCommerce, InkSoft and more.</p><div class="fjx-global-footer-social"><a href="https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.instagram.com/inksoftonlinestorefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a></div></div><div><h4 class="fjx-global-footer-heading">Navigation</h4><ul class="fjx-global-footer-links"><li><a href="https://www.fjxstudio.com/">Home</a></li><li><a href="https://www.fjxstudio.com/#portfolio">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/packages/">Pricing Packages</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/articles/">Articles</a></li><li><a href="/blog/">Blogs</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/#testimonials">Reviews</a></li><li><a href="https://www.fjxstudio.com/#team">Team</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div><div><h4 class="fjx-global-footer-heading">Get In Touch</h4><ul class="fjx-global-footer-contact"><li><a href="mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio">sales@fjxstudio.com</a></li><li>Remote support for USA &amp; Canadian markets</li><li><a href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book a Consultation</a></li></ul></div></div><div class="fjx-global-footer-bottom"><p>© ' + new Date().getFullYear() + ' FJX Studio. All rights reserved.</p><a class="fjx-global-back-top" href="#">Back to Top ↑</a></div></div></footer>';
+const FOOTER = '<footer class="fjx-global-footer"><div class="fjx-global-footer-wrap"><div class="fjx-global-footer-grid"><div><a class="fjx-global-footer-brand" href="https://www.fjxstudio.com/"><span style="display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:9px;background:#9fe870;color:#17210f">FJ</span>FJX <span>Studio</span></a><p class="fjx-global-footer-copy">We design, build, and manage stunning eCommerce experiences for the USA and Canadian markets. Supporting eCommerce businesses since 2014 across Shopify, WooCommerce, InkSoft, and more.</p><div class="fjx-global-footer-social"><a href="https://www.facebook.com/Inksoftproductsuploadstoremanagementfreelancer" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.instagram.com/inksoftonlinestorefreelancer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a></div></div><div><h4 class="fjx-global-footer-heading">Navigation</h4><ul class="fjx-global-footer-links"><li><a href="https://www.fjxstudio.com/">Home</a></li><li><a href="https://www.fjxstudio.com/#portfolio">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/packages/">Pricing Packages</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/articles/">Articles</a></li><li><a href="/blog/">Blogs</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/#testimonials">Reviews</a></li><li><a href="https://www.fjxstudio.com/#team">Team</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div><div><h4 class="fjx-global-footer-heading">Get In Touch</h4><ul class="fjx-global-footer-contact"><li><a href="mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio">sales@fjxstudio.com</a></li><li>Remote support for USA &amp; Canadian markets</li><li><a href="' + BOOK_NOW + '" target="_blank" rel="noopener noreferrer">Book a Consultation</a></li></ul></div></div><div class="fjx-global-footer-bottom"><p>© ' + new Date().getFullYear() + ' FJX Studio. All rights reserved.</p><a class="fjx-global-back-top" href="#">Back to Top ↑</a></div></div></footer>';
 
 const SCRIPT = "<script id=\"fjx-global-layout-script\">(function(){\nvar b=document.querySelector(\".fjx-global-menu-toggle\"),n=document.getElementById(\"fjx-global-nav\");\nfunction closeMenu(){if(!b||!n)return;n.classList.remove(\"is-open\");b.setAttribute(\"aria-expanded\",\"false\");b.setAttribute(\"aria-label\",\"Open navigation\");b.textContent=\"☰\";}\nif(b&&n){b.addEventListener(\"click\",function(){var open=b.getAttribute(\"aria-expanded\")===\"true\";b.setAttribute(\"aria-expanded\",String(!open));b.setAttribute(\"aria-label\",open?\"Open navigation\":\"Close navigation\");n.classList.toggle(\"is-open\",!open);b.textContent=open?\"☰\":\"×\";});}\nfunction getTarget(hash){\nvar id=hash.replace(/^#/,\"\");\nvar target=document.getElementById(id);\nif(!target&&id===\"fjx-global-reviews\")target=document.getElementById(\"testimonials\")||document.querySelector(\".fjx-reviews-section\");\nif(!target&&id===\"pricing\")target=document.querySelector(\".fjx-price-section,.pricing-section,[data-section='pricing']\");\nif(!target&&id===\"contact\")target=document.querySelector(\".contact-section,[data-section='contact']\");\nreturn target;\n}\nfunction fallback(hash){\nvar routes={\"#about\":\"/about-us/#about\",\"#portfolio\":\"/portfolio/#portfolio\",\"#pricing\":\"/pricing/#pricing\",\"#fjx-global-reviews\":\"/reviews/#testimonials\",\"#team\":\"/about-us/#team\",\"#contact\":\"/contact/#contact\"};\nreturn routes[hash]||\"/\";\n}\nif(n){n.addEventListener(\"click\",function(e){\nvar link=e.target.closest(\"a\");if(!link)return;\nvar href=link.getAttribute(\"href\")||\"\";\nif(href.charAt(0)!==\"#\"){closeMenu();return;}\ne.preventDefault();closeMenu();\nvar target=getTarget(href);\nif(target){if(!target.id)target.id=href.slice(1);history.replaceState(null,\"\",href);target.scrollIntoView({behavior:window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches?\"auto\":\"smooth\",block:\"start\"});}\nelse{window.location.href=fallback(href);}\n});}\nvar selects=document.querySelectorAll(\".fjx-global-currency\"),key=\"fjxstudio-display-currency\",supported=[\"USD\",\"CAD\",\"PKR\",\"GBP\",\"EUR\",\"AUD\",\"NZD\"],map={US:\"USD\",CA:\"CAD\",PK:\"PKR\",GB:\"GBP\",AU:\"AUD\",NZ:\"NZD\",IE:\"EUR\",DE:\"EUR\",FR:\"EUR\",ES:\"EUR\",IT:\"EUR\",NL:\"EUR\",BE:\"EUR\",AT:\"EUR\",PT:\"EUR\",FI:\"EUR\",GR:\"EUR\",LU:\"EUR\",SK:\"EUR\",SI:\"EUR\",EE:\"EUR\",LV:\"EUR\",LT:\"EUR\",CY:\"EUR\",MT:\"EUR\",HR:\"EUR\"};\nif(!selects.length)return;\nfunction apply(code){if(supported.indexOf(code)<0)return;selects.forEach(function(el){el.value=code;});}\nvar saved=null;try{saved=localStorage.getItem(key);}catch(e){}\nif(supported.indexOf(saved)>=0)apply(saved);else fetch(\"https://ipapi.co/json/\").then(function(r){if(!r.ok)throw new Error(\"geo\");return r.json();}).then(function(d){var code=map[String(d.country_code||\"\").toUpperCase()]||\"USD\";apply(code);}).catch(function(){apply(\"USD\");});\nselects.forEach(function(el){el.addEventListener(\"change\",function(){var code=el.value;apply(code);try{localStorage.setItem(key,code);}catch(e){}});});\n})();</script>";
 
@@ -115,19 +115,8 @@ async function updateHeaderOnly(file) {
   // Put Privacy Policy directly in each specialized footer's visible navigation list.
   // Remove the earlier standalone placement so the link is not clipped or visually detached.
   const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/i);
-  if (footerMatch) {
-    let footer = footerMatch[0].replace(/<div[^>]*class=["'][^"']*fjx-privacy-footer-link[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, '');
-    if (!/href=["']\/privacy-policy\/?["']/i.test(footer)) {
-      const footerNav = footer.match(/<ul\b[^>]*class=["'][^"']*(?:footer-links|footer-nav|footer-navigation|footer-menu)[^"']*["'][^>]*>[\s\S]*?<\/ul>/i);
-      if (footerNav) {
-        const updatedNav = footerNav[0].replace(/<\/ul>/i, '<li><a href="/privacy-policy/">Privacy Policy</a></li></ul>');
-        footer = footer.replace(footerNav[0], updatedNav);
-      } else {
-        footer = footer.replace(/<\/footer>/i, '<div class="fjx-privacy-footer-link" style="display:block!important;visibility:visible!important;opacity:1!important;margin:18px auto!important;padding:14px!important;text-align:center!important"><a href="/privacy-policy/" style="display:inline-block!important;color:#687078!important;text-decoration:underline!important;font-size:14px!important">Privacy Policy</a></div></footer>');
-      }
-    }
-    html = html.replace(footerMatch[0], footer);
-  }
+  if (footerMatch) html = html.replace(footerMatch[0], FOOTER);
+  else html = html.replace(/<\/body>/i, FOOTER + '</body>');
 
   if (!html.includes('id="fjx-global-layout-script"')) {
     html = html.replace(/<\/body>/i, SCRIPT + '</body>');
@@ -237,17 +226,25 @@ async function ensureAboutPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About FJX Studio | eCommerce Store Management &amp; Virtual Assistant Services</title>
-<meta name="description" content="Learn about FJX Studio, providing eCommerce store management, product catalog and SKU management, and virtual assistant services across the USA and Canada since 2014.">
+<title>About FJX Studio | eCommerce Store Management Since 2014</title>
+<meta name="description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.fjxstudio.com/about-us/">
-<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="FJX Studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About FJX Studio | eCommerce Store Management Since 2014">
+<meta property="og:description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
+<meta property="og:url" content="https://www.fjxstudio.com/about-us/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About FJX Studio | eCommerce Store Management Since 2014">
+<meta name="twitter:description" content="Meet FJX Studio. Since 2014, we have supported businesses in the USA and Canada with eCommerce store management, product catalog operations and virtual assistant services.">
 </head>
 <body>
 <main>
 <section id="about" class="fjx-global-section">
 <div class="fjx-global-wrap">
 <p class="fjx-global-kicker">About FJX Studio</p>
-<h1>eCommerce Management &amp; Virtual Assistant Services | USA &amp; Canada</h1>
+<h1>About FJX Studio</h1>
 <p class="fjx-global-intro">Since 2014, FJX Studio has delivered eCommerce store management, online store administration, product catalog management and virtual assistant services to businesses throughout the United States and Canada. We support online retailers, eCommerce brands, apparel businesses and organizations with the day-to-day work involved in keeping their online stores accurate, organized and up to date.</p>
 <p class="fjx-about-copy">Our team works across Shopify, WooCommerce, Wix, InkSoft, Chipply, OrderMyGear, other custom eCommerce platforms and online marketplaces. Support is adapted to each client's platform, procedures and business requirements.</p>
 <p class="fjx-about-copy">Our services include eCommerce order management, order processing and order status updates; returns coordination; product uploads, product listing creation and catalog maintenance; product information, descriptions, images and design updates; inventory updates and SKU management; and website content and store updates. We also provide bookkeeping and accounting assistance, social media management, data entry, general administrative support and virtual assistant services.</p>
@@ -312,8 +309,17 @@ async function removeHomepageFloatingBookNow() {
   }
 }
 
-await removeHomepageFloatingBookNow();
+// The homepage is intentionally excluded from every static-page normalization pass.
 await ensureContactPage();
 await ensureAboutPage();
 await walk(ROOT);
-console.log('[sitewide-layout] Standardized headers and footers; added missing About Us, Team and Portfolio sections to all static HTML pages.');
+for (const relative of ['packages/index.html', 'portfolio/index.html', 'privacy-policy/index.html', 'usa-canada-team-store-setup-management/index.html']) {
+  const file = path.resolve(relative);
+  try {
+    await fs.access(file);
+    await updateHeaderOnly(file);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+console.log('[sitewide-layout] Standardized non-homepage headers and footers; homepage left untouched.');
