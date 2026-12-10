@@ -6,7 +6,7 @@ const teamMembers = [
     name: 'Fahad',
     role: 'Owner',
     description:
-      'Fahad leads FJX Studio, guiding its day-to-day direction and commitment to dependable eCommerce store support. He works to build practical solutions, strong client relationships and a consistently high standard of service.',
+      'Fahad leads FJX Studio's remote operations, guiding its day-to-day direction and commitment to dependable eCommerce store support. He works to build practical solutions, strong client relationships and a consistently high standard of service for clients across the USA and Canada.',
     image: '/fahad-team-portrait.webp',
   },
   {
