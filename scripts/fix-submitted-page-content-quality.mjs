@@ -374,6 +374,7 @@ function improveAssistantWebsiteGuidePage(html, slug) {
       const schema = JSON.parse(schemaMatch[1]);
       schema.headline = item.h1;
       schema.description = item.description;
+      schema.dateModified = "2026-12-11";
       schema.mainEntityOfPage = "https://www.fjxstudio.com/" + slug + "/";
       html = html.replace(schemaMatch[0], '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
     } catch {
@@ -428,6 +429,8 @@ function improveCareerLandingPage(html) {
       "@type":"Article",
       "headline":"How to Become a Virtual Assistant: Skills, Portfolio and First Steps",
       "description":description,
+      "datePublished":"2026-11-23",
+      "dateModified":"2026-12-11",
       "author":{"@type":"Organization","name":"FJX Studio"},
       "publisher":{"@type":"Organization","name":"FJX Studio"},
       "mainEntityOfPage":"https://www.fjxstudio.com/best-virtual-assistant-become-a-virtual-assistant-usa-canada/"
