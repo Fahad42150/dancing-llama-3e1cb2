@@ -155,7 +155,7 @@ function localizePage(source, country, serviceSlug) {
   const description = serviceSlug === "email-management"
     ? "Remote email management for businesses serving " + country.name + ": inbox organization, inquiry triage, approved draft replies and follow-up tracking."
     : "Remote " + service.toLowerCase() + " support for businesses serving " + country.name + ", with agreed tasks, platform permissions and client-approved workflows.";
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + esc(title) + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(title) + "</title>");
   html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="' + esc(description) + '">');
   html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="' + esc(title) + '">');
   html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="' + esc(description) + '">');
@@ -174,7 +174,7 @@ function localizePage(source, country, serviceSlug) {
     "provider": {"@type":"ProfessionalService","name":"FJX Studio","url":ORIGIN + "/"},
     "areaServed": {"@type":"Country","name":country.name}
   };
-  html = html.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/i,
+  html = html.replace(/<script type="application\/ld\\+json">[\s\S]*?<\/script>/i,
     '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
 
   if (serviceSlug === "email-management") {
@@ -187,7 +187,7 @@ function localizePage(source, country, serviceSlug) {
     const platformSection = '<section class="section band"><div class="wrap"><h2>Email, Collaboration and Task Tools</h2>' +
       '<p class="muted">FJX Studio works in the tools your business already uses. Access is limited to the agreed mailboxes, folders, channels and task boards.</p>' +
       '<div class="grid">' + tools.map(([name, detail]) => '<article class="item"><h3>' + esc(name) + '</h3><p class="muted">' + esc(detail) + '</p></article>').join("") + '</div></div></section>';
-    html = html.replace(/<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to [^<]*<\\/h2>[\\s\\S]*?<\\/section>/i, platformSection);
+    html = html.replace(/<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to [^<]*<\/h2>[\s\S]*?<\/section>/i, platformSection);
   }
 
   // Remove the duplicated localized block and the appended duplicate local-context block.
@@ -198,7 +198,7 @@ function localizePage(source, country, serviceSlug) {
     '<h2>' + esc(local.heading) + '</h2>' +
     local.copy.map(paragraph => '<p class="muted">' + esc(paragraph) + '</p>').join("") +
     '</div></section>';
-  html = html.replace(/<\\/main>/i, localSection + "</main>");
+  html = html.replace(/<\/main>/i, localSection + "</main>");
 
   // Remove generic, non-evidential filler that was repeated on unrelated country pages.
   html = removeSectionContaining(html, "ILLUSTRATIVE SERVICE");
