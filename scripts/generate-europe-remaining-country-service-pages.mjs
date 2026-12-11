@@ -72,7 +72,7 @@ const slugs = Object.keys(serviceNames);
 const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const replaceAllLiteral = (value, from, to) => value.split(from).join(to);
 
-function localizePage(source, country, serviceSlug) {
+function localizePageOriginal(source, country, serviceSlug) {
   const service = serviceNames[serviceSlug];
   const canonical = ORIGIN + "/europe/" + country.slug + "/" + serviceSlug + "/";
   let html = source;
@@ -84,6 +84,11 @@ function localizePage(source, country, serviceSlug) {
     ["German online retailers", "online retailers in " + country.name],
     ["German businesses", "businesses in " + country.name],
     ["German-market", country.name + " market"],
+    ["German-language", "country-specific"],
+    ["German language", "the language used by your team"],
+    ["Can you handle German customer correspondence?", "Can you help organize customer correspondence for businesses serving " + country.name + "?"],
+    ["Native German", "Native-language"],
+    ["German-speaking team member", "qualified language reviewer"],
     ["Germany (remote support)", country.name + " (remote support)"],
     ["Germany", country.name],
     ["German", country.adjective],
@@ -140,6 +145,119 @@ function localizePage(source, country, serviceSlug) {
   html = html.replace(/Explore individual FJX Studio service pages for German-market e-commerce operations, bookkeeping administration, social media and virtual assistant support\./g,
     "Explore individual FJX Studio service pages for e-commerce operations, bookkeeping administration, social media and virtual assistant support in " + country.name + ".");
   html = html.replace(/<html lang="en">/i, '<html lang="en">');
+  return html;
+}
+
+
+const targetEmailCountries = new Set([
+  "estonia","czechia","netherlands","united-kingdom","ireland","latvia","san-marino","slovenia",
+  "vatican-city","finland","slovakia","luxembourg","norway","poland","iceland","montenegro",
+  "bulgaria","ukraine","moldova","sweden","north-macedonia","liechtenstein","russia","spain",
+  "malta","serbia","portugal","hungary","albania","bosnia-and-herzegovina","switzerland",
+  "belgium","italy","france","greece","andorra","belarus","romania","denmark"
+]);
+
+function removeSectionContaining(html, marker) {
+  const markerIndex = html.indexOf(marker);
+  if (markerIndex < 0) return html;
+  const start = html.lastIndexOf("<section", markerIndex);
+  const end = html.indexOf("</section>", markerIndex);
+  if (start < 0 || end < 0) return html;
+  return html.slice(0, start) + html.slice(end + "</section>".length);
+}
+
+
+function localizePage(source, country, serviceSlug) {
+  if (serviceSlug !== "email-management" || !targetEmailCountries.has(country.slug)) {
+    return localizePageOriginal(source, country, serviceSlug);
+  }
+  const service = serviceNames[serviceSlug];
+  const canonical = ORIGIN + "/europe/" + country.slug + "/" + serviceSlug + "/";
+  let html = source;
+
+  const replacements = [
+    ["English businesses", "businesses serving " + country.name],
+    ["English online shops", "online shops serving " + country.name],
+    ["English market", country.name + " market"],
+    ["German online retailers", "online retailers serving " + country.name],
+    ["German businesses", "businesses serving " + country.name],
+    ["German-market", country.name + " market"],
+    ["Germany (remote support)", country.name + " (remote support)"],
+    ["Germany", country.name],
+    ["German", country.adjective],
+    ["Deutschland", country.name]
+  ];
+  for (const [from, to] of replacements) html = replaceAllLiteral(html, from, to);
+
+  // Remove Germany-only examples rather than silently relabeling them as local platforms.
+  for (const [brand, neutral] of [
+    ["OTTO Market", "your existing marketplace"],
+    ["Kaufland.de", "your existing marketplace"],
+    ["Billbee", "your existing order-management tool"],
+    ["JTL-Wawi", "your existing inventory system"],
+    ["plentymarkets", "your existing commerce platform"],
+    ["Xentral", "your existing operations system"],
+    ["willhaben", "your existing marketplace"],
+    ["eBay.de", "eBay"],
+    ["Amazon.de", "Amazon"]
+  ]) html = replaceAllLiteral(html, brand, neutral);
+
+  const title = service + " Services in " + country.name + " | FJX Studio";
+  const description = serviceSlug === "email-management"
+    ? "Remote email management for businesses serving " + country.name + ": inbox organization, inquiry triage, approved draft replies and follow-up tracking."
+    : "Remote " + service.toLowerCase() + " support for businesses serving " + country.name + ", with agreed tasks, platform permissions and client-approved workflows.";
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(title) + "</title>");
+  html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="' + esc(description) + '">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="' + esc(title) + '">');
+  html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="' + esc(description) + '">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/i, '<meta name="twitter:title" content="' + esc(title) + '">');
+  html = html.replace(/<meta name="twitter:description" content="[^"]*">/i, '<meta name="twitter:description" content="' + esc(description) + '">');
+  html = html.replace(/<link rel="canonical" href="[^"]*">/i, '<link rel="canonical" href="' + canonical + '">');
+  html = html.replace(/<meta property="og:url" content="[^"]*">/i, '<meta property="og:url" content="' + canonical + '">');
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": service + " in " + country.name,
+    "serviceType": service,
+    "description": description,
+    "url": canonical,
+    "provider": {"@type":"ProfessionalService","name":"FJX Studio","url":ORIGIN + "/"},
+    "areaServed": {"@type":"Country","name":country.name}
+  };
+  html = html.replace(/<script type="application\/ld\\+json">[\s\S]*?<\/script>/i,
+    '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+
+  if (serviceSlug === "email-management") {
+    const tools = [
+      ["Microsoft 365 and Outlook", "Organize mailbox folders, shared-mailbox queues, priority rules and draft replies using your existing account permissions."],
+      ["Google Workspace and Gmail", "Apply labels and filters, maintain follow-up lists and prepare approved drafts in the mailboxes your team assigns."],
+      ["Microsoft Teams and Slack", "Route internal requests to the right owner and record decisions or escalations without treating chat as a substitute for mailbox approval."],
+      ["Trello and task trackers", "Turn approved email actions into assigned tasks with owners, due dates and completion notes."]
+    ];
+    const platformSection = '<section class="section band"><div class="wrap"><h2>Email, Collaboration and Task Tools</h2>' +
+      '<p class="muted">FJX Studio works in the tools your business already uses. Access is limited to the agreed mailboxes, folders, channels and task boards.</p>' +
+      '<div class="grid">' + tools.map(([name, detail]) => '<article class="item"><h3>' + esc(name) + '</h3><p class="muted">' + esc(detail) + '</p></article>').join("") + '</div></div></section>';
+    html = html.replace(/<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to [^<]*<\/h2>[\s\S]*?<\/section>/i, platformSection);
+  }
+
+  // Remove the duplicated localized block and the appended duplicate local-context block.
+  html = removeSectionContaining(html, "Local Workflow Considerations for " + country.name);
+  html = removeSectionContaining(html, "Local e-commerce workflows in " + country.name);
+  const countryNote = '<p class="muted">FJX Studio provides remote email administration for businesses serving ' + esc(country.name) + '. This page does not imply a local office or native-language response coverage. A fluent reviewer designated by your business should approve customer-facing wording unless language coverage is separately confirmed.</p>';
+  html = html.replace(/(messages involving contracts, legal issues, tax, complaints or sensitive customer data should be escalated to your designated staff\.<\/p>)/i, "$1" + countryNote);
+  html = html.replace(/<p\b[^>]*>Primary search topic:[\s\S]*?<\/p>/i, "");
+
+  // Remove generic, non-evidential filler that was repeated on unrelated country pages.
+  html = removeSectionContaining(html, "ILLUSTRATIVE SERVICE");
+  html = replaceAllLiteral(html, "Let's Build Your Store Together", serviceSlug === "email-management" ? "Discuss Your Email Management Workflow" : "Discuss Your " + service + " Workflow");
+  html = replaceAllLiteral(html,
+    "Tell us which platform you use, the store tasks you want to delegate and your expected workflow. Contact FJX Studio about InkSoft store management, product catalog updates or eCommerce operations support for businesses serving the USA and Canada.",
+    "Tell us about your " + service.toLowerCase() + " requirements, the tools your team uses and the tasks you want to delegate. Contact FJX Studio about remote " + service.toLowerCase() + " support for businesses serving " + country.name + "."
+  );
+  html = replaceAllLiteral(html, "Explore Other FJX Studio Services in Germany", "Explore Other FJX Studio Services for " + country.name);
+  html = replaceAllLiteral(html, "Explore individual FJX Studio service pages for German-market e-commerce operations, bookkeeping administration, social media and virtual assistant support.", "Explore related remote e-commerce and business administration services available to businesses serving " + country.name + ".");
+  html = html.replace(/href="\/europe\/germany\//g, 'href="/europe/' + country.slug + '/');
   return html;
 }
 
