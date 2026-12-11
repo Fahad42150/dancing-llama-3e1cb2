@@ -173,6 +173,35 @@ function removeRepeatedMainParagraphs(html) {
   return { html: html.slice(0, mainStart) + cleaned + html.slice(close + 7), removed };
 }
 
+function improveGermanyEmailPage(html) {
+  const title = "Email Management Services in Germany | FJX Studio";
+  const description = "Remote email management for businesses serving Germany: inbox organization, inquiry triage, approved draft replies and follow-up tracking.";
+  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + title + "</title>");
+  html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + description + '">');
+  html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + title + '">');
+  html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + description + '">');
+  html = html.replace(/<meta name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + title + '">');
+  html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '">');
+
+  html = removeSectionContaining(html, "Local Workflow Considerations for Germany").html;
+  html = html.replace(/<p\\b[^>]*>Primary search topic:[\\s\\S]*?<\\/p>/i, "");
+
+  const tools = [
+    ["Microsoft 365 and Outlook", "Organize mailbox folders, shared-mailbox queues, priority rules and draft replies using your existing account permissions."],
+    ["Google Workspace and Gmail", "Apply labels and filters, maintain follow-up lists and prepare approved drafts in the mailboxes your team assigns."],
+    ["Microsoft Teams and Slack", "Route internal requests to the right owner and record decisions or escalations without treating chat as a substitute for mailbox approval."],
+    ["Trello and task trackers", "Turn approved email actions into assigned tasks with owners, due dates and completion notes."]
+  ];
+  const platformSection = '<section class="section band"><div class="wrap"><h2>Email, Collaboration and Task Tools</h2>' +
+    '<p class="muted">FJX Studio works in the tools your business already uses. Access is limited to the agreed mailboxes, folders, channels and task boards.</p>' +
+    '<div class="grid">' + tools.map(([name, detail]) => '<article class="item"><h3>' + name + '</h3><p class="muted">' + detail + '</p></article>').join("") + '</div></div></section>';
+  html = replaceSectionContaining(html, "Platforms and Tools Relevant to German Businesses", platformSection).html;
+
+  const countryNote = '<p class="muted">FJX Studio provides remote email administration for businesses serving Germany. This page does not imply a local office or native-language response coverage. A fluent German-speaking reviewer designated by your business should approve customer-facing wording unless language coverage is separately confirmed.</p>';
+  html = html.replace(/(messages involving contracts, legal issues, tax, complaints or sensitive customer data should be escalated to your designated staff\\.<\\/p>)/i, "$1" + countryNote);
+  return html;
+}
+
 function improvePayrollPage(html) {
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
@@ -403,6 +432,12 @@ for (const slug of submittedPaths) {
   if (deduped.removed) {
     removedRepeatedParagraphs += deduped.removed;
     dirty = true;
+  }
+
+  if (slug === "europe/germany/email-management") {
+    const next = improveGermanyEmailPage(html);
+    if (next !== html) dirty = true;
+    html = next;
   }
 
   if (slug === "bookkeeping-payroll-recordkeeping-support-usa") {
