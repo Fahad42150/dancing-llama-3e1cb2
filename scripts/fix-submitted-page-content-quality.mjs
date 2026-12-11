@@ -242,6 +242,57 @@ function improveWebstoreCustomerServicePage(html) {
   return html;
 }
 
+function improveCareerLandingPage(html) {
+  const title = "How to Become a Virtual Assistant: Skills, Portfolio and First Steps | FJX Studio";
+  const description = "A practical career guide to becoming a virtual assistant, choosing a service niche, building tool skills, creating work samples and starting with a clearly scoped project.";
+  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + title + "</title>");
+  html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + description + '">');
+  html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + title + '">');
+  html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + description + '">');
+  html = html.replace(/<meta name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + title + '">');
+  html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '">');
+  html = html.replace(/<h1>Best Become a Virtual Assistant for Businesses in the USA &amp; Canada<\\/h1>/i, "<h1>How to Become a Virtual Assistant</h1>");
+  html = html.replace(/<p class="lead">[\\s\\S]*?<\\/p>/i, '<p class="lead">Build a practical remote-assistant career by choosing a focused service, learning the tools used for that work, preparing credible samples and setting clear client expectations. This page is career guidance, not a job vacancy or recruitment offer from FJX Studio.</p>');
+
+  const careerSection = '<section class="section"><div class="wrap"><h2>Skills and work samples for a virtual assistant career</h2><p class="lead">Start with a small set of services you can demonstrate accurately. A focused offer is easier for a client to understand and easier for you to deliver consistently.</p><div class="grid">' +
+    '<article class="item"><h3>Choose a service niche</h3><p class="muted">Select tasks such as spreadsheet cleanup, inbox organization, product data entry, calendar coordination, CRM updates or customer-support administration. Describe the result rather than claiming to do everything.</p></article>' +
+    '<article class="item"><h3>Learn the relevant tools</h3><p class="muted">Practice the email, spreadsheet, calendar, task-management, eCommerce or CRM tools needed for your chosen service. Learn permissions, version history and safe file handling.</p></article>' +
+    '<article class="item"><h3>Create a sample portfolio</h3><p class="muted">Use fictional data to show a cleaned spreadsheet, product listing, inbox triage plan, task tracker or documented procedure. Never publish confidential client work without permission.</p></article>' +
+    '<article class="item"><h3>Communicate and manage deadlines</h3><p class="muted">Practice concise progress updates, asking clarifying questions, recording blockers and confirming when a task is complete.</p></article>' +
+    '<article class="item"><h3>Set scope and client boundaries</h3><p class="muted">Agree deliverables, hours, revisions, payment terms, confidentiality, access permissions and which decisions require client approval.</p></article>' +
+    '<article class="item"><h3>Protect client information</h3><p class="muted">Use named accounts, multifactor authentication and least-privilege access. Do not request or share primary passwords or authentication codes.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "Become a Virtual Assistant services", careerSection).html;
+
+  const planSection = '<section class="section band"><div class="wrap"><h2>A practical first-project plan</h2><div class="grid">' +
+    '<article class="item"><h3>1. Define one service offer</h3><p class="muted">Write a short description of the task, the input you need, the output you will deliver and the tools you can use confidently.</p></article>' +
+    '<article class="item"><h3>2. Prepare a small work sample</h3><p class="muted">Create a fictional example and a checklist that demonstrates accuracy, naming conventions, handoffs and quality checks.</p></article>' +
+    '<article class="item"><h3>3. Start with a bounded paid task</h3><p class="muted">Agree a small scope, deadline, communication method and review process. Ask for feedback and improve your procedure before expanding the service.</p></article>' +
+    '</div><p class="muted">This guide does not advertise current employment, guarantee client work or provide a professional certification.</p></div></section>';
+  html = replaceSectionContaining(html, "How FJX Studio supports your workflow", planSection).html;
+
+  const faqSection = '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' +
+    '<article class="item"><h3>Do I need experience to become a virtual assistant?</h3><p class="muted">You need demonstrable ability for the tasks you offer. Practice projects and honest work samples can help show basic competence, even when you are new to paid client work.</p></article>' +
+    '<article class="item"><h3>Which skills should I learn first?</h3><p class="muted">Clear writing, spreadsheet accuracy, organization, deadline management, file handling and secure account practices are useful foundations. Add platform-specific skills based on your chosen niche.</p></article>' +
+    '<article class="item"><h3>Should I offer every virtual assistant service?</h3><p class="muted">No. Start with a narrow set of tasks you can deliver well, then expand after building relevant experience and repeatable procedures.</p></article>' +
+    '<article class="item"><h3>Is this a FJX Studio job listing?</h3><p class="muted">No. This page provides general career guidance and does not advertise a current vacancy or recruitment program.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "Frequently asked questions", faqSection).html;
+
+  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i, "");
+  html = html.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/i,
+    '<script type="application/ld+json">' + JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"Article",
+      "headline":"How to Become a Virtual Assistant: Skills, Portfolio and First Steps",
+      "description":description,
+      "author":{"@type":"Organization","name":"FJX Studio"},
+      "publisher":{"@type":"Organization","name":"FJX Studio"},
+      "mainEntityOfPage":"https://www.fjxstudio.com/best-virtual-assistant-become-a-virtual-assistant-usa-canada/"
+    }) + '</script>');
+  return html;
+}
+
 function addInventoryRoleGuide(html) {
   if (html.includes("Inventory assistant manager: responsibilities and qualifications")) return html;
   const mainStart = html.search(/<main\b/i);
@@ -297,6 +348,12 @@ for (const slug of submittedPaths) {
 
   if (slug === "best-webstore-customer-service-virtual-assistant-services-usa-canada") {
     const next = improveWebstoreCustomerServicePage(html);
+    if (next !== html) dirty = true;
+    html = next;
+  }
+
+  if (slug === "best-virtual-assistant-become-a-virtual-assistant-usa-canada") {
+    const next = improveCareerLandingPage(html);
     if (next !== html) dirty = true;
     html = next;
   }
