@@ -4149,7 +4149,6 @@ function buildPage(platform, country) {
   const slug = platform.slugBase + "-" + country.code;
   const url = baseUrl + "/" + slug + "/";
   const marketName = country.code === "usa" ? "the USA" : "Canada";
-  const fullMarketName = country.name;
   const pageTitle = platform.serviceName + " in " + marketName + " | FJX Studio";
   const description = platform.shortDescription + " Remote service for businesses serving customers in " + (country.code === "usa" ? "the United States" : "Canada") + ".";
   const title = platform.serviceName + " in " + marketName;
