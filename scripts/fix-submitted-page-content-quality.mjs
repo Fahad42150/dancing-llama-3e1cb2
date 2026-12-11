@@ -74,6 +74,7 @@ const submittedPaths = [
   "embroidery-store-management",
   "blog/hos-virtual-assistant",
   "virtual-assistant-for-coaches",
+  "best-virtual-assistant-virtual-assistant-for-coaches-usa-canada",
   "blog/seek-virtual-assistant",
   "blog/visual-remote-assistant",
   "blog/worldwide101-virtual-assistant",
@@ -211,6 +212,34 @@ function improvePayrollPage(html) {
     /FJX Studio is an independent service provider\. Platform names are used only to identify the tools relevant to the requested services\.[\s\S]*?agreed for each project\./i,
     "FJX Studio provides administrative payroll recordkeeping support. Payroll calculations, tax filings, remittances, employment decisions and final accounting sign-off remain with your payroll provider, employer and qualified advisers."
   );
+  return html;
+}
+
+function improveCoachServicePage(html) {
+  const serviceSection = '<section class="section band"><div class="wrap"><h2>Virtual assistant support for coaching businesses</h2><p class="lead">Administrative support around the coaching program, while the coach retains responsibility for coaching, client outcomes and professional advice.</p><div class="grid">' +
+    '<article class="item"><h3>Session scheduling and reminders</h3><p class="muted">Coordinate discovery calls, session calendars, rescheduling and reminders using the coach\'s approved availability and communication templates.</p></article>' +
+    '<article class="item"><h3>Client onboarding and program access</h3><p class="muted">Maintain onboarding checklists, welcome materials, course access status and routine setup follow-ups without making suitability or coaching decisions.</p></article>' +
+    '<article class="item"><h3>CRM and client record administration</h3><p class="muted">Update approved client details, pipeline stages, task notes and follow-up dates in the coach\'s designated CRM.</p></article>' +
+    '<article class="item"><h3>Email and client communication</h3><p class="muted">Prepare routine scheduling and program-administration messages from approved templates; escalate sensitive concerns or requests for coaching advice.</p></article>' +
+    '<article class="item"><h3>Course and content operations</h3><p class="muted">Upload coach-approved resources, organize lesson files, prepare newsletters and maintain a content calendar for review before publishing.</p></article>' +
+    '<article class="item"><h3>Progress tracking and handoffs</h3><p class="muted">Maintain task lists, identify incomplete onboarding steps and provide a concise weekly summary of open items and decisions needed from the coach.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "Virtual Assistant for Coaches services", serviceSection).html;
+
+  const processSection = '<section class="section"><div class="wrap"><h2>How coaching-business administration is organized</h2><div class="grid">' +
+    '<article class="item"><h3>1. Map the client journey</h3><p class="muted">Document inquiry, booking, onboarding, program access, session reminders and offboarding steps, including the system used at each stage.</p></article>' +
+    '<article class="item"><h3>2. Agree privacy and decision boundaries</h3><p class="muted">Set client-data permissions, approved message templates, payment-status visibility and the issues that must go directly to the coach.</p></article>' +
+    '<article class="item"><h3>3. Maintain the workflow</h3><p class="muted">Complete assigned administrative tasks, update the CRM and task tracker, and report exceptions or client concerns for the coach to resolve.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "How FJX Studio supports your workflow", processSection).html;
+
+  const faqSection = '<section class="section band"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' +
+    '<article class="item"><h3>Can a virtual assistant coach my clients?</h3><p class="muted">No. FJX Studio provides administrative coordination only. Coaching, therapeutic services, professional advice and client-outcome decisions remain with the qualified practitioner.</p></article>' +
+    '<article class="item"><h3>Can you manage session scheduling and onboarding?</h3><p class="muted">Yes. We can coordinate calendars, reminders, welcome materials, access checklists and routine follow-ups using your approved process.</p></article>' +
+    '<article class="item"><h3>Can you manage client payments or refunds?</h3><p class="muted">We can organize payment-status information supplied by your system and route questions. Payment authorization, refunds and financial decisions remain with your authorized staff.</p></article>' +
+    '<article class="item"><h3>How is client information protected?</h3><p class="muted">Use named accounts, least-privilege access, multifactor authentication and the privacy procedures approved by your business. Sensitive client concerns are escalated to the coach.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "Frequently asked questions", faqSection).html;
   return html;
 }
 
@@ -378,6 +407,12 @@ for (const slug of submittedPaths) {
 
   if (slug === "bookkeeping-payroll-recordkeeping-support-usa") {
     const next = improvePayrollPage(html);
+    if (next !== html) dirty = true;
+    html = next;
+  }
+
+  if (slug === "best-virtual-assistant-virtual-assistant-for-coaches-usa-canada") {
+    const next = improveCoachServicePage(html);
     if (next !== html) dirty = true;
     html = next;
   }
