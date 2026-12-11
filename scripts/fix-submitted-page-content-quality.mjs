@@ -176,7 +176,7 @@ function removeRepeatedMainParagraphs(html) {
 function improveGermanyEmailPage(html) {
   const title = "Email Management Services in Germany | FJX Studio";
   const description = "Remote email management for businesses serving Germany: inbox organization, inquiry triage, approved draft replies and follow-up tracking.";
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + title + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + title + "</title>");
   html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + description + '">');
   html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + title + '">');
   html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + description + '">');
@@ -184,7 +184,7 @@ function improveGermanyEmailPage(html) {
   html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '">');
 
   html = removeSectionContaining(html, "Local Workflow Considerations for Germany").html;
-  html = html.replace(/<p\\b[^>]*>Primary search topic:[\\s\\S]*?<\\/p>/i, "");
+  html = html.replace(/<p\b[^>]*>Primary search topic:[\s\S]*?<\/p>/i, "");
 
   const tools = [
     ["Microsoft 365 and Outlook", "Organize mailbox folders, shared-mailbox queues, priority rules and draft replies using your existing account permissions."],
@@ -198,7 +198,7 @@ function improveGermanyEmailPage(html) {
   html = replaceSectionContaining(html, "Platforms and Tools Relevant to German Businesses", platformSection).html;
 
   const countryNote = '<p class="muted">FJX Studio provides remote email administration for businesses serving Germany. This page does not imply a local office or native-language response coverage. A fluent German-speaking reviewer designated by your business should approve customer-facing wording unless language coverage is separately confirmed.</p>';
-  html = html.replace(/(messages involving contracts, legal issues, tax, complaints or sensitive customer data should be escalated to your designated staff\\.<\\/p>)/i, "$1" + countryNote);
+  html = html.replace(/(messages involving contracts, legal issues, tax, complaints or sensitive customer data should be escalated to your designated staff\.<\/p>)/i, "$1" + countryNote);
   return html;
 }
 
