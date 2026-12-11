@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const base = "https://www.fjxstudio.com";
-const date = "2026-12-11";
+const date = "2026-11-23";
 const keywords = [
   "virtual assistant websites",
   "best virtual assistant websites",
@@ -187,8 +187,40 @@ function guideAngle(k) {
 }
 
 
+const targetGuideSlugs = new Set([
+  "cortana-website",
+  "virtual-office-assistant-websites",
+  "top-10-virtual-assistant-websites"
+]);
+
+function defaultGuideAngle(k) {
+ const [heading] = topic(k);
+ return {
+  heading,
+  description:"A practical guide to "+k+", covering role scope, workflows, service quality, privacy and remote support for businesses in the USA and Canada.",
+  overview:"The search phrase "+k+" can refer to different responsibilities, service models or tools. Identify the outcome you need, the systems involved and the level of responsibility expected. A clear scope makes it easier to compare options and build a dependable working relationship.",
+  details:[
+   "Define expected outcomes, systems, deadlines and who reviews completed work before assigning recurring tasks.",
+   "Use written procedures and clear ownership. Keep regulated, financial and customer-impacting decisions with authorized staff.",
+   "Grant only required access. Use named accounts, multifactor authentication and approved file-sharing tools.",
+   "Review accuracy, turnaround time and unresolved exceptions; improve the workflow as requirements change."
+  ],
+  steps:[
+   ["1. Define the scope","List tasks, systems, hours, deadlines and approval points. Start with a manageable set of repeatable responsibilities."],
+   ["2. Set up the workflow","Agree on communication channels, task ownership, access permissions, documentation and escalation procedures."],
+   ["3. Review and improve","Check accuracy, turnaround time and unresolved issues. Refine instructions as the workload changes."]
+  ],
+  faqs:[
+   ["What should I include in a virtual assistant brief?","Describe the outcome, recurring tasks, tools, access requirements, deadlines, examples and who approves completed work."],
+   ["Can FJX Studio support businesses in the USA and Canada?","FJX Studio provides remote support for businesses serving the United States and Canada. Working hours and deliverables are agreed before a project begins."],
+   ["How do I protect business information?","Use named accounts, least-privilege permissions, multifactor authentication and approved file-sharing tools. Never share primary passwords or authentication codes."],
+   ["How is pricing determined?","Pricing depends on task complexity, workload, required coverage and agreed scope. Confirm deliverables and estimated hours before work starts."]
+  ]
+ };
+}
+
 function html(k) {
- const t=title(k), s=slug(k), [heading,topics]=topic(k), angle=guideAngle(k);
+ const t=title(k), s=slug(k), [heading,topics]=topic(k), angle=targetGuideSlugs.has(s) ? guideAngle(k) : defaultGuideAngle(k);
  const desc=angle.description;
  const topicCards=topics.map((x,i)=>'<article class="item"><h3>'+esc(x)+'</h3><p class="muted">'+esc(angle.details[i] || angle.details[0])+'</p></article>').join("");
  const steps=angle.steps.map(([h,p])=>'<article class="item"><h3>'+esc(h)+'</h3><p class="muted">'+esc(p)+'</p></article>').join("");
