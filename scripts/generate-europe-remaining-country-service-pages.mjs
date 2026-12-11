@@ -87,7 +87,7 @@ function localWorkflow(country, serviceSlug) {
       heading: "Email workflows for businesses serving " + country.name,
       copy: [
         "An inbox workflow for a business serving " + country.name + " can separate customer order questions, supplier correspondence, delivery and return updates, invoice requests, appointment messages and internal approvals. FJX Studio can organize those queues, maintain follow-up lists and prepare draft replies from templates your team approves.",
-        "For " + country.language + "-language correspondence, we can apply categories and prepare drafts from client-provided wording. A fluent reviewer designated by your business should approve customer-facing messages unless native-language coverage has been separately confirmed.",
+        "For " + country.language + " content and correspondence, we can apply categories and prepare drafts from client-provided wording. A fluent reviewer designated by your business should approve customer-facing messages unless native-language coverage has been separately confirmed.",
         "Messages involving contracts, legal or tax questions, complaints, payment disputes or sensitive customer information are routed to your designated decision-maker. FJX Studio provides remote administrative support and does not make legal, tax, payment or commercial decisions."
       ]
     };
