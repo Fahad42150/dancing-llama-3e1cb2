@@ -431,7 +431,29 @@ function articleAngle(k) {
    ["How do I compare weekend support proposals?","Compare coverage windows, backup staffing, escalation access, reporting and the exact definition of a response-time commitment."]
   ]
  };
- if (/from home|become|be a virtual assistant|entry level|no experience|freelance va|self employed|i want to be|personal assistant online/.test(key)) return {
+ if (/part time remote assistant|part-time remote assistant/.test(key)) return {
+  heading:"Designing a part-time remote assistant role",
+  description:"A guide to hiring part-time remote assistant support, including workload planning, task batching, availability, handoffs, access permissions and performance review.",
+  overview:"Part-time support works best when the business groups repeatable tasks into a predictable workload. Before hiring, define the weekly hours, required response windows, priority tasks, backup arrangements and decisions that must stay with the owner or internal team.",
+  details:[
+   "Separate daily tasks from weekly or monthly work, then estimate the time each activity takes. This helps distinguish a genuine part-time role from an under-scoped full-time workload.",
+   "Set core availability windows, time zone, meeting expectations, response targets and the process for urgent requests outside scheduled hours.",
+   "Create a shared task queue with owner, due date, priority, input files and completion criteria so work can continue without constant supervision.",
+   "Define named-account access, approval limits, backup coverage, handoff notes and how work is reassigned during leave or workload peaks."
+  ],
+  steps:[
+   ["Estimate the real workload","Review a representative week of tasks and identify what can be batched, automated or retained by the internal team."],
+   ["Agree the schedule and boundaries","Set hours, overlap, response windows, urgent escalation and the work that is excluded from the part-time scope."],
+   ["Review the pilot","Measure completed deliverables, accuracy, response time, rework and whether the workload fits the agreed hours."]
+  ],
+  faqs:[
+   ["How many hours should a part-time assistant work?","The schedule should follow the task volume and response needs. Start with a workload estimate and adjust after a short trial rather than choosing hours arbitrarily."],
+   ["Can part-time support cover a full inbox?","It can cover defined windows or triage tasks. If customers expect continuous responses, the business needs a documented out-of-hours plan."],
+   ["What tasks suit part-time remote support?","Recurring administration, product updates, CRM maintenance, document organization and scheduled customer follow-ups can suit a defined part-time scope."],
+   ["How do I prevent work from getting lost between shifts?","Use a shared queue, clear owners, status notes, due dates and a written handoff for unresolved items."]
+  ]
+ };
+ if (/from home|become|be a virtual assistant|entry level|no experience|freelance va|self employed|i want to be|personal assistant online|personal assistant business/.test(key)) return {
   heading:"Starting a remote assistant career",
   description:"A practical career guide to remote virtual assistant work, including starter services, portfolio samples, client communication, security and first-project planning.",
   overview:"People entering remote assistant work should begin by identifying tasks they can perform accurately, then demonstrate those skills with simple work samples. A credible profile is more useful than claiming to offer every service. This is career guidance, not a job vacancy or recruitment offer from FJX Studio.",
@@ -497,7 +519,7 @@ function articleAngle(k) {
    ["Does FJX Studio sell Samsung, Google or Alexa products?","No. FJX Studio provides remote business and eCommerce administration; product references in this guide are informational and do not imply affiliation."]
   ]
  };
- if (/provider|company|outsourc|virtualstaff|equivity|vava|prialto|reva|hibyron|freeup|upwork|reddit|pepper|worldwide101|odesk|seek|hos|bottleneck|myoutdesk|ready247|sphere rocket|go2|eureka|rockstar|vavavirtual/.test(key)) return {
+ if (/provider|company|outsourc|virtualstaff|equivity|vava|va-va|prialto|reva|hibyron|freeup|upwork|reddit|pepper|worldwide101|odesk|seek|hos|bottleneck|myoutdesk|ready247|sphere rocket|go2|eureka|rockstar|vavavirtual|best online assistant/.test(key)) return {
   heading:"How to evaluate a virtual assistant provider",
   description:"An independent checklist for evaluating virtual assistant companies, including service model, staffing, coverage, pricing, security, continuity and contract terms.",
   overview:"When researching a named virtual assistant company or provider, confirm current information directly with that organization. This page is an evaluation checklist, not a verified review, ranking or endorsement; provider services, availability and prices can change.",
