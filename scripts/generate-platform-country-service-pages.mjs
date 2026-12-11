@@ -4052,7 +4052,7 @@ function replaceMeta(html, regex, value) {
 }
 
 const workflowOverrides = {
-  "inksoft-assistant-support-coordinator": {
+  "inksoft-assistant-support-coordinator-canada": {
     steps: [
       ["Map the store and campaign calendar", "Confirm active stores, opening and closing dates, product groups, order handoffs, client contacts and the fields the coordinator may update."],
       ["Coordinate approved store tasks", "Maintain supplied product details, size and color options, customer follow-up lists and store-content requests; route pricing, artwork and fulfillment decisions to the authorized client."],
@@ -4065,7 +4065,7 @@ const workflowOverrides = {
       ["How do you report progress?", "We can provide a shared task tracker and regular summaries of completed work, open questions, overdue items and decisions awaiting your team."]
     ]
   },
-  "shopify-assistant-support-coordinator": {
+  "shopify-assistant-support-coordinator-canada": {
     steps: [
       ["Review store operations and permissions", "Identify the Shopify store, staff roles, product volume, order workflow, customer-message process and changes that require owner approval."],
       ["Coordinate catalog, order and campaign tasks", "Maintain approved product details, collections, order follow-ups, inventory notes and promotion checklists using the client's source data."],
@@ -4078,7 +4078,7 @@ const workflowOverrides = {
       ["What access should I provide?", "Use an individual staff account with only the permissions needed for the agreed tasks. Do not share the store owner's primary credentials or authentication codes."]
     ]
   },
-  "quickbooks-bookkeeping-setup-migration": {
+  "quickbooks-bookkeeping-setup-migration-usa": {
     steps: [
       ["Review the source file and migration scope", "Identify the current accounting system, date range, company settings, lists, opening balances, available exports and the accountant responsible for review."],
       ["Prepare mappings and import files", "Organize the chart of accounts, customer and vendor records, product or service lists and historical transaction files. Flag unsupported fields, duplicates and missing values before import."],
@@ -4091,7 +4091,7 @@ const workflowOverrides = {
       ["Do you provide tax or accounting advice?", "No. Tax treatment, accounting judgments, statutory filings and final financial sign-off remain with your qualified accountant or adviser."]
     ]
   },
-  "printavo-artwork-approval": {
+  "printavo-artwork-approval-usa": {
     steps: [
       ["Map proof and approval stages", "Document how artwork is received, prepared, sent for customer review, revised, approved and released to production, including the person responsible at each stage."],
       ["Organize job records and revision history", "Maintain supplied artwork references, revision notes, customer comments, due dates and approval status in the agreed Printavo fields or supporting tracker."],
@@ -4104,7 +4104,7 @@ const workflowOverrides = {
       ["Can an unapproved job be released to production?", "No. Your shop's documented release rule should require the authorized approval record. Missing or conflicting approvals are escalated rather than bypassed."]
     ]
   },
-  "printavo-shipping-labels-fulfillment": {
+  "printavo-shipping-labels-fulfillment-usa": {
     steps: [
       ["Confirm carrier and shipping rules", "Document the carriers, service levels, package fields, address checks, account ownership and who approves postage or shipping charges."],
       ["Prepare approved label and tracking data", "Organize order details, verify supplied addresses and package information, and assist with label or tracking administration where the client's Printavo setup supports it."],
@@ -4117,20 +4117,7 @@ const workflowOverrides = {
       ["Can you update tracking information?", "Yes. We can enter or organize supplied tracking references, check that they match the correct order and flag missing or inconsistent records."]
     ]
   },
-  "virtual-assistant-lead-generation-crm-management": {
-    steps: [
-      ["Define the ideal prospect and permitted sources", "Agree the target company profile, job roles, geography, qualification fields, approved research sources and any restrictions on personal data or outreach."],
-      ["Build and maintain the lead workflow", "Prepare prospect lists with source notes, deduplicate records, update CRM fields, apply agreed stages and record follow-up ownership."],
-      ["Coordinate follow-ups and pipeline reporting", "Track due activities, prepare client-approved outreach, coordinate meeting availability and report incomplete records or responses requiring sales judgment."]
-    ],
-    faqs: [
-      ["Can you research and build B2B prospect lists?", "Yes. We can research companies and business contacts against client-defined criteria, record source notes and organize the list for review. Lead quality and outreach rules are agreed before work begins."],
-      ["Can you update our CRM?", "We can create or update records, apply agreed tags, maintain pipeline fields, record interactions and identify duplicates using your permissions and instructions."],
-      ["Can you send cold emails or make sales decisions?", "We can prepare or send client-approved outreach where the scope and applicable rules are confirmed. Sales strategy, claims, negotiation and prospect qualification decisions remain with your authorized team."],
-      ["How do you report lead-generation work?", "Reports can summarize records researched, data completeness, follow-ups due, meetings coordinated and exceptions. We do not guarantee a number of leads, meetings or sales."]
-    ]
-  },
-  "printavo": {
+  "printavo-print-shop-order-setup-quoting-production-management-canada": {
     steps: [
       ["Review the shop's job lifecycle", "Map inquiry, estimate, customer approval, order creation, production stages, due dates and the handoff between office and production staff."],
       ["Prepare job, quote and customer records", "Enter client-supplied garment details, quantities, artwork references, quote inputs and due-date information using the shop's approved fields and templates."],
@@ -4148,12 +4135,13 @@ const workflowOverrides = {
 function buildPage(platform, country) {
   const slug = platform.slugBase + "-" + country.code;
   const url = baseUrl + "/" + slug + "/";
-  const marketName = country.code === "usa" ? "the USA" : "Canada";
+  const requestedPage = Object.prototype.hasOwnProperty.call(workflowOverrides, slug);
+  const marketName = requestedPage ? (country.code === "usa" ? "the USA" : "Canada") : country.name;
   const pageTitle = platform.serviceName + " in " + marketName + " | FJX Studio";
-  const description = platform.shortDescription + " Remote service for businesses serving customers in " + (country.code === "usa" ? "the United States" : "Canada") + ".";
+  const description = platform.shortDescription + " Remote service for businesses serving customers in " + (requestedPage ? (country.code === "usa" ? "the United States" : "Canada") : country.name) + ".";
   const title = platform.serviceName + " in " + marketName;
   const lead = "FJX Studio provides independent, remote " + platform.name + " support for " + platform.audience + " serving customers in " + marketName + ". We can assist with " + platform.cards.map((card) => card[0].toLowerCase()).join(", ") + ", with scope and approvals agreed before work begins.";
-  const workflow = workflowOverrides[platform.key] || {};
+  const workflow = workflowOverrides[slug] || {};
   const stepRows = workflow.steps || platform.steps;
   const faqRows = workflow.faqs || platform.faqs;
   const otherCountry = countries.find((item) => item.code !== country.code);
