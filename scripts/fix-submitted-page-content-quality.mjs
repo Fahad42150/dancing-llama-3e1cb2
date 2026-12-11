@@ -247,6 +247,7 @@ function improveSubmittedBlogPage(html, slug) {
   const isCareer = /freelance-va|virtual-assistant-from-home|be-a-virtual-assistant-online|become-a-personal-assistant-online|part-time-remote-assistant|personal-assistant-business/.test(slug);
   const isProviderResearch = /reva-virtual-assistant|virtualstafffinder|hos-virtual-assistant|seek-virtual-assistant|worldwide101|easy-va-outsourcing|outsourced-doers|pepper-virtual-assistants|odesk-virtual-assistant|va-va-virtual-assistant/.test(slug);
   const isDeviceOrAi = /samsung-virtual-assistant/.test(slug);
+  const isPersonalAssistance = /personal-assistant-for-personal-life/.test(slug);
   let heading = "Discuss Your Business Support Needs";
   let copy = "Need help with eCommerce operations or recurring business administration? Share your platform, task list and required workflow. FJX Studio provides scoped remote support for businesses serving the USA and Canada; deliverables and access permissions are agreed before work begins.";
   if (isCareer) {
@@ -258,6 +259,9 @@ function improveSubmittedBlogPage(html, slug) {
   } else if (isDeviceOrAi) {
     heading = "Need remote business administration?";
     copy = "This article is informational and does not offer Samsung device support or product troubleshooting. FJX Studio provides remote eCommerce and business administration support; share your platform and task requirements if you need that separate service.";
+  } else if (isPersonalAssistance) {
+    heading = "Need business administration support?";
+    copy = "This article discusses personal and household assistance. FJX Studio focuses on remote eCommerce and business administration for companies, not personal household or lifestyle assistance. Contact us only if you need support for a business workflow.";
   }
   const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">FJX Studio · Remote support</div><h2>' + heading + '</h2><p>' + copy + '</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Business%20Support%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your project details and requirements to our team.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
   const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
