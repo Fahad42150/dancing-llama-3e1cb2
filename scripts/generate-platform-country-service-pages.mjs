@@ -4117,6 +4117,19 @@ const workflowOverrides = {
       ["Can you update tracking information?", "Yes. We can enter or organize supplied tracking references, check that they match the correct order and flag missing or inconsistent records."]
     ]
   },
+  "virtual-assistant-lead-generation-crm-management": {
+    steps: [
+      ["Define the ideal prospect and permitted sources", "Agree the target company profile, job roles, geography, qualification fields, approved research sources and any restrictions on personal data or outreach."],
+      ["Build and maintain the lead workflow", "Prepare prospect lists with source notes, deduplicate records, update CRM fields, apply agreed stages and record follow-up ownership."],
+      ["Coordinate follow-ups and pipeline reporting", "Track due activities, prepare client-approved outreach, coordinate meeting availability and report incomplete records or responses requiring sales judgment."]
+    ],
+    faqs: [
+      ["Can you research and build B2B prospect lists?", "Yes. We can research companies and business contacts against client-defined criteria, record source notes and organize the list for review. Lead quality and outreach rules are agreed before work begins."],
+      ["Can you update our CRM?", "We can create or update records, apply agreed tags, maintain pipeline fields, record interactions and identify duplicates using your permissions and instructions."],
+      ["Can you send cold emails or make sales decisions?", "We can prepare or send client-approved outreach where the scope and applicable rules are confirmed. Sales strategy, claims, negotiation and prospect qualification decisions remain with your authorized team."],
+      ["How do you report lead-generation work?", "Reports can summarize records researched, data completeness, follow-ups due, meetings coordinated and exceptions. We do not guarantee a number of leads, meetings or sales."]
+    ]
+  },
   "printavo": {
     steps: [
       ["Review the shop's job lifecycle", "Map inquiry, estimate, customer approval, order creation, production stages, due dates and the handoff between office and production staff."],
