@@ -328,13 +328,60 @@ function improveSubmittedBlogPage(html, slug) {
   return html;
 }
 
-function improveCortanaGuidePage(html) {
-  html = html.replace(/<section class="fjx-price-section">[\s\S]*?<\/section>/i, "");
-  const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">Website administration inquiry</div><h2>Need help maintaining your business website?</h2><p>Share your website platform, the pages or content that need attention and the administrative tasks you want to delegate. FJX Studio can assess remote website-content and eCommerce administration work. We do not provide Microsoft Cortana product support, troubleshooting or integrations.</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Website%20Administration%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your website requirements and current platform details.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
-  const result = replaceSectionContaining(html, "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support", contact);
-  html = result.html;
+function improveAssistantWebsiteGuidePage(html, slug) {
+  const config = {
+    "best-cortana-website-services-usa-canada": {
+      title: "Cortana Website Searches: Product Support vs Website Administration | FJX Studio",
+      h1: "Cortana Website Searches: Product Support or Website Administration?",
+      description: "Clarify whether a Cortana website search means product information, account help or website administration, and understand which provider can address each need.",
+      heading: "Need help maintaining your business website?",
+      copy: "Share your website platform, the pages or content that need attention and the administrative tasks you want to delegate. FJX Studio can assess remote website-content and eCommerce administration work. We do not provide Microsoft Cortana product support, troubleshooting or integrations."
+    },
+    "best-virtual-office-assistant-websites-services-usa-canada": {
+      title: "How to Evaluate Virtual Office Assistant Websites | FJX Studio",
+      h1: "Evaluating Virtual Office Assistant Service Websites",
+      description: "Compare virtual office assistant websites by office-administration scope, scheduling, inbox support, coverage, access controls and service continuity.",
+      heading: "Need remote office administration support?",
+      copy: "This guide provides an evaluation framework, not a tested provider ranking or endorsement. FJX Studio can assess remote eCommerce and business administration tasks such as inbox coordination, scheduling, records and follow-up tracking."
+    },
+    "best-top-10-virtual-assistant-websites-services-usa-canada": {
+      title: "How to Compare Virtual Assistant Websites: A Shortlist Checklist | FJX Studio",
+      h1: "How to Compare and Shortlist Virtual Assistant Websites",
+      description: "A practical checklist for comparing virtual assistant websites by service model, task fit, security, coverage, pricing transparency and trial results.",
+      heading: "Need remote business support?",
+      copy: "This article explains how to evaluate provider websites; it is not a verified top-ten ranking, independent provider test or endorsement. If your business needs remote eCommerce or administrative support, share your task list and platform requirements with FJX Studio."
+    }
+  };
+  const item = config[slug];
+  if (!item) return html;
+
+  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + item.title + "</title>");
+  html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + item.description + '">');
+  html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + item.title + '">');
+  html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + item.description + '">');
+  html = html.replace(/<meta name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + item.title + '">');
+  html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + item.description + '">');
+  html = html.replace(/<h1>[^<]*<\\/h1>/i, "<h1>" + item.h1 + "</h1>");
+  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i, "");
+
+  const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">FJX Studio · Remote support</div><h2>' + item.heading + '</h2><p>' + item.copy + '</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Website%20and%20Business%20Support%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your project details and requirements to our team.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
+  const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
+  html = replaceSectionContaining(html, oldCopy, contact).html;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": item.h1,
+    "description": item.description,
+    "author": { "@type": "Organization", "name": "FJX Studio" },
+    "publisher": { "@type": "Organization", "name": "FJX Studio" },
+    "mainEntityOfPage": "https://www.fjxstudio.com/" + slug + "/"
+  };
+  html = html.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/i,
+    '<script type="application/ld+json">' + JSON.stringify(articleSchema) + '</script>');
   return html;
 }
+
 
 function improveCareerLandingPage(html) {
   const title = "How to Become a Virtual Assistant: Skills, Portfolio and First Steps | FJX Studio";
@@ -464,8 +511,12 @@ for (const slug of submittedPaths) {
     html = next;
   }
 
-  if (slug === "best-cortana-website-services-usa-canada") {
-    const next = improveCortanaGuidePage(html);
+  if ([
+    "best-cortana-website-services-usa-canada",
+    "best-virtual-office-assistant-websites-services-usa-canada",
+    "best-top-10-virtual-assistant-websites-services-usa-canada"
+  ].includes(slug)) {
+    const next = improveAssistantWebsiteGuidePage(html, slug);
     if (next !== html) dirty = true;
     html = next;
   }
