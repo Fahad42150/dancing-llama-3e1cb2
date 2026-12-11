@@ -273,7 +273,7 @@ function improveWebstoreCustomerServicePage(html) {
 
 function improveSubmittedBlogPage(html, slug) {
   html = html.replace(/<section class="fjx-price-section">[\\s\\S]*?<\\/section>/i, "");
-  const isCareer = /freelance-va|virtual-assistant-from-home|be-a-virtual-assistant-online|become-a-personal-assistant-online|part-time-remote-assistant|personal-assistant-business/.test(slug);
+  const isCareer = /freelance-va|virtual-assistant-from-home|be-a-virtual-assistant-online|become-a-personal-assistant-online|personal-assistant-business/.test(slug);
   const isProviderResearch = /reva-virtual-assistant|virtualstafffinder|hos-virtual-assistant|seek-virtual-assistant|worldwide101|easy-va-outsourcing|outsourced-doers|pepper-virtual-assistants|odesk-virtual-assistant|va-va-virtual-assistant/.test(slug);
   const isDeviceOrAi = /samsung-virtual-assistant/.test(slug);
   const isPersonalAssistance = /personal-assistant-for-personal-life/.test(slug);
