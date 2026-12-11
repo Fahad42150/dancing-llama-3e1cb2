@@ -128,8 +128,7 @@ function uniqueDescription(file, html) {
   } else if (info.market === "Canada") {
     value = "FJX Studio provides " + heading + " support for businesses in Canada. Explore tasks, workflows and service scope.";
   } else if (info.isBest) {
-    const subject = info.slugLabel.replace(/^best\s+/i, "").trim() || info.slugLabel;
-    value = "Read the FJX Studio guide to " + trimWords(subject, 48) + ". Learn how to compare scope, security, pricing and support options.";
+    value = "Explore " + trimWords(info.shortSlug, 38) + " service options with FJX Studio. Learn about scope, workflows and support for online businesses.";
   } else {
     value = "Learn about " + heading + " and how FJX Studio supports eCommerce and business operations.";
   }
