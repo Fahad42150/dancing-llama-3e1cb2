@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const base = "https://www.fjxstudio.com";
-const date = "2026-12-11";
+const date = "2026-11-23";
 const keywords = [
   "ai digital assistant",
   "ph virtual assistant",
@@ -565,14 +565,57 @@ function articleAngle(k) {
  };
 }
 
+const targetBlogSlugs = new Set([
+  "personal-assistant-business","freelance-va","personal-assistant-for-personal-life",
+  "virtual-assistant-from-home","be-a-virtual-assistant-online","virtual-assistant-services-company",
+  "reva-virtual-assistant","virtualstafffinder","best-online-assistant","virtual-amazon-assistant",
+  "social-media-virtual-assistant-rates","hos-virtual-assistant","seek-virtual-assistant",
+  "visual-remote-assistant","worldwide101-virtual-assistant","easy-va-outsourcing",
+  "remote-real-estate-assistant","outsourced-doers-virtual-assistant","pepper-virtual-assistants",
+  "odesk-virtual-assistant","financial-virtual-assistant","weekend-virtual-assistant",
+  "va-va-virtual-assistant","become-a-personal-assistant-online","part-time-remote-assistant",
+  "samsung-virtual-assistant"
+]);
+const targetProviderSlugs = new Set([
+  "reva-virtual-assistant","virtualstafffinder","hos-virtual-assistant","seek-virtual-assistant",
+  "worldwide101-virtual-assistant","easy-va-outsourcing","outsourced-doers-virtual-assistant",
+  "pepper-virtual-assistants","odesk-virtual-assistant","va-va-virtual-assistant"
+]);
+
+function defaultArticleAngle(k) {
+ const [heading] = topic(k);
+ return {
+  heading,
+  description:"A practical guide to "+k+", covering role scope, workflows, service quality, privacy and remote support for businesses in the USA and Canada.",
+  overview:"The search phrase "+k+" can refer to different responsibilities, service models or tools. Identify the outcome you need, the systems involved and the level of responsibility expected. A clear scope makes it easier to compare options and build a dependable working relationship.",
+  details:[
+   "Define expected outcomes, systems, deadlines and who reviews completed work before assigning recurring tasks.",
+   "Use written procedures and clear ownership. Keep regulated, financial and customer-impacting decisions with authorized staff.",
+   "Grant only required access. Use named accounts, multifactor authentication and approved file-sharing tools.",
+   "Review accuracy, turnaround time and unresolved exceptions; improve the workflow as requirements change."
+  ],
+  steps:[
+   ["1. Define the scope","List tasks, systems, hours, deadlines and approval points. Start with a manageable set of repeatable responsibilities."],
+   ["2. Set up the workflow","Agree on communication channels, task ownership, access permissions, documentation and escalation procedures."],
+   ["3. Review and improve","Check accuracy, turnaround time and unresolved issues. Refine instructions as the workload changes."]
+  ],
+  faqs:[
+   ["What should I include in a virtual assistant brief?","Describe the outcome, recurring tasks, tools, access requirements, deadlines, examples and who approves completed work."],
+   ["Can FJX Studio support businesses in the USA and Canada?","FJX Studio provides remote support for businesses serving the United States and Canada. Working hours and deliverables are agreed before a project begins."],
+   ["How do I protect business information?","Use named accounts, least-privilege permissions, multifactor authentication and approved file-sharing tools. Never share primary passwords or authentication codes."],
+   ["How is pricing determined?","Pricing depends on task complexity, workload, required coverage and agreed scope. Confirm deliverables and estimated hours before work starts."]
+  ]
+ };
+}
+
 function html(k) {
- const t=title(k), s=slug(k), [heading,topics]=topic(k), angle=articleAngle(k);
+ const t=title(k), s=slug(k), [heading,topics]=topic(k), angle=targetBlogSlugs.has(s) ? articleAngle(k) : defaultArticleAngle(k);
  const desc=angle.description;
  const topicCards=topics.map((x,i)=>'<article class="item"><h3>'+esc(x)+'</h3><p class="muted">'+esc(angle.details[i] || angle.details[0])+'</p></article>').join("");
  const steps=angle.steps.map(([h,p])=>'<article class="item"><h3>'+esc(h)+'</h3><p class="muted">'+esc(p)+'</p></article>').join("");
  const faqs=angle.faqs;
  const faqCards=faqs.map(([q,a])=>'<article class="item"><h3>'+esc(q)+'</h3><p class="muted">'+esc(a)+'</p></article>').join("");
- const isProvider=/equivity|vava|va-va|prialto|reva|hibyron|freeup|upwork|reddit|stuff|samsung|google assistant|amazon|ibm|alexa|salesforce|nuance|adp|arise|ziprecruiter|flexjobs|coursera|skillshare|odesk|craigslist|seek|onlyfans|home depot|virtualstafffinder|worldwide101|pepper|hos|outsourced doers|easy va outsourcing/.test(k);
+ const isProvider=/equivity|vava|prialto|reva|hibyron|freeup|upwork|reddit|stuff|samsung|google assistant|amazon|ibm|alexa|salesforce|nuance|adp|arise|ziprecruiter|flexjobs|coursera|skillshare|odesk|craigslist|seek|onlyfans|home depot/.test(k) || targetProviderSlugs.has(s);
  const note=isProvider?'<section class="section band"><div class="wrap"><h2>Independent research note</h2><p class="muted">FJX Studio is not affiliated with or endorsed by any third-party provider, platform or product referenced by this search phrase. Names, features, hiring status and terms can change. Confirm current information directly with the organization.</p></div></section>':"";
  const schema={"@context":"https://schema.org","@type":"Article","headline":t+" | FJX Studio","description":desc,"author":{"@type":"Organization","name":"FJX Studio"},"publisher":{"@type":"Organization","name":"FJX Studio"},"mainEntityOfPage":base+"/blog/"+s+"/","datePublished":date,"dateModified":date,"keywords":k+", virtual assistant USA, virtual assistant Canada"};
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}: A Practical Guide | FJX Studio</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${base}/blog/${s}/"><meta property="og:site_name" content="FJX Studio"><meta property="og:type" content="article"><meta property="og:title" content="${esc(t)}: A Practical Guide | FJX Studio"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base}/blog/${s}/"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(t)}: A Practical Guide | FJX Studio"><meta name="twitter:description" content="${esc(desc)}"><style>${sharedCss}#contact{scroll-margin-top:96px}html{scroll-behavior:smooth}</style><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body>
