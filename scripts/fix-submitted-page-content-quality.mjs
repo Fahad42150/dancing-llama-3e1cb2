@@ -242,6 +242,30 @@ function improveWebstoreCustomerServicePage(html) {
   return html;
 }
 
+function improveSubmittedBlogPage(html, slug) {
+  html = html.replace(/<section class="fjx-price-section">[\\s\\S]*?<\\/section>/i, "");
+  const isCareer = /freelance-va|virtual-assistant-from-home|be-a-virtual-assistant-online|become-a-personal-assistant-online|part-time-remote-assistant|personal-assistant-business/.test(slug);
+  const isProviderResearch = /reva-virtual-assistant|virtualstafffinder|hos-virtual-assistant|seek-virtual-assistant|worldwide101|easy-va-outsourcing|outsourced-doers|pepper-virtual-assistants|odesk-virtual-assistant|va-va-virtual-assistant/.test(slug);
+  const isDeviceOrAi = /samsung-virtual-assistant/.test(slug);
+  let heading = "Discuss Your Business Support Needs";
+  let copy = "Need help with eCommerce operations or recurring business administration? Share your platform, task list and required workflow. FJX Studio provides scoped remote support for businesses serving the USA and Canada; deliverables and access permissions are agreed before work begins.";
+  if (isCareer) {
+    heading = "Looking for business support rather than a job listing?";
+    copy = "This article provides general career guidance and is not a job vacancy or recruitment offer. If you run a business and need remote eCommerce or administrative support, share your task list and current workflow with FJX Studio.";
+  } else if (isProviderResearch) {
+    heading = "Need a different kind of remote support?";
+    copy = "This article is an independent evaluation guide and does not imply affiliation with or endorsement of the named provider. If your business needs remote eCommerce or administrative support, share the tasks, platforms and approval process you want to delegate.";
+  } else if (isDeviceOrAi) {
+    heading = "Need remote business administration?";
+    copy = "This article is informational and does not offer Samsung device support or product troubleshooting. FJX Studio provides remote eCommerce and business administration support; share your platform and task requirements if you need that separate service.";
+  }
+  const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">FJX Studio · Remote support</div><h2>' + heading + '</h2><p>' + copy + '</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Business%20Support%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your project details and requirements to our team.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
+  const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
+  const result = replaceSectionContaining(html, oldCopy, contact);
+  html = result.html;
+  return html;
+}
+
 function improveCortanaGuidePage(html) {
   html = html.replace(/<section class="fjx-price-section">[\\s\\S]*?<\\/section>/i, "");
   const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">Website administration inquiry</div><h2>Need help maintaining your business website?</h2><p>Share your website platform, the pages or content that need attention and the administrative tasks you want to delegate. FJX Studio can assess remote website-content and eCommerce administration work. We do not provide Microsoft Cortana product support, troubleshooting or integrations.</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Website%20Administration%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your website requirements and current platform details.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
@@ -356,6 +380,12 @@ for (const slug of submittedPaths) {
 
   if (slug === "best-webstore-customer-service-virtual-assistant-services-usa-canada") {
     const next = improveWebstoreCustomerServicePage(html);
+    if (next !== html) dirty = true;
+    html = next;
+  }
+
+  if (slug.startsWith("blog/")) {
+    const next = improveSubmittedBlogPage(html, slug);
     if (next !== html) dirty = true;
     html = next;
   }
