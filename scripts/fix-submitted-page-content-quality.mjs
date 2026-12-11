@@ -355,14 +355,14 @@ function improveAssistantWebsiteGuidePage(html, slug) {
   const item = config[slug];
   if (!item) return html;
 
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + item.title + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + item.title + "</title>");
   html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + item.description + '">');
   html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + item.title + '">');
   html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + item.description + '">');
   html = html.replace(/<meta name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + item.title + '">');
   html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + item.description + '">');
-  html = html.replace(/<h1>[^<]*<\\/h1>/i, "<h1>" + item.h1 + "</h1>");
-  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i, "");
+  html = html.replace(/<h1>[^<]*<\/h1>/i, "<h1>" + item.h1 + "</h1>");
+  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\s\S]*?<\/section>/i, "");
 
   const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">FJX Studio · Remote support</div><h2>' + item.heading + '</h2><p>' + item.copy + '</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Website%20and%20Business%20Support%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your project details and requirements to our team.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
   const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
@@ -377,7 +377,7 @@ function improveAssistantWebsiteGuidePage(html, slug) {
     "publisher": { "@type": "Organization", "name": "FJX Studio" },
     "mainEntityOfPage": "https://www.fjxstudio.com/" + slug + "/"
   };
-  html = html.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/i,
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
     '<script type="application/ld+json">' + JSON.stringify(articleSchema) + '</script>');
   return html;
 }
