@@ -4051,22 +4051,108 @@ function replaceMeta(html, regex, value) {
   return html.replace(regex, value);
 }
 
+const workflowOverrides = {
+  "inksoft-assistant-support-coordinator": {
+    steps: [
+      ["Map the store and campaign calendar", "Confirm active stores, opening and closing dates, product groups, order handoffs, client contacts and the fields the coordinator may update."],
+      ["Coordinate approved store tasks", "Maintain supplied product details, size and color options, customer follow-up lists and store-content requests; route pricing, artwork and fulfillment decisions to the authorized client."],
+      ["Reconcile status and handoffs", "Share completed-task notes, pending approvals, open customer questions and upcoming store deadlines in a shared tracker."]
+    ],
+    faqs: [
+      ["Which InkSoft coordination tasks can you support?", "Support can include store-content updates, product and catalog coordination, order inquiry tracking, campaign calendars and routine reporting, based on the access and scope agreed."],
+      ["Can you change product prices or artwork approvals?", "FJX Studio can enter client-approved values and organize supplied artwork. Your authorized staff retain final approval of prices, designs, customer commitments and production decisions."],
+      ["Can you coordinate multiple team stores?", "Yes, where the account and workflow allow it. We can maintain separate task lists, store deadlines and product-update batches for each approved store."],
+      ["How do you report progress?", "We can provide a shared task tracker and regular summaries of completed work, open questions, overdue items and decisions awaiting your team."]
+    ]
+  },
+  "shopify-assistant-support-coordinator": {
+    steps: [
+      ["Review store operations and permissions", "Identify the Shopify store, staff roles, product volume, order workflow, customer-message process and changes that require owner approval."],
+      ["Coordinate catalog, order and campaign tasks", "Maintain approved product details, collections, order follow-ups, inventory notes and promotion checklists using the client's source data."],
+      ["Check records and report exceptions", "Review affected listings and order records, track unresolved customer requests and report missing data or changes that need owner approval."]
+    ],
+    faqs: [
+      ["Can you coordinate daily Shopify store administration?", "Yes. The agreed scope can include product and collection updates, order-record checks, customer follow-up queues, inventory notes and routine store maintenance."],
+      ["Can you issue refunds or change prices?", "Financial actions and commercial pricing decisions remain with your authorized staff. FJX Studio can organize the request and enter values or changes after explicit approval."],
+      ["Can you respond to Shopify customer messages?", "We can sort inquiries and prepare replies using your approved templates. Complaints, payment disputes and unusual requests are escalated to your team."],
+      ["What access should I provide?", "Use an individual staff account with only the permissions needed for the agreed tasks. Do not share the store owner's primary credentials or authentication codes."]
+    ]
+  },
+  "quickbooks-bookkeeping-setup-migration": {
+    steps: [
+      ["Review the source file and migration scope", "Identify the current accounting system, date range, company settings, lists, opening balances, available exports and the accountant responsible for review."],
+      ["Prepare mappings and import files", "Organize the chart of accounts, customer and vendor records, product or service lists and historical transaction files. Flag unsupported fields, duplicates and missing values before import."],
+      ["Validate the imported records", "Compare record counts and agreed sample balances with the source files, document differences and provide the migration pack to the owner or accountant for sign-off."]
+    ],
+    faqs: [
+      ["Can you migrate records into QuickBooks Online?", "We can prepare supported source exports, organize lists and mapping worksheets, assist with approved imports and check agreed records after migration. Feasibility depends on source-file quality and the migration scope."],
+      ["Will you decide the chart of accounts or opening balances?", "No. We can prepare a mapping for review, but the business owner or qualified accountant approves account structure, opening balances and accounting treatment."],
+      ["Can you migrate historical transactions?", "We can assess available exports and prepare the agreed import files. Transaction history, attachments and reconciliation status depend on the source system and supported import methods."],
+      ["Do you provide tax or accounting advice?", "No. Tax treatment, accounting judgments, statutory filings and final financial sign-off remain with your qualified accountant or adviser."]
+    ]
+  },
+  "printavo-artwork-approval": {
+    steps: [
+      ["Map proof and approval stages", "Document how artwork is received, prepared, sent for customer review, revised, approved and released to production, including the person responsible at each stage."],
+      ["Organize job records and revision history", "Maintain supplied artwork references, revision notes, customer comments, due dates and approval status in the agreed Printavo fields or supporting tracker."],
+      ["Check the production handoff", "Verify that the approved version and approval record are available to the production team; flag missing sign-offs or conflicting files before release."]
+    ],
+    faqs: [
+      ["Who gives final artwork approval?", "The customer and your authorized shop representative retain final approval. FJX Studio can organize proofs, revision notes and status records but does not approve designs on their behalf."],
+      ["Can you prepare artwork files?", "This workflow focuses on approval administration and record coordination. Artwork creation or technical file preparation must be separately scoped and based on client-supplied requirements."],
+      ["Can you track multiple proof revisions?", "Yes. We can maintain the agreed revision reference, date, feedback, responsible person and current approval status for each job."],
+      ["Can an unapproved job be released to production?", "No. Your shop's documented release rule should require the authorized approval record. Missing or conflicting approvals are escalated rather than bypassed."]
+    ]
+  },
+  "printavo-shipping-labels-fulfillment": {
+    steps: [
+      ["Confirm carrier and shipping rules", "Document the carriers, service levels, package fields, address checks, account ownership and who approves postage or shipping charges."],
+      ["Prepare approved label and tracking data", "Organize order details, verify supplied addresses and package information, and assist with label or tracking administration where the client's Printavo setup supports it."],
+      ["Check fulfillment records and exceptions", "Confirm that tracking references are attached to the correct jobs, list orders with missing information and hand off physical packing or dispatch to the shop."]
+    ],
+    faqs: [
+      ["Do you choose the shipping carrier or service?", "No. Your business sets carrier, service level, delivery promise and shipping-charge rules. FJX Studio can follow the documented selection and prepare the related administrative records."],
+      ["Can you prepare shipping labels?", "We can assist with approved label-data workflows where the account is configured and the client authorizes the task. Carrier purchases and financial approvals remain under your control."],
+      ["Do you pack or dispatch physical orders?", "No. FJX Studio provides remote administrative support. Physical picking, packing, carrier collection and dispatch are handled by your shop or fulfillment partner."],
+      ["Can you update tracking information?", "Yes. We can enter or organize supplied tracking references, check that they match the correct order and flag missing or inconsistent records."]
+    ]
+  },
+  "printavo": {
+    steps: [
+      ["Review the shop's job lifecycle", "Map inquiry, estimate, customer approval, order creation, production stages, due dates and the handoff between office and production staff."],
+      ["Prepare job, quote and customer records", "Enter client-supplied garment details, quantities, artwork references, quote inputs and due-date information using the shop's approved fields and templates."],
+      ["Track approved updates and exceptions", "Maintain agreed job statuses and follow-up notes, check record completeness and route pricing, production-capacity or customer-commitment decisions to the shop owner."]
+    ],
+    faqs: [
+      ["Can you enter quotes and job information in Printavo?", "We can organize supplied customer, product, quantity and job details and prepare quote records for your team's review. Final pricing and quote approval remain with your shop."],
+      ["Can you update production statuses?", "Yes. We can maintain approved job-stage and due-date fields based on your documented process and the information supplied by production staff."],
+      ["Can you manage artwork and customer approvals?", "We can track proof references, revision notes and approval status. Your customer and authorized shop staff retain final design and production approval."],
+      ["Can you make purchasing or scheduling decisions?", "No. Purchasing, production capacity, delivery promises and other operational decisions remain with your authorized shop team."]
+    ]
+  }
+};
+
 function buildPage(platform, country) {
   const slug = platform.slugBase + "-" + country.code;
   const url = baseUrl + "/" + slug + "/";
-  const pageTitle = platform.serviceName + " in " + country.name + " | FJX Studio";
-  const description = platform.shortDescription + " Remote service for businesses serving customers in " + country.name + ".";
-  const title = platform.serviceName + " in " + country.name;
-  const lead = "FJX Studio provides independent, remote " + platform.name + " support for " + platform.audience + " serving customers in " + country.name + ". We can assist with " + platform.cards.map((card) => card[0].toLowerCase()).join(", ") + ", with scope and approvals agreed before work begins.";
+  const marketName = country.code === "usa" ? "the USA" : "Canada";
+  const fullMarketName = country.name;
+  const pageTitle = platform.serviceName + " in " + marketName + " | FJX Studio";
+  const description = platform.shortDescription + " Remote service for businesses serving customers in " + (country.code === "usa" ? "the United States" : "Canada") + ".";
+  const title = platform.serviceName + " in " + marketName;
+  const lead = "FJX Studio provides independent, remote " + platform.name + " support for " + platform.audience + " serving customers in " + marketName + ". We can assist with " + platform.cards.map((card) => card[0].toLowerCase()).join(", ") + ", with scope and approvals agreed before work begins.";
+  const workflow = workflowOverrides[platform.key] || {};
+  const stepRows = workflow.steps || platform.steps;
+  const faqRows = workflow.faqs || platform.faqs;
   const otherCountry = countries.find((item) => item.code !== country.code);
   const otherUrl = baseUrl + "/" + platform.slugBase + "-" + otherCountry.code + "/";
   const serviceCards = platform.cards.map(([heading, copy]) =>
     '<article class="item"><h3>' + escapeHtml(heading) + '</h3><p class="muted">' + escapeHtml(copy) + '</p></article>'
   ).join("\n");
-  const steps = platform.steps.map(([heading, copy], index) =>
+  const steps = stepRows.map(([heading, copy], index) =>
     '<div class="item"><h3>' + (index + 1) + '. ' + escapeHtml(heading) + '</h3><p class="muted">' + escapeHtml(copy) + '</p></div>'
   ).join("\n");
-  const faqCards = platform.faqs.map(([question, answer]) =>
+  const faqCards = faqRows.map(([question, answer]) =>
     '<div class="item"><h3>' + escapeHtml(question) + '</h3><p class="muted">' + escapeHtml(answer) + '</p></div>'
   ).join("\n");
   const related = [
@@ -4112,7 +4198,7 @@ function buildPage(platform, country) {
     '</main>'
   ].join("\n");
 
-  const faqSchema = platform.faqs.map(([question, answer]) => ({
+  const faqSchema = faqRows.map(([question, answer]) => ({
     "@type": "Question",
     name: question,
     acceptedAnswer: { "@type": "Answer", text: answer }
