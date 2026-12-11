@@ -76,7 +76,7 @@ function guideAngle(k) {
  const key=k.toLowerCase();
  if (/cortana/.test(key)) return {
   heading:"Distinguish digital assistant software from website administration",
-  description:"A guide to Cortana-related website searches, digital assistant software, supported integrations, privacy checks and the separate work involved in website administration.",
+  description:"Cortana website searches: clarify product support, assistant integrations, privacy requirements and separate website administration tasks.",
   overview:"A search for a Cortana website may refer to product information, account help or an attempt to connect an assistant to a website. These are different needs. FJX Studio is not Microsoft support and does not claim to provide Cortana product integration. For current product availability or account help, verify information with Microsoft; for website administration, define the CMS, content and maintenance tasks separately.",
   details:[
    "Clarify whether the requirement is product support, voice-assistant functionality, a website chatbot, website content updates or general virtual assistant services. Each requires a different provider and technical scope.",
@@ -96,10 +96,76 @@ function guideAngle(k) {
    ["Can FJX Studio update website content?","Website content and routine administration can be assessed as a separate project, based on the CMS, task list and access permissions."]
   ]
  };
+ if (/top 10/.test(key)) return {
+  heading:"How to compare and shortlist virtual assistant websites",
+  description:"Compare top virtual assistant websites using service scope, staffing, security, coverage, pricing transparency and a consistent evaluation method.",
+  overview:"A 'top 10' list is only useful when its selection method is clear. Rather than treating an unsupported ranking as proof, build a shortlist around the work you need, verify current provider details and compare each candidate against the same requirements.",
+  details:[
+   "Define selection criteria before ranking providers: task experience, delivery model, time-zone coverage, communication, continuity, security and total cost.",
+   "Check whether each website represents a managed service, freelancer marketplace, staffing agency or software product. These options should not be compared as if they provide the same service.",
+   "Look for evidence that relates to your task, such as relevant examples, clear deliverables, verifiable feedback and a written description of supervision or quality control.",
+   "Record the date and source of any pricing or capability information. Provider offers change, and a list should not imply that old information is current."
+  ],
+  steps:[
+   ["Set weighted criteria","Choose the requirements that matter most and decide how each candidate will be scored before reviewing provider claims."],
+   ["Verify the shortlist","Check official websites, current service descriptions, contract terms, security information and relevant customer evidence."],
+   ["Run comparable trials","Give shortlisted providers the same small paid task and compare accuracy, communication, turnaround and issue handling."]
+  ],
+  faqs:[
+   ["Is this a verified ranking of the top ten providers?","No. It explains how to create a defensible shortlist and evaluate providers; it does not claim to have independently tested or ranked ten companies."],
+   ["What should I compare first?","Start with the service model and task fit, then compare supervision, coverage, security, continuity and total cost."],
+   ["Can provider rankings be trusted?","Only when the methodology, evidence, date and commercial relationships are disclosed. Treat unsupported ranking claims cautiously."],
+   ["How can I confirm the best option for my business?","Use a written task brief and a small paid pilot, then compare actual delivery against your requirements."]
+  ]
+ };
+ if (/freelance/.test(key)) return {
+  heading:"Choosing freelance websites and marketplaces for virtual assistant work",
+  description:"Evaluate freelance websites for virtual assistants by client fit, fees, payment protection, dispute processes, profile ownership and competition.",
+  overview:"Freelance marketplaces and virtual assistant service companies are different routes to finding work. A marketplace may help freelancers reach clients, but the platform's fees, payment rules, dispute process and restrictions can affect the relationship. Verify current terms directly before creating a profile or accepting work.",
+  details:[
+   "Compare the types of clients and projects available, the skills requested, competition, proposal requirements and whether the platform supports ongoing client relationships.",
+   "Review platform fees, withdrawal methods, payment timing, currency conversion, minimum payout, chargeback rules and dispute resolution before pricing your services.",
+   "Check account ownership, profile portability, communication restrictions and what happens to client relationships if a platform account is closed.",
+   "Protect yourself from unpaid tests and suspicious requests. Use written scope, milestone definitions, platform payment protection where available and safe file-sharing practices."
+  ],
+  steps:[
+   ["Choose a focused service","Create a profile around tasks you can demonstrate, with specific work samples and realistic delivery boundaries."],
+   ["Compare platform rules","Read current fee, payment, dispute, identity-verification and off-platform communication policies."],
+   ["Start with a bounded project","Agree deliverables, deadline, revisions and payment terms; document the result and request feedback after completion."]
+  ],
+  faqs:[
+   ["Are freelance marketplaces the same as VA agencies?","No. Marketplaces connect clients and independent freelancers, while agencies or managed providers may handle matching, supervision and continuity."],
+   ["Which fees should freelancers check?","Review service fees, withdrawal charges, currency conversion, proposal credits, taxes and any subscription costs."],
+   ["How can a new VA build credibility?","Use a focused profile, fictional or permission-approved work samples, clear service descriptions and reliable communication."],
+   ["Should I accept unpaid trial work?","Avoid tests that require substantial real client work without payment. Agree a small paid trial with a clear scope instead."]
+  ]
+ };
+ if (/virtual office/.test(key)) return {
+  heading:"Evaluating virtual office assistant service websites",
+  description:"Evaluate virtual office assistant websites for office administration, scheduling, inbox support, coverage, access controls and service continuity.",
+  overview:"Virtual office assistant services usually combine remote administrative tasks such as scheduling, inbox coordination, document organization and follow-up tracking. Compare providers by the actual office workflows they support, not by broad claims that they can handle every task.",
+  details:[
+   "Check whether the provider supports the administrative work you need: calendar coordination, inbox triage, document preparation, meeting notes, CRM updates or customer follow-ups.",
+   "Confirm coverage windows, time-zone overlap, response expectations, backup staffing and the process for handing unresolved tasks to your internal team.",
+   "Review how the provider handles calendars, shared inboxes, contact records and confidential documents, including named accounts and least-privilege permissions.",
+   "Ask for a written task scope, onboarding plan, reporting format, minimum hours, cancellation terms and a clear list of excluded decisions."
+  ],
+  steps:[
+   ["Map office tasks","List recurring activities, volumes, tools, deadlines and the people who approve sensitive or customer-impacting actions."],
+   ["Check service delivery","Confirm assigned staff, supervision, availability, continuity, access controls and escalation procedures."],
+   ["Test the handoff","Use a short pilot to review task accuracy, communication, turnaround and how well unresolved work is transferred."]
+  ],
+  faqs:[
+   ["What does a virtual office assistant do?","Depending on scope, support can include scheduling, inbox coordination, document organization, CRM updates, meeting preparation and routine follow-ups."],
+   ["Does virtual office support mean 24/7 availability?","No. Coverage hours and response expectations must be stated in the service agreement."],
+   ["How should shared inbox and calendar access be managed?","Use named accounts, minimum permissions, multifactor authentication and documented rules for confidential or sensitive information."],
+   ["What should a provider proposal include?","It should identify tasks, hours, tools, response windows, supervision, reporting, exclusions, fees and cancellation terms."]
+  ]
+ };
  return {
-  heading:/top 10|best|virtual office|websites/.test(key)?"How to evaluate virtual assistant service websites":"What to check before choosing remote assistant support",
-  description:"A practical checklist for comparing virtual assistant websites and service providers by service scope, staffing model, security, coverage, pricing and contract terms.",
-  overview:"A provider website can help you build a shortlist, but polished design and ranking claims do not prove service quality. Compare the actual tasks covered, who performs and supervises the work, how continuity is handled, what access is required and what the written agreement includes. Treat this page as an evaluation framework, not a verified top-ten ranking or endorsement.",
+  heading:"How to evaluate virtual assistant service websites",
+  description:"A checklist for comparing virtual assistant websites by task scope, delivery model, security, service continuity, pricing and contract terms.",
+  overview:"A provider website can help you build a shortlist, but polished design and ranking claims do not prove service quality. Compare the actual tasks covered, who performs and supervises the work, how continuity is handled, what access is required and what the written agreement includes.",
   details:[
    "Check whether the provider offers individual freelancers, a managed team, a staffing or matching service, or software. Confirm who is responsible for onboarding, supervision, quality checks and replacements.",
    "Look for task-specific service descriptions, realistic deliverables, relevant work samples and clear exclusions. Generic claims such as 'all business tasks' do not define a usable scope.",
@@ -119,6 +185,7 @@ function guideAngle(k) {
   ]
  };
 }
+
 
 function html(k) {
  const t=title(k), s=slug(k), [heading,topics]=topic(k), angle=guideAngle(k);
