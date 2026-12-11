@@ -368,17 +368,18 @@ function improveAssistantWebsiteGuidePage(html, slug) {
   const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
   html = replaceSectionContaining(html, oldCopy, contact).html;
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": item.h1,
-    "description": item.description,
-    "author": { "@type": "Organization", "name": "FJX Studio" },
-    "publisher": { "@type": "Organization", "name": "FJX Studio" },
-    "mainEntityOfPage": "https://www.fjxstudio.com/" + slug + "/"
-  };
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    '<script type="application/ld+json">' + JSON.stringify(articleSchema) + '</script>');
+  const schemaMatch = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+  if (schemaMatch) {
+    try {
+      const schema = JSON.parse(schemaMatch[1]);
+      schema.headline = item.h1;
+      schema.description = item.description;
+      schema.mainEntityOfPage = "https://www.fjxstudio.com/" + slug + "/";
+      html = html.replace(schemaMatch[0], '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+    } catch {
+      // Leave the existing structured data intact if it cannot be parsed safely.
+    }
+  }
   return html;
 }
 
