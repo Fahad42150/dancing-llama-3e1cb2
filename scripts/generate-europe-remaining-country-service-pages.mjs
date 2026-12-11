@@ -252,7 +252,7 @@ function localizePage(source, country, serviceSlug) {
   );
   html = replaceAllLiteral(html, "Explore Other FJX Studio Services in Germany", "Explore Other FJX Studio Services for " + country.name);
   html = replaceAllLiteral(html, "Explore individual FJX Studio service pages for German-market e-commerce operations, bookkeeping administration, social media and virtual assistant support.", "Explore related remote e-commerce and business administration services available to businesses serving " + country.name + ".");
-  html = html.replace(/href="\\/europe\\/germany\\//g, 'href="/europe/' + country.slug + '/');
+  html = html.replace(/href="\/europe\/germany\//g, 'href="/europe/' + country.slug + '/');
   return html;
 }
 
