@@ -84,6 +84,8 @@ function localizePageOriginal(source, country, serviceSlug) {
     ["German online retailers", "online retailers in " + country.name],
     ["German businesses", "businesses in " + country.name],
     ["German-market", country.name + " market"],
+    ["German-language", "country-specific"],
+    ["German language", "the language used by your team"],
     ["Germany (remote support)", country.name + " (remote support)"],
     ["Germany", country.name],
     ["German", country.adjective],
