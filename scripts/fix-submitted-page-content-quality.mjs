@@ -245,14 +245,14 @@ function improveWebstoreCustomerServicePage(html) {
 function improveCareerLandingPage(html) {
   const title = "How to Become a Virtual Assistant: Skills, Portfolio and First Steps | FJX Studio";
   const description = "A practical career guide to becoming a virtual assistant, choosing a service niche, building tool skills, creating work samples and starting with a clearly scoped project.";
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + title + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + title + "</title>");
   html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + description + '">');
   html = html.replace(/<meta property="og:title"[^>]*>/i, '<meta property="og:title" content="' + title + '">');
   html = html.replace(/<meta property="og:description"[^>]*>/i, '<meta property="og:description" content="' + description + '">');
   html = html.replace(/<meta name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + title + '">');
   html = html.replace(/<meta name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '">');
-  html = html.replace(/<h1>Best Become a Virtual Assistant for Businesses in the USA &amp; Canada<\\/h1>/i, "<h1>How to Become a Virtual Assistant</h1>");
-  html = html.replace(/<p class="lead">[\\s\\S]*?<\\/p>/i, '<p class="lead">Build a practical remote-assistant career by choosing a focused service, learning the tools used for that work, preparing credible samples and setting clear client expectations. This page is career guidance, not a job vacancy or recruitment offer from FJX Studio.</p>');
+  html = html.replace(/<h1>Best Become a Virtual Assistant for Businesses in the USA &amp; Canada<\/h1>/i, "<h1>How to Become a Virtual Assistant</h1>");
+  html = html.replace(/<p class="lead">[\s\S]*?<\/p>/i, '<p class="lead">Build a practical remote-assistant career by choosing a focused service, learning the tools used for that work, preparing credible samples and setting clear client expectations. This page is career guidance, not a job vacancy or recruitment offer from FJX Studio.</p>');
 
   const careerSection = '<section class="section"><div class="wrap"><h2>Skills and work samples for a virtual assistant career</h2><p class="lead">Start with a small set of services you can demonstrate accurately. A focused offer is easier for a client to understand and easier for you to deliver consistently.</p><div class="grid">' +
     '<article class="item"><h3>Choose a service niche</h3><p class="muted">Select tasks such as spreadsheet cleanup, inbox organization, product data entry, calendar coordination, CRM updates or customer-support administration. Describe the result rather than claiming to do everything.</p></article>' +
@@ -279,8 +279,8 @@ function improveCareerLandingPage(html) {
     '</div></div></section>';
   html = replaceSectionContaining(html, "Frequently asked questions", faqSection).html;
 
-  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i, "");
-  html = html.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/i,
+  html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\s\S]*?<\/section>/i, "");
+  html = html.replace(/<script type="application\/ld\\+json">[\s\S]*?<\/script>/i,
     '<script type="application/ld+json">' + JSON.stringify({
       "@context":"https://schema.org",
       "@type":"Article",
