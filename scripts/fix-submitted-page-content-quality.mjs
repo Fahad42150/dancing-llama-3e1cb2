@@ -214,6 +214,34 @@ function improvePayrollPage(html) {
   return html;
 }
 
+function improveWebstoreCustomerServicePage(html) {
+  const serviceSection = '<section class="section band"><div class="wrap"><h2>Webstore customer support tasks</h2><p class="lead">Remote customer-service administration for online stores, using your helpdesk, order system and approved response policies.</p><div class="grid">' +
+    '<article class="item"><h3>Inbox and ticket triage</h3><p class="muted">Sort email, live-chat and helpdesk requests by topic, urgency and order reference; assign each case to the right queue.</p></article>' +
+    '<article class="item"><h3>Order status and delivery questions</h3><p class="muted">Check the order information and tracking details available to your team, prepare approved updates and flag delayed or missing shipments.</p></article>' +
+    '<article class="item"><h3>Product and store questions</h3><p class="muted">Use approved product information to answer routine questions about sizes, options, availability and ordering steps; escalate unclear specifications.</p></article>' +
+    '<article class="item"><h3>Returns and complaint coordination</h3><p class="muted">Record return or exchange requests, collect required details and route refund, replacement, policy and complaint decisions to authorized staff.</p></article>' +
+    '<article class="item"><h3>Response templates and knowledge base</h3><p class="muted">Maintain client-approved replies, help articles and escalation notes so recurring questions receive consistent handling.</p></article>' +
+    '<article class="item"><h3>Queue reporting and handoffs</h3><p class="muted">Track open cases, response status, recurring issues and unresolved exceptions in a shared support report.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "what support can include", serviceSection).html;
+
+  const processSection = '<section class="section band"><div class="wrap"><h2>How webstore customer support is organized</h2><div class="grid">' +
+    '<article class="item"><h3>1. Set response rules</h3><p class="muted">Agree response windows, channels, tone, approved templates, customer-data access and the issues that must be escalated.</p></article>' +
+    '<article class="item"><h3>2. Work from the order and helpdesk records</h3><p class="muted">Use the available order context, tracking data and customer history to categorize requests and prepare accurate, approved responses.</p></article>' +
+    '<article class="item"><h3>3. Close or escalate each case</h3><p class="muted">Record the outcome, next owner and follow-up date. Refunds, compensation, policy exceptions and technical decisions stay with authorized staff.</p></article>' +
+    '</div></div></section>';
+  html = replaceSectionContaining(html, "A clear, repeatable operating process", processSection).html;
+
+  const faqSection = '<section class="section"><div class="wrap"><h2>Frequently asked questions</h2><div class="grid">' +
+    '<article class="item"><h3>Which customer channels can you support?</h3><p class="muted">The scope can include assigned email inboxes, live chat and helpdesk queues where your platform and permissions support the workflow.</p></article>' +
+    '<article class="item"><h3>Can you issue refunds or approve replacements?</h3><p class="muted">No. We can record requests and prepare the case for review. Refunds, replacements, credits and policy exceptions require your authorized approval.</p></article>' +
+    '<article class="item"><h3>Can you answer product and order questions?</h3><p class="muted">Routine questions can be handled using current product information, order records and response templates supplied or approved by your team. Unclear or sensitive cases are escalated.</p></article>' +
+    '<article class="item"><h3>How do you measure customer support quality?</h3><p class="muted">Useful measures include queue volume, response time against the agreed window, first-response accuracy, unresolved cases, repeat contacts and escalation completeness.</p></article>' +
+    '</div><p class="muted">Coverage hours, response expectations, platform access and service levels are confirmed before work begins.</p></div></section>';
+  html = replaceSectionContaining(html, "Frequently asked questions", faqSection).html;
+  return html;
+}
+
 function addInventoryRoleGuide(html) {
   if (html.includes("Inventory assistant manager: responsibilities and qualifications")) return html;
   const mainStart = html.search(/<main\b/i);
@@ -263,6 +291,12 @@ for (const slug of submittedPaths) {
 
   if (slug === "bookkeeping-payroll-recordkeeping-support-usa") {
     const next = improvePayrollPage(html);
+    if (next !== html) dirty = true;
+    html = next;
+  }
+
+  if (slug === "best-webstore-customer-service-virtual-assistant-services-usa-canada") {
+    const next = improveWebstoreCustomerServicePage(html);
     if (next !== html) dirty = true;
     html = next;
   }
