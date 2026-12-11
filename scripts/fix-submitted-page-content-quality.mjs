@@ -280,7 +280,7 @@ function improveCareerLandingPage(html) {
   html = replaceSectionContaining(html, "Frequently asked questions", faqSection).html;
 
   html = html.replace(/<section class="[^"]*price[^"]*"[^>]*>[\s\S]*?<\/section>/i, "");
-  html = html.replace(/<script type="application\/ld\\+json">[\s\S]*?<\/script>/i,
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
     '<script type="application/ld+json">' + JSON.stringify({
       "@context":"https://schema.org",
       "@type":"Article",
