@@ -368,7 +368,7 @@ function improveAssistantWebsiteGuidePage(html, slug) {
   const oldCopy = "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support for businesses serving the USA and Canada.";
   html = replaceSectionContaining(html, oldCopy, contact).html;
 
-  const schemaMatch = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   if (schemaMatch) {
     try {
       const schema = JSON.parse(schemaMatch[1]);
