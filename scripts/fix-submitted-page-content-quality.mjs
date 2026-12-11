@@ -242,6 +242,14 @@ function improveWebstoreCustomerServicePage(html) {
   return html;
 }
 
+function improveCortanaGuidePage(html) {
+  html = html.replace(/<section class="fjx-price-section">[\\s\\S]*?<\\/section>/i, "");
+  const contact = '<section id="contact" class="contact-section"><div class="wrap"><div class="contact-intro"><div class="contact-kicker">Website administration inquiry</div><h2>Need help maintaining your business website?</h2><p>Share your website platform, the pages or content that need attention and the administrative tasks you want to delegate. FJX Studio can assess remote website-content and eCommerce administration work. We do not provide Microsoft Cortana product support, troubleshooting or integrations.</p></div><div class="contact-grid"><a class="contact-card" href="mailto:sales@fjxstudio.com?subject=Website%20Administration%20Inquiry%20-%20FJX%20Studio"><span class="contact-icon contact-icon-dark">@</span><h3>Email Us</h3><p>Send your website requirements and current platform details.</p><span class="contact-action">sales@fjxstudio.com</span></a><div class="contact-card contact-details"><span class="contact-icon">i</span><h3>Business Details</h3><p><strong>Email:</strong> sales@fjxstudio.com</p><p><strong>Markets:</strong> USA &amp; Canada</p></div></div></div></section>';
+  const result = replaceSectionContaining(html, "Contact FJX Studio about virtual assistance, eCommerce operations or administrative support", contact);
+  html = result.html;
+  return html;
+}
+
 function improveCareerLandingPage(html) {
   const title = "How to Become a Virtual Assistant: Skills, Portfolio and First Steps | FJX Studio";
   const description = "A practical career guide to becoming a virtual assistant, choosing a service niche, building tool skills, creating work samples and starting with a clearly scoped project.";
@@ -348,6 +356,12 @@ for (const slug of submittedPaths) {
 
   if (slug === "best-webstore-customer-service-virtual-assistant-services-usa-canada") {
     const next = improveWebstoreCustomerServicePage(html);
+    if (next !== html) dirty = true;
+    html = next;
+  }
+
+  if (slug === "best-cortana-website-services-usa-canada") {
+    const next = improveCortanaGuidePage(html);
     if (next !== html) dirty = true;
     html = next;
   }
