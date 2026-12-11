@@ -72,6 +72,86 @@ const slugs = Object.keys(serviceNames);
 const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const replaceAllLiteral = (value, from, to) => value.split(from).join(to);
 
+function localizePageOriginal(source, country, serviceSlug) {
+  const service = serviceNames[serviceSlug];
+  const canonical = ORIGIN + "/europe/" + country.slug + "/" + serviceSlug + "/";
+  let html = source;
+
+  const replacements = [
+    ["English businesses", "businesses in " + country.name],
+    ["English online shops", "online shops in " + country.name],
+    ["English market", country.name + " market"],
+    ["German online retailers", "online retailers in " + country.name],
+    ["German businesses", "businesses in " + country.name],
+    ["German-market", country.name + " market"],
+    ["Germany (remote support)", country.name + " (remote support)"],
+    ["Germany", country.name],
+    ["German", country.adjective],
+    ["Deutschland", country.name]
+  ];
+  for (const [from, to] of replacements) html = replaceAllLiteral(html, from, to);
+
+  // Remove Germany-only systems and replace them with tools relevant to the target market.
+  const localPlatforms = country.platforms;
+  const replacementPlatform = country.platforms.split(",")[0].trim();
+  for (const brand of ["Shopware","OTTO Market","Kaufland.de","Billbee","JTL-Wawi","plentymarkets","Xentral","willhaben","eBay.de","Amazon.de"]) {
+    html = replaceAllLiteral(html, brand, replacementPlatform);
+  }
+
+  const title = service + " Services in " + country.name + " | FJX Studio";
+  const description = "Remote " + service.toLowerCase() + " support for businesses in " + country.name + ". " +
+    service + ", e-commerce administration and virtual business support using your existing platforms and approved workflows.";
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(title) + "</title>");
+  html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="' + esc(description) + '">');
+  html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="' + esc(title) + '">');
+  html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="' + esc(description) + '">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/i, '<meta name="twitter:title" content="' + esc(title) + '">');
+  html = html.replace(/<meta name="twitter:description" content="[^"]*">/i, '<meta name="twitter:description" content="' + esc(description) + '">');
+  html = html.replace(/<link rel="canonical" href="[^"]*">/i, '<link rel="canonical" href="' + canonical + '">');
+  html = html.replace(/<meta property="og:url" content="[^"]*">/i, '<meta property="og:url" content="' + canonical + '">');
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": service + " in " + country.name,
+    "serviceType": service,
+    "description": description,
+    "url": canonical,
+    "provider": {"@type":"ProfessionalService","name":"FJX Studio","url":ORIGIN + "/"},
+    "areaServed": {"@type":"Country","name":country.name}
+  };
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+    '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+
+  const terms = country.terms.map(term => esc(term + " " + country.name)).join(" · ");
+  const platformCards = localPlatforms.split(",").map(name => name.trim()).filter(Boolean);
+  const platformSection = '<section class="section band"><div class="wrap"><h2>Platforms and Tools for Businesses in ' + esc(country.name) + '</h2>' +
+    '<p class="muted">We can work within the store and marketplace accounts your business already uses. The agreed task list depends on your subscription, account permissions and available platform features.</p>' +
+    '<div class="grid">' + platformCards.map(name => '<article class="item"><h3>' + esc(name) + '</h3><p class="muted">Administrative support for approved product, catalog, order or storefront tasks in your existing ' + esc(name) + ' account.</p></article>').join("") + '</div></div></section>';
+  html = html.replace(/<section class="section band"><div class="wrap"><h2>Platforms and Tools Relevant to German Businesses<\/h2>[\s\S]*?<\/section>/i, platformSection);
+  const localSection = '<section class="section band" aria-label="Local operating context"><div class="wrap">' +
+    '<h2>Local e-commerce workflows in ' + esc(country.name) + '</h2>' +
+    '<p class="muted">' + esc(country.context) + '</p>' +
+    '<p class="muted">FJX Studio provides remote administrative support. We work from information and instructions supplied by your team; legal, tax, payment, regulatory and commercial decisions remain with your business and its qualified advisers.</p>' +
+    '</div></section>';
+  html = html.replace(/<\/main>/i, localSection + "</main>");
+  html = html.replace(/href="\/europe\/germany\//g, 'href="/europe/' + country.slug + '/');
+  html = html.replace(/Explore Other FJX Studio Services in Germany/g, "Explore Other FJX Studio Services in " + country.name);
+  html = html.replace(/Explore individual FJX Studio service pages for German-market e-commerce operations, bookkeeping administration, social media and virtual assistant support\./g,
+    "Explore individual FJX Studio service pages for e-commerce operations, bookkeeping administration, social media and virtual assistant support in " + country.name + ".");
+  html = html.replace(/<html lang="en">/i, '<html lang="en">');
+  return html;
+}
+
+
+const targetEmailCountries = new Set([
+  "estonia","czechia","netherlands","united-kingdom","ireland","latvia","san-marino","slovenia",
+  "vatican-city","finland","slovakia","luxembourg","norway","poland","iceland","montenegro",
+  "bulgaria","ukraine","moldova","sweden","north-macedonia","liechtenstein","russia","spain",
+  "malta","serbia","portugal","hungary","albania","bosnia-and-herzegovina","switzerland",
+  "belgium","italy","france","greece","andorra","belarus","romania","denmark"
+]);
+
 function removeSectionContaining(html, marker) {
   const markerIndex = html.indexOf(marker);
   if (markerIndex < 0) return html;
@@ -81,45 +161,11 @@ function removeSectionContaining(html, marker) {
   return html.slice(0, start) + html.slice(end + "</section>".length);
 }
 
-function localWorkflow(country, serviceSlug) {
-  if (serviceSlug === "email-management") {
-    return {
-      heading: "Email workflows for businesses serving " + country.name,
-      copy: [
-        "An inbox workflow for a business serving " + country.name + " can separate customer order questions, supplier correspondence, delivery and return updates, invoice requests, appointment messages and internal approvals. FJX Studio can organize those queues, maintain follow-up lists and prepare draft replies from templates your team approves.",
-        "For " + country.language + " content and correspondence, we can apply categories and prepare drafts from client-provided wording. A fluent reviewer designated by your business should approve customer-facing messages unless native-language coverage has been separately confirmed.",
-        "Messages involving contracts, legal or tax questions, complaints, payment disputes or sensitive customer information are routed to your designated decision-maker. FJX Studio provides remote administrative support and does not make legal, tax, payment or commercial decisions."
-      ]
-    };
-  }
-  if (serviceSlug === "order-management") {
-    return {
-      heading: "Order administration for businesses serving " + country.name,
-      copy: [
-        "A useful order workflow records the source order number, customer-approved details, item and variant information, due dates, shipping references and the latest status in one agreed place.",
-        "FJX Studio can check supplied records, update authorized status fields, organize delivery or return exceptions and prepare handoff notes for your staff or fulfillment partner. Your team retains control of payment, refund, dispatch and customer-compensation decisions."
-      ]
-    };
-  }
-  if (serviceSlug === "product-catalog-management") {
-    return {
-      heading: "Catalog controls for businesses serving " + country.name,
-      copy: [
-        "Catalog maintenance starts with an agreed source of truth for product names, descriptions, images, identifiers, variants, prices and category assignments. FJX Studio works from manufacturer data and client-approved files, then checks required fields and reports missing or conflicting values.",
-        country.context + " These records are entered only from values supplied or approved by your business; we do not invent product specifications, tax treatment or regulatory claims."
-      ]
-    };
-  }
-  return {
-    heading: "Remote operating workflows for businesses serving " + country.name,
-    copy: [
-      country.context,
-      "FJX Studio works from information, access permissions and procedures supplied by your team. Your business and its qualified advisers retain responsibility for legal, tax, payment, regulatory and other commercial decisions."
-    ]
-  };
-}
 
 function localizePage(source, country, serviceSlug) {
+  if (serviceSlug !== "email-management" || !targetEmailCountries.has(country.slug)) {
+    return localizePageOriginal(source, country, serviceSlug);
+  }
   const service = serviceNames[serviceSlug];
   const canonical = ORIGIN + "/europe/" + country.slug + "/" + serviceSlug + "/";
   let html = source;
@@ -193,12 +239,9 @@ function localizePage(source, country, serviceSlug) {
   // Remove the duplicated localized block and the appended duplicate local-context block.
   html = removeSectionContaining(html, "Local Workflow Considerations for " + country.name);
   html = removeSectionContaining(html, "Local e-commerce workflows in " + country.name);
-  const local = localWorkflow(country, serviceSlug);
-  const localSection = '<section class="section band" aria-label="Country-specific workflow"><div class="wrap">' +
-    '<h2>' + esc(local.heading) + '</h2>' +
-    local.copy.map(paragraph => '<p class="muted">' + esc(paragraph) + '</p>').join("") +
-    '</div></section>';
-  html = html.replace(/<\/main>/i, localSection + "</main>");
+  const countryNote = '<p class="muted">FJX Studio provides remote email administration for businesses serving ' + esc(country.name) + '. This page does not imply a local office or native-language response coverage. A fluent reviewer designated by your business should approve customer-facing wording unless language coverage is separately confirmed.</p>';
+  html = html.replace(/(messages involving contracts, legal issues, tax, complaints or sensitive customer data should be escalated to your designated staff\.<\/p>)/i, "$1" + countryNote);
+  html = html.replace(/<p\b[^>]*>Primary search topic:[\s\S]*?<\/p>/i, "");
 
   // Remove generic, non-evidential filler that was repeated on unrelated country pages.
   html = removeSectionContaining(html, "ILLUSTRATIVE SERVICE");
