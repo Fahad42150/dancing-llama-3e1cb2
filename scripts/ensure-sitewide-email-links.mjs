@@ -21,7 +21,7 @@ const DESKTOP_EMAIL_HANDLER = [
   '    if (!desktopPointer) return;',
   '    var mailtoUrl;',
   '    try { mailtoUrl = new URL(anchor.href); } catch (error) { return; }',
-  '    var recipient = mailtoUrl.pathname.replace(/^\\\\/+/, "");',
+  '    var recipient = mailtoUrl.pathname;',
   '    if (!recipient) return;',
   '    var gmailUrl = new URL("https://mail.google.com/mail/");',
   '    gmailUrl.searchParams.set("view", "cm");',
