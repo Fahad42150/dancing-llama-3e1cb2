@@ -195,7 +195,7 @@
         pricingSection.setAttribute("data-fjx-pricing-section", "true");
         pricingSection.innerHTML =
           '<div class="fjx-shared-pricing-grid"><div><p class="fjx-shared-pricing-kicker">Straightforward hourly support</p><h2 class="fjx-shared-pricing-title">Clear Pricing for Reliable Store Support</h2><p class="fjx-shared-pricing-intro">Get flexible eCommerce and virtual assistant support with a clear hourly starting rate. We confirm the project scope, workload and required access before work begins.</p></div>' +
-          '<div class="fjx-shared-pricing-card"><p class="fjx-shared-pricing-label">Starting at</p><div class="fjx-shared-pricing-rate"><strong>$30.00</strong><span>/ hour</span></div><p class="fjx-shared-pricing-note">Approximate local-currency equivalent. Base rate: US$30/hour. Final proposals and invoices are quoted in USD.</p><div class="fjx-shared-pricing-actions"><a class="fjx-shared-pricing-primary" href="/#contact">Discuss Your Requirements</a><a class="fjx-shared-pricing-secondary" href="/packages/">View Pricing Packages</a></div></div></div>';
+          '<div class="fjx-shared-pricing-card"><p class="fjx-shared-pricing-label">Starting at</p><div class="fjx-shared-pricing-rate"><strong>$20.00</strong><span>/ hour</span></div><p class="fjx-shared-pricing-note">Approximate local-currency equivalent. Base rate: US$20/hour. Final proposals and invoices are quoted in USD.</p><div class="fjx-shared-pricing-actions"><a class="fjx-shared-pricing-primary" href="/#contact">Discuss Your Requirements</a><a class="fjx-shared-pricing-secondary" href="/packages/">View Pricing Packages</a></div></div></div>';
       }
 
       var teamSection = null;
