@@ -77,10 +77,10 @@ if (sitemapDirective !== ORIGIN + "/sitemap_index.xml") {
 }
 
 const indexXml = fs.readFileSync(SITEMAP_INDEX_FILE, "utf8");
-if (!/<sitemapindex\\b/i.test(indexXml) || !/<\\/sitemapindex>/i.test(indexXml)) {
+if (!/<sitemapindex\b/i.test(indexXml) || !/<\/sitemapindex>/i.test(indexXml)) {
   throw new Error("sitemap_index.xml is missing its sitemapindex root element.");
 }
-const childLocs = [...indexXml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+const childLocs = [...indexXml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
   .map(match => decodeXml(match[1].trim()));
 if (!childLocs.length) throw new Error("sitemap_index.xml does not reference any child sitemaps.");
 const childXml = childLocs.map(loc => {
@@ -89,23 +89,23 @@ const childXml = childLocs.map(loc => {
   if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) {
     throw new Error("Non-canonical child sitemap URL: " + loc);
   }
-  const file = path.join(PUBLIC, decodeURIComponent(parsed.pathname.replace(/^\\/+/, "")));
+  const file = path.join(PUBLIC, decodeURIComponent(parsed.pathname.replace(/^\/+/, "")));
   if (!fs.existsSync(file)) throw new Error("Missing child sitemap file: " + loc);
   return fs.readFileSync(file, "utf8");
 });
 const blocks = childXml.flatMap((xml, index) => {
-  if (!/<urlset\\b/i.test(xml) || !/<\\/urlset>/i.test(xml)) {
+  if (!/<urlset\b/i.test(xml) || !/<\/urlset>/i.test(xml)) {
     throw new Error("Child sitemap is missing its urlset root element: " + childLocs[index]);
   }
-  return [...xml.matchAll(/<url\\b[^>]*>([\\s\\S]*?)<\\/url>/gi)].map(match => match[1]);
+  return [...xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
 });
 if (!blocks.length || blocks.length > childLocs.length * 50000) {
   throw new Error("Sitemap index must contain valid child sitemaps with URL entries.");
 }
 for (const xml of childXml) {
   if (/<(?:changefreq|priority)>/i.test(xml)) throw new Error("Sitemap contains deprecated changefreq or priority fields.");
-  for (const match of xml.matchAll(/<lastmod>([\\s\\S]*?)<\\/lastmod>/gi)) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(match[1].trim()) ||
+  for (const match of xml.matchAll(/<lastmod>([\s\S]*?)<\/lastmod>/gi)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(match[1].trim()) ||
         Number.isNaN(Date.parse(match[1].trim() + "T00:00:00Z"))) {
       throw new Error("Sitemap contains an invalid lastmod date: " + match[1]);
     }
