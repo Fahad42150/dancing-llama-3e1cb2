@@ -87,8 +87,8 @@ function isRedirectedPath(urlPath) {
   for (const rule of redirectRules) {
     if (rule === urlPath) return true;
     if (rule.includes("*")) {
-      const escaped = rule.split("*").map(part => part.replace(/[.*+?^$|(){}[\]\\]/g, "\\if (!fs.existsSync(ROBOTS_FILE)) throw new Error("Missing public/robots.txt.");")).join(".*");
-      if (new RegExp("^" + escaped + "$").test(urlPath)) return true;
+      const [prefix, suffix = ""] = rule.split("*", 2);
+      if (urlPath.startsWith(prefix) && urlPath.endsWith(suffix)) return true;
     }
   }
   return false;
