@@ -6,53 +6,40 @@ const ROOT_HTML = path.resolve('index.html');
 const EMAIL = 'sales@fjxstudio.com';
 const EMAIL_HREF = 'mailto:sales@fjxstudio.com?subject=Project%20Inquiry%20-%20FJX%20Studio';
 
-const DESKTOP_EMAIL_HANDLER = \`<script id="fjx-desktop-email-handler">
-(function () {
-  if (window.__fjxDesktopEmailHandlerInstalled) return;
-  window.__fjxDesktopEmailHandlerInstalled = true;
-
-  document.addEventListener('click', function (event) {
-    var clicked = event.target;
-    var anchor = clicked && clicked.closest ? clicked.closest('a[href^="mailto:"]') : null;
-    if (!anchor) return;
-
-    var desktopPointer = window.matchMedia &&
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-      window.innerWidth >= 768;
-    if (!desktopPointer) return;
-
-    var mailtoUrl;
-    try {
-      mailtoUrl = new URL(anchor.href);
-    } catch (error) {
-      return;
-    }
-
-    var recipient = mailtoUrl.pathname.replace(/^\\/+/, '');
-    if (!recipient) return;
-
-    var gmailUrl = new URL('https://mail.google.com/mail/');
-    gmailUrl.searchParams.set('view', 'cm');
-    gmailUrl.searchParams.set('fs', '1');
-    gmailUrl.searchParams.set('to', recipient);
-
-    var subject = mailtoUrl.searchParams.get('subject');
-    var body = mailtoUrl.searchParams.get('body');
-    if (subject) gmailUrl.searchParams.set('su', subject);
-    if (body) gmailUrl.searchParams.set('body', body);
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    var gmailWindow = window.open(gmailUrl.toString(), '_blank');
-    if (gmailWindow) {
-      try { gmailWindow.opener = null; } catch (error) {}
-    } else {
-      window.location.href = anchor.href;
-    }
-  }, true);
-})();
-</script>\`;
+const DESKTOP_EMAIL_HANDLER = [
+  '<script id="fjx-desktop-email-handler">',
+  '(function () {',
+  '  if (window.__fjxDesktopEmailHandlerInstalled) return;',
+  '  window.__fjxDesktopEmailHandlerInstalled = true;',
+  '  document.addEventListener("click", function (event) {',
+  '    var clicked = event.target;',
+  '    var anchor = clicked && clicked.closest ? clicked.closest("a[href^=\\\"mailto:\\\"]") : null;',
+  '    if (!anchor) return;',
+  '    var desktopPointer = window.matchMedia &&',
+  '      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&',
+  '      window.innerWidth >= 768;',
+  '    if (!desktopPointer) return;',
+  '    var mailtoUrl;',
+  '    try { mailtoUrl = new URL(anchor.href); } catch (error) { return; }',
+  '    var recipient = mailtoUrl.pathname.replace(/^\\\\/+/, "");',
+  '    if (!recipient) return;',
+  '    var gmailUrl = new URL("https://mail.google.com/mail/");',
+  '    gmailUrl.searchParams.set("view", "cm");',
+  '    gmailUrl.searchParams.set("fs", "1");',
+  '    gmailUrl.searchParams.set("to", recipient);',
+  '    var subject = mailtoUrl.searchParams.get("subject");',
+  '    var body = mailtoUrl.searchParams.get("body");',
+  '    if (subject) gmailUrl.searchParams.set("su", subject);',
+  '    if (body) gmailUrl.searchParams.set("body", body);',
+  '    event.preventDefault();',
+  '    event.stopImmediatePropagation();',
+  '    var gmailWindow = window.open(gmailUrl.toString(), "_blank");',
+  '    if (gmailWindow) { try { gmailWindow.opener = null; } catch (error) {} }',
+  '    else { window.location.href = anchor.href; }',
+  '  }, true);',
+  '})();',
+  '</script>'
+].join('\n');
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
