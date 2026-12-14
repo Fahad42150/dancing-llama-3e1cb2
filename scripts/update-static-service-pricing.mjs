@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const publicDir = path.resolve("public");
+const scanRoots = [path.resolve("public"), path.resolve("dist")];
 let scanned = 0;
 let updated = 0;
 let unchanged = 0;
@@ -16,7 +16,7 @@ function collectHtml(directory, files = []) {
   return files;
 }
 
-for (const file of collectHtml(publicDir)) {
+for (const root of scanRoots) for (const file of collectHtml(root)) {
   scanned += 1;
   const original = fs.readFileSync(file, "utf8");
   let html = original;
@@ -32,4 +32,4 @@ for (const file of collectHtml(publicDir)) {
     updated += 1;
   } else unchanged += 1;
 }
-console.log("Site-wide static pricing update: scanned " + scanned + " HTML files; updated " + updated + "; unchanged " + unchanged + ".");
+console.log("Final site-wide pricing normalization: scanned " + scanned + " HTML files across public/ and dist/; updated " + updated + "; unchanged " + unchanged + ".");
