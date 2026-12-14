@@ -21,10 +21,11 @@ for (const file of collectHtml(publicDir)) {
   const original = fs.readFileSync(file, "utf8");
   let html = original;
   html = html.replace(
-    /(<section\b[^>]*(?:id|class)=["'][^"']*fjx-price-section[^"']*["'][^>]*>[\s\S]*?<\/section>)/gi,
+    /(<section\\b[^>]*(?:id|class)=["'][^"']*(?:fjx-price-section|fjx-service-price)[^"']*["'][^>]*>[\\s\\S]*?<\\/section>)/gi,
     (section) => section
-      .replace(/(<span>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, (_match, before, after) => before + "$20" + after)
-      .replace(/Base rate:\s*US\$30(?:\.00)?\s*\/\s*hour/gi, "Base rate: US$20/hour")
+      .replace(/(<span>\\s*)\\$30(?:\\.00)?(\\s*<\\/span>)/gi, (_match, before, after) => before + "$20" + after)
+      .replace(/(<strong>\\s*)\\$30(?:\\.00)?(?:\\s*USD\\s*\\/\\s*hour)?(\\s*<\\/strong>)/gi, (_match, before, after) => before + "$20 USD / hour" + after)
+      .replace(/Base rate:\\s*US\\$30(?:\\.00)?\\s*\\/\\s*hour/gi, "Base rate: US$20/hour")
   );
   if (html !== original) {
     fs.writeFileSync(file, html, "utf8");
