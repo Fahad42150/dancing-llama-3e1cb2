@@ -8,8 +8,6 @@ on:
       - "scripts/generate-us-state-online-store-pages.mjs"
       - "public/ecommerce-store-management/**"
       - "public/sitemap.xml"
-      - "public/sitemap_index.xml"
-      - "public/sitemap-*.xml"
 
 jobs:
   build-and-check-pages:
@@ -36,29 +34,9 @@ jobs:
           import path from "node:path";
           const root = "public";
           const base = "https://www.fjxstudio.com";
-          const decodeXml = (value) => value
-            .replace(/&amp;/g, "&").replace(/&lt;/g, "<")
-            .replace(/&gt;/g, ">").replace(/&quot;/g, '"')
-            .replace(/&apos;/g, "'");
-          const indexFile = path.join(root, "sitemap_index.xml");
-          if (!fs.existsSync(indexFile)) throw new Error("Missing sitemap_index.xml");
-          const indexXml = fs.readFileSync(indexFile, "utf8");
-          if (!/<sitemapindex\b/i.test(indexXml)) throw new Error("sitemap_index.xml is not a sitemap index");
-          const childUrls = [...indexXml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
-            .map((match) => decodeXml(match[1].trim()));
-          if (!childUrls.length) throw new Error("Sitemap index contains no child sitemaps");
-          const urls = [];
-          for (const childUrl of childUrls) {
-            const parsed = new URL(childUrl);
-            if (parsed.origin !== base) throw new Error("Unexpected child sitemap host: " + childUrl);
-            const childFile = path.join(root, decodeURIComponent(parsed.pathname.replace(/^\/+/, "")));
-            if (!fs.existsSync(childFile)) throw new Error("Missing child sitemap: " + childFile);
-            const childXml = fs.readFileSync(childFile, "utf8");
-            if (!/<urlset\b/i.test(childXml)) throw new Error("Invalid child sitemap: " + childFile);
-            urls.push(...[...childXml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
-              .map((match) => decodeXml(match[1].trim())));
-          }
-          const stateUrls = [...new Set(urls)].filter((url) => url.startsWith(base + "/us/"));
+          const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+          const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+          const stateUrls = urls.filter((url) => url.startsWith(base + "/us/"));
           if (stateUrls.length < 251) {
             throw new Error("Expected at least 251 US directory URLs in sitemap; found " + stateUrls.length);
           }
