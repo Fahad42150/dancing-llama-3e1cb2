@@ -52,6 +52,25 @@ async function htmlFiles(directory) {
   return files;
 }
 
+function fixServiceEmailCards(html) {
+  return html.replace(
+    /<a\\b([^>]*class=["'][^"']*(?:contact-card|fjx-service-contact-card)[^"']*["'][^>]*)>([\\s\\S]*?)<\\/a>/gi,
+    function (whole, attributes, cardContent) {
+      const hrefMatch = attributes.match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i);
+      if (!hrefMatch || !/^mailto:/i.test(hrefMatch[2])) return whole;
+
+      const safeHref = hrefMatch[2];
+      const containerAttributes = attributes.replace(/\\s+href\\s*=\\s*(["']).*?\\1/i, '');
+      const emailTextPattern = /<span\\b([^>]*class=["'][^"']*contact-action[^"']*["'][^>]*)>\\s*(sales@fjxstudio\\.com)\\s*<\\/span>/i;
+      const linkedContent = cardContent.replace(emailTextPattern, function (_match, spanAttributes, email) {
+        return '<a' + spanAttributes + ' href="' + safeHref + '" aria-label="Email FJX Studio at sales@fjxstudio.com">' + email + '</a>';
+      });
+
+      return '<div' + containerAttributes + '>' + linkedContent + '</div>';
+    }
+  );
+}
+
 function normalizeEmailLinks(html) {
   html = html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, function (whole, attributes, content) {
     const visibleText = content.replace(/<[^>]*>/g, '');
@@ -97,7 +116,7 @@ for (const file of files) {
     if (file === ROOT_HTML && error.code === 'ENOENT') continue;
     throw error;
   }
-  const normalized = installDesktopEmailHandler(normalizeEmailLinks(original));
+  const normalized = installDesktopEmailHandler(normalizeEmailLinks(fixServiceEmailCards(original)));
   if (normalized !== original) {
     await writeFile(file, normalized, 'utf8');
     updated += 1;
