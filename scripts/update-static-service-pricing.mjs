@@ -1,0 +1,34 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const publicDir = path.resolve("public");
+let scanned = 0;
+let updated = 0;
+let unchanged = 0;
+
+function collectHtml(directory, files = []) {
+  if (!fs.existsSync(directory)) return files;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) collectHtml(file, files);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) files.push(file);
+  }
+  return files;
+}
+
+for (const file of collectHtml(publicDir)) {
+  scanned += 1;
+  const original = fs.readFileSync(file, "utf8");
+  let html = original;
+  html = html.replace(
+    /(<section\b[^>]*(?:id|class)=["'][^"']*fjx-price-section[^"']*["'][^>]*>[\s\S]*?<\/section>)/gi,
+    (section) => section
+      .replace(/(<span>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, "$1$20$2")
+      .replace(/Base rate:\s*US\$30(?:\.00)?\s*\/\s*hour/gi, "Base rate: US$20/hour")
+  );
+  if (html !== original) {
+    fs.writeFileSync(file, html, "utf8");
+    updated += 1;
+  } else unchanged += 1;
+}
+console.log("Site-wide static pricing update: scanned " + scanned + " HTML files; updated " + updated + "; unchanged " + unchanged + ".");
