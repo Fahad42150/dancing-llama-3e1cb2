@@ -87,7 +87,9 @@ function isRedirectedPath(urlPath) {
   for (const rule of redirectRules) {
     if (rule === urlPath) return true;
     if (rule.includes("*")) {
-      const [prefix, suffix = ""] = rule.split("*", 2);
+      const wildcardIndex = rule.indexOf("*");
+      const prefix = rule.slice(0, wildcardIndex);
+      const suffix = rule.slice(wildcardIndex + 1);
       if (urlPath.startsWith(prefix) && urlPath.endsWith(suffix)) return true;
     }
   }
