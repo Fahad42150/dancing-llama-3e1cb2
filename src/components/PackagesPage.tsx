@@ -49,7 +49,7 @@ export default function PackagesPage() {
                 </div>
                 <div className="mt-6 font-display text-4xl font-extrabold tracking-tight text-charcoal-900">{formatPrice(item.price)}</div>
                 <p className="mt-3 min-h-12 text-sm leading-relaxed text-charcoal-500">{item.description}</p>
-                <a href="mailto:sales@fjxstudio.com?subject=Hourly%20Package%20Inquiry" className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-parrot-400 px-5 py-3.5 text-sm font-bold text-charcoal-900 transition hover:bg-parrot-500">Choose This Package <ArrowRight size={17} /></a>
+                <a href={`mailto:sales@fjxstudio.com?subject=${encodeURIComponent(`Package Inquiry: ${item.name} (${item.hours} Hours)`)}&body=${encodeURIComponent(`Hello FJX Studio,\n\nI am interested in the ${item.name} package (${item.hours} hours) priced at ${item.price} USD.\n\nPlease share the next steps.\n\nThank you.`)}`} className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-parrot-400 px-5 py-3.5 text-sm font-bold text-charcoal-900 transition hover:bg-parrot-500">Choose This Package <ArrowRight size={17} /></a>
               </article>
             ))}
           </div>
