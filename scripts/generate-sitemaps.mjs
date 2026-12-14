@@ -185,7 +185,7 @@ fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 const childNames = [];
 for (let offset = 0; offset < entries.length; offset += CHILD_SIZE) {
   const index = Math.floor(offset / CHILD_SIZE) + 1;
-  const name = 'sitemap-' + index + '.xml';
+  const name = index === 1 ? 'sitemap.xml' : 'sitemap-' + index + '.xml';
   childNames.push(name);
   const childEntries = entries.slice(offset, offset + CHILD_SIZE);
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -210,8 +210,6 @@ if (!/<sitemapindex\b[^>]*>[\s\S]*<\/sitemapindex>\s*$/.test(indexXml)) {
   throw new Error('Generated sitemap index is invalid.');
 }
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap_index.xml'), indexXml);
-// Keep the established sitemap.xml endpoint working as an identical index document.
-fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), indexXml);
 
 const allUrls = [];
 for (const name of childNames) {
