@@ -31,4 +31,4 @@ for (const file of collectHtml(publicDir)) {
     updated += 1;
   } else unchanged += 1;
 }
-console.log(\`Site-wide static pricing update: scanned \${scanned} HTML files; updated \${updated}; unchanged \${unchanged}.\`);
+console.log("Site-wide static pricing update: scanned " + scanned + " HTML files; updated " + updated + "; unchanged " + unchanged + ".");
