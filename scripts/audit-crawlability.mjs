@@ -5,6 +5,7 @@ const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, "public");
 const ORIGIN = "https://www.fjxstudio.com";
 const SITEMAP_FILE = path.join(PUBLIC, "sitemap.xml");
+const SITEMAP_INDEX_FILE = path.join(PUBLIC, "sitemap_index.xml");
 const ROBOTS_FILE = path.join(PUBLIC, "robots.txt");
 const EXTRA_HTML = [
   "index.html",
@@ -61,6 +62,7 @@ function resolvePage(url) {
 
 if (!fs.existsSync(ROBOTS_FILE)) throw new Error("Missing public/robots.txt.");
 if (!fs.existsSync(SITEMAP_FILE)) throw new Error("Missing public/sitemap.xml.");
+if (!fs.existsSync(SITEMAP_INDEX_FILE)) throw new Error("Missing public/sitemap_index.xml.");
 const robots = fs.readFileSync(ROBOTS_FILE, "utf8");
 if (!/^\s*User-agent:\s*\*\s*$/im.test(robots) || !/^\s*Allow:\s*\/\s*$/im.test(robots)) {
   throw new Error("robots.txt must explicitly allow general crawling.");
@@ -70,17 +72,44 @@ if (/^\s*Disallow:\s*\/\s*$/im.test(googleGroup)) {
   throw new Error("robots.txt blocks Googlebot from the whole site.");
 }
 const sitemapDirective = robots.match(/^\s*Sitemap:\s*(\S+)\s*$/im)?.[1];
-if (sitemapDirective !== ORIGIN + "/sitemap.xml") {
-  throw new Error("robots.txt must declare https://www.fjxstudio.com/sitemap.xml.");
+if (sitemapDirective !== ORIGIN + "/sitemap_index.xml") {
+  throw new Error("robots.txt must declare https://www.fjxstudio.com/sitemap_index.xml.");
 }
 
-const sitemap = fs.readFileSync(SITEMAP_FILE, "utf8");
-if (!/<urlset\b/i.test(sitemap) || !/<\/urlset>/i.test(sitemap)) {
-  throw new Error("sitemap.xml is missing its urlset root element.");
+const indexXml = fs.readFileSync(SITEMAP_INDEX_FILE, "utf8");
+if (!/<sitemapindex\\b/i.test(indexXml) || !/<\\/sitemapindex>/i.test(indexXml)) {
+  throw new Error("sitemap_index.xml is missing its sitemapindex root element.");
 }
-const blocks = [...sitemap.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)].map(match => match[1]);
-if (!blocks.length || blocks.length > 50000) {
-  throw new Error("Sitemap must contain between 1 and 50,000 URL entries.");
+const childLocs = [...indexXml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+  .map(match => decodeXml(match[1].trim()));
+if (!childLocs.length) throw new Error("sitemap_index.xml does not reference any child sitemaps.");
+const childXml = childLocs.map(loc => {
+  let parsed;
+  try { parsed = new URL(loc); } catch { throw new Error("Invalid child sitemap URL: " + loc); }
+  if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) {
+    throw new Error("Non-canonical child sitemap URL: " + loc);
+  }
+  const file = path.join(PUBLIC, decodeURIComponent(parsed.pathname.replace(/^\\/+/, "")));
+  if (!fs.existsSync(file)) throw new Error("Missing child sitemap file: " + loc);
+  return fs.readFileSync(file, "utf8");
+});
+const blocks = childXml.flatMap((xml, index) => {
+  if (!/<urlset\\b/i.test(xml) || !/<\\/urlset>/i.test(xml)) {
+    throw new Error("Child sitemap is missing its urlset root element: " + childLocs[index]);
+  }
+  return [...xml.matchAll(/<url\\b[^>]*>([\\s\\S]*?)<\\/url>/gi)].map(match => match[1]);
+});
+if (!blocks.length || blocks.length > childLocs.length * 50000) {
+  throw new Error("Sitemap index must contain valid child sitemaps with URL entries.");
+}
+for (const xml of childXml) {
+  if (/<(?:changefreq|priority)>/i.test(xml)) throw new Error("Sitemap contains deprecated changefreq or priority fields.");
+  for (const match of xml.matchAll(/<lastmod>([\\s\\S]*?)<\\/lastmod>/gi)) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(match[1].trim()) ||
+        Number.isNaN(Date.parse(match[1].trim() + "T00:00:00Z"))) {
+      throw new Error("Sitemap contains an invalid lastmod date: " + match[1]);
+    }
+  }
 }
 
 const sitemapUrls = new Set();
