@@ -60,6 +60,40 @@ function resolvePage(url) {
   return candidates.find(file => fs.existsSync(file) && fs.statSync(file).isFile()) || null;
 }
 
+function redirectedPaths() {
+  const paths = new Set();
+  const add = (from, status) => {
+    if (from && Number(status) >= 300) paths.add(from);
+  };
+  const redirectsFile = path.join(PUBLIC, "_redirects");
+  if (fs.existsSync(redirectsFile)) {
+    for (const line of fs.readFileSync(redirectsFile, "utf8").split(/\r?\n/)) {
+      const fields = line.trim().split(/\s+/);
+      if (fields.length >= 3) add(fields[0], fields[2].replace(/!$/, ""));
+    }
+  }
+  const netlifyFile = path.join(ROOT, "netlify.toml");
+  if (fs.existsSync(netlifyFile)) {
+    for (const block of fs.readFileSync(netlifyFile, "utf8").split(/\[\[redirects\]\]/i).slice(1)) {
+      const from = block.match(/^\s*from\s*=\s*["']([^"']+)["']/m)?.[1];
+      const status = block.match(/^\s*status\s*=\s*["']?(\d{3})/m)?.[1] || "200";
+      add(from, status);
+    }
+  }
+  return paths;
+}
+const redirectRules = redirectedPaths();
+function isRedirectedPath(urlPath) {
+  for (const rule of redirectRules) {
+    if (rule === urlPath) return true;
+    if (rule.includes("*")) {
+      const escaped = rule.split("*").map(part => part.replace(/[.*+?^$|(){}[\]\\]/g, "\\if (!fs.existsSync(ROBOTS_FILE)) throw new Error("Missing public/robots.txt.");")).join(".*");
+      if (new RegExp("^" + escaped + "$").test(urlPath)) return true;
+    }
+  }
+  return false;
+}
+
 if (!fs.existsSync(ROBOTS_FILE)) throw new Error("Missing public/robots.txt.");
 if (!fs.existsSync(SITEMAP_FILE)) throw new Error("Missing public/sitemap.xml.");
 if (!fs.existsSync(SITEMAP_INDEX_FILE)) throw new Error("Missing public/sitemap_index.xml.");
@@ -173,7 +207,8 @@ for (const file of expectedPages) {
   if (canonical) {
     try {
       const normalized = normalizeUrl(canonical);
-      if (new URL(normalized).origin === ORIGIN) expectedCanonicals.add(normalized);
+      const parsed = new URL(normalized);
+      if (parsed.origin === ORIGIN && !isRedirectedPath(parsed.pathname)) expectedCanonicals.add(normalized);
     } catch {
       problems.push("Invalid canonical URL in " + path.relative(ROOT, file));
     }
