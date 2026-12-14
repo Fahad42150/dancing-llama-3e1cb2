@@ -30,10 +30,8 @@ export default function Contact() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Email CTA */}
-          <a
-            href={EMAIL_HREF}
-            aria-label="Email FJX Studio sales at sales@fjxstudio.com"
-            className="group flex flex-col items-start rounded-3xl border border-charcoal-100 bg-white p-8 shadow-soft transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 hover:border-parrot-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parrot-600"
+          <div
+            className="group flex flex-col items-start rounded-3xl border border-charcoal-100 bg-white p-8 shadow-soft transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 hover:border-parrot-200"
           >
             <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-charcoal-900 transition-transform group-hover:scale-110">
               <Mail size={26} className="text-white" />
@@ -45,10 +43,14 @@ export default function Contact() {
               Prefer email? Send us your project details and we'll get back to
               you within 24 hours.
             </p>
-            <span className="mt-5 inline-flex items-center gap-2 rounded-xl bg-charcoal-50 px-5 py-3 text-sm font-semibold text-charcoal-800 transition-colors group-hover:bg-charcoal-900 group-hover:text-white">
+            <a
+              href={EMAIL_HREF}
+              aria-label="Email FJX Studio sales at sales@fjxstudio.com"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-charcoal-50 px-5 py-3 text-sm font-semibold text-charcoal-800 underline decoration-charcoal-300 underline-offset-4 transition-colors hover:bg-charcoal-900 hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parrot-600"
+            >
               {EMAIL_ADDRESS}
-            </span>
-          </a>
+            </a>
+          </div>
 
           {/* Business details */}
           <div className="flex flex-col items-start rounded-3xl border border-charcoal-100 bg-charcoal-50 p-8">
