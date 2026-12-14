@@ -23,7 +23,7 @@ for (const file of collectHtml(publicDir)) {
   html = html.replace(
     /(<section\b[^>]*(?:id|class)=["'][^"']*fjx-price-section[^"']*["'][^>]*>[\s\S]*?<\/section>)/gi,
     (section) => section
-      .replace(/(<span>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, "$1$20$2")
+      .replace(/(<span>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, (_match, before, after) => before + "$20" + after)
       .replace(/Base rate:\s*US\$30(?:\.00)?\s*\/\s*hour/gi, "Base rate: US$20/hour")
   );
   if (html !== original) {
