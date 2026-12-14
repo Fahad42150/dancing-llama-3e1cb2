@@ -22,7 +22,7 @@ function normalizePricingSection(section) {
     .replace(/(<span\b[^>]*>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, (_match, before, after) => before + "$20" + after)
     .replace(/(<strong\b[^>]*>\s*)\$30(?:\.00)?(?:\s*USD\s*\/\s*hour)?(\s*<\/strong>)/gi, (_match, before, after) => before + "$20 USD / hour" + after)
     .replace(/\$30(?:\.00)?(?=\s*(?:USD\s*\/\s*hour|\/\s*hour))/gi, "$20")
-    .replace(/\\$30(?:\\.00)?(?=\\s*<small\\b)/gi, "$20")
+    .replace(/\$30(?:\.00)?(?=\s*<small\b)/gi, "$20")
     .replace(/Base rate:\s*US\$30(?:\.00)?\s*\/\s*hour/gi, "Base rate: US$20/hour");
 }
 
