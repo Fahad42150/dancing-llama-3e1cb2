@@ -37,7 +37,7 @@ const DESKTOP_EMAIL_HANDLER = [
   '  }, true);',
   '})();',
   '</script>'
-].join('\n');
+].join('\\n');
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -51,26 +51,26 @@ async function htmlFiles(directory) {
 }
 
 function normalizeEmailLinks(html) {
-  const anchorPattern = new RegExp('<a\\\\b([^>]*)>([\\\\s\\\\S]*?)<\\\\/a>', 'gi');
+  const anchorPattern = new RegExp("<a\\\\b([^>]*)>([\\\\s\\\\S]*?)<\\\\/a>", "gi");
   html = html.replace(anchorPattern, function (whole, attributes, content) {
-    const visibleText = content.replace(new RegExp('<[^>]*>', 'g'), '');
+    const visibleText = content.replace(new RegExp("<[^>]*>", "g"), "");
     const isEmailLink = content.toLowerCase().includes(EMAIL) ||
-      new RegExp('aria-label=["\\\\'][^"\\\\']*email[^"\\\\']*sales@fjxstudio\\\\.com', 'i').test(attributes) ||
-      new RegExp('email us', 'i').test(visibleText);
+      new RegExp("aria-label=[\\\"'][^\\\"']*email[^\\\"']*sales@fjxstudio\\\\.com", "i").test(attributes) ||
+      new RegExp("email us", "i").test(visibleText);
     if (!isEmailLink) return whole;
-    const hrefPattern = new RegExp('\\\\bhref\\\\s*=\\\\s*(["\\\\'])[^"\\\\']*\\\\1', 'i');
+    const hrefPattern = new RegExp("\\\\bhref\\\\s*=\\\\s*([\\\"'])[^\\\"']*\\\\1", "i");
     const nextAttributes = hrefPattern.test(attributes)
       ? attributes.replace(hrefPattern, 'href="' + EMAIL_HREF + '"')
       : attributes + ' href="' + EMAIL_HREF + '"';
     return '<a' + nextAttributes + '>' + content + '</a>';
   });
 
-  const textPattern = new RegExp('>([^<>]*sales@fjxstudio\\\\.com[^<>]*)<', 'gi');
+  const textPattern = new RegExp(">([^<>]*sales@fjxstudio\\\\.com[^<>]*)<", "gi");
   return html.replace(textPattern, function (whole, text, offset, source) {
-    const tagStart = source.lastIndexOf('<', offset);
-    const openingTag = tagStart >= 0 ? source.slice(tagStart, offset + 1) : '';
-    if (new RegExp('^<(?:a|script|style|textarea|title|noscript)\\\\b', 'i').test(openingTag)) return whole;
-    const linkedText = text.replace(new RegExp('sales@fjxstudio\\\\.com', 'gi'), function (email) {
+    const tagStart = source.lastIndexOf("<", offset);
+    const openingTag = tagStart >= 0 ? source.slice(tagStart, offset + 1) : "";
+    if (new RegExp("^<(?:a|script|style|textarea|title|noscript)\\\\b", "i").test(openingTag)) return whole;
+    const linkedText = text.replace(new RegExp("sales@fjxstudio\\\\.com", "gi"), function (email) {
       return '<a href="' + EMAIL_HREF + '" aria-label="Email FJX Studio at ' + EMAIL + '">' + email + '</a>';
     });
     return '>' + linkedText + '<';
@@ -79,11 +79,11 @@ function normalizeEmailLinks(html) {
 
 function installDesktopEmailHandler(html) {
   if (html.includes('id="fjx-desktop-email-handler"')) return html;
-  const headClose = new RegExp('</head>', 'i');
-  const bodyClose = new RegExp('</body>', 'i');
-  if (headClose.test(html)) return html.replace(headClose, DESKTOP_EMAIL_HANDLER + '\n</head>');
-  if (bodyClose.test(html)) return html.replace(bodyClose, DESKTOP_EMAIL_HANDLER + '\n</body>');
-  return html + '\n' + DESKTOP_EMAIL_HANDLER;
+  const headClose = new RegExp("</head>", "i");
+  const bodyClose = new RegExp("</body>", "i");
+  if (headClose.test(html)) return html.replace(headClose, DESKTOP_EMAIL_HANDLER + '\\n</head>');
+  if (bodyClose.test(html)) return html.replace(bodyClose, DESKTOP_EMAIL_HANDLER + '\\n</body>');
+  return html + '\\n' + DESKTOP_EMAIL_HANDLER;
 }
 
 const files = [ROOT_HTML, ...await htmlFiles(PUBLIC_ROOT)];
