@@ -21,14 +21,14 @@ for (const file of collectHtml(publicDir)) {
   const original = fs.readFileSync(file, "utf8");
   let html = original;
   html = html.replace(
-    /(<section\\b[^>]*id=["']fjx-price-section["'][^>]*>[\\s\\S]*?<\\/section>)/gi,
+    /(<section\b[^>]*id=["']fjx-price-section["'][^>]*>[\s\S]*?<\/section>)/gi,
     (section) => section
-      .replace(/(<span>\\s*)\\$30(?:\\.00)?(\\s*<\\/span>)/gi, "$1$20$2")
-      .replace(/Base rate:\\s*US\\$30(?:\\.00)?\\s*\\/\\s*hour/gi, "Base rate: US$20/hour")
+      .replace(/(<span>\s*)\$30(?:\.00)?(\s*<\/span>)/gi, "$1$20$2")
+      .replace(/Base rate:\s*US\$30(?:\.00)?\s*\/\s*hour/gi, "Base rate: US$20/hour")
   );
   if (html !== original) {
     fs.writeFileSync(file, html, "utf8");
     updated += 1;
   } else unchanged += 1;
 }
-console.log(`Site-wide static pricing update: scanned ${scanned} HTML files; updated ${updated}; unchanged ${unchanged}.`);
+console.log(\`Site-wide static pricing update: scanned \${scanned} HTML files; updated \${updated}; unchanged \${unchanged}.\`);
