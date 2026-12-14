@@ -23,13 +23,13 @@ export default function Pricing() {
           <div className="text-sm font-semibold text-charcoal-500">Starting at</div>
           <div className="mt-2 flex flex-wrap items-baseline gap-2">
             <span className="font-display text-5xl font-extrabold tracking-tight text-charcoal-900">
-              {formatPrice(30)}
+              {formatPrice(20)}
             </span>
             <span className="text-sm font-semibold text-charcoal-500">/ hour</span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-charcoal-500">
             {ratesReady ? 'Approximate local-currency equivalent. ' : 'Showing the base USD rate. '}
-            Base rate: US$30/hour. Final proposals and invoices are quoted in USD.
+            Base rate: US$20/hour. Final proposals and invoices are quoted in USD.
           </p>
           <a href="#contact" onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-parrot-400 px-6 py-3.5 font-semibold text-charcoal-900 transition-colors hover:bg-parrot-300">
             Discuss Your Requirements <ArrowRight size={18} />
