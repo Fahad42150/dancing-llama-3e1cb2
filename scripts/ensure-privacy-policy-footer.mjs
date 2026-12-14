@@ -44,6 +44,14 @@ async function ensureFooterLink(file) {
     );
   }
 
+  const refundNavMatch = footer.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/i);
+  if (refundNavMatch && !/href=["']\/refund-policy\/?["']/i.test(refundNavMatch[0])) {
+    const updatedNav = refundNavMatch[0].replace(/<\/ul>/i, '<li><a href="/refund-policy/">Refund Policy</a></li></ul>');
+    footer = footer.replace(refundNavMatch[0], updatedNav);
+  } else if (!refundNavMatch && !/href=["']\/refund-policy\/?["']/i.test(footer)) {
+    footer = footer.replace(/<\/footer>/i, '<div class="fjx-refund-footer-link" style="display:block!important;margin:8px auto!important;text-align:center!important"><a href="/refund-policy/" style="color:#687078!important;text-decoration:underline!important;font-size:14px!important">Refund Policy</a></div></footer>');
+  }
+
   if (footer !== footerMatch[0]) {
     html = html.replace(footerMatch[0], footer);
     await fs.writeFile(file, html);

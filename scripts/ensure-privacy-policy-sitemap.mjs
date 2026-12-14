@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 const SITEMAP_PATH = 'public/sitemap.xml';
 const REQUIRED_URLS = [
   { url: 'https://www.fjxstudio.com/privacy-policy/', changefreq: 'yearly', priority: '0.3' },
+  { url: 'https://www.fjxstudio.com/refund-policy/', changefreq: 'yearly', priority: '0.3' },
   { url: 'https://www.fjxstudio.com/contact/', changefreq: 'monthly', priority: '0.6' },
 ];
 
