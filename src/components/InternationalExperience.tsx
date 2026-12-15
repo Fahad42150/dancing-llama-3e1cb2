@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import InquiryForm from '@/components/InquiryForm';
 import { useCurrency, CURRENCY_OPTIONS, type CurrencyCode } from '@/context/CurrencyContext';
 
 const COUNTRIES = [
@@ -146,18 +147,6 @@ export default function InternationalExperience() {
     localStorage.setItem('fjx-country', code);
   }
 
-  function submitInquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get('name') ?? '').trim();
-    const email = String(form.get('email') ?? '').trim();
-    const subject = String(form.get('subject') ?? '').trim();
-    const message = String(form.get('message') ?? '').trim();
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCountry: ${country}\nPreferred currency: ${currency}\n\n${message}`);
-    window.location.href = `mailto:sales@fjxstudio.com?subject=${encodeURIComponent(subject || 'Website project inquiry')}&body=${body}`;
-    setInquiryStatus('Your email app should open with your inquiry ready to send.');
-  }
-
   return (
     <>
       <section aria-label="International settings and tools" className="border-y border-charcoal-100 bg-white px-6 py-8">
@@ -215,20 +204,11 @@ export default function InternationalExperience() {
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 className="font-display text-2xl font-extrabold text-charcoal-900">International project inquiry</h2>
-            <p className="mt-3 text-sm leading-6 text-charcoal-600">Tell us what you need and include your country and preferred contact details. Your email application will open with the inquiry prepared for sales@fjxstudio.com.</p>
+            <p className="mt-3 text-sm leading-6 text-charcoal-600">Tell us what you need and include your country and preferred contact details. Submit the form directly to FJX Studio without opening an email application.</p>
             <p className="mt-4 text-sm text-charcoal-600">Your local timezone: <strong>{timeZone || 'Detecting…'}</strong></p>
             <p className="mt-1 text-xs text-charcoal-500">Displayed using your browser's timezone setting.</p>
           </div>
-          <form onSubmit={submitInquiry} className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm font-medium text-charcoal-700">Name<input required name="name" maxLength={100} autoComplete="name" className="mt-1 w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5" /></label>
-            <label className="text-sm font-medium text-charcoal-700">Email<input required type="email" name="email" maxLength={254} autoComplete="email" className="mt-1 w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5" /></label>
-            <label className="text-sm font-medium text-charcoal-700 sm:col-span-2">Subject<input name="subject" maxLength={140} className="mt-1 w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5" /></label>
-            <label className="text-sm font-medium text-charcoal-700 sm:col-span-2">How can we help?<textarea required name="message" minLength={10} maxLength={4000} rows={4} className="mt-1 w-full rounded-lg border border-charcoal-200 bg-white px-3 py-2.5" /></label>
-            <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
-              <button type="submit" className="rounded-xl bg-charcoal-900 px-6 py-3 text-sm font-semibold text-white hover:bg-charcoal-700">Prepare inquiry email</button>
-              {inquiryStatus && <span role="status" className="text-xs text-charcoal-600">{inquiryStatus}</span>}
-            </div>
-          </form>
+          <InquiryForm />
         </div>
       </section>
 
