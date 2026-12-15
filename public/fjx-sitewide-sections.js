@@ -124,7 +124,7 @@
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
       var isPortfolioPage = pagePath === "/portfolio";
       var isReviewsPage = pagePath === "/reviews" || pagePath.indexOf("/reviews/page/") === 0;
-      document.querySelectorAll("section.fjx-reviews-section,#fjx-global-reviews").forEach(function (node) { node.remove(); });
+      document.querySelectorAll("section.reviews,section.fjx-reviews-section,#fjx-global-reviews").forEach(function (node) { node.remove(); });
       if (!isPortfolioPage) { document.querySelectorAll("section#portfolio.fjx-global-section,section#portfolio").forEach(function (node) { node.remove(); }); }
 
       var reviews = Array.isArray(data.reviews) ? data.reviews : [];
