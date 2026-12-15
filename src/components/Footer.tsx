@@ -12,7 +12,7 @@ const footerLinks = [
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'About', href: '#about' },
-  { label: 'Reviews', href: '#testimonials' },
+  { label: 'Reviews', href: '/reviews/' },
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
   { label: 'Privacy Policy', href: '/privacy-policy/' },
