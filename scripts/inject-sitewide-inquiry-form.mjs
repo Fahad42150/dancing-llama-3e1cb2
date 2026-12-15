@@ -33,7 +33,7 @@ for (const file of await walk(ROOT)) {
   let html = await readFile(file, 'utf8');
   let changed = false;
   if (!html.includes('src="/fjx-remove-legacy-international-inquiry.js"')) {
-    html = html.replace(/<\\/body>/i, '<script defer src="/fjx-remove-legacy-international-inquiry.js"></script>\\n</body>');
+    html = html.replace(/<\/body>/i, '<script defer src="/fjx-remove-legacy-international-inquiry.js"></script>\n</body>');
     changed = true;
   }
   if (!/<section[^>]*id=["']contact["']/i.test(html) || html.includes('data-fjx-inquiry-form')) {
