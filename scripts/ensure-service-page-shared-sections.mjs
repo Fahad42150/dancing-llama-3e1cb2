@@ -1,0 +1,59 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve("public");
+const RENDERER = '<script id="fjx-sitewide-reviews-portfolio" src="/fjx-sitewide-sections.js" defer></script>';
+
+const standalone = [
+  "/",
+  "/portfolio",
+  "/reviews",
+  "/packages",
+  "/privacy-policy",
+  "/refund-policy",
+  "/contact",
+  "/about-us",
+  "/404",
+];
+
+function collectHtml(directory, files = []) {
+  if (!fs.existsSync(directory)) return files;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      const relative = "/" + path.relative(ROOT, full).split(path.sep).join("/");
+      if (/^\/(articles|blog|watch)(\/|$)/i.test(relative)) continue;
+      collectHtml(full, files);
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
+let updated = 0;
+let unchanged = 0;
+for (const file of collectHtml(ROOT)) {
+  const relative = "/" + path.relative(ROOT, path.dirname(file)).split(path.sep).join("/");
+  const pagePath = relative === "/." ? "/" : relative.replace(/\/+$/, "") || "/";
+  if (standalone.includes(pagePath) || path.basename(file).toLowerCase().startsWith("yandex_")) {
+    unchanged++;
+    continue;
+  }
+
+  let html = fs.readFileSync(file, "utf8");
+  if (!/<body\b/i.test(html) || html.includes('id="fjx-sitewide-reviews-portfolio"')) {
+    unchanged++;
+    continue;
+  }
+  if (!/<\/body\s*>/i.test(html)) {
+    unchanged++;
+    continue;
+  }
+
+  html = html.replace(/<\/body\s*>/i, RENDERER + "\n</body>");
+  fs.writeFileSync(file, html, "utf8");
+  updated++;
+}
+
+console.log("Ensured shared portfolio, reviews, pricing and team sections are enabled on " + updated + " service/landing pages; " + unchanged + " pages were already covered or excluded. No video markup or video IDs were modified.");
