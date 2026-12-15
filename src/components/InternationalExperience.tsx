@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import InquiryForm from '@/components/InquiryForm';
 import { useCurrency, CURRENCY_OPTIONS, type CurrencyCode } from '@/context/CurrencyContext';
 
 const COUNTRIES = [
@@ -73,8 +72,6 @@ export default function InternationalExperience() {
   const [toCurrency, setToCurrency] = useState<CurrencyCode>(currency);
   const [rates, setRates] = useState<Partial<Record<CurrencyCode, number>>>({ USD: 1 });
   const [rateDate, setRateDate] = useState('');
-  const [inquiryStatus, setInquiryStatus] = useState('');
-  const [timeZone, setTimeZone] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -115,9 +112,6 @@ export default function InternationalExperience() {
     };
   }, []);
 
-  useEffect(() => {
-    setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Not available');
-  }, []);
 
   useEffect(() => {
     const selected = LANGUAGE_OPTIONS.find((item) => item.code === language);
@@ -200,17 +194,6 @@ export default function InternationalExperience() {
         </div>
       </section>
 
-      <section id="international-inquiry" className="bg-parrot-50 px-6 py-14">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <h2 className="font-display text-2xl font-extrabold text-charcoal-900">International project inquiry</h2>
-            <p className="mt-3 text-sm leading-6 text-charcoal-600">Tell us what you need and include your country and preferred contact details. Submit the form directly to FJX Studio without opening an email application.</p>
-            <p className="mt-4 text-sm text-charcoal-600">Your local timezone: <strong>{timeZone || 'Detecting…'}</strong></p>
-            <p className="mt-1 text-xs text-charcoal-500">Displayed using your browser's timezone setting.</p>
-          </div>
-          <InquiryForm />
-        </div>
-      </section>
 
     </>
   );
