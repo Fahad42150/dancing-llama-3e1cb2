@@ -42,18 +42,29 @@ for (const file of collectHtml(ROOT)) {
   }
 
   let html = fs.readFileSync(file, "utf8");
-  if (!/<body\b/i.test(html) || html.includes('id="fjx-sitewide-reviews-portfolio"')) {
-    unchanged++;
-    continue;
-  }
-  if (!/<\/body\s*>/i.test(html)) {
-    unchanged++;
-    continue;
+  let changed = false;
+
+  // Remove legacy page-specific pricing sections so the shared $20/hour
+  // pricing section is the only service-page price block.
+  html = html.replace(/<section\\b[^>]*>[\\s\\S]*?<\\/section>/gi, (section) => {
+    if (/<h[1-6]\\b[^>]*>\\s*Service Starting Price\\s*<\\/h[1-6]>/i.test(section)) {
+      changed = true;
+      return "";
+    }
+    return section;
+  });
+
+  if (/<body\\b/i.test(html) && !html.includes('id="fjx-sitewide-reviews-portfolio"') && /<\\/body\\s*>/i.test(html)) {
+    html = html.replace(/<\\/body\\s*>/i, RENDERER + "\\n</body>");
+    changed = true;
   }
 
-  html = html.replace(/<\/body\s*>/i, RENDERER + "\n</body>");
-  fs.writeFileSync(file, html, "utf8");
-  updated++;
+  if (changed) {
+    fs.writeFileSync(file, html, "utf8");
+    updated++;
+  } else {
+    unchanged++;
+  }
 }
 
 console.log("Ensured shared portfolio, reviews, pricing and team sections are enabled on " + updated + " service/landing pages; " + unchanged + " pages were already covered or excluded. No video markup or video IDs were modified.");
