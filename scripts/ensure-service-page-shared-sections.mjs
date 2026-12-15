@@ -44,6 +44,13 @@ for (const file of collectHtml(ROOT)) {
   let html = fs.readFileSync(file, "utf8");
   let changed = false;
 
+  // Remove legacy page-specific review sections so each service page uses
+  // the current shared review carousel injected by fjx-sitewide-sections.js.
+  html = html.replace(/<section\b[^>]*\bclass=["'][^"']*\breviews\b[^"']*["'][^>]*>[\s\S]*?<\/section>/gi, () => {
+    changed = true;
+    return "";
+  });
+
   // Remove legacy page-specific pricing sections so the shared $20/hour
   // pricing section is the only service-page price block.
   html = html.replace(/<section\b[^>]*>[\s\S]*?<\/section>/gi, (section) => {
