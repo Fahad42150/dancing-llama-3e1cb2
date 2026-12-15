@@ -36,6 +36,12 @@ for (const file of walkHtml(publicDir)) {
     return anchor;
   });
 
+  // Route legacy footer Reviews links to the dedicated reviews page on every static page.
+  html = html.replace(/<a\b([^>]*\bhref=["'](?:#testimonials|\/#testimonials)["'][^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attributes, label) => {
+    if (!/reviews/i.test(label.replace(/<[^>]*>/g, ""))) return anchor;
+    return anchor.replace(/href=(["'])(?:#testimonials|\/#testimonials)\1/i, 'href="/reviews/"');
+  });
+
   html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) =>
     footer.replace(
       /(<p\b(?=[^>]*\bclass=["'][^"']*\bfjx-footer-copy\b[^"']*["'])[^>]*>)[\s\S]*?(<\/p>)/gi,

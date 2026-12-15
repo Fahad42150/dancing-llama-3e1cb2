@@ -241,7 +241,7 @@
         if (!hasExistingHowItWorks) document.body.appendChild(howSection);
       }
       attachControls();
-      document.querySelectorAll('a[href="#portfolio"],a[href="#pricing"],a[href="#testimonials"],a[href="/portfolio/"],a[href="/reviews/"],a[href="/#pricing"],a[href="/#testimonials"]').forEach(function (link) {
+      document.querySelectorAll('a[href="#portfolio"],a[href="#pricing"],a[href="#testimonials"]').forEach(function (link) {
         link.addEventListener("click", function (event) {
           var raw = link.getAttribute("href") || "";
           var targetId = raw.indexOf("portfolio") >= 0 ? "portfolio" : (raw.indexOf("pricing") >= 0 ? "pricing" : "testimonials");
