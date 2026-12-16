@@ -2,17 +2,12 @@ import { FolderGit2, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { StoreCard } from '@/components/Portfolio';
-import About from '@/components/About';
-import Pricing from '@/components/Pricing';
-import Testimonials from '@/components/Testimonials';
-import Team from '@/components/Team';
-import Contact from '@/components/Contact';
 import { stores } from '@/data/content';
 
 export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
+      <Navbar variant="portfolio" />
       <main id="home" className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
         <header className="mx-auto mb-12 max-w-3xl scroll-mt-28 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-50 px-4 py-2 text-sm font-medium text-parrot-700">
@@ -40,19 +35,12 @@ export default function PortfolioPage() {
         </section>
 
         <div className="mt-16 text-center">
-          <a href="#contact" className="inline-flex items-center rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500">
+          <a href="/#contact-form" className="inline-flex items-center rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500">
             Discuss Your Project
           </a>
         </div>
       </main>
 
-      <About />
-      <Pricing />
-      <Testimonials />
-      <Team />
-      <div id="contact" className="scroll-mt-28">
-        <Contact />
-      </div>
       <Footer />
     </div>
   );
