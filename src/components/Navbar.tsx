@@ -5,15 +5,15 @@ const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 
 const navLinks = [
   { label: 'Home', href: '/', section: '#home', fallback: '/#home' },
-  { label: 'About Us', href: '#about', section: '#about', fallback: '/#about' },
+  { label: 'About Us', href: '#about', section: '#about', fallback: '/about-us/#about' },
   { label: 'Services', href: '/services/' },
   { label: 'Portfolio', href: '/portfolio/#portfolio', section: '#portfolio', fallback: '/portfolio/#portfolio' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'Pricing', href: '#pricing', section: '#pricing', fallback: '/#pricing' },
   { label: 'Reviews', href: '#testimonials', section: '#testimonials', fallback: '/reviews/' },
-  { label: 'Team', href: '#team', section: '#team', fallback: '/#team' },
-  { label: 'Contact', href: '#contact', section: '#contact', fallback: '/#contact-form' },
+  { label: 'Team', href: '#team', section: '#team', fallback: '/about-us/#team' },
+  { label: 'Contact', href: '#contact', section: '#contact', fallback: '/contact/#contact' },
 ];
 
 function NavbarContent() {
@@ -59,7 +59,7 @@ function NavbarContent() {
   const navigateToContact = () => {
     setMobileOpen(false);
     if (!scrollToSection('#contact')) {
-      window.location.assign('/#contact-form');
+      window.location.assign('/contact/#contact');
     }
   };
 
