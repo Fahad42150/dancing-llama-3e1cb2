@@ -91,7 +91,7 @@ function NavbarContent({ variant = 'default' }: { variant?: 'default' | 'portfol
       scrolled ? 'bg-white/90 py-3 shadow-soft backdrop-blur-lg' : 'bg-white/80 py-5 backdrop-blur-sm'
     }`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6" aria-label="Main navigation">
-        <a href="#home" onClick={(e) => { e.preventDefault(); navigate('#home'); }} className="flex items-center gap-2 text-xl font-display font-extrabold tracking-tight text-charcoal-900">
+        <a href={variant === 'portfolio' ? '/' : '#home'} onClick={(e) => { e.preventDefault(); navigate(variant === 'portfolio' ? '/' : '#home'); }} className="flex items-center gap-2 text-xl font-display font-extrabold tracking-tight text-charcoal-900">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-parrot-400 font-display text-sm font-extrabold text-charcoal-900">FJ</span>
           FJX <span className="text-parrot-800">Studio</span>
         </a>
