@@ -2,19 +2,14 @@ import { FolderGit2, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { StoreCard } from '@/components/Portfolio';
-import About from '@/components/About';
-import Pricing from '@/components/Pricing';
-import Testimonials from '@/components/Testimonials';
-import Team from '@/components/Team';
-import Contact from '@/components/Contact';
 import { stores } from '@/data/content';
 
 export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main id="home" className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
-        <header className="mx-auto mb-12 max-w-3xl scroll-mt-28 text-center">
+      <main className="mx-auto max-w-7xl px-6 pb-20 pt-32 lg:pb-28">
+        <header className="mx-auto mb-12 max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-parrot-50 px-4 py-2 text-sm font-medium text-parrot-700">
             <FolderGit2 size={16} />
             Our Portfolio
@@ -31,7 +26,7 @@ export default function PortfolioPage() {
           </p>
         </header>
 
-        <section id="portfolio" aria-label="All portfolio projects" className="portfolio-page-grid scroll-mt-28 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <section id="portfolio" aria-label="All portfolio projects" className="portfolio-page-grid grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {stores.map((store, index) => (
             <div key={store.id} className="min-w-0">
               <StoreCard store={store} index={index} reveal={false} />
@@ -40,19 +35,11 @@ export default function PortfolioPage() {
         </section>
 
         <div className="mt-16 text-center">
-          <a href="#contact" className="inline-flex items-center rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500">
+          <a href="/#contact" className="inline-flex items-center rounded-xl bg-parrot-400 px-7 py-4 text-sm font-bold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500">
             Discuss Your Project
           </a>
         </div>
       </main>
-
-      <About />
-      <Pricing />
-      <Testimonials />
-      <Team />
-      <div id="contact" className="scroll-mt-28">
-        <Contact />
-      </div>
       <Footer />
     </div>
   );
