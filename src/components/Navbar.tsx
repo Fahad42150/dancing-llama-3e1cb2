@@ -16,9 +16,24 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function NavbarContent() {
+const portfolioNavLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Articles', href: '/articles/' },
+  { label: 'Blogs', href: '/blog/' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Reviews', href: '/#testimonials' },
+  { label: 'Team', href: '/#team' },
+  { label: 'Contact', href: '/#contact-form' },
+];
+
+function NavbarContent({ variant = 'default' }: { variant?: 'default' | 'portfolio' }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const links = variant === 'portfolio' ? portfolioNavLinks : navLinks;
+  const contactHref = variant === 'portfolio' ? '/#contact-form' : '#contact';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -81,12 +96,12 @@ function NavbarContent() {
           FJX <span className="text-parrot-800">Studio</span>
         </a>
         <div className="hidden items-center gap-1 xl:flex">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-600 transition-colors hover:bg-parrot-50 hover:text-charcoal-900">
               {link.label}
             </a>
           ))}
-          <a href="#contact" onClick={(e) => { e.preventDefault(); navigate('#contact'); }} className="ml-2 rounded-xl border border-charcoal-300 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
+          <a href={contactHref} onClick={(e) => { e.preventDefault(); navigate(contactHref); }} className="ml-2 rounded-xl border border-charcoal-300 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-colors hover:border-parrot-500 hover:bg-parrot-50">
             Get a Quote
           </a>
           <a href={BOOK_NOW_URL} target="_blank" rel="noopener noreferrer" className="ml-2 rounded-xl bg-parrot-400 px-5 py-2.5 text-sm font-semibold text-charcoal-900 shadow-parrot transition-all hover:-translate-y-0.5 hover:bg-parrot-500">
@@ -100,7 +115,7 @@ function NavbarContent() {
       {mobileOpen && (
         <div id="mobile-navigation" className="mx-4 mt-3 rounded-2xl border border-charcoal-100 bg-white p-4 shadow-card xl:hidden">
           <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
+            {links.map((link) => (
               <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); navigate(link.href); }} className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal-700 transition-colors hover:bg-parrot-50">
                 {link.label}
               </a>
@@ -119,6 +134,6 @@ function NavbarContent() {
 }
 
 
-export default function Navbar() {
-  return <NavbarContent />;
+export default function Navbar({ variant = 'default' }: { variant?: 'default' | 'portfolio' }) {
+  return <NavbarContent variant={variant} />;
 }
