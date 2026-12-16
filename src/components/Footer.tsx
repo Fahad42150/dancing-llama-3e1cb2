@@ -27,7 +27,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-charcoal-100 bg-white">
+    <footer id="contact" className="border-t border-charcoal-100 bg-white">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-4">
           {/* Brand */}
