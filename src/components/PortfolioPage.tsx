@@ -5,6 +5,8 @@ import About from '@/components/About';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import Team from '@/components/Team';
+import ClientLogoCarousel from '@/components/ClientLogoCarousel';
+import Contact from '@/components/Contact';
 import { StoreCard } from '@/components/Portfolio';
 import { stores } from '@/data/content';
 
@@ -48,8 +50,10 @@ export default function PortfolioPage() {
 
         <About />
         <Pricing />
+        <ClientLogoCarousel />
         <Testimonials />
         <Team />
+        <Contact />
       </main>
       <Footer />
     </div>
