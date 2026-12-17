@@ -44,10 +44,22 @@ function sitewideSectionsInjector() {
           if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
 
           const relativePath = path.relative(outputDirectory, filePath).split(path.sep).join('/');
-          // Never alter the homepage. It renders its own header, theme, and portfolio.
-          if (relativePath === 'index.html') continue;
-
           let html = readFileSync(filePath, 'utf8');
+
+          // Keep every rendered Book Now link on every static page aligned with
+          // the canonical booking URL, including pages generated from public HTML.
+          html = html.replaceAll(
+            'https://calendar.app.google/S23mhjJCcXo7M2HE7',
+            'https://calendar.app.google/rcBrto9c1AcELdXE8',
+          );
+
+          // Never inject sitewide sections into the homepage. It renders its own
+          // header, theme, and portfolio, but its booking link is normalized above.
+          if (relativePath === 'index.html') {
+            writeFileSync(filePath, html, 'utf8');
+            continue;
+          }
+
           const hasPageHeader = /<header\b/i.test(html);
           const isStaticServicePage = /<header\b[^>]*class=["'][^"']*\btop\b[^"']*["']/i.test(html);
 
