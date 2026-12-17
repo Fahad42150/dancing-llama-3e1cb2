@@ -48,8 +48,8 @@ function walk(dir) {
     let html = fs.readFileSync(file, "utf8");
     scanned += 1;
     if (html.includes('id="fjx-floating-book-now-dedupe-v2"')) continue;
-    if (!/<\\/body\\s*>/i.test(html)) continue;
-    html = html.replace(/<\\/body\\s*>/i, runtime + "\n</body>");
+    if (!/<\/body\s*>/i.test(html)) continue;
+    html = html.replace(/<\/body\s*>/i, runtime + "\n</body>");
     fs.writeFileSync(file, html, "utf8");
     injected += 1;
   }
