@@ -84,7 +84,7 @@ const SCRIPT = `<script id="fjx-homepage-header-script">
     var aliases={services:['services'],testimonials:['testimonials','fjx-global-reviews'],pricing:['pricing'],contact:['contact'],portfolio:['portfolio'],about:['about'],team:['team']};
     var ids=aliases[key]||[key];
     for(var i=0;i<ids.length;i++){var byId=document.getElementById(ids[i]);if(byId)return byId;}
-    var selectors={services:'.services-section,[data-section="services"]',testimonials:'.fjx-reviews-section,[data-section="reviews"]',pricing:'.fjx-price-section,.pricing-section,[data-section="pricing"]',contact:'.contact-section,[data-section="contact"]',portfolio:'.portfolio-page-grid,[data-section="portfolio"]',about:'.about-section,[data-section="about"]',team:'.team-section,[data-section="team"]'};
+    var selectors={services:'.services-section,main [data-section="services"]',testimonials:'.fjx-reviews-section,main [data-section="reviews"]',pricing:'.fjx-price-section,.pricing-section,main [data-section="pricing"]',contact:'.contact-section,main [data-section="contact"]',portfolio:'.portfolio-page-grid,main [data-section="portfolio"]',about:'.about-section,main [data-section="about"]',team:'.team-section,main [data-section="team"]'};
     return selectors[key]?document.querySelector(selectors[key]):null;
   }
   header.addEventListener('click',function(e){
