@@ -118,5 +118,35 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
 
+
+<script id="fjx-single-floating-book-now">
+(function () {
+  function keepOneFloatingBookNow() {
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('a'))
+      .filter(function (link) {
+        if ((link.textContent || '').trim().toLowerCase() !== 'book now') return false;
+        var style = window.getComputedStyle(link);
+        return style.position === 'fixed' && (parseFloat(style.left) || 0) >= 0 &&
+          (style.right === 'auto' || style.left !== 'auto');
+      });
+    if (candidates.length < 2) return;
+    var keeper = candidates.find(function (link) {
+      return link.id === 'fjx-book-now-sitewide';
+    }) || candidates[0];
+    candidates.forEach(function (link) {
+      if (link !== keeper) link.remove();
+    });
+  }
+  keepOneFloatingBookNow();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', keepOneFloatingBookNow, { once: true });
+  }
+  new MutationObserver(keepOneFloatingBookNow).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
+
 </body>
 </html>
