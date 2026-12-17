@@ -3,7 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const excluded = new Set([".git", "node_modules", "dist", ".vercel"]);
-const runtime = `<script id="fjx-floating-book-now-dedupe-v2">
+const runtime = `<script id="fjx-floating-book-now-dedupe-v3">
 (function () {
   var bookingUrl = "https://calendar.app.google/rcBrto9c1AcELdXE8";
   function keepOne() {
@@ -26,6 +26,7 @@ const runtime = `<script id="fjx-floating-book-now-dedupe-v2">
     }
     keeper.id = "fjx-book-now-sitewide";
     keeper.href = bookingUrl;
+    keeper.style.setProperty("background-color", "#9FE870", "important");
     candidates.forEach(function (link) {
       if (link !== keeper) link.remove();
     });
@@ -47,7 +48,7 @@ function walk(dir) {
     const file = path.join(dir, entry.name);
     let html = fs.readFileSync(file, "utf8");
     scanned += 1;
-    if (html.includes('id="fjx-floating-book-now-dedupe-v2"')) continue;
+    if (html.includes('id="fjx-floating-book-now-dedupe-v3"')) continue;
     if (!/<\/body\s*>/i.test(html)) continue;
     html = html.replace(/<\/body\s*>/i, runtime + "\n</body>");
     fs.writeFileSync(file, html, "utf8");
