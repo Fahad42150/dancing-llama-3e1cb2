@@ -109,12 +109,12 @@ async function walk(dir){
 }
 async function update(file){
   let html=await fs.readFile(file,'utf8');
-  if(!/<body\\b/i.test(html)||!/<head\\b/i.test(html))return;
-  html=html.replace(/<header\\b[^>]*class=["'][^"']*fjx-global-header[^"']*["'][^>]*>[\\s\\S]*?<\\/header>/i,NAV);
-  if(!html.includes('id="fjx-homepage-header-style"'))html=html.replace(/<\\/head>/i,'<style id="fjx-homepage-header-style">'+STYLE+'</style></head>');
-  html=html.replace(/<script\\b[^>]*id=["']fjx-global-layout-script["'][^>]*>[\\s\\S]*?<\\/script>/i,SCRIPT);
-  if(!html.includes('id="fjx-homepage-header-script"'))html=html.replace(/<\\/body>/i,SCRIPT+'</body>');
-  html=html.replace(/<a\\b(?=[^>]*id=["']fjx-book-now-sitewide["'])[^>]*>[\\s\\S]*?<\\/a>/gi,'');
+  if(!/<body\b/i.test(html)||!/<head\b/i.test(html))return;
+  html=html.replace(/<header\b[^>]*class=["'][^"']*fjx-global-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i,NAV);
+  if(!html.includes('id="fjx-homepage-header-style"'))html=html.replace(/<\/head>/i,'<style id="fjx-homepage-header-style">'+STYLE+'</style></head>');
+  html=html.replace(/<script\b[^>]*id=["']fjx-global-layout-script["'][^>]*>[\s\S]*?<\/script>/i,SCRIPT);
+  if(!html.includes('id="fjx-homepage-header-script"'))html=html.replace(/<\/body>/i,SCRIPT+'</body>');
+  html=html.replace(/<a\b(?=[^>]*id=["']fjx-book-now-sitewide["'])[^>]*>[\s\S]*?<\/a>/gi,'');
   await fs.writeFile(file,html,'utf8');
 }
 await walk(ROOT);
