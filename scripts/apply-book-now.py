@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-BOOK_URL = "https://calendar.app.google/S23mhjJCcXo7M2HE7"
+BOOK_URL = "https://calendar.app.google/rcBrto9c1AcELdXE8"
 FLOAT_MARKER = 'id="fjx-book-now-sitewide"'
 NAV_MARKER = 'id="fjx-book-now-nav"'
 
@@ -80,6 +80,11 @@ for path in targets:
             html,
             flags=re.IGNORECASE,
         )
+
+    # Keep previously inserted CTAs synchronized with the current booking URL.
+    for marker_id in ("fjx-book-now-sitewide", "fjx-book-now-nav"):
+        anchor_pattern = r'(<a\b(?=[^>]*id="' + re.escape(marker_id) + r'")[^>]*href=")[^"]*(")'
+        html = re.sub(anchor_pattern, lambda m: m.group(1) + BOOK_URL + m.group(2), html, count=1, flags=re.IGNORECASE)
 
     if html != original:
         path.write_text(html, encoding="utf-8")
