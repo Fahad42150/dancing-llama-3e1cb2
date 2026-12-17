@@ -1349,7 +1349,7 @@ export const stores: StoreItem[] = [
     id: 'uploaded-portfolio-53',
     name: "B.O.S. Performance Stables",
     category: "InkSoft · Equestrian",
-    description: "B. Store administration for a project like B.O.S. Performance Stables may involve dance merchandise uploads, size and color details, price updates, and artwork alignment; final changes should follow the client’s product and branding specifications.",
+    description: "B.O.S. Performance Stables is featured in FJX Studio’s USA portfolio as an equestrian merchandise storefront. Relevant catalog support can include equestrian apparel listings, product variants, approved price mapping, and placement of supplied stable or team artwork, with final changes following the client’s specifications.",
     image: '/images/portfolio/bosprestables.webp',
   },
   {
