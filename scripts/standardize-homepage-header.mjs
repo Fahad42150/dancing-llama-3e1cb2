@@ -44,7 +44,7 @@ const NAV = `<header class="fjx-global-header" id="fjx-site-header">
     </a>
     <nav class="fjx-global-nav" aria-label="Main navigation">
       <a href="/">Home</a><a href="#about" data-section="about">About Us</a>
-      <a href="/services/">Services</a><a href="#portfolio" data-section="portfolio">Portfolio</a>
+      <a href="#services" data-section="services">Services</a><a href="#portfolio" data-section="portfolio">Portfolio</a>
       <a href="/articles/">Articles</a><a href="/blog/">Blogs</a>
       <a href="#pricing" data-section="pricing">Pricing</a>
       <a href="#testimonials" data-section="testimonials">Reviews</a>
@@ -57,7 +57,7 @@ const NAV = `<header class="fjx-global-header" id="fjx-site-header">
   <div class="fjx-global-mobile-panel" id="fjx-global-mobile-panel">
     <nav aria-label="Mobile navigation">
       <a href="/">Home</a><a href="#about" data-section="about">About Us</a>
-      <a href="/services/">Services</a><a href="#portfolio" data-section="portfolio">Portfolio</a>
+      <a href="#services" data-section="services">Services</a><a href="#portfolio" data-section="portfolio">Portfolio</a>
       <a href="/articles/">Articles</a><a href="/blog/">Blogs</a>
       <a href="#pricing" data-section="pricing">Pricing</a>
       <a href="#testimonials" data-section="testimonials">Reviews</a>
@@ -79,12 +79,12 @@ const SCRIPT = `<script id="fjx-homepage-header-script">
   if(toggle&&panel)toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Open menu':'Close menu');toggle.textContent=open?'☰':'×';panel.classList.toggle('is-open',!open);});
   function syncScroll(){header.classList.toggle('is-scrolled',window.scrollY>20);}
   syncScroll();window.addEventListener('scroll',syncScroll,{passive:true});
-  var routes={about:'/about-us/#about',portfolio:'/portfolio/#portfolio',pricing:'/packages/#pricing',testimonials:'/reviews/#testimonials',team:'/about-us/#team',contact:'/contact/#contact'};
+  var routes={about:'/about-us/#about',services:'/services/',portfolio:'/portfolio/#portfolio',pricing:'/packages/#pricing',testimonials:'/reviews/#testimonials',team:'/about-us/#team',contact:'/contact/#contact'};
   function findTarget(key){
-    var aliases={testimonials:['testimonials','fjx-global-reviews'],pricing:['pricing'],contact:['contact'],portfolio:['portfolio'],about:['about'],team:['team']};
+    var aliases={services:['services'],testimonials:['testimonials','fjx-global-reviews'],pricing:['pricing'],contact:['contact'],portfolio:['portfolio'],about:['about'],team:['team']};
     var ids=aliases[key]||[key];
     for(var i=0;i<ids.length;i++){var byId=document.getElementById(ids[i]);if(byId)return byId;}
-    var selectors={testimonials:'.fjx-reviews-section,[data-section="reviews"]',pricing:'.fjx-price-section,.pricing-section,[data-section="pricing"]',contact:'.contact-section,[data-section="contact"]',portfolio:'.portfolio-page-grid,[data-section="portfolio"]',about:'.about-section,[data-section="about"]',team:'.team-section,[data-section="team"]'};
+    var selectors={services:'.services-section,[data-section="services"]',testimonials:'.fjx-reviews-section,[data-section="reviews"]',pricing:'.fjx-price-section,.pricing-section,[data-section="pricing"]',contact:'.contact-section,[data-section="contact"]',portfolio:'.portfolio-page-grid,[data-section="portfolio"]',about:'.about-section,[data-section="about"]',team:'.team-section,[data-section="team"]'};
     return selectors[key]?document.querySelector(selectors[key]):null;
   }
   header.addEventListener('click',function(e){
