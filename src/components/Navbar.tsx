@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
+const BOOK_NOW_URL = 'https://calendar.google.com/calendar/embed?src=sales%40fjxstudio.com&ctz=America%2FLos_Angeles';
 
 const navLinks = [
   { label: 'Home', href: '/' },
