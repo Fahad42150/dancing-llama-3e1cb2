@@ -100,8 +100,9 @@ for (const [slug,name,code] of states) {
   const hubPath=path.join(root,"us",folder,"index.html");
   if(fs.existsSync(hubPath)){
     let hub=fs.readFileSync(hubPath,"utf8");
-    const link='<section><h2>Specialist Virtual Assistant Services in '+esc(name)+'</h2><p>Remote Shopify, Amazon, WordPress, social media, executive, CRM, QuickBooks, research and project coordination support.</p><p><a href="/us/'+folder+'/virtual-assistant-specialist-services/">Explore specialist virtual assistant services in '+esc(name)+'</a></p></section>';
-    if(!hub.includes('/us/'+folder+'/virtual-assistant-specialist-services/')) hub=hub.replace("</main>",link+"</main>");
+    const oldLink='<section><h2>Specialist Virtual Assistant Services in '+esc(name)+'</h2><p>Remote Shopify, Amazon, WordPress, social media, executive, CRM, QuickBooks, research and project coordination support.</p><p><a href="/us/'+folder+'/virtual-assistant-specialist-services/">Explore specialist virtual assistant services in '+esc(name)+'</a></p></section>';
+    const link='<section class="section"><div class="wrap"><div class="grid"><article class="item"><h2>Specialist Virtual Assistant Services in '+esc(name)+'</h2><p class="muted">Remote Shopify, Amazon, WordPress, social media, executive, CRM, QuickBooks, research and project coordination support.</p><a href="/us/'+folder+'/virtual-assistant-specialist-services/">Explore specialist virtual assistant services in '+esc(name)+'</a></article></div></div></section>';
+    if(hub.includes(oldLink)) hub=hub.replace(oldLink,link); else if(!hub.includes('/us/'+folder+'/virtual-assistant-specialist-services/')) hub=hub.replace("</main>",link+"</main>");
     fs.writeFileSync(hubPath,hub,"utf8");
   }
 }
