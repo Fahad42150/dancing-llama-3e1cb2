@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-BOOK_URL = "https://calendar.app.google/S23mhjJCcXo7M2HE7"
+BOOK_URL = "https://calendar.app.google/rcBrto9c1AcELdXE8"
 FLOAT_MARKER = 'id="fjx-book-now-sitewide"'
 NAV_MARKER = 'id="fjx-book-now-nav"'
 
