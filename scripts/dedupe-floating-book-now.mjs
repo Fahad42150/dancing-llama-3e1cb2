@@ -49,7 +49,7 @@ function walk(dir) {
     scanned += 1;
     if (html.includes('id="fjx-floating-book-now-dedupe-v2"')) continue;
     if (!/<\\/body\\s*>/i.test(html)) continue;
-    html = html.replace(/<\\/body\\s*>/i, runtime + "\\n</body>");
+    html = html.replace(/<\\/body\\s*>/i, runtime + "\n</body>");
     fs.writeFileSync(file, html, "utf8");
     injected += 1;
   }
