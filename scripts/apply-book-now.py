@@ -81,6 +81,11 @@ for path in targets:
             flags=re.IGNORECASE,
         )
 
+    # Keep previously inserted CTAs synchronized with the current booking URL.
+    for marker_id in ("fjx-book-now-sitewide", "fjx-book-now-nav"):
+        anchor_pattern = r'(<a\b(?=[^>]*id="' + re.escape(marker_id) + r'")[^>]*href=")[^"]*(")'
+        html = re.sub(anchor_pattern, lambda m: m.group(1) + BOOK_URL + m.group(2), html, count=1, flags=re.IGNORECASE)
+
     if html != original:
         path.write_text(html, encoding="utf-8")
 
