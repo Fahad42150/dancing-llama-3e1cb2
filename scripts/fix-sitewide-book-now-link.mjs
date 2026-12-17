@@ -19,7 +19,7 @@ function walk(directory) {
     const html = fs.readFileSync(file, "utf8");
     const updated = html.replace(
       /(<a\b(?=[^>]*\bid=["']fjx-book-now-sitewide["'])[^>]*\bhref=["'])[^"']*(["'])/gi,
-      \`$1\${bookingUrl}$2\`
+      (match, prefix, suffix) => prefix + bookingUrl + suffix
     );
     if (updated !== html) {
       fs.writeFileSync(file, updated, "utf8");
@@ -29,7 +29,7 @@ function walk(directory) {
 }
 
 walk(root);
-console.log(\`[Book Now link] Scanned \${filesScanned} HTML files; normalized \${linksUpdated} floating buttons.\`);
+console.log("[Book Now link] Scanned " + filesScanned + " HTML files; normalized " + linksUpdated + " floating buttons.");
 if (linksUpdated === 0) {
   throw new Error("No sitewide floating Book Now buttons were found; refusing a silent no-op.");
 }
