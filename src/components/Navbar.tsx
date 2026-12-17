@@ -6,8 +6,8 @@ const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '#about' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Services', href: '#services' },
+  { label: 'Portfolio', href: '#portfolio' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
   { label: 'Pricing', href: '#pricing' },
@@ -15,6 +15,16 @@ const navLinks = [
   { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ];
+
+const sectionFallbacks: Record<string, string> = {
+  '#services': '/services/',
+  '#about': '/about-us/#about',
+  '#portfolio': '/portfolio/#portfolio',
+  '#pricing': '/packages/#pricing',
+  '#testimonials': '/reviews/#testimonials',
+  '#team': '/about-us/#team',
+  '#contact': '/contact/#contact',
+};
 
 function NavbarContent() {
   const [scrolled, setScrolled] = useState(false);
@@ -29,7 +39,7 @@ function NavbarContent() {
 
   const navigate = (href: string) => {
     setMobileOpen(false);
-    if (href === '/portfolio/' && window.location.pathname !== '/') href = '#portfolio';
+
     if (href === '/') {
       if (window.location.pathname === '/' && document.querySelector('#home')) {
         window.history.replaceState(null, '', '/');
@@ -42,6 +52,7 @@ function NavbarContent() {
       }
       return;
     }
+
     if (!href.startsWith('#')) {
       window.location.href = href;
       return;
@@ -57,18 +68,7 @@ function NavbarContent() {
       return;
     }
 
-    // Preserve the current route for section navigation. Sitewide sections on
-    // static pages are rendered asynchronously and resolve this hash afterward.
-    window.history.replaceState(null, '', href);
-    const retryScroll = () => {
-      const pendingTarget = document.querySelector(href);
-      if (pendingTarget) pendingTarget.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    };
-    retryScroll();
-    window.addEventListener('fjx:sitewide-sections-ready', retryScroll, { once: true });
+    window.location.href = sectionFallbacks[href] || '/';
   };
 
   return (
@@ -117,7 +117,6 @@ function NavbarContent() {
     </header>
   );
 }
-
 
 export default function Navbar() {
   return <NavbarContent />;
