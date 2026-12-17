@@ -29,7 +29,7 @@ const STYLE = `
 .fjx-global-mobile-panel .fjx-nav-book{margin-top:4px;border-radius:12px;background:#9fe870;color:#171717;justify-content:center;font-weight:600}
 body header.fjx-global-header{position:fixed!important;inset:0 0 auto!important;z-index:50!important}\nbody{padding-top:80px!important}
 html{scroll-behavior:smooth}
-section[id],[id="about"],[id="pricing"],[id="testimonials"],[id="team"],[id="contact"],[id="portfolio"]{scroll-margin-top:100px}
+section[id],:target{scroll-margin-top:100px}
 @media(min-width:1280px){.fjx-global-header-inner{padding-top:20px;padding-bottom:20px}.fjx-global-nav{display:flex}.fjx-global-menu-toggle,.fjx-global-mobile-panel{display:none!important}}
 @media(max-width:1279px){.fjx-global-header-inner{padding-left:24px;padding-right:24px}.fjx-global-menu-toggle{display:flex}}
 @media(max-width:640px){.fjx-global-header-inner{padding-left:16px;padding-right:16px}.fjx-global-brand{font-size:19px}.fjx-global-mobile-panel{max-height:calc(100dvh - 92px);overflow-y:auto}}
