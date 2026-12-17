@@ -99,8 +99,9 @@ for (const [slug,state,code] of states) {
  const hubPath=path.join(root,"us",folder,"index.html");
  if(fs.existsSync(hubPath)){
   let hub=fs.readFileSync(hubPath,"utf8");
-  const link='<section><h2>Industry Virtual Assistant Services in '+esc(state)+'</h2><p>Remote real estate, property management, healthcare, legal, coaching, financial services, SaaS and construction administration.</p><p><a href="/us/'+folder+'/virtual-assistant-industry-services/">Explore industry virtual assistant services in '+esc(state)+'</a></p></section>';
-  if(!hub.includes('/us/'+folder+'/virtual-assistant-industry-services/')) hub=hub.replace("</main>",link+"</main>");
+  const oldLink='<section><h2>Industry Virtual Assistant Services in '+esc(state)+'</h2><p>Remote real estate, property management, healthcare, legal, coaching, financial services, SaaS and construction administration.</p><p><a href="/us/'+folder+'/virtual-assistant-industry-services/">Explore industry virtual assistant services in '+esc(state)+'</a></p></section>';
+  const link='<section class="section"><div class="wrap"><div class="grid"><article class="item"><h2>Industry Virtual Assistant Services in '+esc(state)+'</h2><p class="muted">Remote real estate, property management, healthcare, legal, coaching, financial services, SaaS and construction administration.</p><a href="/us/'+folder+'/virtual-assistant-industry-services/">Explore industry virtual assistant services in '+esc(state)+'</a></article></div></div></section>';
+  if(hub.includes(oldLink)) hub=hub.replace(oldLink,link); else if(!hub.includes('/us/'+folder+'/virtual-assistant-industry-services/')) hub=hub.replace("</main>",link+"</main>");
   fs.writeFileSync(hubPath,hub,"utf8");
  }
 }
