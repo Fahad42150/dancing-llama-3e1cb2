@@ -6,7 +6,7 @@ const BOOK_NOW_URL = 'https://calendar.app.google/S23mhjJCcXo7M2HE7';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '#about' },
-  { label: 'Services', href: '/services/' },
+  { label: 'Services', href: '#services' },
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Articles', href: '/articles/' },
   { label: 'Blogs', href: '/blog/' },
@@ -17,6 +17,7 @@ const navLinks = [
 ];
 
 const sectionFallbacks: Record<string, string> = {
+  '#services': '/services/',
   '#about': '/about-us/#about',
   '#portfolio': '/portfolio/#portfolio',
   '#pricing': '/packages/#pricing',
