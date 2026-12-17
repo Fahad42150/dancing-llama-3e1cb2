@@ -174,7 +174,7 @@
         '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">02</span><h3>Plan</h3><p>We discuss the scope, agree on the tasks and outline a practical approach that fits your requirements.</p></article>' +
         '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">03</span><h3>Get to Work</h3><p>Our team carries out the agreed eCommerce, online store or virtual assistant tasks with clear communication along the way.</p></article>' +
         '<article class="fjx-shared-how-card"><span class="fjx-shared-how-number">04</span><h3>Review &amp; Support</h3><p>We review completed work with you, make agreed refinements and provide ongoing support according to your project arrangement.</p></article>' +
-        '</div><div class="fjx-shared-how-cta"><div><h3>Ready to talk about your project?</h3><p>Share what you need and we’ll help you plan the next step.</p></div><div class="fjx-shared-how-actions"><a href="/contact/">Get in Touch</a><a href="https://calendar.app.google/S23mhjJCcXo7M2HE7" target="_blank" rel="noopener noreferrer">Book a Consultation</a></div></div></div>';
+        '</div><div class="fjx-shared-how-cta"><div><h3>Ready to talk about your project?</h3><p>Share what you need and we’ll help you plan the next step.</p></div><div class="fjx-shared-how-actions"><a href="/contact/">Get in Touch</a><a href="https://calendar.app.google/rcBrto9c1AcELdXE8" target="_blank" rel="noopener noreferrer">Book a Consultation</a></div></div></div>';
 
       // Replace legacy per-page pricing blocks with one shared homepage-style section.
       var pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
