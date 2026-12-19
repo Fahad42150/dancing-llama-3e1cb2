@@ -30,11 +30,6 @@ const publicationDates = {
   "gHbZ_9VOG1I": "2023-08-28"
 };
 
-// Historical URLs stay accessible as duplicate aliases, while the canonical
-// URL remains the current curated watch-page slug.
-const watchAliases = {
-  "kiAg30RYmDs": ["inksoft-store-management-fjx-studio-kiag30rymds"]
-};
 
 // Keep hand-written metadata where it has already been reviewed.
 const curated = [
@@ -199,14 +194,6 @@ for (const video of videos) {
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), page(video));
 
-  // Publish historical URL aliases as crawlable 200 pages with the canonical
-  // link pointing to the one preferred URL above (prevents old shared links 404ing).
-  for (const alias of watchAliases[video.id] || []) {
-    if (!alias || alias === video.slug) continue;
-    const aliasDirectory = path.join(WATCH, alias);
-    fs.mkdirSync(aliasDirectory, { recursive: true });
-    fs.writeFileSync(path.join(aliasDirectory, "index.html"), page(video));
-  }
 }
 htmlFiles.forEach(file => addWatchLinks(file, videos));
 
@@ -233,8 +220,6 @@ if (!robots.includes(SITE + "/video-sitemap.xml")) robots = robots.trim() + "\nS
 fs.writeFileSync(robotsPath, robots);
 
 const missingDates = videos.filter(video => !publicationDates[video.id]).map(video => video.id);
-console.log("Generated " + videos.length + " canonical video watch pages, " +
-  Object.values(watchAliases).reduce((count, aliases) => count + aliases.length, 0) +
-  " historical watch-page aliases, and video sitemap entries. " +
+console.log("Generated " + videos.length + " canonical video watch pages and video sitemap entries. " +
   discovered.missingMetadata.size + " discovered video(s) were skipped because their source pages lack a title or meta description. " +
   missingDates.length + " generated video(s) still need a verified YouTube publication date: " + missingDates.join(", "));
