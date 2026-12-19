@@ -5,13 +5,31 @@ const SITE = "https://www.fjxstudio.com";
 const PUBLIC = path.resolve("public");
 const WATCH = path.join(PUBLIC, "watch");
 
+// Original YouTube publication dates verified from the connected channel data.
+// Keep dates in UTC calendar-date form for VideoObject and the video sitemap.
 const publicationDates = {
   "2QzCZ3on6aI": "2026-11-25",
-  "U_7eHW9nd8w": "2026-11-24",
+  "U_7eHW9nd8w": "2023-08-28",
   "bErj1J7rQvc": "2026-11-16",
   "n79G91ZHaaQ": "2023-08-28",
-  "Byk9Qkxuk4s": "2023-08-28"
+  "Byk9Qkxuk4s": "2023-08-28",
+  "kiAg30RYmDs": "2026-10-04",
+  "V-oqL-_U0lo": "2026-11-24",
+  "UNZnBJAXynU": "2026-10-04",
+  "pdkPa9gzAVw": "2026-10-04",
+  "hwPP8GBGmCM": "2026-10-04",
+  "SjJHmcJUK7c": "2024-04-24",
+  "Hr4gWZysKNc": "2024-04-24",
+  "crBIEvE7gCU": "2024-04-26",
+  "UhKLS-PxFsY": "2024-04-24",
+  "onrwN2iAkrE": "2024-04-26",
+  "mzLSGurPU1U": "2024-04-26",
+  "iEaOxDyePso": "2023-08-28",
+  "XD1Z3MjGAw0": "2023-08-28",
+  "vnfnFlZVRpg": "2024-04-26",
+  "gHbZ_9VOG1I": "2023-08-28"
 };
+
 
 // Keep hand-written metadata where it has already been reviewed.
 const curated = [
@@ -108,6 +126,12 @@ function page(video) {
   const thumbnail = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
   const title = esc(video.title);
   const description = esc(video.description);
+  const publishedDate = publicationDates[video.id] || "";
+  const publishedMarkup = publishedDate
+    ? "<p class='watch-published'>Published <time datetime='" + publishedDate + "'>" +
+      new Date(publishedDate + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) +
+      "</time></p>"
+    : "";
   const videoSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -129,8 +153,9 @@ function page(video) {
     "<script type='application/ld+json'>" + videoSchema + "</script>",
     "<meta property='og:description' content='" + description + "'><meta property='og:url' content='" + url + "'><meta property='og:image' content='" + thumbnail + "'><meta property='og:video' content='" + player + "'><meta property='og:video:type' content='text/html'>",
     "<meta name='twitter:card' content='player'><meta name='twitter:title' content='" + title + " | FJX Studio'><meta name='twitter:description' content='" + description + "'><meta name='twitter:image' content='" + thumbnail + "'><meta name='twitter:player' content='" + player + "'><meta name='twitter:player:width' content='1280'><meta name='twitter:player:height' content='720'>",
-    "<style>*{box-sizing:border-box}html{background:#101510}body{margin:0;min-width:320px;background:#101510;color:#f7faf5;font-family:Arial,Helvetica,sans-serif}.watch-shell{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:36px 0 52px}.watch-brand{display:inline-block;margin-bottom:28px;color:#b4ec7c;text-decoration:none;font-size:18px;font-weight:800}.watch-label{margin:0 0 10px;color:#b4ec7c;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{max-width:900px;margin:0 0 14px;font-size:clamp(27px,5vw,44px);line-height:1.15}.watch-description{max-width:820px;margin:0 0 24px;color:#c7d0c4;font-size:17px;line-height:1.65}.watch-player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#000;box-shadow:0 18px 54px rgba(0,0,0,.35)}.watch-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.watch-source{margin-top:22px;color:#c7d0c4;font-size:14px}.watch-source a,.watch-footer a{color:#b4ec7c}.watch-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid #344034;color:#aeb9aa;font-size:14px}@media(max-width:600px){.watch-shell{width:calc(100% - 28px);padding:24px 0 36px}.watch-player{border-radius:10px}.watch-description{font-size:15px}}</style>",
+    "<style>*{box-sizing:border-box}html{background:#101510}body{margin:0;min-width:320px;background:#101510;color:#f7faf5;font-family:Arial,Helvetica,sans-serif}.watch-shell{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:36px 0 52px}.watch-brand{display:inline-block;margin-bottom:28px;color:#b4ec7c;text-decoration:none;font-size:18px;font-weight:800}.watch-label{margin:0 0 10px;color:#b4ec7c;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{max-width:900px;margin:0 0 14px;font-size:clamp(27px,5vw,44px);line-height:1.15}.watch-description{max-width:820px;margin:0 0 24px;color:#c7d0c4;font-size:17px;line-height:1.65}.watch-published{margin:-12px 0 22px;color:#aeb9aa;font-size:13px}.watch-player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#000;box-shadow:0 18px 54px rgba(0,0,0,.35)}.watch-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.watch-source{margin-top:22px;color:#c7d0c4;font-size:14px}.watch-source a,.watch-footer a{color:#b4ec7c}.watch-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid #344034;color:#aeb9aa;font-size:14px}@media(max-width:600px){.watch-shell{width:calc(100% - 28px);padding:24px 0 36px}.watch-player{border-radius:10px}.watch-description{font-size:15px}}</style>",
     "</head><body><main class='watch-shell'><a class='watch-brand' href='" + SITE + "/' aria-label='FJX Studio home'>FJX Studio</a><p class='watch-label'>Video</p><h1>" + title + "</h1><p class='watch-description'>" + description + "</p>",
+    publishedMarkup,
     "<div class='watch-player'><iframe src='" + player + "' title='" + title + "' width='1280' height='720' loading='eager' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share' referrerpolicy='strict-origin-when-cross-origin' allowfullscreen></iframe></div>",
     sourceLink, "<div class='watch-footer'><span>Video hosted on YouTube and presented by FJX Studio.</span><a href='" + SITE + "/'>Explore FJX Studio</a></div></main></body></html>"
   ].join("\n");
@@ -168,6 +193,7 @@ for (const video of videos) {
   const directory = path.join(WATCH, video.slug);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), page(video));
+
 }
 htmlFiles.forEach(file => addWatchLinks(file, videos));
 
@@ -193,5 +219,7 @@ let robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, "utf8") : "
 if (!robots.includes(SITE + "/video-sitemap.xml")) robots = robots.trim() + "\nSitemap: " + SITE + "/video-sitemap.xml\n";
 fs.writeFileSync(robotsPath, robots);
 
-console.log("Generated " + videos.length + " dedicated video watch pages and video sitemap entries. " +
-  discovered.missingMetadata.size + " discovered video(s) were skipped because their source pages lack a title or meta description.");
+const missingDates = videos.filter(video => !publicationDates[video.id]).map(video => video.id);
+console.log("Generated " + videos.length + " canonical video watch pages and video sitemap entries. " +
+  discovered.missingMetadata.size + " discovered video(s) were skipped because their source pages lack a title or meta description. " +
+  missingDates.length + " generated video(s) still need a verified YouTube publication date: " + missingDates.join(", "));
