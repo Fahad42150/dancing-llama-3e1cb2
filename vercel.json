@@ -813,6 +813,16 @@
   ],
   "redirects": [
     {
+      "source": "/watch/inksoft-store-management-fjx-studio-kiag30rymds/",
+      "destination": "/watch/inksoft-store-management-overview/",
+      "permanent": true
+    },
+    {
+      "source": "/watch/inksoft-store-management-fjx-studio-kiag30rymds",
+      "destination": "/watch/inksoft-store-management-overview/",
+      "permanent": true
+    },
+    {
       "source": "/blog/website-for-virtual-assistant",
       "destination": "/virtual-assistant-for-website/",
       "permanent": true
