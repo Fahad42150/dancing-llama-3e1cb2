@@ -166,15 +166,30 @@ for (const page of pages) {
         touched = true;
       }
 
+      // knowsAbout is an Organization property, not a Service property.
+      // Attach page-relevant topics to the provider Organization entity instead.
       if (topics.length) {
-        const existingTopics = Array.isArray(node.knowsAbout) ? node.knowsAbout : node.knowsAbout ? [node.knowsAbout] : [];
+        const provider = node.provider && typeof node.provider === "object" && !Array.isArray(node.provider)
+          ? node.provider
+          : { "@type": "Organization", "@id": "https://www.fjxstudio.com/#business" };
+        if (!provider["@type"]) provider["@type"] = "Organization";
+        if (!provider["@id"]) provider["@id"] = "https://www.fjxstudio.com/#business";
+        if (!provider.name) provider.name = organization.name || "FJX Studio";
+        if (!provider.url) provider.url = organization.url || baseUrl + "/";
+        const existingTopics = Array.isArray(provider.knowsAbout) ? provider.knowsAbout : provider.knowsAbout ? [provider.knowsAbout] : [];
         const topicNames = new Set(existingTopics.map(item => typeof item === "string" ? item : item.name));
         const mergedTopics = [...existingTopics];
         for (const topic of topics) if (!topicNames.has(topic)) mergedTopics.push(topic);
-        if (JSON.stringify(node.knowsAbout || []) !== JSON.stringify(mergedTopics)) {
-          node.knowsAbout = mergedTopics;
+        if (JSON.stringify(provider.knowsAbout || []) !== JSON.stringify(mergedTopics) || node.provider !== provider) {
+          provider.knowsAbout = mergedTopics;
+          node.provider = provider;
           touched = true;
         }
+      }
+      // Remove the invalid property if an earlier generator placed it on Service.
+      if (Object.prototype.hasOwnProperty.call(node, "knowsAbout")) {
+        delete node.knowsAbout;
+        touched = true;
       }
       if (!node.name) { node.name = h1; touched = true; }
       if (!node.serviceType) { node.serviceType = h1; touched = true; }
@@ -202,9 +217,14 @@ for (const page of pages) {
       "serviceType": h1,
       "description": description,
       "url": canonical,
-      "provider": { "@id": "https://www.fjxstudio.com/#business" },
-      "areaServed": areaServed,
-      ...(topics.length ? { "knowsAbout": topics } : {})
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.fjxstudio.com/#business",
+        "name": organization.name || "FJX Studio",
+        "url": organization.url || baseUrl + "/",
+        ...(topics.length ? { "knowsAbout": topics } : {})
+      },
+      "areaServed": areaServed
     };
     const tag = '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>';
     html = html.replace(/<\/head>/i, tag + "\n</head>");
