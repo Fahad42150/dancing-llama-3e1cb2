@@ -42,12 +42,16 @@ for (const file of walkHtml(publicDir)) {
     return anchor.replace(/href=(["'])(?:#testimonials|\/#testimonials)\1/i, 'href="/reviews/"');
   });
 
-  html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) =>
-    footer.replace(
+  html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) => {
+    const withUpdatedCopy = footer.replace(
       /(<p\b(?=[^>]*\bclass=["'][^"']*\bfjx-footer-copy\b[^"']*["'])[^>]*>)[\s\S]*?(<\/p>)/gi,
       (_match, openingTag, closingTag) => openingTag + footerReplacement + closingTag,
-    ),
-  );
+    );
+    return withUpdatedCopy.replace(
+      /(?:©\s*)?\d{4}(?:\s*[-–]\s*\d{4})?\s+FJX Studio\.\s*All rights reserved\.?/gi,
+      `© ${new Date().getFullYear()} FJX Studio. All rights reserved.`,
+    );
+  });
 
   if (html !== before) {
     fs.writeFileSync(file, html, "utf8");
