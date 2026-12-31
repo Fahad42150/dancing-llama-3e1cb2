@@ -49,7 +49,7 @@ for (const file of walkHtml(publicDir)) {
     );
     return withUpdatedCopy.replace(
       /(?:©\s*)?\d{4}(?:\s*[-–]\s*\d{4})?\s+FJX Studio\.\s*All rights reserved\.?/gi,
-      `© ${new Date().getFullYear()} FJX Studio. All rights reserved.`,
+      `© ${new Date().getUTCFullYear()} FJX Studio. All rights reserved.`,
     );
   });
 
