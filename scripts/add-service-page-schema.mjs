@@ -5,7 +5,7 @@ const targetDir = path.resolve(process.argv[2] || "public");
 const homepagePath = path.resolve("index.html");
 const baseUrl = "https://www.fjxstudio.com";
 const excludedPaths = [
-  /^\/$/, /^\/services\/?$/, /^\/reviews\/?$/, /^\/pricing(?:\/|$)/,
+  /^\/$/, /^\/services\/?$/, /^\/reviews(?:\/|$)/, /^\/pricing(?:\/|$)/,
   /^\/packages?(?:\/|$)/, /^\/blog(?:\/|$)/, /^\/portfolio(?:\/|$)/,
   /^\/about(?:-us)?\/?$/, /^\/contact(?:\/|$)/, /^\/team\/?$/,
   /^\/privacy-policy\/?$/, /^\/refund-policy\/?$/, /^\/terms(?:\/|$)/,
