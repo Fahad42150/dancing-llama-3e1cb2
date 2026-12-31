@@ -20,14 +20,12 @@ let updatedFooters = 0;
 
 for (const file of walkHtml(publicDir)) {
   const original = fs.readFileSync(file, "utf8");
-  let footerChanged = false;
   const html = original.replace(/<footer\b[\s\S]*?<\/footer>/gi, (footer) => {
     const normalized = footer.replace(
       /(?:©\s*)?\d{4}(?:\s*[-–]\s*\d{4})?\s+FJX Studio\.\s*All rights reserved\.?/gi,
       copyrightText,
     );
     if (normalized !== footer) {
-      footerChanged = true;
       updatedFooters += 1;
     }
     return normalized;
