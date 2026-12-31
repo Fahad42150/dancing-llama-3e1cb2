@@ -29,8 +29,10 @@ function textOnly(value) {
 function metaContent(html, key, attribute = "name") {
   const tags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
-    const attr = (tag.match(new RegExp("\\b" + attribute + "=[\\"']([^\\"']+)[\\"']", "i")) || [])[1];
-    if ((attr || "").toLowerCase() === key.toLowerCase()) return (tag.match(/\bcontent=["']([^"']*)["']/i) || [])[1] || "";
+    const attrMatch = tag.match(/\b(name|property)\s*=\s*["']([^"']+)["']/i);
+    const contentMatch = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    if (attrMatch && attrMatch[1].toLowerCase() === attribute.toLowerCase() &&
+        attrMatch[2].toLowerCase() === key.toLowerCase()) return contentMatch?.[1] || "";
   }
   return "";
 }
