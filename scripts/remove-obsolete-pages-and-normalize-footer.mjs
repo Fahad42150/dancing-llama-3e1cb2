@@ -48,11 +48,17 @@ for (const file of walkHtml(publicDir)) {
       (_match, openingTag, closingTag) => openingTag + footerReplacement + closingTag,
     );
     return withUpdatedCopy.replace(
-      /(?:©\s*)?\d{4}(?:\s*[-–]\s*\d{4})?\s+FJX Studio\.\s*All rights reserved\.?/gi,
-      `© ${new Date().getUTCFullYear()} FJX Studio. All rights reserved.`,
+      /(?:©\s*)?(?:<span\b[^>]*data-fjx-copyright-year[^>]*>)?\d{4}(?:<\/span>)?(?:\s*[-–]\s*\d{4})?\s+FJX Studio\.\s*All rights reserved\.?/gi,
+      `© <span data-fjx-copyright-year>${new Date().getUTCFullYear()}</span> FJX Studio. All rights reserved.`,
     );
   });
 
+  if (!html.includes('id="fjx-utc-copyright-year"')) {
+    html = html.replace(
+      /<\/body>/i,
+      '<script id="fjx-utc-copyright-year">(function(){function sync(){var year=String(new Date().getUTCFullYear());document.querySelectorAll("[data-fjx-copyright-year]").forEach(function(node){if(node.textContent!==year)node.textContent=year;});}sync();document.addEventListener("visibilitychange",function(){if(!document.hidden)sync();});window.setInterval(sync,60000);})();</script></body>',
+    );
+  }
   if (html !== before) {
     fs.writeFileSync(file, html, "utf8");
     if (html.includes(footerReplacement)) footerFilesUpdated += 1;
