@@ -109,7 +109,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-charcoal-100 pt-8 sm:flex-row">
           <p className="text-sm text-charcoal-400">
-            © {new Date().getFullYear()} FJX Studio. All rights reserved.
+            © <span data-fjx-copyright-year>{new Date().getUTCFullYear()}</span> FJX Studio. All rights reserved.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
